@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 30/11/2026 · Referência em pixel art do Time 7 (Codex)
+
+- Registrada na skill de personagens 3D a criação em duas etapas, com prancha de volume e edição em pixel art a partir do atlas do jogo. Naruto Academia, Sakura Genin e Sasuke Genin têm quatro vistas em cada acabamento, guardadas na pasta externa.
+- Prototipadas três malhas estáticas e renderizado o conjunto à escala do jogador numa composição de Konoha. Revisão de textura nas laterais, rig e queda 3D seguem na fila. A versão jogável usa a arte existente.
+
+
 ## 30/11/2026 · Retomada e conferência do elenco (Codex)
 
 - Conferidos 115 IDs no elenco e uma folha de queda para cada um. A nota anterior de 118 se refere a referências de arte. A temporada tem 45 versões e 70 em “Em breve”. Corrigidas as contagens no resumo do projeto e na fila.

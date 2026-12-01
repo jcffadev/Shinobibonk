@@ -739,3 +739,7 @@ Toda técnica de ataque ganha dano a cada nível. A carta Comum dá a base (+22,
 O elenco tem 115 IDs com folha própria de derrota. A temporada habilita 45 IDs, dos quais só Naruto Academia é inicial. As 70 versões restantes aparecem em “Em breve”. A anotação de 118 era sobre referências de arte. A conferência de roster, arenas e arte passou 18 testes offline.
 
 O catálogo de `77b8ec4` contém as 21 entradas anteriores. Há uma prévia externa de 21 sprites feitos pelos efeitos dessas entradas. O lote com os novos nomes precisa ser localizado para integrar a arte por ID. As frentes de Codex e Claude e a validação visual pendente estão na [fila de retomada](13-PENDENCIAS-PARA-CONTINUAR.md#retomada-de-codex-e-claude--30112026).
+
+### Qual foi o processo do Naruto Academia em pixel art? · 30/11/2026
+
+O atlas da versão guiou a primeira prancha de volume em quatro vistas. A segunda etapa editou o acabamento com cores em degraus, contorno escuro e definição de pixels, preservando a escultura. Sakura Genin e Sasuke Genin usam a mesma receita; as pranchas e a prévia offline em Konoha ficam no material externo. Os três protótipos de volume ainda precisam de revisão de perfil, rig e animações. [Skill do projeto](../skills/criar-personagem-3d/SKILL.md#acabamento-pixel-art-do-time-7).

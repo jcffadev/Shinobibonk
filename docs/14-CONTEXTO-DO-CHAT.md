@@ -3489,3 +3489,37 @@ O usuário aprovou o gesto e pediu as folhas de queda para todo o elenco, com co
 A base core e o GitHub estavam em `77b8ec4`. A auditoria local contou 115 versões e 115 folhas de derrota. O número 118 consta como referências de arte em uma anotação de 26/11. O elenco da temporada tem 45 versões. O registro de 46 na fila foi corrigido. Teuchi e Shikamaru seguem em revisão de acabamento no Blender.
 
 Nesta base, o catálogo de 21 pílulas conserva os nomes anteriores. O estudo externo tem 21 PNGs de formas distintas, conferidos em 30 px. A integração ao catálogo reformulado aguarda a lista ou o commit do Claude. A fila foi atualizada com as últimas entregas e os próximos trabalhos para o usuário decidir. A suíte focada passou 18 de 18 testes.
+
+### 30/11/2026 · Continuidade do Time 7 no Blender
+
+> Beleza!
+> Agora quero que você pegue o  naruto academia, como você não consegue fazre o boneco 3D do sprite que temos, mas conseguiu fazer a animação de queda bonitinha?
+> Claro que ainda parece uma folha, não está em 3D, mas esta muito bom já, é um começo.
+>
+> Então, mas a ideia é fazer eles em 3D, como você não ta conseguindo?
+> Pegar essa sprite e fazer.
+>
+> Claro que a queda em 3d, também seria excelente.
+>
+> Cara, isso é o sprite do nosso jogo? Nâo é, não tem nada haver... esta horrivel isso
+>
+> melhorou em relação aos ultimos, mas horrível ainda
+>
+> Melhore, se esforce mais
+>
+> aquele outro 3d que você fez, que falei pra guardar, estava excelente, porém fugia do nosso concept de pixelart.... se lembra dele?
+>
+> mas, você fez com qualidade excelente
+>
+> Agora olhe o que você esta fazendo com o  nosso pixelart chibi para anima-lo 3d.
+>
+> Opa, parece que agora você acertou...
+>
+> Se lembre exatamente como você fez isso, me mostre como ficaria o boneco 3d  no jogo
+> Faça Sakura e Sasuke também, para sabermos se você consegue replicar a qqualidade do trabalho
+>
+> O Sasuke/Sakura, você fez com base no outro boneco, pode guardar... ele é o 3d, sem ser pixelart chibbi do  nosso  projeto, mas eu preciso que você faça o mesmo processo criativo igual fez naquele naruto
+>
+> Lembre-se do Pixelart...
+
+Os primeiros testes de malha e queda do Naruto ficaram distantes do sprite. O usuário reconheceu a prancha de escultura do Naruto de óculos e gostou da segunda passagem em pixel art que conservou as formas. O método foi repetido para Sakura Genin e Sasuke Genin. Guardadas as pranchas em separado e montado um comparativo offline de escala do elenco em Konoha. As malhas de teste ainda têm emendas de textura de perfil. Rig, queda 3D no acabamento aprovado e integração à missão seguem pendentes.
