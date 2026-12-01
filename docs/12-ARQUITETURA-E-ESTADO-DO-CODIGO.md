@@ -129,6 +129,8 @@ O fluxo de movimento usa `playerMotion.ts` para selecionar poses conforme o esta
 
 ## Cena e simulação
 
+**Teste de aparência 3D.** `src/ui/AcademyModelTest.tsx` monta o `GameCanvas` com Konoha e o controle de pausa da comparação. A rota reaproveita `advancePlayer` para câmera, colisão, pulo e dash. A sessão de teste executa a exploração fora do ciclo de combate e progressão da missão. `src/scene/academyAppearance.ts` carrega o GLB autocontido por demanda, ancora a malha nos pés, alterna a visibilidade e libera os recursos ao sair. O ativo está em `public/assets/experimentos/naruto-academia.glb`. [Acesso e controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
+
 - **Cena e câmera**:
   - Câmera ortográfica isométrica.
   - Botão direito: yaw livre e pitch entre 0,18 e 1,48 rad. Scroll: zoom de 10 a 32.

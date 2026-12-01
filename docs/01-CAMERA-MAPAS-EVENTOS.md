@@ -537,3 +537,11 @@ Os testes offline conferem cobertura nas quatro vilas, conjuração, ocultação
 **Treinamento do Hagoromo.** A tecla C, ou a tecla configurada para o treinamento, gasta uma chave e abre o Espaço do Sábio. O cenário tem piso escuro, círculos de chakra e Hagoromo sentado ao fundo. A zona, as hordas e os drops externos aguardam enquanto o treinamento roda. Ao concluir com E, a missão volta ao ponto original, com a altura de apoio anterior. Se a partida for salva durante o treinamento, a retomada volta ao ponto original. A sessão de treinamento em andamento fica fora do save.
 
 As prévias de geometria foram renderizadas sem navegador. Percorrer as duas transições com o HUD e as condições reais de partida fica na fila de validação visual.
+
+## Mapa de teste 3D · Naruto Academia
+
+Em **Início → Mapa de teste 3D → Explorar Konoha**, o Naruto Academia percorre o cenário de missão com a vila, relevo e colisões reais. Use as teclas de movimento configuradas, Espaço para pular, Shift para deslizar, mouse para orbitar e roda para aproximar. Esc libera o ponteiro e abre a comparação. A opção **Sprite original** usa as folhas animadas, na mesma posição e com a mesma câmera.
+
+A vila usa uma semente fixa para repetição. A sessão é de exploração. As missões, o ranking, o progresso e os salvamentos da conta ficam separados. A malha 3D gira na direção do movimento e apoia os pés na superfície. Os membros ainda ficam na pose de repouso durante pulo, deslocamento e deslizamento. O sprite original também cobre os estados de carregamento e falha do GLB.
+
+O asset aprovado para este teste é a malha gerada localmente pelo ComfyUI a partir da referência do usuário. A validação no navegador fica para a revisão em partida, conforme a [política de testes](development/TESTING_POLICY.md).

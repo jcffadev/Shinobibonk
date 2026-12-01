@@ -133,3 +133,14 @@ button { font: inherit; }
 .account-title{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#2f6b3a;color:#dfffe6;font-size:11px;font-weight:800;letter-spacing:.02em}
 .league-title{background:#2f6b3a;color:#dfffe6}
 .profile-frame-choices button small{display:block;font-size:10.5px;opacity:.8}
+
+.academy-lab-status { position:absolute; top:16px; left:16px; display:grid; gap:4px; padding:10px 14px; color:#f5e5bc; background:#211912e8; border:1px solid #af8347; border-radius:7px; pointer-events:none; }
+.academy-lab-status span { font-size:.8rem; color:#d9c6a0; }
+.academy-lab-overlay { position:absolute; inset:0; z-index:10; display:grid; place-items:center; padding:16px; background:#1b120b85; }
+.academy-lab-card { width:min(100%,520px); max-height:calc(100dvh - 32px); overflow:auto; padding:clamp(16px,4vw,28px); color:#f3e1be; background:#261c14f5; border:2px solid #b88748; border-radius:12px; box-shadow:0 12px 42px #120b07ad; }
+.academy-lab-card h1 { margin:0 0 10px; font-size:clamp(1.6rem,5vw,2.4rem); }
+.academy-lab-card p { margin:0 0 14px; }
+.academy-lab-choices { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.academy-lab-choices:last-child { margin:0; }
+.academy-lab-choices button[aria-pressed="true"] { outline:2px solid #f1bc58; outline-offset:1px; }
+.academy-lab-keys { display:flex; align-items:center; flex-wrap:wrap; gap:5px; font-size:.83rem; }

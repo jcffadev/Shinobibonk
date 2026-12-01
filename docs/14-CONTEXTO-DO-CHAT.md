@@ -3523,3 +3523,13 @@ Nesta base, o catálogo de 21 pílulas conserva os nomes anteriores. O estudo ex
 > Lembre-se do Pixelart...
 
 Os primeiros testes de malha e queda do Naruto ficaram distantes do sprite. O usuário reconheceu a prancha de escultura do Naruto de óculos e gostou da segunda passagem em pixel art que conservou as formas. O método foi repetido para Sakura Genin e Sasuke Genin. Guardadas as pranchas em separado e montado um comparativo offline de escala do elenco em Konoha. As malhas de teste ainda têm emendas de textura de perfil. Rig, queda 3D no acabamento aprovado e integração à missão seguem pendentes.
+
+## Mapa de teste do Naruto 3D · 01/12/2026
+
+> Então, n
+>
+> Não ficou ruim, coloque um mapa pra eu testar no jogo como fica
+>
+> Já posso testar?°
+
+**Resposta.** O início do jogo oferece **Mapa de teste 3D**. A sessão usa Konoha e o controle de câmera e movimento da partida. Com Esc, o jogador alterna o modelo 3D do Naruto Academia e o sprite animado no mesmo ponto. A exploração fica separada das missões da conta. A malha usa pose de repouso e o teste de jogo no navegador fica para a revisão do jogador.

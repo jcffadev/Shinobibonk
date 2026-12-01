@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 01/12/2026 · Konoha para testar o Naruto Academia 3D
+
+- Adicionada a entrada **Mapa de teste 3D** no início. A exploração usa a câmera, terreno, colisões, pulo e dash de Konoha. Esc abre o menu de comparação do modelo e do sprite no mesmo local.
+- Incluído o GLB gerado no ComfyUI, com textura UV embutida e apoio corrigido no Blender. A malha gira na direção do deslocamento, em pose de repouso.
+- Isolados a exploração e seu HUD de comparação do progresso de missão e do salvamento da conta. O sprite original permanece disponível durante o carregamento e se o GLB falhar.
+- Três testes offline cobrem a integridade do GLB, a posição e orientação da malha e a alternativa de sprite. O perfil equilibrado passou com tipos, 417 testes, cobertura e build. O servidor local entregou a entrada e o GLB por HTTP. A revisão visual em partida segue pendente.
+
 ## 30/11/2026 · Referência em pixel art do Time 7 (Codex)
 
 - Registrada na skill de personagens 3D a criação em duas etapas, com prancha de volume e edição em pixel art a partir do atlas do jogo. Naruto Academia, Sakura Genin e Sasuke Genin têm quatro vistas em cada acabamento, guardadas na pasta externa.

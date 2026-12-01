@@ -23,6 +23,8 @@ Survivor/roguelite de ninja (temática Naruto, identidade 100% original) para na
 
 ## 2. Direção atual
 
+O protótipo do Naruto Academia gerado no ComfyUI ganhou uma exploração em Konoha para revisão do jogador. O mapa usa a câmera e a locomoção da partida. A pose de repouso e a ausência de rig ficam explícitas no teste. [Mapa de teste](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
+
 **25/11/2026.** Codex assume imagem, arte, animação e apresentação visual. Claude Code e Qwen assumem balanceamento e regressões de sistemas. A fila por responsável está em [docs/13](13-PENDENCIAS-PARA-CONTINUAR.md#divisão-entre-os-agentes--25112026).
 
 **25/11/2026.** O momento da invocação do Guardião é uma decisão do jogador. A ameaça do chefe continua crescendo no Final Swarm. O mapa rápido continua interativo durante o movimento e os objetivos de progressão têm destaque em partida.
@@ -613,7 +615,14 @@ Os retratos usam o enquadramento de corpo inteiro da seleção. Nome e afinidade
 
 - **Status de personagens e monstros (25/11):** valores em `docs/28-STATUS-PERSONAGENS-E-MONSTROS.md` (gerado por `node scripts/gen-status-doc.mjs`); histórico com datas e builds em `docs/28-HISTORICO-STATUS.md`. Ao mudar balanceamento: rodar o gerador e acrescentar a linha no histórico.
 
+### 01/12/2026 · Mapa de teste do Naruto 3D
+
+- **Pedido.** Colocar um mapa no jogo para testar o visual do Naruto 3D.
+- **Implementado.** Konoha acessível no início, com comparação em pausa e movimentação da missão. A malha está em repouso e orienta-se pelo movimento. Revisão visual em partida pendente.
+
 ## 5. Estado atual do projeto
+
+O hub abre a exploração **Mapa de teste 3D** para o Naruto Academia. As missões regulares usam o elenco com sprites. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 
 **24/11/2026.** As quatro vilas já são usadas em novas missões na cópia principal. Em Konoha, a Academia e o memorial foram revisados após a integração. Os personagens aprovados Gengetsu, Sakumo e Orochimaru Akatsuki estão em `bb092d0`.
 

@@ -21,7 +21,8 @@ import { alliesBonuses, allyAttackInterval, allyBuffText, affinityLevel, affinit
 import { readSettings, saveSettings, shouldAutoPick } from '../game/settings';
 import { DebugPanel, type DebugApi } from '../ui/DebugPanel';
 import { compactNumber } from '../game/format';
-import { createPlayerMotion, movementFacing, stableFacing } from './playerMotion';
+import { actorVisibleHeight, createPlayerMotion, movementFacing, stableFacing } from './playerMotion';
+import { createAcademyAppearance, type AcademyModelState } from './academyAppearance';
 import { loadDefeatSheet, createFallenBody, type FallenBody } from './fallenShinobi';
 import { createRewardBeacon, type RewardBeacon } from './rewardBeacon';
 import { createPerfMonitor } from './perfMonitor';
@@ -162,7 +163,9 @@ export function captureGamePointer() {
 export type GamePanel = 'map' | 'quickmap' | 'sheet' | 'pause' | null;
 const isMapPanel=(panel:GamePanel)=>panel==='map'||panel==='quickmap';
 
-export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=null, itemPool, preparation, enabled, paused, panel, onSnapshot, onPanel, getRankTicket, debug=false }: { getRankTicket?:()=>SavedRun['rankTicket']; heroId: string; mission:Difficulty; mapId?:MapId; resume?:SavedRun|null; itemPool:Item[]; preparation:{permanent:Record<string,number>;archivedSkills:string[];planned?:string[];trained?:string[];priorityItems?:string[]}; enabled: boolean; paused: boolean; panel: GamePanel; onSnapshot: (snapshot: WorldSnapshot) => void; onPanel: (panel: GamePanel) => void; debug?: boolean; /** Duelo de evento escolhido na aba Eventos. */ eventDuel?: string }) {
+export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=null, itemPool, preparation, enabled, paused, panel, onSnapshot, onPanel, getRankTicket, debug=false, appearanceTest }: { getRankTicket?:()=>SavedRun['rankTicket']; heroId: string; mission:Difficulty; mapId?:MapId; resume?:SavedRun|null; itemPool:Item[]; preparation:{permanent:Record<string,number>;archivedSkills:string[];planned?:string[];trained?:string[];priorityItems?:string[]}; enabled: boolean; paused: boolean; panel: GamePanel; onSnapshot: (snapshot: WorldSnapshot) => void; onPanel: (panel: GamePanel) => void; debug?: boolean; /** Duelo de evento escolhido na aba Eventos. */ eventDuel?: string; appearanceTest?: {showModel:boolean;onModelState:(state:AcademyModelState)=>void} }) {
+  const testingAppearance=appearanceTest!==undefined;
+  const appearanceRef=useRef(appearanceTest);appearanceRef.current=appearanceTest;
   const host = useRef<HTMLDivElement>(null);
   const params=new URLSearchParams(location.search);
   const testPointer=import.meta.env.DEV&&params.has('test')&&params.get('pointer')!=='real';
@@ -228,7 +231,7 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
     scene.add(new THREE.HemisphereLight('#d4e9ff', '#35402d', 2.4)); const sun = new THREE.DirectionalLight('#ffe6b0', 3); sun.position.set(-8, 18, 7); scene.add(sun);
     // Rodada 95: a grade cobre todo o chão desenhado (não só a área de jogo): pintura do chão, malha e água leem dela.
     const mapLayout:MapLayout=enabledRef.current?missionMapLayout(resume):'mapas_basicos';
-    const villageSeed=mapLayout==='vilas'?(resume?resume.villageSeed??0:1+Math.floor(Math.random()*0xffff_fffe)):undefined;
+    const villageSeed=mapLayout==='vilas'?(testingAppearance?20261201:resume?resume.villageSeed??0:1+Math.floor(Math.random()*0xffff_fffe)):undefined;
     const village=villageSeed===undefined?null:createVillageLayout(MAP.id,villageSeed);
     const waters=village?villageWater(MAP.id):undefined;
     const exactGround=village&&waters?createVillageGround(village,waters):(x:number,z:number)=>groundHeight(MAP.id,x,z);
@@ -323,12 +326,14 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
     const makeHero=(id:string,lv=1,size=1)=>{const sprite=new THREE.Sprite(heroMaterial(id,lv));const scale=ACTOR_SCALE*size;sprite.scale.set(1.65*scale,2.25*scale,1);return sprite;};
     const player=makeHero(heroId,1,PLAYER_SIZE);player.position.y=standHeight(0,0)+player.scale.y*.5;scene.add(player);
     const playerMotion=createPlayerMotion(scene,player,heroId,true,PLAYER_SIZE);
+    const playerModel=testingAppearance?createAcademyAppearance(scene,state=>appearanceRef.current?.onModelState(state)):null;
+    if(playerModel)runCleanups.push(playerModel.dispose);
     const focusView = new Float64Array(9);
     // Rodada 96: na névoa do Zabuza (com ele vivo) os personagens só aparecem a até 3 m do jogador.
     let zabuzaMistActive=false;
     const enemyOpacity=(sprite:THREE.Sprite)=>{const focus=focusOpacity(focusView,player.position,player.scale,sprite.position,sprite.scale);return zabuzaMistActive?Math.min(focus,mistVisibility(Math.hypot(sprite.position.x-player.position.x,sprite.position.z-player.position.z))):focus;};
     let moving=false;
-    const heading=new THREE.Vector3(0,0,-1),dashHeading=new THREE.Vector3();
+    const heading=new THREE.Vector3(0,0,testingAppearance?1:-1),dashHeading=new THREE.Vector3();
     const jumpDuration=.54,slideDuration=.24;
     let jumpTime=0,jumpHeight=0,slideTime=0,slideRecovery=0;
     /** Rodada 93: Shinra Tensei do Pain em andamento (levitação + ondas repetidas). */
@@ -1386,12 +1391,17 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       if(e.target instanceof HTMLElement&&e.target.matches('input,select,textarea'))return;
       const rawKey=e.key.toLowerCase();
       if(rawKey==='tab'){
+        if(testingAppearance)return;
         if(enabledRef.current&&!debugOpenRef.current&&!defeated&&!victory)quickMap.press(e,cameraCanMove(),panelRef.current==='quickmap');
         return;
       }
       const key=rawKey==='escape'?rawKey:translateKey(rawKey);
       if(!key||e.repeat&&['m','p','e','r','g','y','h'].includes(key))return;
       if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(key))e.preventDefault();
+      if(testingAppearance){
+        if(key==='escape'&&!panelRef.current){showPanel('pause');return;}
+        if(pausedRef.current||!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' ','shift'].includes(key))return;
+      }
       if(!enabledRef.current||defeated||victory||debugOpenRef.current)return;movementInput.press(e.code||rawKey,key);if(document.querySelector('.game-panel-backdrop.over-choice')){if(key==='escape'||key==='p')onPanelRef.current(null);return;}if(key==='p'&&(sealing||choiceData||roulette)){if(sealing?.phase!=='sealing')onPanelRef.current('sheet');return;}if(roulette)return;/* Roleta aberta: TsunadeRoulette.tsx trata E/Esc/F/X. */if(sealing){if(key==='e'&&sealing.phase==='ready'&&sealing.account){sealing.phase='sealing';sealTimer=knownItems['Shuriken Selo da Tenten']?2.7:0;eventToast='O selo está prendendo o chakra do shinobi…';playSfx('ultimate');}else if(key==='g'&&sealing.phase==='ready'&&sealing.account){const lost=sealing.target;nextSeal();eventToast=lost+' escapou: não foi desbloqueado na conta.';}else if(key==='e'&&sealing.phase==='ready'){if(hasAllyFamily(sealing.heroId)){eventToast=sealing.target+' já está na equipe: G para receber um item.';return;}if(allyActors.length>=stats.supportSlots){openReplace(sealing);return;}sealing.phase='sealing';sealTimer=knownItems['Shuriken Selo da Tenten']?2.7:0;eventToast='O selo está prendendo o chakra do inimigo…';playSfx('ultimate');}else if(key==='g'&&sealing.phase==='ready'){spawnPickup('sealDrop',player.position.x,player.position.z);nextSeal();eventToast='Selamento recusado: siga a luz verde do pergaminho para escolher um item';}else if((key==='enter'||key==='e')&&sealing.phase==='complete'){nextSeal();if(!sealing&&!replaceCandidate)eventToast='Shinobi selado e adicionado à equipe desta missão';}recaptureAfterChoice();return;}if(choiceData){if(key==='escape'){if(choiceLevel===-8&&!document.querySelector('.game-panel-backdrop')){rewardAction('skip');recaptureAfterChoice();}else onPanelRef.current(null);return;}if(e.repeat||pausedRef.current&&document.querySelector('.game-panel-backdrop'))return;if(!choiceArmed())return;if(key==='v')sellLoot();else if(key==='e'&&choiceLevel===-9)chooseLevelOffer(0);else if(key==='f')rewardAction('reroll');else if(key==='x')rewardAction('skip');else if(key==='z')rewardAction('ban');else if(/^[1-9]$/.test(key))chooseLevelOffer(Number(key)-1);recaptureAfterChoice();return;}
       if(key==='m'){showPanel(panelRef.current==='map'?null:'map');return;}
       if(key==='p'){showPanel(pausedRef.current?null:'sheet');return;}
@@ -1401,7 +1411,7 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
     // Ultimate automática: tecla Y ou clique no selo AUTO do botão R (evento shinobi-toggle-auto-ult).
     // Rodada 88 (pedido do usuário: "Se no ultimo jogo eu deixei a ultimate automática, na próxima partida, ela já começa automática"):
     // a troca na partida fica salva nas Configurações (Ultimate automática ao começar).
-    function onToggleAuto(){if(!enabledRef.current||defeated||victory)return;autoUlt=!autoUlt;const saved=readSettings();if(saved.autoUltimate!==autoUlt)saveSettings({...saved,autoUltimate:autoUlt});}window.addEventListener('shinobi-toggle-auto-ult',onToggleAuto);
+    function onToggleAuto(){if(testingAppearance||!enabledRef.current||defeated||victory)return;autoUlt=!autoUlt;const saved=readSettings();if(saved.autoUltimate!==autoUlt)saveSettings({...saved,autoUltimate:autoUlt});}window.addEventListener('shinobi-toggle-auto-ult',onToggleAuto);
     window.addEventListener('shinobi-hagoromo',activateHagoromo);
     runCleanups.push(()=>window.removeEventListener('shinobi-hagoromo',activateHagoromo));
     // Rodada 98: o painel do Might Guy começa o desafio na dificuldade escolhida.
@@ -1477,7 +1487,7 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
     runCleanups.push(()=>{document.removeEventListener('pointerlockchange',onLockChange);document.removeEventListener('mousemove',onLockedMove);document.removeEventListener('mouseup',onLockedRight);document.removeEventListener('contextmenu',onLockedContext);});
     const npcRay=new THREE.Raycaster(), clickPoint=new THREE.Vector2();
     const clickFieldNpc=(e:MouseEvent)=>{
-      if(hagoromoEvent||panelRef.current==='quickmap'||!cameraCanMove()||e.button!==0)return false;
+      if(testingAppearance||hagoromoEvent||panelRef.current==='quickmap'||!cameraCanMove()||e.button!==0)return false;
       const nearZetsu=zetsuEvent.active&&zetsuEvent.obj.visible&&Math.hypot(player.position.x-zetsuEvent.x,player.position.z-zetsuEvent.z)<=AKATSUKI_AMBUSH.interact;
       const nearIchiraku=teuchi.visible&&ichiraku.active&&Math.hypot(player.position.x-ichiraku.x,player.position.z-ichiraku.z)<=3.6;
       if(!nearZetsu&&!nearIchiraku)return false;
@@ -2249,46 +2259,15 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       for(const enemy of [...enemyList])if(Math.hypot(enemy.sprite.position.x-player.position.x,enemy.sprite.position.z-player.position.z)<4.2*Math.sqrt(stats.area))hit(enemy,t,NO_GROWTH,player.position);
       if(repulsion){shinra=startShinra();shinraTech={...t,power:t.power*SHINRA.pulsePower};shinraRadius=ultRadius;}
       if(t.name===SEXY_JUTSU.name){const charm=SEXY_JUTSU.radius*Math.sqrt(stats.area);for(const enemy of enemyList)if(!enemy.bijuu&&!enemy.totem&&Math.hypot(enemy.sprite.position.x-player.position.x,enemy.sprite.position.z-player.position.z)<charm){enemy.control='Atordoar';enemy.controlTime=Math.max(enemy.controlTime??0,(enemy.guardian||enemy.megaElite?SEXY_JUTSU.bossStun:SEXY_JUTSU.stun)*stats.duration);}if(!hiddenEffects)for(const [color,size] of [['#ffffff',.35],['#ffd1e8',.65],['#ff8fc7',1]] as const)addRing(player.position,color,charm*size);eventToast='Jutsu Sexy! Inimigos atordoados.';}}
-    const frame=(now:number)=>{choiceArmed();{const ui=overlayUi();if(pointerLocked()&&!cameraCanMove()&&!ui)document.exitPointerLock();cursor.setActive(pointerLocked()&&ui);}if(debugOpenRef.current)keys.clear();const fpsCap=currentSettings().fpsLimit;if(fpsCap>0&&now-lastFrameAt<1000/fpsCap-1)return;lastFrameAt=now;const perfT0=performance.now();const dt=Math.max(0,Math.min((now-last)/1000,.05));last=now;
-      yaw=THREE.MathUtils.damp(yaw,targetYaw,24,dt);
-      pitch=THREE.MathUtils.damp(pitch,targetPitch,24,dt);
-      v1.set(-Math.sin(yaw),0,-Math.cos(yaw));v2.set(Math.cos(yaw),0,-Math.sin(yaw));
-      if(enabledRef.current&&!pausedRef.current&&!choiceData&&!roulette&&!defeated&&!victory&&!debugState.frozen&&(document.hasFocus()||testPointer||debugOpenRef.current||sealing)){
-      refreshStats();invulnerability=Math.max(0,invulnerability-dt);playerSlow=Math.max(0,playerSlow-dt);
-      // Temporizadores dos itens.
-      timeSinceHit+=dt;rushTimer=Math.max(0,rushTimer-dt);freezeCd=Math.max(0,freezeCd-dt);ultBuffTimer=Math.max(0,ultBuffTimer-dt);emergencyCd=Math.max(0,emergencyCd-dt);repelCd=Math.max(0,repelCd-dt);
-      stillTime=Math.hypot(player.position.x-lastPos.x,player.position.z-lastPos.z)>.001?0:stillTime+dt;lastPos.copy(player.position);
-      if(!shieldReady){shieldTimer-=dt;if(shieldTimer<=0)shieldReady=true;}
-      // 27/11/2026: Incenso Repelente — com 30% de HP ou menos, a onda empurra os monstros em volta (Guardião, Bijū e totem ficam).
-      if(!defeated&&repelDue(hp,stats.maxHp,ex('repelLowHp'),repelCd)){repelCd=REPEL_INCENSE.cooldown;const radius=repelRadius(ex('repelLowHp'));for(const e of enemyList){if(immovableBoss(e))continue;const ep=e.sprite.position;if(Math.hypot(ep.x-player.position.x,ep.z-player.position.z)>radius)continue;const to=repelPoint(ep.x,ep.z,player.position.x,player.position.z);keepInInstance(to);const x=THREE.MathUtils.clamp(to.x,-WORLD_LIMIT,WORLD_LIMIT),z=THREE.MathUtils.clamp(to.z,-WORLD_LIMIT,WORLD_LIMIT);ep.set(x,ep.y-terrainHeight(ep.x,ep.z)+terrainHeight(x,z),z);}addRing(player.position,'#f5edb9',radius);eventToast='Incenso Repelente: os monstros foram afastados!';}
-      if(!defeated&&ex('emergencyHeal')>0&&emergencyCd<=0&&hp>0&&hp<stats.maxHp*.3){hp=Math.min(stats.maxHp,hp+stats.maxHp*.35);emergencyCd=45;addRing(player.position,'#7dffb0',1.4);eventToast='Fruta Medicinal: +35% de HP';}
-      if(!defeated&&ex('periodicHeal')>0){periodicTimer-=dt;if(periodicTimer<=0){periodicTimer=30;if(hp<stats.maxHp){hp=Math.min(stats.maxHp,hp+stats.maxHp*.12);addRing(player.position,'#7dffb0',1.2);}}}
-      // Procs de item com golpe (raios/chamas) também seguem a velocidade de ataque.
-      if(!defeated&&!sealing&&ex('bolts')>0){boltTimer-=dt;if(boltTimer<=0){boltTimer=2.5/Math.max(.2,stats.attackSpeed);castBolts();}}
-      if(!defeated&&!sealing&&ex('beam')>0){beamTimer-=dt;if(beamTimer<=0){beamTimer=6/Math.max(.2,stats.attackSpeed);castBeam();}}
-      // Setups: a duração corre só fora do selamento; ao expirar, os atributos voltam a ser recalculados das fontes.
-      if(!sealing){let expired=false;for(let i=activeSetups.length-1;i>=0;i--){activeSetups[i].remaining-=dt;if(activeSetups[i].remaining<=0){activeSetups.splice(i,1);expired=true;}}if(expired)refreshStats();}
-      animClock+=dt;
-      if(!sealing)pickupClock+=dt;
-      if(!sealing&&!hagoromoEvent){elapsed+=dt;
-        // FINAL SWARM (pedido do usuário): o relógio zerar NÃO encerra a run. Aviso grande, o relógio passa a contar o tempo sobrevivido
-        // (+mm:ss) e a dificuldade sobe ×FINAL_SWARM.multiplier (2 desde 25/11; HP, dano, defesa, quantidade) e cresce com o tempo.
-        // O guardião/portal continuam funcionando: vencer o guardião e entrar no portal leva à próxima zona (relógio novo) ou à arena.
-        if(overtimeNow()>0&&!finalSwarmAnnounced){finalSwarmAnnounced=true;eventToast='FINAL SWARM! O tempo acabou: sobreviva o máximo que puder · dificuldade ×'+FINAL_SWARM.multiplier+' e subindo.';playSfx('ultimate');snapshotTimer=0;}
-        else if(overtimeNow()<=0)finalSwarmAnnounced=false;{const step=swarmStep(overtimeNow());if(step>swarmStepAnnounced){swarmStepAnnounced=step;eventToast='FINAL SWARM · '+(step*SWARM_STEP.seconds/60)+' min: inimigos mais fortes (+'+Math.round((swarmStepHp(step)-1)*100).toLocaleString('pt-BR')+'% de vida, +'+Math.round((swarmStepDamage(step)-1)*100).toLocaleString('pt-BR')+'% de dano e mais armadura)';playSfx('ultimate');snapshotTimer=0;}else if(step<swarmStepAnnounced)swarmStepAnnounced=step;}}if(sealing?.phase==='sealing'){sealTimer+=dt;if(sealTimer>=2.7){if(!sealAttemptFailed(sealing)){if(sealing.account){const duelNote=accountSeal(sealing.heroId);eventToast=sealing.target+' foi selado e agora está DESBLOQUEADO na sua conta para as próximas missões'+duelNote;}else{recruitAlly(sealing.heroId);eventToast=sealing.target+' foi selado e agora luta ao seu lado';}/* Rodada 47 (pedido do usuário: "se não tiver escolha de substituição, continuar a missão instantaneamente") — o jutsu termina e a missão
- * continua na hora: próximo candidato (ou volta à run), sem a tela/botão "Continuar missão". O 'complete' nunca mais fica visível. */nextSeal();recaptureAfterChoice();}}}if(!sealing){if(!activeInstance&&!arena&&!hagoromoEvent&&zoneElapsed()>=(megaSchedule[megaElitesSpawned]??Infinity)/Math.max(.1,tune().megaRate)&&enemyList.length<(overtimeNow()>0?FINAL_SWARM.maxEnemies:ENEMY_SCALING.maxEnemies)){spawnEnemy(false,true);megaElitesSpawned++;eventToast='Alerta: um Mega Elite surgiu naturalmente nesta zona!';}
-      if(!activeInstance&&!hagoromoEvent&&(!testRun||weatherEvent))tickWeather();
-      // Missões de desbloqueio (src/game/unlockMissions.ts): o Shinobi para selar de cada shinobi bloqueado surge só no mapa e na
-      // dificuldade da missão dele. Até dois candidatos elegíveis por zona, com intervalo sorteado. Testes não geram.
-      if(duel&&duelFoe){if(activeInstance==='exam-hall'&&!duelWon&&!sealing&&elapsed>=nextAccountAt&&!fallenMegas.some(f=>f.candidate.account&&f.candidate.heroId===duelFoe)&&!enemyList.some(e=>e.account&&e.heroId===duelFoe)){nextAccountAt=elapsed+30;const opponent=spawnEnemy(false,false,false,duelFoe,true);opponent.sprite.position.set(0,INSTANCE_FLOOR+opponent.sprite.scale.y*.46,-5);opponent.seen=true;eventToast='Prova Chūnin · '+duel.title+': '+(HERO_BY_ID[duelFoe]?.name??duelFoe)+' entrou na luta · derrote e sele!';}}
-      else if(!arena&&!hagoromoEvent&&!testRun&&!sealing&&accountEncounters<2&&elapsed>=nextAccountAt&&enemyList.length<ENEMY_SCALING.maxEnemies){const org=organizationCandidate();const candidates=org?[]:accountCandidates();const candidate=candidates[Math.floor(Math.random()*candidates.length)];if(org){accountTried.add(org.heroId);accountEncounters++;nextAccountAt=elapsed+40+Math.random()*35;spawnEnemy(false,false,false,org.heroId,true);eventToast='UMA NOVA ORGANIZAÇÃO SURGE! '+org.title+': '+HERO_BY_ID[org.heroId].name+' apareceu · derrote e sele (chance baixa, 3 tentativas)!';}else if(candidate){accountTried.add(candidate.id);accountEncounters++;nextAccountAt=elapsed+40+Math.random()*35;spawnEnemy(false,false,false,candidate.id,true);const m=UNLOCK_MISSIONS[candidate.id];eventToast=(m.legendary?'LENDÁRIO! ':'')+'Missão '+m.title+': '+candidate.name+' apareceu · derrote e sele para desbloquear na conta!';}else nextAccountAt=elapsed+5;}const speed=stats.moveSpeed*(activeInstance?1:weatherEvent?.id==='sand'?.73:weatherEvent?.id==='snow'?.64:1)*(playerSlow>0?.55:1)*(rushTimer>0?1.2:1);readMovement(dir);
+    function advancePlayer(dt:number){
+      const speed=stats.moveSpeed*(activeInstance?1:weatherEvent?.id==='sand'?.73:weatherEvent?.id==='snow'?.64:1)*(playerSlow>0?.55:1)*(rushTimer>0?1.2:1);readMovement(dir);
       const gliding=jumpTime>0&&jumpTime<=jumpDuration*.5&&sandGlideLeft>0&&keys.has(' ');
       if(gliding)sandGlideLeft=Math.max(0,sandGlideLeft-dt);else jumpTime=Math.max(0,jumpTime-dt);
       jumpHeight=jumpTime>0?Math.sin(Math.PI*jumpTime/jumpDuration)*1.3:0;
       slideRecovery=Math.max(0,slideRecovery-dt);
       const dashing=slideTime>0;
       if(dashing){dir.copy(dashHeading);slideTime=Math.max(0,slideTime-dt);}
-      tickHagoromo(dt);tickYouthRun(dt);
+      if(!testingAppearance){tickHagoromo(dt);tickYouthRun(dt);}
       moving=dir.lengthSq()>0;
       if(moving)heading.copy(dir).normalize();
       const distance=moving?speed*dt*(slideTime>0?2.6:1):0;
@@ -2326,6 +2305,42 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
           for(let k=0;k<actors.length&&made<SPLASH.othersMax;k++){const a=actors[(othersRippleIndex+k)%actors.length];if(Math.hypot(a.position.x-player.position.x,a.position.z-player.position.z)>SPLASH.othersRange)continue;if(waterSurfaceAt(MAP.id,a.position.x,a.position.z,villageActive?waters:undefined)===-Infinity)continue;water.ripple(a.position.x,a.position.z,.35);made++;}
           othersRippleIndex=(othersRippleIndex+SPLASH.othersMax)%Math.max(1,actors.length);}
         wasAirborne=airborne;chakraFeet.update(player.position.x,player.position.z,onWater&&!airborne,performance.now()/1000,dt);}
+    }
+    const frame=(now:number)=>{choiceArmed();{const ui=!testingAppearance&&overlayUi();if(pointerLocked()&&!cameraCanMove()&&!ui)document.exitPointerLock();cursor.setActive(pointerLocked()&&ui);}if(debugOpenRef.current)keys.clear();const fpsCap=currentSettings().fpsLimit;if(fpsCap>0&&now-lastFrameAt<1000/fpsCap-1)return;lastFrameAt=now;const perfT0=performance.now();const dt=Math.max(0,Math.min((now-last)/1000,.05));last=now;
+      yaw=THREE.MathUtils.damp(yaw,targetYaw,24,dt);
+      pitch=THREE.MathUtils.damp(pitch,targetPitch,24,dt);
+      v1.set(-Math.sin(yaw),0,-Math.cos(yaw));v2.set(Math.cos(yaw),0,-Math.sin(yaw));
+      const canAdvance=enabledRef.current&&!pausedRef.current&&!choiceData&&!roulette&&!defeated&&!victory&&!debugState.frozen&&(document.hasFocus()||testPointer||debugOpenRef.current||sealing);
+      if(testingAppearance&&canAdvance)advancePlayer(dt);
+      if(!testingAppearance&&canAdvance){
+      refreshStats();invulnerability=Math.max(0,invulnerability-dt);playerSlow=Math.max(0,playerSlow-dt);
+      // Temporizadores dos itens.
+      timeSinceHit+=dt;rushTimer=Math.max(0,rushTimer-dt);freezeCd=Math.max(0,freezeCd-dt);ultBuffTimer=Math.max(0,ultBuffTimer-dt);emergencyCd=Math.max(0,emergencyCd-dt);repelCd=Math.max(0,repelCd-dt);
+      stillTime=Math.hypot(player.position.x-lastPos.x,player.position.z-lastPos.z)>.001?0:stillTime+dt;lastPos.copy(player.position);
+      if(!shieldReady){shieldTimer-=dt;if(shieldTimer<=0)shieldReady=true;}
+      // 27/11/2026: Incenso Repelente — com 30% de HP ou menos, a onda empurra os monstros em volta (Guardião, Bijū e totem ficam).
+      if(!defeated&&repelDue(hp,stats.maxHp,ex('repelLowHp'),repelCd)){repelCd=REPEL_INCENSE.cooldown;const radius=repelRadius(ex('repelLowHp'));for(const e of enemyList){if(immovableBoss(e))continue;const ep=e.sprite.position;if(Math.hypot(ep.x-player.position.x,ep.z-player.position.z)>radius)continue;const to=repelPoint(ep.x,ep.z,player.position.x,player.position.z);keepInInstance(to);const x=THREE.MathUtils.clamp(to.x,-WORLD_LIMIT,WORLD_LIMIT),z=THREE.MathUtils.clamp(to.z,-WORLD_LIMIT,WORLD_LIMIT);ep.set(x,ep.y-terrainHeight(ep.x,ep.z)+terrainHeight(x,z),z);}addRing(player.position,'#f5edb9',radius);eventToast='Incenso Repelente: os monstros foram afastados!';}
+      if(!defeated&&ex('emergencyHeal')>0&&emergencyCd<=0&&hp>0&&hp<stats.maxHp*.3){hp=Math.min(stats.maxHp,hp+stats.maxHp*.35);emergencyCd=45;addRing(player.position,'#7dffb0',1.4);eventToast='Fruta Medicinal: +35% de HP';}
+      if(!defeated&&ex('periodicHeal')>0){periodicTimer-=dt;if(periodicTimer<=0){periodicTimer=30;if(hp<stats.maxHp){hp=Math.min(stats.maxHp,hp+stats.maxHp*.12);addRing(player.position,'#7dffb0',1.2);}}}
+      // Procs de item com golpe (raios/chamas) também seguem a velocidade de ataque.
+      if(!defeated&&!sealing&&ex('bolts')>0){boltTimer-=dt;if(boltTimer<=0){boltTimer=2.5/Math.max(.2,stats.attackSpeed);castBolts();}}
+      if(!defeated&&!sealing&&ex('beam')>0){beamTimer-=dt;if(beamTimer<=0){beamTimer=6/Math.max(.2,stats.attackSpeed);castBeam();}}
+      // Setups: a duração corre só fora do selamento; ao expirar, os atributos voltam a ser recalculados das fontes.
+      if(!sealing){let expired=false;for(let i=activeSetups.length-1;i>=0;i--){activeSetups[i].remaining-=dt;if(activeSetups[i].remaining<=0){activeSetups.splice(i,1);expired=true;}}if(expired)refreshStats();}
+      animClock+=dt;
+      if(!sealing)pickupClock+=dt;
+      if(!sealing&&!hagoromoEvent){elapsed+=dt;
+        // FINAL SWARM (pedido do usuário): o relógio zerar NÃO encerra a run. Aviso grande, o relógio passa a contar o tempo sobrevivido
+        // (+mm:ss) e a dificuldade sobe ×FINAL_SWARM.multiplier (2 desde 25/11; HP, dano, defesa, quantidade) e cresce com o tempo.
+        // O guardião/portal continuam funcionando: vencer o guardião e entrar no portal leva à próxima zona (relógio novo) ou à arena.
+        if(overtimeNow()>0&&!finalSwarmAnnounced){finalSwarmAnnounced=true;eventToast='FINAL SWARM! O tempo acabou: sobreviva o máximo que puder · dificuldade ×'+FINAL_SWARM.multiplier+' e subindo.';playSfx('ultimate');snapshotTimer=0;}
+        else if(overtimeNow()<=0)finalSwarmAnnounced=false;{const step=swarmStep(overtimeNow());if(step>swarmStepAnnounced){swarmStepAnnounced=step;eventToast='FINAL SWARM · '+(step*SWARM_STEP.seconds/60)+' min: inimigos mais fortes (+'+Math.round((swarmStepHp(step)-1)*100).toLocaleString('pt-BR')+'% de vida, +'+Math.round((swarmStepDamage(step)-1)*100).toLocaleString('pt-BR')+'% de dano e mais armadura)';playSfx('ultimate');snapshotTimer=0;}else if(step<swarmStepAnnounced)swarmStepAnnounced=step;}}if(sealing?.phase==='sealing'){sealTimer+=dt;if(sealTimer>=2.7){if(!sealAttemptFailed(sealing)){if(sealing.account){const duelNote=accountSeal(sealing.heroId);eventToast=sealing.target+' foi selado e agora está DESBLOQUEADO na sua conta para as próximas missões'+duelNote;}else{recruitAlly(sealing.heroId);eventToast=sealing.target+' foi selado e agora luta ao seu lado';}/* Rodada 47 (pedido do usuário: "se não tiver escolha de substituição, continuar a missão instantaneamente") — o jutsu termina e a missão
+ * continua na hora: próximo candidato (ou volta à run), sem a tela/botão "Continuar missão". O 'complete' nunca mais fica visível. */nextSeal();recaptureAfterChoice();}}}if(!sealing){if(!activeInstance&&!arena&&!hagoromoEvent&&zoneElapsed()>=(megaSchedule[megaElitesSpawned]??Infinity)/Math.max(.1,tune().megaRate)&&enemyList.length<(overtimeNow()>0?FINAL_SWARM.maxEnemies:ENEMY_SCALING.maxEnemies)){spawnEnemy(false,true);megaElitesSpawned++;eventToast='Alerta: um Mega Elite surgiu naturalmente nesta zona!';}
+      if(!activeInstance&&!hagoromoEvent&&(!testRun||weatherEvent))tickWeather();
+      // Missões de desbloqueio (src/game/unlockMissions.ts): o Shinobi para selar de cada shinobi bloqueado surge só no mapa e na
+      // dificuldade da missão dele. Até dois candidatos elegíveis por zona, com intervalo sorteado. Testes não geram.
+      if(duel&&duelFoe){if(activeInstance==='exam-hall'&&!duelWon&&!sealing&&elapsed>=nextAccountAt&&!fallenMegas.some(f=>f.candidate.account&&f.candidate.heroId===duelFoe)&&!enemyList.some(e=>e.account&&e.heroId===duelFoe)){nextAccountAt=elapsed+30;const opponent=spawnEnemy(false,false,false,duelFoe,true);opponent.sprite.position.set(0,INSTANCE_FLOOR+opponent.sprite.scale.y*.46,-5);opponent.seen=true;eventToast='Prova Chūnin · '+duel.title+': '+(HERO_BY_ID[duelFoe]?.name??duelFoe)+' entrou na luta · derrote e sele!';}}
+      else if(!arena&&!hagoromoEvent&&!testRun&&!sealing&&accountEncounters<2&&elapsed>=nextAccountAt&&enemyList.length<ENEMY_SCALING.maxEnemies){const org=organizationCandidate();const candidates=org?[]:accountCandidates();const candidate=candidates[Math.floor(Math.random()*candidates.length)];if(org){accountTried.add(org.heroId);accountEncounters++;nextAccountAt=elapsed+40+Math.random()*35;spawnEnemy(false,false,false,org.heroId,true);eventToast='UMA NOVA ORGANIZAÇÃO SURGE! '+org.title+': '+HERO_BY_ID[org.heroId].name+' apareceu · derrote e sele (chance baixa, 3 tentativas)!';}else if(candidate){accountTried.add(candidate.id);accountEncounters++;nextAccountAt=elapsed+40+Math.random()*35;spawnEnemy(false,false,false,candidate.id,true);const m=UNLOCK_MISSIONS[candidate.id];eventToast=(m.legendary?'LENDÁRIO! ':'')+'Missão '+m.title+': '+candidate.name+' apareceu · derrote e sele para desbloquear na conta!';}else nextAccountAt=elapsed+5;}advancePlayer(dt);
       const threat=threatNow();
       if(tune().enemyHp!==appliedEnemyHp){const ratio=tune().enemyHp/Math.max(.01,appliedEnemyHp);for(const e of enemyList)rescaleEnemyHp(e,ratio);appliedEnemyHp=tune().enemyHp;}
       if(!activeInstance&&!arena&&!hagoromoEvent)updateTotem(dt);
@@ -2615,6 +2630,10 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       const zoomReadability=Math.max(1,64*zoom/(1.55*Math.max(1,renderer.domElement.clientHeight)));
       playerMotion.setBodyScale(zoomReadability*(familyOf(heroId)==='choji'&&activeSetups.some(setup=>setup.name==='Jutsu de Expansão')?1.48:1));
       playerMotion.update(pausedRef.current||choiceData||roulette||sealing?0:dt,walkingFloor,hp,stats.maxHp,walking,viewBack,viewLeft,level,jumpHeight,sliding,walking&&diagonal,1-jumpTime/jumpDuration,1-slideTime/slideDuration,sliding?Math.abs(facing.dot(v1))<.32:moveVertical===0&&moveHorizontal!==0);
+      if(playerModel){
+        const height=actorVisibleHeight('naruto',1)*ACTOR_SCALE*PLAYER_SIZE*zoomReadability;
+        player.visible=!playerModel.update(player.position,walkingFloor+jumpHeight,facing,height,!!appearanceRef.current?.showModel);
+      }
       if(traversal.climbing){
         const side=traversal.facing.x*v2.x+traversal.facing.z*v2.z;
         player.material.rotation=side*.58;
@@ -2672,7 +2691,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
     // Salva o progresso da run (tempo, abates, nível, itens, pílulas, técnicas, ajudantes, eventos, mapa explorado...).
     // Hordas, drops e projéteis vivos não são salvos: voltam a surgir naturalmente ao retomar.
     function serializeRun():SavedRun{return {eventDuel:duelId,examRoom:duelId?activeInstance==='exam-hall':undefined,examWon:duelId?duelWon:undefined,mapLayout,villageSeed,surfaceElevation:hagoromoEvent?hagoromoEvent.origin.elevation:traversal.elevation,hagoromo:{keys:hagoromo.keys,progress:hagoromo.progress,tools:[...hagoromo.tools]},rankTicket:getRankTicket?.(),killStreak:streak,powerlevel:{...powerlevel},v:1,heroId,mission,mapId,savedAt:Date.now(),elapsed,zone,level,xp,xpNext,kills,runMoney,kunai,shuriken,chakra,hp,bonusHp,totalDamage,allyDamage,skillDamage:{...skillDamage},knownItems:{...knownItems},knownPills:{...knownPills},pillQuality:{...pillQuality},skillLevels:{...skillLevels},growth:JSON.parse(JSON.stringify(growth)),allies:[...allies],allyAffinity:{...allyAffinity},runBuffs:{...runBuffs},uses:{...uses},banned:[...banned],events:events.map(e=>({id:e.id,active:e.active,uses:e.uses,discovered:!!e.discovered})),explored:[...exploredCells.keys()],ryuSpent,rouletteSpins,paidWeapons,guardianSpawned,shikamaruPlans,megaElitesSpawned,zoneDifficulty,xpMultiplier,lootMultiplier,totemSpawned,pendingItemRewards,defenseDone,player:{x:hagoromoEvent?.origin.x??player.position.x,z:hagoromoEvent?.origin.z??player.position.z},accountTried:[...accountTried],merchant:{...merchant,stock:[...merchant.stock],prices:[...merchant.prices]},rouletteItems:[...rouletteItems],rouletteSession:roulette,campaign:{openingMegaSpawned,ichirakuRecall:recallZone,akatsukiAmbush:akatsukiEnemies.size?[...akatsukiEnemies].map(e=>({id:e.heroId!,x:e.sprite.position.x,z:e.sprite.position.z,hp:e.hp,maxHp:e.maxHp!})):undefined,altarBlessing:pendingAltar&&choiceData&&choiceLevel===-10?{...pendingAltar,offers:choiceData}:undefined,fallenMegas:fallenMegas.map(({candidate,body})=>({heroId:candidate.heroId,x:body.position.x,z:body.position.z,account:candidate.account})),weatherEvent:weatherEvent?{...weatherEvent,...(()=>{const target=weatherOpponent&&(hagoromoEvent?.outsideEnemies??enemyList).includes(weatherOpponent)?weatherOpponent:undefined;return target?{x:target.sprite.position.x,z:target.sprite.position.z}:{};})()}:undefined,nextWeatherAt,weatherPlan,start:zoneStart,pendingLevels,sagesUsedZone,merges:[...merges.values()],megaSchedule:[...megaSchedule],accountEncounters,plans:plansUsed,arena,reward:bijuuReward,bijuu:defeatedBijuu,portal:portal?{kind:portal.kind,x:portal.x,z:portal.z}:undefined,boss:enemyList.filter(e=>e.bijuu).map(e=>({id:e.heroId!,hp:e.hp,maxHp:e.maxHp!,x:e.sprite.position.x,z:e.sprite.position.z,overtime:e.summonedOvertime}))[0],locations:events.map(e=>({id:e.id,x:e.x,z:e.z})),pickups:(hagoromoEvent?.outsidePickups??pickups).filter(p=>p.active).map(p=>({kind:p.kind,x:p.x,z:p.z,discovered:!!p.discovered}))}};}
-    function saveRun(){if(defeated||victory)return;try{localStorage.setItem(SAVED_RUN_KEY,JSON.stringify(serializeRun()));}catch{/* sem armazenamento */}}
+    function saveRun(){if(testingAppearance||!enabledRef.current||defeated||victory)return;try{localStorage.setItem(SAVED_RUN_KEY,JSON.stringify(serializeRun()));}catch{/* sem armazenamento */}}
     function restoreRun(s:SavedRun){if(s.hagoromo){hagoromo.keys=s.hagoromo.keys;hagoromo.progress=s.hagoromo.progress;hagoromo.tools=[...s.hagoromo.tools];}Object.assign(powerlevel,readPowerlevel(s.powerlevel));elapsed=s.elapsed;streak=s.killStreak??{count:0,lastAt:0};zone=s.zone;const camp=s.campaign;weatherEvent=camp?.weatherEvent;nextWeatherAt=camp?.nextWeatherAt??elapsed+65;weatherPlan=camp?.weatherPlan??planZoneWeather(WEATHER_BY_MAP[mapId],elapsed);if(camp?.altarBlessing?.offers.length===3){const {tier,name,offers}=camp.altarBlessing;pendingAltar={tier,name};choiceLevel=-10;choiceData=offers;}pendingLevels=camp?.pendingLevels??0;recallZone=camp?.ichirakuRecall??0;sagesUsedZone=camp?.sagesUsedZone??(camp?.merges?.length?s.zone:0);zoneStart=camp?.start??Math.max(0,(zone-1)*200);for(const plan of camp?.merges??[]){let technique=mergedTechnique(plan,techniques)??(s.skillLevels['Fusão · '+plan.names.join(' / ')]?legacyFusion(plan,techniques):undefined);if(technique){const legacyName='Fusão · '+plan.names.join(' / ');if(plan.kind==='fuse'&&s.skillLevels[legacyName]&&technique.name!==legacyName){const [first,second]=plan.names.map(name=>techniques.find(t=>t.name===name)!);technique={...technique,name:legacyName,shape:'Área',status:first.status??second.status,statusChance:first.status?first.statusChance:second.statusChance,burn:first.burn||second.burn,poison:first.poison||second.poison};}techniques.push(technique);merges.set(technique.name,plan);plan.names.forEach(name=>consumedTechniques.add(name));}}megaSchedule=camp?.megaSchedule??megaSchedule;accountEncounters=camp?.accountEncounters??0;plansUsed=camp?.plans??s.shikamaruPlans;arena=camp?.arena??false;bijuuReward=camp?.reward??0;defeatedBijuu=camp?.bijuu??'';level=s.level;xp=s.xp;xpNext=s.xpNext;kills=s.kills;runMoney=s.runMoney;kunai=s.kunai;shuriken=s.shuriken;chakra=s.chakra;bonusHp=s.bonusHp;totalDamage=s.totalDamage;allyDamage=s.allyDamage;Object.assign(skillDamage,s.skillDamage);for(const [name,count] of Object.entries(s.knownItems)){const key=currentItemName(name);knownItems[key]=(knownItems[key]??0)+count;}Object.assign(knownPills,Object.fromEntries(Object.entries(s.knownPills).filter(([name,lv])=>PILL_BY_NAME[name]&&lv>0).sort((a,b)=>b[1]-a[1]).slice(0,PILL_SLOTS)));Object.assign(pillQuality,s.pillQuality??{});Object.assign(skillLevels,s.skillLevels);for(const t of techniques)if(merges.get(t.name)?.kind==='fuse'&&skillLevels[t.name]>techniqueLevelCap(t))skillLevels[t.name]=techniqueLevelCap(t);Object.assign(growth,s.growth);Object.assign(runBuffs,s.runBuffs);Object.assign(uses,s.uses);for(const b of s.banned)banned.add(b);
       for(const saved of s.events){const e=events.find(x=>x.id===saved.id);if(e){e.active=saved.active;e.uses=saved.uses;e.discovered=saved.discovered;e.obj.visible=saved.discovered;}}
       for(const key of s.explored){const [gx,gz]=key.split(',').map(Number);exploredCells.set(key,{x:gx*5,z:gz*5});}
@@ -2867,7 +2886,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
     };
     onSnapshotRef.current({...emptySnapshot,hp:stats.maxHp,maxHp:stats.maxHp,stats,permanent,skillLevels:{...skillLevels},choices:{...uses,banning:false}});
     return()=>{beacons.forEach(beacon=>beacon.dispose());beacons.clear();while(fallenMegas.length)removeFallenMega(fallenMegas[0]);shadowClones.forEach(disposeShadowClone);playerMotion.dispose();allyMotions.forEach(motion=>motion.dispose());kuriSprite?.removeFromParent();kuriSprite?.material.dispose();kuriMotion?.dispose();for(const enemy of hagoromoEvent?.outsideEnemies??[]){bossCombat.dispose(enemy);disposeEnemySprite(enemy);}enemyList.forEach(enemy=>{bossCombat.dispose(enemy);enemy.motion?.dispose();});runCleanups.forEach(fn=>fn());debugApiRef.current=null;delete debugWindow.__shinobiTest;environmentMaps.forEach(t=>t.dispose());heroTextures.forEach(t=>t.dispose()); damageNumbers.dispose();enemyRenderer.dispose();observer.disconnect();stopLoop();renderer.setAnimationLoop(null);renderer.dispose();window.removeEventListener('shinobi-ping',onPing);window.removeEventListener('shinobi-route',onRoute);window.removeEventListener('shinobi-choose',onChoose);window.removeEventListener('shinobi-roulette',onRoulette);window.removeEventListener('shinobi-youth',onYouth);window.removeEventListener('shinobi-toggle-auto-ult',onToggleAuto);window.removeEventListener('keydown',onKeyDown);window.removeEventListener('keyup',onKeyUp);window.removeEventListener('blur',onBlur);container.removeEventListener('pointerdown',onDown);container.removeEventListener('pointermove',onMove);container.removeEventListener('pointerup',onUp);container.removeEventListener('pointercancel',resetPointer);container.removeEventListener('pointerleave',resetPointer);container.removeEventListener('contextmenu',onContext);container.removeEventListener('wheel',onWheel);scene.traverse(o=>{if(o.userData.worldDropModel)return;if(o instanceof THREE.Mesh){o.geometry.dispose();const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>m.dispose());}if(o instanceof THREE.Sprite){o.material.map?.dispose();o.material.dispose();}});groundLook.dispose();sky.texture.dispose();texture.dispose();orochimaruTexture.dispose();container.removeChild(renderer.domElement);};
-  }, [heroId,mission,mapId]);
+  }, [heroId,mission,mapId,testingAppearance]);
   return <><div className={`scene${enabled&&!paused&&!debugOpen?' scene-live':''}`} ref={host} aria-label="Cena 3D isométrica do ShinobiBonk"><div className="player-damage-vignette" aria-hidden="true" /><div className="player-damage-impact" aria-hidden="true" /></div>{debug&&enabled&&<DebugPanel getApi={getDebugApi} open={debugOpen} setOpen={setDebugOpen}/>}</>;
 }
 

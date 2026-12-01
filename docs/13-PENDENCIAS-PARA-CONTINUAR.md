@@ -1,5 +1,10 @@
 # Fila atual do ShinobiBonk · 30/11/2026
 
+## Codex · Teste 3D em Konoha · 01/12/2026
+
+- **Implementado.** Entrada **Mapa de teste 3D** no início com Naruto Academia, controles reais e alternância entre malha e sprite. A geometria e o UV saíram do ComfyUI local e o apoio foi limpo no Blender. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
+- **Pendente.** Revisão visual do jogador com giro, zoom, pulo, dash e travessia da vila. Rig e animação de membros ficam para depois da avaliação. Sakura e Sasuke continuam como estudos externos.
+
 ## Retomada de Codex e Claude · 30/11/2026
 
 - **Codex · Time 7 em pixel art 3D.** Naruto Academia, Sakura Genin e Sasuke Genin têm pranchas de volume e pranchas com o acabamento pixel art. As malhas de teste em repouso foram renderizadas numa composição offline de Konoha na escala do jogador. Faltam UVs contínuas nas laterais, rig e animação de queda no acabamento aprovado. [Receita de criação](../skills/criar-personagem-3d/SKILL.md#acabamento-pixel-art-do-time-7).
