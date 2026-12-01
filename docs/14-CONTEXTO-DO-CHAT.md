@@ -3472,3 +3472,20 @@ O usuário aprovou o gesto e pediu as folhas de queda para todo o elenco, com co
 > as habilidades ao passar o mouse não estão mostrando o level e o scale delas por nível... todas tem que ter um ataque base por nível, ai a qualidade das cartas atuam em cima dessa base para buffar, sendo as cartas comuns o status base da carta, ai a incomum já atua calculando em cima dessa base, isso para todas as habilidades
 
 **Resposta.** Planejador lista as técnicas a ganhar com quem ensina (e "(em breve)" para quem está fora da temporada); a carta diz de quem é. Mouse, ficha e carta mostram o nível, a base de +22,5% por nível e o multiplicador de cada raridade. **PENDENTE DE VALIDAÇÃO E2E.** **Publicado no GitHub.**
+
+## 30/11/2026 · Retomada, sprites dos consumíveis e fila (Codex)
+
+> Não eram 118 versões?
+> Faltou alguma?
+>
+> Esse pixel art do blender, consegue refinar mais?
+> Mas, agora estamos em um caminho...
+
+> Retome o que está em andamento, leia a documentação toda para ver de onde paramos, codex/claude, a qwen não trabalhou esses dias.
+>
+> A gente precisa de novos sprites unicos para o que eram as pilulas, mudamos um pouco para diferenciar, o Claude ja deixou os itens prontos, falta sua parte criativa.
+> Depois me liste o que você/claude estava fazendo para eu decidir para onde vamos.
+
+A base core e o GitHub estavam em `77b8ec4`. A auditoria local contou 115 versões e 115 folhas de derrota. O número 118 consta como referências de arte em uma anotação de 26/11. O elenco da temporada tem 45 versões. O registro de 46 na fila foi corrigido. Teuchi e Shikamaru seguem em revisão de acabamento no Blender.
+
+Nesta base, o catálogo de 21 pílulas conserva os nomes anteriores. O estudo externo tem 21 PNGs de formas distintas, conferidos em 30 px. A integração ao catálogo reformulado aguarda a lista ou o commit do Claude. A fila foi atualizada com as últimas entregas e os próximos trabalhos para o usuário decidir. A suíte focada passou 18 de 18 testes.

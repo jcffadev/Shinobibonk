@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 30/11/2026 · Retomada e conferência do elenco (Codex)
+
+- Conferidos 115 IDs no elenco e uma folha de queda para cada um. A nota anterior de 118 se refere a referências de arte. A temporada tem 45 versões e 70 em “Em breve”. Corrigidas as contagens no resumo do projeto e na fila.
+- Confirmadas as 21 entradas de pílulas, 9 níveis base e 5 tipos por missão na base `77b8ec4`. Preparado um estudo externo de 21 sprites em PNG, com silhuetas próprias. A integração aguarda o catálogo atualizado mencionado pelo usuário.
+- Fila de arte e gameplay reconciliada com os commits do Codex e do Claude Code. Todos os 18 testes focados passaram sem navegador.
+
+
 ## 27/11/2026 · De quem é cada habilidade e nível/escala por nível ao passar o mouse (Claude Code)
 
 - **Pedidos do usuário:** "As habilidades compartillhdas, deve mostrar de quem é compartilhada, ou seja para o jogadore saber quem tem que desbloquear para ganhar a habilidade." · "as habilidades ao passar o mouse não estão mostrando o level e o scale delas por nível... todas tem que ter um ataque base por nível, ai a qualidade das cartas atuam em cima dessa base para buffar, sendo as cartas comuns o status base da carta, ai a incomum já atua calculando em cima dessa base, isso para todas as habilidades"

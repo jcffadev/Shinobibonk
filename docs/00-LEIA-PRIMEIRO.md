@@ -1,12 +1,12 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
-As quatro vilas receberam o mesmo sorteio de clima, com flocos de Haku, poeira de Gaara e areia dourada de Rasa. Seis versões têm folhas próprias de derrota em oito poses. A Prova Chūnin tem uma floresta e uma sala de duelos. C leva ao espaço separado do Hagoromo. [Clima em missão](01-CAMERA-MAPAS-EVENTOS.md#clima-nas-quatro-vilas--26112026) · [Selamento](03-ALIADOS-E-SELAMENTO.md).
+As quatro vilas receberam o mesmo sorteio de clima, com flocos de Haku, poeira de Gaara e areia dourada de Rasa. As 115 versões do elenco têm folhas próprias de derrota em oito poses. A temporada habilita 45 versões. Naruto Academia é o único inicial. As outras 70 ficam em “Em breve”. A Prova Chūnin tem uma floresta e uma sala de duelos. C leva ao espaço separado do Hagoromo. [Clima em missão](01-CAMERA-MAPAS-EVENTOS.md#clima-nas-quatro-vilas--26112026) · [Selamento](03-ALIADOS-E-SELAMENTO.md).
 
 Este documento resume o que é decisão de produto e o que o código da base atual realmente executa. A referência técnica detalhada é [12-ARQUITETURA-E-ESTADO-DO-CODIGO.md](12-ARQUITETURA-E-ESTADO-DO-CODIGO.md).
 
 A direção permanente e o registro resumido de todas as perguntas e respostas estão em [18-CONTEXTO-PERGUNTAS-RESPOSTAS.md](18-CONTEXTO-PERGUNTAS-RESPOSTAS.md); o texto integral do chat está em [14-CONTEXTO-DO-CHAT.md](14-CONTEXTO-DO-CHAT.md).
 
-As novas animações do Susanoo de Sasuke e Itachi e os Espelhos de Haku estão no jogo. Kakashi dos Dois Mangekyō entra como a 115ª versão jogável. A revisão do elenco continua com a conferência visual em partida. O ranking online tem validação local da função Netlify com um provedor simulado. [Fila de revisões](13-PENDENCIAS-PARA-CONTINUAR.md).
+As novas animações do Susanoo de Sasuke e Itachi e os Espelhos de Haku estão no jogo. Kakashi dos Dois Mangekyō é a 115ª versão do elenco completo. A revisão do elenco continua com a conferência visual em partida. O ranking online tem validação local da função Netlify com um provedor simulado. [Fila de revisões](13-PENDENCIAS-PARA-CONTINUAR.md).
 
 A Oficina dos Sapos Sábios exige duas técnicas de ataque no [teto vigente da missão](10-PLANEJAMENTO-FUSAO-PROGRESSAO-V05.md#oficina-dos-sapos-sábios).
 

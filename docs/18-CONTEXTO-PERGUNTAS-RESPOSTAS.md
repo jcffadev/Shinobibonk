@@ -733,3 +733,9 @@ Todas as 34 têm efeito: as 9 especiais (selo, partículas, espada, leque etc.) 
 ### Como a raridade da carta muda o dano da técnica? · 27/11/2026
 
 Toda técnica de ataque ganha dano a cada nível. A carta Comum dá a base (+22,5% por nível, até ~+33%); Incomum vale ×1,78 da base, Raro ×3, Épico ×5 e Lendário ×8,33. O mouse sobre a técnica mostra o nível e o acumulado (Claude Code).
+
+### Quantas versões estão cobertas e onde retomar? · 30/11/2026
+
+O elenco tem 115 IDs com folha própria de derrota. A temporada habilita 45 IDs, dos quais só Naruto Academia é inicial. As 70 versões restantes aparecem em “Em breve”. A anotação de 118 era sobre referências de arte. A conferência de roster, arenas e arte passou 18 testes offline.
+
+O catálogo de `77b8ec4` contém as 21 entradas anteriores. Há uma prévia externa de 21 sprites feitos pelos efeitos dessas entradas. O lote com os novos nomes precisa ser localizado para integrar a arte por ID. As frentes de Codex e Claude e a validação visual pendente estão na [fila de retomada](13-PENDENCIAS-PARA-CONTINUAR.md#retomada-de-codex-e-claude--30112026).

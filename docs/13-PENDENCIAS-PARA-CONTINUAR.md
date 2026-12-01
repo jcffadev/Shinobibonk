@@ -1,4 +1,12 @@
-# Fila atual do ShinobiBonk · 25/11/2026
+# Fila atual do ShinobiBonk · 30/11/2026
+
+## Retomada de Codex e Claude · 30/11/2026
+
+- **Codex · arte dos consumíveis.** A base conferida (`77b8ec4`) tem 21 IDs no catálogo de pílulas. O estudo externo traz uma silhueta em PNG por efeito, com controle de leitura em 30 px. A integração aguarda o catálogo renomeado citado pelo usuário para ligar a arte aos IDs corretos.
+- **Codex · animação e cenário.** Próximos lotes registrados: Jutsu Sexy e Tajū Kage Bunshin do Naruto Academia com prévia, efeitos próprios das ferramentas do Hagoromo, Seis Caminhos de Pain e fusões. Refinamento de Teuchi e Shikamaru no Blender continua como estudo externo. Telhados, escadaria para o jogador, cabaça do Gaara e conferência visual das quedas, climas, Exame Chūnin, Hagoromo e Bijū continuam na fila.
+- **Claude Code · gameplay.** Último lote publicado em `77b8ec4`. Ficaram implementados a temporada e seus desbloqueios, desvio de obstáculos, as 25 passivas de ferramentas, 10 clones na ultimate do Naruto Academia, a lista de banidos, o pool inicial de 9 a 12 técnicas, uma união por zona e a exibição de quem ensina, nível e escala. Os próximos passos registrados são revisão da curva de Guardião e Final Swarm e validação em partida de combate, progressão e desbloqueios. A prioridade aguarda a decisão do usuário.
+- **Elenco conferido.** Existem 115 IDs e 115 folhas de queda. A nota de 26/11 menciona 118 referências de arte. A temporada contém 45 IDs, com 70 versões restantes em “Em breve”. A auditoria de retomada executou 18 testes de elenco, arenas e arte offline.
+
 
 ## Divisão entre os agentes · 25/11/2026
 
@@ -41,7 +49,7 @@ Os blocos abaixo registram o que foi entregue e preservam a fila das rodadas ant
 - **Codex:** revisar a cabaça do Gaara andando para a frente (docs/01).
 - **Resolvido (26/11):** teto de 10% da vida máxima por segundo na cura por roubo de vida e por abate (src/game/healCap.ts).
 - **Resolvido (26/11):** roleta da Tsunade e kunais/pergaminhos agora sobem só +20% por uso.
-- **Elenco da temporada (27/11) · feito:** 46 versões, só Naruto Academia inicial, "Em breve" para o resto, selamento com 3 tentativas e faixa de fuga, evento rotativo da Akatsuki, lista por time e mapas pelo progresso (src/game/season.ts). **PENDENTE DE VALIDAÇÃO E2E.** Codex pode refazer o visual dos cards "Em breve", dos títulos de time, da faixa de fuga e do painel do evento. Guy jovem: evento futuro.
+- **Elenco da temporada (27/11) · feito:** 45 versões, só Naruto Academia inicial, "Em breve" para o resto, selamento com 3 tentativas e faixa de fuga, evento rotativo da Akatsuki, lista por time e mapas pelo progresso (src/game/season.ts). **PENDENTE DE VALIDAÇÃO E2E.** Codex pode refazer o visual dos cards "Em breve", dos títulos de time, da faixa de fuga e do painel do evento. Guy jovem: evento futuro.
 - **Codex (27/11):** efeitos visuais das 25 passivas das ferramentas do Hagoromo (hoje só anéis coloridos) e dos 10 clones da ultimate do Naruto Academia; animação do **Jutsu Sexy** (técnica inicial do Naruto Academia desde 27/11; hoje usa o efeito genérico de área neutra) e da ultimate **Tajū Kage Bunshin** (vários Clones das Sombras); mandar prévia ao usuário antes de aplicar.
 - **Fila do Claude Code (27/11):** (1) ~~todos os personagens com pelo menos 8 habilidades iniciais~~ feito em 27/11; (2) ~~combinação/fusão 1 por zona no planejador~~ feito em 27/11; (3) ~~habilidade compartilhada mostra de quem é~~ feito em 27/11; (4) ~~ao passar o mouse, nível e ataque base por nível~~ feito em 27/11; (6) ~~mostrar na ficha o que foi banido na run~~ feito em 27/11; (5) ~~chefes e totem do Naruto nascendo dentro das casas~~ feito em 27/11 (PENDENTE DE VALIDAÇÃO E2E).
 - **Hagoromo e barras de chefe (27/11) · feito:** barra do Mega no Hagoromo, fúria em destaque, carga da próxima técnica, aviso abaixo da faixa do treino e Incenso Repelente com +Ryu/+XP e onda a 30% de HP. **PENDENTE DE VALIDAÇÃO E2E:** ver tudo em partida. Codex pode refinar o visual das barras.
