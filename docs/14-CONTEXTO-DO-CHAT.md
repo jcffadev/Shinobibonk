@@ -3619,3 +3619,12 @@ O jogador pode acionar o dash durante o salto com o controle remapeável de Shif
 > Precisa arrumar o Hagoromo, ao selecionar a relíquia ninja, eestá tirando a gente do mapa, sem pegar os pergaminhos no chão. Também quando apertarmos X, não esta nascendo monstros para matar, só os 2 bosses. E os 2 bosses estão tomando dano parado sem atacar até uns 20% de hp.
 
 **Resposta.** Só havia o Naruto Academia. Sasuke e Sakura Academia ficaram com toda a lógica pronta; entram quando o Codex entregar a arte (ACADEMY_ART_READY). Mega Elite, clima e Hagoromo só usam personagens já liberados. Hagoromo: relíquia na sala, E recolhe os itens, X com hordas, chefes se soltam de atordoamento em cadeia. **PENDENTE DE VALIDAÇÃO E2E.** **Publicado no GitHub.**
+
+## 02/12/2026 · Mega Elites, XP no tempo, revives no HUD e marcas de alcance (Claude Code)
+
+> Os mega elites, podem aparecer TODOS, problema é os personagens que serão liberados para a conta, precisa das missões para ir liberando.
+> a experiencia dos monstros também deve subir ao passar do tempo, para o leveling continuar progressivo, no final o que vai dizer se o personagem upa ou não é ele conseguir matar os monstros, que no late late game ficará mais dificil
+> Precisa mostrar no hud quantos itens de reviver temos, ao lado do nome do personagem ali no lado superior esquerdo pode ser ou embaixo da fotinha do personagem
+> suavizar as marcas de onde está o alcance das habilidades do jogador principalmente quando apertarmos \"h\" para tirar os efeitos e numeros
+
+**Resposta.** Mega Elites voltam a ser de todo o elenco da temporada; a liberação na conta segue as missões. XP do monstro passa a crescer 4,5% ao minuto composto (mortes iguais no simulador até os 30 min, mais XP no fim). Revives restantes ao lado do nome. Marcas de alcance mais suaves, bem fracas no modo H. **PENDENTE DE VALIDAÇÃO E2E.** **Publicado no GitHub.**

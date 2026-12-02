@@ -14,7 +14,7 @@ import { currentSettings } from '../game/settings';
  * Só visual: nenhum dano, alcance ou alvo passa por aqui. Desempenho: UMA malha com SLOTS fatias fixas (grade
  * GRID×GRID cada) e um único material; nada é alocado por quadro. Um cast escreve só a fatia do slot (≈225 vértices,
  * relevo amostrado uma vez) e o tempo de vida é resolvido no shader por um uniform de relógio — slot expirado é
- * descartado no vertex shader (sem fragmentos). Modo H (efeitos reduzidos) mantém só um contorno fino.
+ * descartado no vertex shader (sem fragmentos). Modo H (efeitos reduzidos) mantém só um contorno fino e fraco (20%, 02/12/2026).
  */
 const SLOTS = 64, GRID = 14, ROW = GRID + 1, VERTS = ROW * ROW;
 const CIRCLE = 0, SECTOR = 1, RECT = 2, CAPSULE = 3;
@@ -55,7 +55,7 @@ void main(){
   else { float h=clamp(vLocal.x/max(vShape.y,.001),0.,1.); sd=length(vLocal-vec2(vShape.y*h,0.))-vShape.z; }
   float aa=max(fwidth(sd),.004);
   float minimal=step(.5,vTime.w);
-  float width=max(minimal>.5?.05:.085,(minimal>.5?1.4:2.2)*aa);
+  float width=max(minimal>.5?.035:.07,(minimal>.5?1.1:1.8)*aa);
   float outline=1.-smoothstep(width*.5,width*.5+aa*1.2,abs(sd));
   float halo=(1.-smoothstep(width*.5,width*.5+aa*2.+.08,sd))*step(0.,sd)*(1.-outline);
   float inside=1.-smoothstep(-aa,aa,sd);
@@ -67,9 +67,11 @@ void main(){
   float flash=(1.-pre)*exp(-(uTime-vTime.y)*9.);
   float fade=1.-smoothstep(0.,1.,(uTime-vTime.y)/life)*(1.-pre);
   float build=pre*clamp(t/max(hit,.001),0.,1.);
-  float fillA=(minimal>.5?0.:(.10+.10*build+.30*flash)*(.45+.55*rim))*inside;
-  float lineA=outline*(minimal>.5?.62:.78+.22*flash);
-  float haloA=minimal>.5?0.:halo*.42;
+  // 02/12/2026 — usuário: "suavizar as marcas de onde está o alcance das habilidades do jogador principalmente quando apertarmos h":
+  // normal com metade do preenchimento e do brilho; modo H só com um contorno fino e bem fraco (antes 62%).
+  float fillA=(minimal>.5?0.:(.05+.06*build+.14*flash)*(.45+.55*rim))*inside;
+  float lineA=outline*(minimal>.5?.2:.45+.15*flash);
+  float haloA=minimal>.5?0.:halo*.2;
   vec3 col=mix(vColor,vec3(1.),.35*flash+.18*outline);
   float a=(fillA+lineA)*appear*fade;
   float h=haloA*appear*fade;

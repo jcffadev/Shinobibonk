@@ -140,11 +140,12 @@ test('dificuldade da missão multiplica por cima (Genin < Chunin < Jonin < Kage)
 test('XP por abate usa o relógio total e a curva continua nas trocas de zona', () => {
   const samples = [0, 599, 600, 1199, 1200, 1799];
   const normalXp = samples.map(elapsed => xpDropValue(lootScale('normal', 0, 0, MISSION_TIER.Genin), 1, elapsed));
-  assert.deepEqual(normalXp, [4, 7, 7, 10, 10, 13]);
+  // 02/12/2026: XP composto no tempo (XP_TIME, ×1,045 por minuto) — antes linear: 4 · 7 · 7 · 10 · 10 · 13.
+  assert.deepEqual(normalXp, [4, 6, 6, 9, 9, 14]);
   // Rodada 76: a XP pedida fica igual até o Nv. 10 e chega a ×5 no Nv. 60 (XP_RULES); antes 1174 · 5069 · 11629.
   // 26/11/2026: +10% a cada 100 níveis (XP_CENTURY) — antes 5869 · 25345 · 58142.
   assert.deepEqual([100, 300, 582].map(level => Math.ceil(xpToLevelUp(level))), [6456, 33734, 93637]);
-  assert.equal(xpDropValue(3, 1.25, 600), 25, 'bônus da zona ativa é aplicado antes do arredondamento');
+  assert.equal(xpDropValue(3, 1.25, 600), 22, 'bônus da zona ativa é aplicado antes do arredondamento (25 antes do XP composto)');
 });
 
 // Rodada 76 (pedido: "ir nascendo 1 monstro por segundo no começo"): abertura calma por dificuldade (OPENING) que se mistura à

@@ -110,8 +110,7 @@ test('ligações na interface e na partida', () => {
   assert.ok(canvas.includes('sealEscape:escapeBanner&&performance.now()<escapeBanner.until?escapeBanner.name:null'));
   assert.ok(main.includes('className="seal-escape-banner" role="alert"') && main.includes('className="seal-odds"'), 'aviso de fuga e chance no card');
   assert.ok(canvas.includes('const org=organizationCandidate();') && canvas.includes('const m=activeMission(h.id);'));
-  // 02/12/2026: Mega Elite só de quem já está liberado na conta (encounterOpen), o que já exclui quem está fora da temporada.
-  assert.ok(canvas.includes('!!encounterVersion(h.id,openNow.u,openNow.s)'), 'Mega Elite só com progresso');
+  assert.ok(canvas.includes('!!seasonVersion(h.id,familyVersions(h.id).map(v=>v.id))'), 'Mega Elite: qualquer um da temporada (02/12/2026)');
   assert.ok(main.includes('for(const id of eventUnlocks(done))if(!unlockedHeroes().has(id))sealForAccount(id);'));
   assert.ok(select.includes("'🔒 Em breve · próxima temporada'") && select.includes('teamOrder(a.id) - teamOrder(b.id)') && select.includes('className="cs-team-heading"'));
   assert.ok(events.includes('<OrganizationEvent />'));
@@ -134,7 +133,7 @@ test('chefes, Mega Elites, Mega do clima e Naruto Totem nascem fora das casas (2
   assert.ok(canvas.includes('{x,z}=solids.safeSpot(THREE.MathUtils.clamp(player.position.x+Math.cos(angle)*TOTEM_RULES.distance'), 'Naruto Totem');
   assert.ok(canvas.includes('{x,z}=solids.safeSpot(THREE.MathUtils.clamp(totemPos.x+Math.cos(angle)*r'), 'clones do totem');
   assert.ok(canvas.includes('const spot=solids.safeSpot(THREE.MathUtils.clamp(player.position.x+v1.x*distance'), 'Mega do clima');
-  assert.ok(canvas.includes('const eliteId=encounterVersion(elite,unlockedHeroes(),sealedHeroes());if(!eliteId)return false;'), 'Mega do clima só com progresso');
+  assert.ok(canvas.includes('seasonVersion(versionForEncounter(elite,zone,mission),familyVersions(elite).map(v=>v.id))??elite'), 'Mega do clima da temporada');
 });
 
 test('ficha mostra o que foi banido na run (27/11/2026)', () => {
@@ -145,20 +144,13 @@ test('ficha mostra o que foi banido na run (27/11/2026)', () => {
   assert.ok(canvas.includes('banned:[...banned]'), 'o snapshot leva os banidos');
 });
 
-test('personagens aparecem conforme o progresso; Sasuke e Sakura da Academia prontos para a arte (02/12/2026)', async () => {
-  // Usuário: "temos que fazer os personagens ir aparecendo de acordo com as missões sendo feitas... não pode tipo aparecer hiruzen
-  // para capturar se ainda não fizemos todo o progresso dele... No começo mesmo só serão os personagens da academia".
-  const { encounterOpen, openEncounterVersion } = await import('../src/game/unlockMissions.ts');
+test('liberação na conta só por missão; Mega Elite pode ser qualquer um; Sasuke e Sakura da Academia prontos para a arte (02/12/2026)', async () => {
+  // Usuário: "Os mega elites, podem aparecer TODOS, problema é os personagens que serão liberados para a conta, precisa das missões para ir liberando."
   const { ACADEMY_VERSIONS, ACADEMY_ART_READY } = await import('../src/game/academyVersions.ts');
-  const fresh = new Set(STARTER_HEROES);
-  assert.deepEqual(HEROES.filter(h => encounterOpen(h.id, fresh)).map(h => h.id).sort(), [...STARTER_HEROES].sort(), 'conta nova: só a Academia aparece');
-  for (const id of ['hiruzen', 'raikage-terceiro', 'onoki', 'kakashi', 'hinata']) assert.equal(encounterOpen(id, fresh), false, id + ' não aparece sem progresso');
-  assert.equal(encounterOpen('hinata', new Set([...fresh, 'hinata'])), true, 'liberado aparece');
-  assert.equal(encounterOpen('kisame', new Set(['kisame'])), false, 'Akatsuki nunca vira Mega');
-  assert.equal(encounterOpen('madara', new Set(['madara'])), false, 'fora da temporada nunca');
-  assert.equal(openEncounterVersion(['naruto', 'naruto-genin', 'naruto-shippuden'], 'naruto-shippuden', new Set(['naruto']), new Set()), 'naruto', 'cai para a versão liberada');
-  assert.equal(openEncounterVersion(['naruto', 'naruto-genin'], 'naruto-genin', new Set(['naruto', 'naruto-genin']), new Set()), 'naruto-genin');
-  assert.equal(openEncounterVersion(['hiruzen'], 'hiruzen', fresh, new Set()), undefined);
+  const { missingRequirements } = await import('../src/game/unlockMissions.ts');
+  assert.deepEqual(missingRequirements('hiruzen', new Set(), () => false), ['orochimaru'], 'Hiruzen só depois de selar o Orochimaru');
+  const canvas = fs.readFileSync('src/scene/GameCanvas.tsx', 'utf8');
+  assert.ok(canvas.includes('const m=activeMission(h.id);return m&&') && canvas.includes('missingRequirements(h.id,sealedHeroes()).length===0&&!unlockedHeroes().has(h.id)'), 'Shinobi para selar só com a missão aberta');
   assert.deepEqual(ACADEMY_VERSIONS.map(v => v.id), ['sasuke-academia', 'sakura-academia']);
   for (const id of ACADEMY_ART_READY) { assert.ok(HERO_BY_ID[id], id + ' entra no elenco com a arte pronta'); assert.ok(STARTER_HEROES.includes(id)); }
   const heroes = fs.readFileSync('src/game/heroes.ts', 'utf8'), missions = fs.readFileSync('src/game/unlockMissions.ts', 'utf8');

@@ -124,17 +124,3 @@ export function missingRequirements(id: string, sealed: ReadonlySet<string>, pla
   return [...(m?.requires ?? []).filter((r) => !sealed.has(r)), ...(m?.playWith && !playable(m.playWith) ? [m.playWith] : [])];
 }
 
-/**
- * Encontros pelo progresso (02/12/2026 — usuário: "temos que fazer os personagens ir aparecendo de acordo com as missões sendo feitas... não pode tipo aparecer hiruzen para capturar se ainda não fizemos todo o progresso dele... No começo mesmo só serão os personagens da academia").
- * Mega Elite, Mega do clima e chefe do Hagoromo só usam quem já está LIBERADO na conta (no começo, só a Academia). Os outros
- * aparecem apenas pela própria missão ("Shinobi para selar"), que já pede mapa, dificuldade, tempo, abates e pré-requisitos.
- * Akatsuki e fora da temporada nunca. O parâmetro dos selados fica para regras futuras.
- */
-export function encounterOpen(id: string, unlocked: ReadonlySet<string>, _sealed?: ReadonlySet<string>) {
-  return !!SEASON_ROSTER[id] && SEASON_ROSTER[id] !== 'akatsuki' && unlocked.has(id);
-}
-/** Versão da família que pode aparecer: a pedida, se aberta; senão a mais avançada aberta (ou undefined). */
-export function openEncounterVersion(versions: readonly string[], preferred: string, unlocked: ReadonlySet<string>, sealed: ReadonlySet<string>) {
-  const open = versions.filter(id => encounterOpen(id, unlocked, sealed));
-  return open.includes(preferred) ? preferred : open.at(-1);
-}

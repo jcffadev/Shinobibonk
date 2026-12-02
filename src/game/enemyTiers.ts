@@ -79,7 +79,7 @@ export const ENEMY_XP_MULTIPLIER = .88;
 
 /** O relógio total da missão continua contando na troca de zona. */
 export function xpDropValue(loot: number, zoneBonus: number, elapsed: number) {
-  return Math.round(BASE_LOOT.xp * ENEMY_XP_MULTIPLIER * loot * zoneBonus * (1 + Math.max(0, elapsed / 60 - 3) * .075));
+  return Math.round(BASE_LOOT.xp * ENEMY_XP_MULTIPLIER * loot * zoneBonus * xpTimeScale(elapsed));
 }
 
 /**
@@ -111,3 +111,13 @@ export function playerHitDamage(afterArmor: number, maxHp: number, source: HitSo
   const scaled = source === 'horde' ? afterArmor * PLAYER_HIT_RULES.hordeDamage : afterArmor;
   return source === 'boss' ? scaled : Math.min(scaled, PLAYER_HIT_RULES.capShare * Math.max(1, maxHp));
 }
+
+/**
+ * XP do monstro ao longo da partida (02/12/2026 — usuário: "a experiencia dos monstros também deve subir ao passar do tempo, para o
+ * leveling continuar progressivo, no final o que vai dizer se o personagem upa ou não é ele conseguir matar os monstros, que no late
+ * late game ficará mais dificil"). Antes: +7,5% por minuto depois dos 3 min, em linha reta (×3 aos 30 min), enquanto o XP pedido por
+ * nível cresce cada vez mais — o nível travava mesmo matando a horda toda. Agora o ganho é composto: ×1,045 por minuto depois dos
+ * 3 min. Valores PROPOSTOS, medidos no scripts/simulate-run.mjs.
+ */
+export const XP_TIME = { after: 3, perMinute: .045 } as const;
+export const xpTimeScale = (elapsed: number) => (1 + XP_TIME.perMinute) ** Math.max(0, elapsed / 60 - XP_TIME.after);
