@@ -1,9 +1,14 @@
 # Fila atual do ShinobiBonk · 30/11/2026
 
+## Codex · Dash aéreo e revisão dos jutsus · 02/12/2026
+
+- **Integrado.** Shift aciona o dash durante o pulo. Confirmar em partida sobre os beirais, escadas e no retorno ao chão com a câmera girando.
+- **Integrado.** Os 13 efeitos da auditoria usam modelos animados na prévia e em combate. Conferir alcance e impacto com horda e com guardiões. A próxima etapa de arte cobre a entrada e os ataques das nove Bijū. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).
+
 ## Codex · Telhados e escadas de Konoha · 02/12/2026
 
 - **Corrigido e testado offline.** Os pés seguem as inclinações e os beirais em Konoha. A subida do jogador e o dash seguem os degraus. A lateral alta permanece sólida e a lateral baixa dá apoio somente ao pisar na escada.
-- **Pendente em partida.** Conferir apoios com a câmera em diferentes ângulos, passagem sob o portão e retomada de um salvamento no telhado. A revisão dos 13 jutsus e das Bijū segue na fila de arte. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).
+- **Pendente em partida.** Conferir apoios com a câmera em diferentes ângulos, passagem sob o portão e retomada de um salvamento no telhado. A revisão das Bijū segue na fila de arte. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).
 
 ## Codex · Teste 3D em Konoha · 01/12/2026
 
@@ -49,7 +54,7 @@
 1. Conferir em partida retrato, selo animado, contador e avisos de onda, chefe e saída no Hagoromo.
 2. Conferir em partida as folhas de derrota das 115 versões, o clima e as transições do Exame e do Hagoromo. O teste offline confere o cadastro do elenco, 16 rumos de câmera e a liberação do E. [Cobertura](development/COBERTURA-DE-VISTAS.md#derrota-antes-do-selamento--27112026).
 3. Revisar os modelos externos de Teuchi e Shikamaru refeitos no Blender. A comparação com os sprites inclui repouso, interação, perfil e costas. Os arquivos editáveis ficam na pasta externa. [Skill de personagens 3D](../skills/criar-personagem-3d/SKILL.md).
-4. Revisar os 13 jutsus da auditoria, a transição da área de acerto aos impactos e a entrada das nove Bijū. Continuar a revisão das transições do elenco e do material 3D dos mapas.
+4. Conferir em partida os 13 jutsus da auditoria. Refinar a transição da área de acerto aos impactos e a entrada das nove Bijū. Continuar a revisão das transições do elenco e do material 3D dos mapas.
 5. Conferir desempenho visual com horda máxima, água, vegetação, sombras, efeitos e zoom. A validação gráfica em navegador segue a política vigente.
 
 ## Próximas prioridades sugeridas

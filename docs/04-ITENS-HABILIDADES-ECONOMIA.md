@@ -154,6 +154,8 @@ A Pílula do Mercador afeta só o Ryu recebido na run, nunca os Lamens.
 
 ## Efeitos das técnicas
 
+Os 13 jutsus que estavam na auditoria de efeitos receberam animações 3D ligadas à forma do golpe, ao ponto de acerto e à prévia. [Lista e referências](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).
+
 As 24 fusões com receita usam animações próprias de `fusionVisual.ts` na prévia e em combate. A geometria segue a forma, a direção e a área da técnica conforme o cálculo da partida. [Auditoria de efeitos](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).
 
 `techniqueEffects.ts` desenha os golpes no espaço 3D, com famílias visuais por elemento e efeitos próprios para Rasengan, Rasenshuriken, Chidori/Raikiri, Kirin, Dragão de Água, Mokuton, técnicas de areia, Amaterasu, invocações e ataques das bijū. A tecla H oculta os efeitos. O visual acompanha a direção do disparo e o impacto nasce na posição do inimigo. Dano, alcance, acerto e status continuam na simulação. [Referência de Rasengan e Chidori em STORM Connections](https://www.bandainamcoent.com/news/naruto-x-boruto-ultimate-ninja-storm-connections-join-the-new-in-game-ninja-battle), [Técnicas no material oficial de STORM Connections](https://www.bandainamcoent.com/news/naruto-x-boruto-ultimate-ninja-storm-connections-patch-notes-version-1-30).

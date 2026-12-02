@@ -53,6 +53,7 @@ const MUTATIONS = [
   { regra: 'tronco da árvore do tamanho desenhado', arquivo: 'src/scene/collision.ts', de: 'scenery: [.3, .25, .55, .85],', para: 'scenery: [.5, .42, .55, .85],' },
   { regra: 'cenário escondido em construção é removido', arquivo: 'src/scene/collision.ts', de: 'if (s.big||s.stair||s.roof) continue;', para: 'continue;' },
   { regra: 'dash sai pela frente', arquivo: 'src/scene/collision.ts', de: 'const t = -b + Math.sqrt', para: 'const t = -b - Math.sqrt' },
+  { regra: 'Shift aceita dash durante o salto', arquivo: 'src/scene/GameCanvas.tsx', de: 'if(!e.repeat&&!slideRecovery&&!traversal.climbing)', para: 'if(!e.repeat&&!jumpTime&&!slideRecovery&&!traversal.climbing)' },
   { regra: 'marco grande não bloqueia além de 3 m', arquivo: 'src/scene/collision.ts', de: 'buildingMaxRadius: 3,', para: 'buildingMaxRadius: 7,' },
   { regra: 'Comum/Incomum sem projétil no altar', arquivo: 'src/game/altarRewards.ts', de: 'ALTAR_PROJECTILES=[0,0,1,2,3]', para: 'ALTAR_PROJECTILES=[0,1,1,2,3]' },
   { regra: 'Lendário dá +3 projéteis', arquivo: 'src/game/altarRewards.ts', de: 'ALTAR_PROJECTILES=[0,0,1,2,3]', para: 'ALTAR_PROJECTILES=[0,0,1,2,2]' },

@@ -10,6 +10,8 @@ Atualizado em 11/11/2026 após leitura do código, `tsc -b`, `vite build` e `scr
 
 Em Konoha, `villageArchitecture.ts` registra a parede e o perfil de apoio separadamente. `villageRoof.ts` interpola a altura nas faces voltadas para cima das malhas prontas. `villageTraversal.ts` usa o mesmo apoio nos subpassos de caminhada e dash, e `collision.ts` diferencia o espaço de contato da escadaria do apoio dos pés. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).
 
+`GameCanvas.tsx` mantém temporizadores separados para pulo, dash e recarga. `playerMotion.ts` prioriza a pose de dash durante a ação enquanto aplica a altura do salto. O guia do jogo informa o comando remapeável. `reviewedJutsuFx.ts` é chamado por `techniqueEffects.ts` e ajusta os modelos animados às dimensões usadas pelo combate. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).
+
 `targetFocus.ts` escolhe o alvo em distância horizontal e mede o contato dos projéteis no caminho percorrido a cada quadro. `GameCanvas.tsx` usa a mesma seleção no preparo, no lançamento e no ricochete. Cone e linha partem da posição do lançamento. O alcance e as áreas de cada técnica seguem as regras de combate.
 
 `combat.ts` centraliza o dano por acerto em `techniqueHitDamage`, usado pela cena, pela ficha e pelo simulador. A cena resolve os bônus condicionais, o crítico e a defesa do alvo. [Auditoria de itens e dano](04-ITENS-HABILIDADES-ECONOMIA.md#dano-por-acerto-e-itens--24112026).

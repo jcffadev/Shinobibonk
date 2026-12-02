@@ -16,6 +16,30 @@ A ultimate do Nagato faz duas invocações com alvo por uso, aos 1,5 e 6,5 s. El
 
 O atlas `public/assets/shinobi-motion/pein-chikushodo-criaturas-v1.png` usa oito colunas e duas fileiras de 256 px. A ordem é a da rotação. As sete criaturas novas alternam o desenho de chegada com o de ação. O rinoceronte reutiliza a arte existente com movimento no mundo. A ave baixa em mergulho, o boi avança com os chifres e o panda se firma. Todos seguem o ponto do ataque e espelham a pose conforme a câmera. Testes por código conferem os oito recortes, a troca de pose, o espelho, o avanço e a dissipação. Falta conferir a leitura em partida.
 
+## Revisão dos 13 jutsus · 02/12/2026
+
+`reviewedJutsuFx.ts` reúne as malhas integradas para o lote identificado abaixo. Os projéteis seguem seu trajeto. A linha e o cone partem do conjurador, e a área mantém o centro calculado do golpe. A prévia usa o mesmo controlador de animação. O impacto sobre o inimigo segue o circuito de acertos existente.
+
+| Jutsu | Visual |
+| --- | --- |
+| Doton: Pedregulho | Bloco giratório de pedra com cascalho no rastro |
+| Parede de Terra | Placas de rocha sobem na linha da técnica |
+| Ruptura do Solo | Cristas e detritos percorrem o solo na onda |
+| Shannaro! | Pancada curta com fissuras e lascas |
+| Chute Celestial | Traços de descida, pose de chute e impacto no solo |
+| Agulhas de Cabelo | Leque de agulhas claras e alongadas |
+| Barras de Chakra | Receptor escuro com ponta facetada e trilha curta |
+| Agulhas de Karasu | Agulha escura em cada ramo do V, com ponta esverdeada |
+| Flecha de Indra | Flecha de chakra violeta e azul na linha do golpe |
+| Impacto de Sakura | Solo rachado e placas erguidas até a borda do impacto |
+| Golpe dos Cem Selos | Dois arcos de chakra concêntricos e marca sobre a rachadura |
+| Púrpura Elétrica | Descarga violeta ramificada ao longo do raio |
+| Criação do Renascimento | Fluxos de chakra médico no acerto em área existente |
+
+Criação do Renascimento é regeneração na obra. Seu ataque em área é uma adaptação já presente no jogo. Este lote preserva as regras e sinaliza a diferença para revisão de design. [Sakura](https://naruto-official.com/en/news/01_1743) · [Tsunade](https://naruto-official.com/en/news/01_1868?nolangsuggestion=1) · [Agulhas de Cabelo](https://naruto.fandom.com/wiki/Hair_Needle_Senbon) · [Flecha de Indra](https://naruto.fandom.com/wiki/Indra%27s_Arrow).
+
+As formas, as fases e a direção passaram em verificações por código. Os efeitos foram renderizados isoladamente. Falta ver em partida os contatos no relevo e na horda, incluindo a leitura do efeito durante os avisos de Guardiões.
+
 ## Registro anterior · 105 técnicas
 
 | Técnica | Elemento e forma | Caminho visual |
@@ -278,7 +302,7 @@ Os Susanoo de Sasuke e Itachi receberam folhas próprias de quatro fases. O efei
 
 Os Espelhos Demoníacos de Gelo se formam em oito painéis no perímetro do acerto. A técnica normal envolve o alvo. A ultimate usa o raio ao redor de Haku. Os painéis sobem em sequência e baixam após o impacto. [Episódio dos Espelhos de Gelo](https://naruto-official.com/en/anime/naruto1/list/01_237).
 
-A consulta de 221 técnicas do pool, com os shinobis selados, retornou 13 nomes sem perfil nominal no atlas e sem um dos caminhos dedicados já inventariados. Alguns já têm geometria própria, como Barras de Chakra. Conferir individualmente o que aparece em partida. Os 13 são Doton: Pedregulho, Parede de Terra, Ruptura do Solo, Shannaro!, Chute Celestial, Agulhas de Cabelo, Barras de Chakra, Agulhas de Karasu, Flecha de Indra, Impacto de Sakura, Golpe dos Cem Selos, Púrpura Elétrica e Criação do Renascimento.
+A consulta de 221 técnicas do pool, com os shinobis selados, retornou 13 nomes sem perfil nominal no atlas e sem um dos caminhos dedicados já inventariados. Alguns já tinham geometria própria, como Barras de Chakra. O lote de 02/12 integrou efeitos dedicados para os 13. Os 13 são Doton: Pedregulho, Parede de Terra, Ruptura do Solo, Shannaro!, Chute Celestial, Agulhas de Cabelo, Barras de Chakra, Agulhas de Karasu, Flecha de Indra, Impacto de Sakura, Golpe dos Cem Selos, Púrpura Elétrica e Criação do Renascimento.
 
 | Técnica | Acerto | Nv. 1 | Nv. 5 | Nv. 9 | Nv. 9 com +12 p.p. de status |
 | --- | --- | --- | --- | --- | --- |

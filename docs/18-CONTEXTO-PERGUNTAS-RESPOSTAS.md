@@ -632,6 +632,10 @@ A primeira versão mostrava só o rinoceronte. O Caminho Animal agora alterna en
 
 O jogador agora se apoia nas faces das coberturas, inclusive beirais. A escadaria bloqueia a entrada pelo lado alto, permite o dash subindo pelos degraus e exige apoio dos pés no piso. A verificação por código e os renders de três pontos são offline. A revisão em partida segue pendente. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).
 
+### 02/12/2026 · Dá para acionar o dash no pulo?
+
+Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a recarga. A fila de arte avançou com efeitos animados para os 13 jutsus da auditoria. A conferência em partida e os refinamentos das Bijū seguem pendentes. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).
+
 ## 5. Estado atual do projeto
 
 O protótipo **Mapa de teste 3D** está pausado. As missões usam o elenco com sprites. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).

@@ -6,6 +6,7 @@ import { HERO_BY_ID, SHAPE_POWER, ultimateBase, type Technique } from '../game/h
 import { susanooStyleFor } from '../game/susanoo';
 import type { createSusanooFx } from './susanooFx';
 import { animateTechniqueVisual, techniqueVisual, disposeObject } from './techniqueEffects';
+import { sizeReviewedJutsu } from './reviewedJutsuFx';
 
 /**
  * Mega elites e guardiões (chefes):
@@ -205,8 +206,13 @@ export function createBossCombat(ctx: BossContext) {
     if (!ctx.hidden() && !c.susanoo) {
       const visual = techniqueVisual(c.technique);
       animateTechniqueVisual(visual,0,c.dir);
-      visual.position.set(c.shape === 'circle' ? c.center.x : host.sprite.position.x + c.dir.x * Math.min(3, c.range / 2), ctx.height(c.center.x, c.center.z) + .9, c.shape === 'circle' ? c.center.z : host.sprite.position.z + c.dir.z * Math.min(3, c.range / 2));
-      visual.scale.multiplyScalar(Math.max(1.2, c.range * .7));
+      if(visual.userData.reviewedMotion!=='travel'&&sizeReviewedJutsu(visual,c.range,c.range,c.width/2+.3)){
+        visual.position.set(c.center.x,ctx.height(c.center.x,c.center.z)+.025,c.center.z);
+        if(c.shape==='cone')visual.scale.x*=.86;
+      }else{
+        visual.position.set(c.shape === 'circle' ? c.center.x : host.sprite.position.x + c.dir.x * Math.min(3, c.range / 2), ctx.height(c.center.x, c.center.z) + .9, c.shape === 'circle' ? c.center.z : host.sprite.position.z + c.dir.z * Math.min(3, c.range / 2));
+        visual.scale.multiplyScalar(Math.max(1.2, c.range * .7));
+      }
       ctx.scene.add(visual);
       flashes.push({ object: visual, life: .45 });
     }

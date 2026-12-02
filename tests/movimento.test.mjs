@@ -70,6 +70,27 @@ test('WASD e o vetor do dash selecionam a mesma orientação nas oito direções
   assert.match(canvas, /movementFacing\(facing\.dot\(v1\),facing\.dot\(v2\)\)/);
 });
 
+test('Shift pode iniciar o dash no pulo, mantém a altura e volta à animação do salto', t => {
+  assert.match(canvas, /if\(key==='shift'\)\{\s+if\(!e\.repeat&&!slideRecovery&&!traversal\.climbing\)/);
+  assert.match(canvas, /if\(dashing\)\{dir\.copy\(dashHeading\);slideTime-=dashDelta;\}/);
+  assert.match(canvas, /speed\*\(dt\+1\.6\*dashDelta\)/);
+  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture());
+  const scene = new THREE.Scene();
+  const player = new THREE.Sprite(new THREE.SpriteMaterial());
+  player.scale.set(1.65, 2.25, 1);
+  const motion = M.createPlayerMotion(scene, player, 'naruto', false);
+  const frame = (jump, dash, jumpProgress, dashProgress) => {
+    motion.update(1 / 60, 4, 1, 1, true, true, false, 1, jump, dash, true, jumpProgress, dashProgress);
+    assert.ok(Math.abs(player.position.y - player.scale.y * .5 - 4 - jump) < 1e-8);
+    return motion.state();
+  };
+  assert.equal(frame(.9, false, .25, 0), 'jump');
+  assert.equal(frame(1.25, true, .45, .4), 'dash');
+  assert.equal(frame(.85, false, .75, 1), 'jump');
+  assert.equal(frame(0, false, 1, 1), 'walk');
+  motion.dispose();
+});
+
 test('inimigos apontam no mesmo vetor usado para caminhar e dar dash', () => {
   assert.match(canvas, /stableFacing\(sprite\.userData,enemyTravel\.dot\(v1\),enemyTravel\.dot\(v2\)\)/);
   assert.match(canvas, /enemy\.sprite\.position\.addScaledVector\(enemyTravel,enemy\.speed/);

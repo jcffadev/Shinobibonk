@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { animateReviewedJutsu, reviewedJutsuVisual } from './reviewedJutsuFx';
 import { createFusionVisual, animateFusionVisual } from './fusionVisual';
 import { createAtlasEffect } from './atlasEffects';
 import { expansionVisual } from '../game/rosterExpansion';
@@ -44,6 +45,8 @@ const forward = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 export function techniqueVisual(t: Technique, clone?: () => THREE.Sprite): THREE.Object3D {
   const fusion = createFusionVisual(t);
   if (fusion) return fusion;
+  const reviewed=reviewedJutsuVisual(t);
+  if(reviewed)return reviewed;
   const group = new THREE.Group();
   const solid = new Map<string, THREE.MeshBasicMaterial>();
   const mesh = (geometry: THREE.BufferGeometry, color: string, x = 0, y = 0, z = 0) => {
@@ -593,6 +596,7 @@ export function animateTechniqueVisual(object: THREE.Object3D, dt: number, direc
   const age=absoluteAge??((object.userData.battleAge??0)+dt);
   object.userData.battleAge=age;
   if(object.userData.fusionMotif){animateFusionVisual(object,age,direction);return;}
+  if(object.userData.reviewedMotion){animateReviewedJutsu(object,age,direction);return;}
   const sprite=object.getObjectByName('jutsu-sprite');
   if(sprite instanceof THREE.Sprite){
     const life=object.userData.motionShape==='Projétil'||object.userData.motionShape==='Em V'||object.userData.motionShape==='Onda' ? .46 : .30;

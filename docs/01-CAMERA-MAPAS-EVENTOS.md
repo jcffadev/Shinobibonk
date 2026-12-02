@@ -274,7 +274,7 @@ Nada disso foi visto na tela pelos agentes (sem navegador). Tudo está **PENDENT
 
 ## Telhados e escadas de Konoha · 02/12/2026
 
-O apoio nas coberturas lê as faces elevadas da malha em coordenadas do mapa. A parede permite a escalada até a cobertura, e a altura do pé segue as telhas, o beiral e a cumeeira. O portão mantém o vão sob a cobertura. A escada antecipa o contato na direção dos degraus e exige a margem do pé nas laterais. O dash usa os mesmos passos curtos e o mesmo apoio que a caminhada. O selamento, o balanceamento e a trajetória de projéteis seguem as regras da missão.
+O apoio nas coberturas lê as faces elevadas da malha em coordenadas do mapa. A parede permite a escalada até a cobertura, e a altura do pé segue as telhas, o beiral e a cumeeira. O portão mantém o vão sob a cobertura. A escada antecipa o contato na direção dos degraus e exige a margem do pé nas laterais. O dash usa os mesmos passos curtos e o mesmo apoio que a caminhada. Pode ser acionado durante o pulo, com o arco vertical e a recarga preservados. O selamento, o balanceamento e a trajetória de projéteis seguem as regras da missão.
 
 Testes em três sementes comparam casas redondas, retangulares e giradas, além da escalada, do dash e da perda do apoio ao sair da borda. Também há teste de entrada pela lateral e de travessia do terraço nos dois sentidos. Foram renderizados enquadramentos do jogo offline para a revisão. Falta a conferência visual em partida.
 

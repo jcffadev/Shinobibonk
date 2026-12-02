@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 02/12/2026 · Dash aéreo e revisão visual de 13 jutsus
+
+- Shift aciona o dash durante o salto, com direção capturada no início. O arco do pulo continua avançando. A pose retoma o salto se o dash terminar antes da aterrissagem. A recarga, a proteção e o bloqueio durante a escalada seguem as regras existentes.
+- Os 13 jutsus sinalizados na auditoria usam malhas animadas na prévia e em combate. A apresentação de pedra, agulhas, golpes, raios e selos usa as medidas de área e direção já calculadas. Criação do Renascimento mantém o acerto atual, com visual de chakra médico.
+- Tipos, 429 testes e build passaram. O teste focado detectou o bloqueio do dash aéreo reintroduzido de propósito. Prévias renderizadas offline.
+- Pendente a conferência em partida do dash sobre telhados e bordas, dos impactos com horda e da leitura das técnicas de chefes.
+
 ## 02/12/2026 · Apoios do jogador nos telhados e escadas de Konoha
 
 - Casas de Konoha, Academia, coberturas do portão e torre do Hokage oferecem apoio nas faces visíveis, incluindo inclinação e beiral. O pé sobe pela parede e segue a malha ao correr ou usar dash.

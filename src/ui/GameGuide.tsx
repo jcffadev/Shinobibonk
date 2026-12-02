@@ -15,7 +15,7 @@ import './game-guide.css';
 const tabs=['Como jogar','Eventos','NPCs','Glossário'] as const;
 type Tab=typeof tabs[number];
 const controls:readonly [KeyAction[],string][]=[
-  [['up','left','down','right'],'Mover'],[['jump'],'Pular'],[['slide'],'Deslizar'],[['interact'],'Interagir e selar'],
+  [['up','left','down','right'],'Mover'],[['jump'],'Pular'],[['slide'],'Dash no chão ou no ar'],[['interact'],'Interagir e selar'],
   [['ultimate'],'Usar Ultimate'],[['autoUlt'],'Alternar Ultimate automática'],[['quickMap'],'Mapa rápido'],
   [['bigMap'],'Mapa completo'],[['sheet'],'Abrir ficha e pausar'],[['hideFx'],'Reduzir efeitos próprios'],
 ];

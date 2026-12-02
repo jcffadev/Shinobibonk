@@ -82,6 +82,7 @@ import { UNLOCK_MISSIONS, activeMission, missingRequirements } from '../game/unl
 import { formAt, portraitRegion } from '../game/evolution';
 import { NO_GROWTH, rollGrowth, growthText, SENJUTSU, hasSenjutsu, techniqueHitDamage, techniquePassiveMultiplier, setupNumbers, attackCooldown, BURN_CHANCE, POISON_CHANCE, techniqueCritical, techniqueDetail, techniqueProc, TECHNIQUE_SCALE, elementMultiplier, thornsDamage, aimedCenter, MELEE_IMPACT, type SkillGrowth } from '../game/combat';
 import type { Bonuses } from '../game/catalog';
+import { sizeReviewedJutsu } from './reviewedJutsuFx';
 import { animateTechniqueVisual, techniqueVisual, cachedTechniqueVisual, hasSignatureVisual, disposeObject } from './techniqueEffects';
 import { createParticleFx } from './particleFx';
 import { createTechniqueAreas, CONE_COS } from './techniqueAreas';
@@ -1442,7 +1443,14 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       if(key==='p'){showPanel(pausedRef.current?null:'sheet');return;}
       if(key==='escape'&&panelRef.current==='quickmap'){showPanel(null);return;}
       if(pausedRef.current){if(key==='escape')showPanel(null);return;}
-      if(key==='g'){/* G marca 📍 aqui sem rota; se a rota era um ping, ela é substituída. */if(route?.kind==='ping')clearRoute();currentPing={x:player.position.x,z:player.position.z};return;}if(key==='e'){interact();return;}if(key==='escape'){showPanel('pause');return;}if(!testPointer&&!pointerLocked())captureGamePointer();if(key==='h'){setHiddenEffects(!hiddenEffects);return;}if(key==='c')activateHagoromo();if(key==='y'){onToggleAuto();return;}if(key==='r'){castUltimate();return;}if(key===' '){if(sandCloud)keys.add(' ');if(!e.repeat&&!jumpTime&&!slideTime){readMovement(dir);if(villageActive&&traversal.jump(player.position,dir.lengthSq()?dir.normalize():heading,standHeight(player.position.x,player.position.z)))return;jumpTime=jumpDuration;sandGlideLeft=sandCloud ? .9 : 0;}return;}if(key==='shift'){if(!e.repeat&&!jumpTime&&!slideRecovery&&!traversal.climbing){readMovement(dashHeading);if(dashHeading.lengthSq())dashHeading.normalize();else dashHeading.copy(heading);slideTime=slideDuration;slideRecovery=.9;invulnerability=Math.max(invulnerability,.14);}return;}};
+      if(key==='g'){/* G marca 📍 aqui sem rota; se a rota era um ping, ela é substituída. */if(route?.kind==='ping')clearRoute();currentPing={x:player.position.x,z:player.position.z};return;}if(key==='e'){interact();return;}if(key==='escape'){showPanel('pause');return;}if(!testPointer&&!pointerLocked())captureGamePointer();if(key==='h'){setHiddenEffects(!hiddenEffects);return;}if(key==='c')activateHagoromo();if(key==='y'){onToggleAuto();return;}if(key==='r'){castUltimate();return;}if(key===' '){if(sandCloud)keys.add(' ');if(!e.repeat&&!jumpTime&&!slideTime){readMovement(dir);if(villageActive&&traversal.jump(player.position,dir.lengthSq()?dir.normalize():heading,standHeight(player.position.x,player.position.z)))return;jumpTime=jumpDuration;sandGlideLeft=sandCloud ? .9 : 0;}return;}if(key==='shift'){
+        if(!e.repeat&&!slideRecovery&&!traversal.climbing){
+          readMovement(dashHeading);
+          if(dashHeading.lengthSq())dashHeading.normalize();else dashHeading.copy(heading);
+          slideTime=slideDuration;slideRecovery=.9;invulnerability=Math.max(invulnerability,.14);
+        }
+        return;
+      }};
     // Ultimate automática: tecla Y ou clique no selo AUTO do botão R (evento shinobi-toggle-auto-ult).
     // Rodada 88 (pedido do usuário: "Se no ultimo jogo eu deixei a ultimate automática, na próxima partida, ela já começa automática"):
     // a troca na partida fica salva nas Configurações (Ultimate automática ao começar).
@@ -2241,7 +2249,8 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
             if(!signature)object.userData.particleHead=true;
             object.position.copy(launchOrigin);
             animateTechniqueVisual(object,0,aim);
-            object.scale.multiplyScalar(ATTACK_SCALE);
+            if(!sizeReviewedJutsu(object,range,radius,radius))object.scale.multiplyScalar(ATTACK_SCALE);
+            if(t.name==='Ruptura do Solo')object.position.y=standHeight(object.position.x,object.position.z)+.21;
             object.visible=!hiddenEffects;
             scene.add(object);
             shots.push({mesh:object,direction:aim,remaining:range,range,speed,radius,technique:t,origin:launchOrigin.clone(),hit:new Set(),growth:g,ally,effectLevel,bounces:!ally&&!wave?stats.bounce:0});
@@ -2268,7 +2277,14 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
           if(susanooStyle){if(instant||delay<=0)susanoo.trigger(susanooStyle,origin,direction,center,radius);}
           else{particles.cast(t,origin,direction,center,radius,range,half);if(t.secondaryElement)particles.cast({...t,element:t.secondaryElement},origin,direction,center,radius,range,half);}
           const puppet=puppetArt(t.name);if(puppet)showPuppet(origin,target.sprite.position,puppet);
-          if(visuals.length<36&&hasSignatureVisual(t,false)&&!puppet&&!susanooStyle){const object=cachedTechniqueVisual(t);object.position.copy(center);if(object.userData.iceMirrors||object.userData.fusionMotif)object.position.y=standHeight(center.x,center.z);animateTechniqueVisual(object,0,direction);object.scale.multiplyScalar(Math.max(.55,radius));scene.add(object);visuals.push({object,life:.35});}}
+          if(visuals.length<36&&hasSignatureVisual(t,false)&&!puppet&&!susanooStyle){
+            const object=cachedTechniqueVisual(t);
+            const reviewed=sizeReviewedJutsu(object,range,radius,half);
+            object.position.copy(center);
+            if(reviewed||object.userData.iceMirrors||object.userData.fusionMotif)object.position.y=standHeight(center.x,center.z);
+            if(!reviewed)object.scale.multiplyScalar(Math.max(.55,radius));
+            animateTechniqueVisual(object,0,direction);scene.add(object);visuals.push({object,life:reviewed?.48:.35});
+          }}
         if(sageArea)addRing(center,SENJUTSU.color,Math.min(radius,4));};
         const delay=(t.school==='Taijutsu'?IMPACT_DELAY.Taijutsu:IMPACT_DELAY.other)/Math.max(.3,stats.projectileSpeed);
         const susanooStyle=susanooStyleFor(casterId,t.name);
@@ -2280,7 +2296,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         // além do 1º repete o acerto 0,14 s depois (mesma regra de chance fracionária do projétil; Ultimate fora).
         {const extra=visualClone&&!t.ultimate?count-1:extraStrikes(stats.projectiles,stats.projectileChance,!!t.ultimate);for(let k=1;k<=extra;k++)pendingHits.push({time:Math.max(0,delay)+k*.14,run:resolve});}}
       const motion=ally?allyMotion:playerMotion;
-      if(!t.ultimate)motion?.attack(t.school==='Taijutsu'||academyThrow,direction.dot(v2)<0,false,t.school!=='Taijutsu'?undefined:t.name==='Furacão da Folha'||t.name==='Lótus Primária'?'kick':'punch',!academyThrow,direction.dot(v1)>.001,t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)));
+      if(!t.ultimate)motion?.attack(t.school==='Taijutsu'||academyThrow,direction.dot(v2)<0,false,t.school!=='Taijutsu'?undefined:/Furacão da Folha|Lótus Primária|Chute Celestial/.test(t.name)?'kick':'punch',!academyThrow,direction.dot(v1)>.001,t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)));
       if(!ally)playTechniqueSound(t,false,casterId);return true;
     }
     // ───── Ultimate do Nagato · Kuchiyose: Pein Rikudō (regras em src/game/peinRikudo.ts) ─────
@@ -2329,12 +2345,13 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       if(gliding)sandGlideLeft=Math.max(0,sandGlideLeft-dt);else jumpTime=Math.max(0,jumpTime-dt);
       jumpHeight=jumpTime>0?Math.sin(Math.PI*jumpTime/jumpDuration)*1.3:0;
       slideRecovery=Math.max(0,slideRecovery-dt);
-      const dashing=slideTime>0;
-      if(dashing){dir.copy(dashHeading);slideTime=Math.max(0,slideTime-dt);}
+      const dashDelta=Math.min(dt,slideTime);
+      const dashing=dashDelta>0;
+      if(dashing){dir.copy(dashHeading);slideTime-=dashDelta;}
       if(!testingAppearance){tickHagoromo(dt);tickYouthRun(dt);}
       moving=dir.lengthSq()>0;
       if(moving)heading.copy(dir).normalize();
-      const distance=moving?speed*dt*(slideTime>0?2.6:1):0;
+      const distance=moving?speed*(dt+1.6*dashDelta):0;
       if(activeInstance){
         if(moving)player.position.addScaledVector(heading,distance);
         keepInInstance(player.position);
@@ -2625,7 +2642,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
           }
         }
         position.addScaledVector(shot.direction,contact?.distance??travel);
-        position.y=terrainHeight(position.x,position.z)+1.1;
+        position.y=shot.technique.name==='Ruptura do Solo'?standHeight(position.x,position.z)+.21:terrainHeight(position.x,position.z)+1.1;
         shot.remaining-=travel;
         animateTechniqueVisual(shot.mesh,dt,shot.direction);
         if(!hiddenEffects)particles.trail(shot.technique,shot,position,shot.direction,shot.radius,dt,!!shot.mesh.userData.particleHead);

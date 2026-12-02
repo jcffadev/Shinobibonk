@@ -3572,3 +3572,12 @@ Sim. A primeira entrega mostrava apenas o rinoceronte no Caminho Animal. Foram d
 > Revisar
 
 A fila atual prioriza os apoios do jogador em Konoha. A revisão passou a usar as faces visíveis das coberturas para a corrida e o dash. A escadaria mantém o contato antecipado no sentido dos degraus e o apoio lateral passa a acompanhar a largura do piso. Foram geradas três vistas offline. A conferência visual em partida continua pendente. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).
+
+
+### 02/12/2026 · Dash durante o pulo e continuação dos efeitos
+
+> Ser possível dar dash pulando
+>
+> Continua a fila
+
+O jogador pode acionar o dash durante o salto com o controle remapeável de Shift. O jogo preserva o rumo inicial, a trajetória vertical e a recarga. A fila avançou com animações para cada um dos 13 jutsus da auditoria. Foram feitas verificações por código e prévias renderizadas offline. A revisão em partida e as Bijū continuam na fila. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).

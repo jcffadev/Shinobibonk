@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { portraitRegion } from '../game/evolution';
 import { familyOf, type Technique } from '../game/heroes';
+import { sizeReviewedJutsu } from '../scene/reviewedJutsuFx';
 import { animateTechniqueVisual, disposeObject, techniqueImpact, techniqueVisual } from '../scene/techniqueEffects';
 import { createAtlasEffect } from '../scene/atlasEffects';
 import { SEXY_JUTSU } from '../game/cloneTechniques';
@@ -81,7 +82,7 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
       last=now;
       if(age<lastAge){guardian?.clear();particles?.clear();}
       if(lastAge<.25&&age>=.25){
-        playerMotion.attack(['Projétil','Em V'].includes(technique.shape),false,false,technique.school==='Taijutsu'?'punch':undefined,true,false,.38);
+        playerMotion.attack(['Projétil','Em V'].includes(technique.shape),false,false,technique.school==='Taijutsu'?(technique.name==='Chute Celestial'?'kick':'punch'):undefined,true,false,.38);
         if(susanoo)guardian?.trigger(susanoo,player.position,forward,dummies[0].position,1.2);
       }
       lastAge=age;
@@ -127,7 +128,13 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
         effect.position.copy(anchored&&!movingClone?player.position:travel?player.position.clone().lerp(dummies[0].position,p):dummies[0].position);
         if(effect.userData.fusionMotif&&!effect.userData.fusionTravel)effect.position.y=0;
         effect.scale.setScalar(technique.setup?1+p:Math.max(.65,p*1.45));
-        if(sage){sage.frame(Math.floor(age*9)%4);effect.scale.set(2.6,2.6,1);}
+        if(sizeReviewedJutsu(effect,4.6,travel ? .62 : 1.22,.48)){
+          const start=travel?.33:hitAt;
+          effect.visible=age>=start&&age<(travel?hitAt+.16:hitAt+.48);
+          effect.position.y=technique.name==='Ruptura do Solo'?.21:travel?.95:.015;
+          animateTechniqueVisual(effect,dt,forward,Math.max(0,age-start));
+        }
+        else if(sage){sage.frame(Math.floor(age*9)%4);effect.scale.set(2.6,2.6,1);}
         else if(movingClone&&effect.userData.atlasFrame)effect.userData.atlasFrame(Math.max(0,age-hitAt));
         else if(technique.gravity==='pull'){effect.scale.setScalar(technique.range);effect.userData.atlasFrame?.(Math.max(0,age-.33));}
         else animateTechniqueVisual(effect,dt,forward,Math.max(0,age-.33));

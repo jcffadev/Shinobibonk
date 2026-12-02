@@ -2,6 +2,8 @@
 
 As quatro vilas podem ter os eventos de Zabuza, Haku, Gaara ou Rasa. Os efeitos duram até 60 segundos ou até o Mega do encontro cair. Os megas climáticos ficam fora do selamento. [Clima em missão](docs/01-CAMERA-MAPAS-EVENTOS.md#clima-nas-quatro-vilas--26112026). O Exame Chūnin tem acesso separado à [sala dos duelos](docs/01-CAMERA-MAPAS-EVENTOS.md#arenas-de-evento--27112026), e C abre o espaço próprio do Hagoromo. A referência para protótipos 3D chibi fica na [skill de personagens 3D](skills/criar-personagem-3d/SKILL.md).
 
+Durante o salto, use **Shift** para dar dash na direção atual. O arco do pulo continua enquanto você se desloca no ar.
+
 Em Konoha, o apoio do jogador acompanha as inclinações e os beirais dos telhados. A escadaria de pedra permite subida a pé e no dash. [Travessia da vila](docs/01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).
 
 As ferramentas do Hagoromo, as fusões com receita e os Seis Caminhos de Pain têm efeitos animados acionados em combate. Na ultimate do Nagato, o Caminho Animal alterna entre oito criaturas. [Auditoria de efeitos](docs/24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).
