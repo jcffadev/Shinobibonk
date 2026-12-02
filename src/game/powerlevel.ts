@@ -4,7 +4,7 @@ import type { Stats } from './progression.ts';
  * Rodada 48 (usuário: "Treinamento - <atributo> +0,6%"): taxa fixada em +0,6% por nível treinado. */
 export const POWERLEVEL_RATE = .006;
 export const POWERLEVEL_ATTRIBUTES = {
-  maxHp:'HP', damage:'Dano', armor:'Armadura', moveSpeed:'Movimento',
+  maxHp:'HP', damage:'Dano', armor:'Armadura',
   attackSpeed:'Velocidade de ataque', projectileSpeed:'Velocidade de projétil',
   crit:'Chance crítica', critDamage:'Dano crítico', regen:'Regeneração',
   luck:'Sorte', pickup:'Coleta', xpGain:'Experiência', moneyGain:'Ryu recebido',

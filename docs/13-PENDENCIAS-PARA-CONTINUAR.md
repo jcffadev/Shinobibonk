@@ -3,14 +3,14 @@
 ## Codex · Teste 3D em Konoha · 01/12/2026
 
 - **Implementado.** Entrada **Mapa de teste 3D** no início com Naruto Academia, controles reais e alternância entre malha e sprite. A geometria e o UV saíram do ComfyUI local e o apoio foi limpo no Blender. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
-- **Pendente.** Revisão visual do jogador com giro, zoom, pulo, dash e travessia da vila. Rig e animação de membros ficam para depois da avaliação. Sakura e Sasuke continuam como estudos externos.
+- **Pendente.** Revisão do jogador com giro, zoom, pulo, dash, corrida, selos e queda no mapa de teste. Rig, correção da geometria das sandálias e textura 4K já integrados ao protótipo. Sakura e Sasuke continuam como estudos externos.
 
 ## Retomada de Codex e Claude · 30/11/2026
 
 - **Codex · Time 7 em pixel art 3D.** Naruto Academia, Sakura Genin e Sasuke Genin têm pranchas de volume e pranchas com o acabamento pixel art. As malhas de teste em repouso foram renderizadas numa composição offline de Konoha na escala do jogador. Faltam UVs contínuas nas laterais, rig e animação de queda no acabamento aprovado. [Receita de criação](../skills/criar-personagem-3d/SKILL.md#acabamento-pixel-art-do-time-7).
 
-- **Codex · arte dos consumíveis.** A base conferida (`77b8ec4`) tem 21 IDs no catálogo de pílulas. O estudo externo traz uma silhueta em PNG por efeito, com controle de leitura em 30 px. A integração aguarda o catálogo renomeado citado pelo usuário para ligar a arte aos IDs corretos.
-- **Codex · animação e cenário.** Próximos lotes registrados: Jutsu Sexy e Tajū Kage Bunshin do Naruto Academia com prévia, efeitos próprios das ferramentas do Hagoromo, Seis Caminhos de Pain e fusões. Refinamento de Teuchi e Shikamaru no Blender continua como estudo externo. Telhados, escadaria para o jogador, cabaça do Gaara e conferência visual das quedas, climas, Exame Chūnin, Hagoromo e Bijū continuam na fila.
+- **Codex · arte dos consumíveis.** A base conferida (`77b8ec4`) tem 21 IDs no catálogo de pílulas. O estudo externo traz uma silhueta em PNG por efeito, com controle de leitura em 30 px. Os 21 PNGs foram conectados aos IDs do catálogo. Falta a revisão de leitura no HUD em partida.
+- **Codex · animação e cenário.** Jutsu Sexy tem nova arte, prévia e Encanto. Tajū Kage Bunshin mantém a sequência aprovada. Falta conferir em partida o Encanto, o áudio do Kage Bunshin e os círculos. O Jūbi tem arte para evento futuro. Próximos lotes incluem efeitos próprios das ferramentas do Hagoromo, Seis Caminhos de Pain e fusões. Refinamento de Teuchi e Shikamaru no Blender continua como estudo externo. Telhados, escadaria para o jogador, cabaça do Gaara e conferência visual das quedas, climas, Exame Chūnin, Hagoromo e Bijū continuam na fila.
 - **Claude Code · gameplay.** Último lote publicado em `77b8ec4`. Ficaram implementados a temporada e seus desbloqueios, desvio de obstáculos, as 25 passivas de ferramentas, 10 clones na ultimate do Naruto Academia, a lista de banidos, o pool inicial de 9 a 12 técnicas, uma união por zona e a exibição de quem ensina, nível e escala. Os próximos passos registrados são revisão da curva de Guardião e Final Swarm e validação em partida de combate, progressão e desbloqueios. A prioridade aguarda a decisão do usuário.
 - **Elenco conferido.** Existem 115 IDs e 115 folhas de queda. A nota de 26/11 menciona 118 referências de arte. A temporada contém 45 IDs, com 70 versões restantes em “Em breve”. A auditoria de retomada executou 18 testes de elenco, arenas e arte offline.
 

@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as THREE from 'three';
+import { PILLS } from '../src/game/pills.ts';
+import { pillArt } from '../src/game/inventoryArt.ts';
 import { GUIZOS, guizoPickupKind } from '../src/game/guizos.ts';
 import { createDropModels } from '../src/scene/dropModels.ts';
 
@@ -20,9 +22,14 @@ test('seis guizos têm malha com volume, cor própria e sombra no chão',()=>{
 });
 
 test('as pílulas têm silhuetas individuais e o mesmo preço em Ryu aparece nos dois comerciantes', () => {
-  const root='public/assets/inventory',icons=fs.readdirSync(root).filter(name=>/^pill-.*-v4\.svg$/.test(name));
-  assert.equal(icons.length,19);
-  assert.equal(new Set(icons.map(icon=>fs.readFileSync(root+'/'+icon,'utf8'))).size,19);
+  const icons=PILLS.map(({id})=>{
+    const path=pillArt[id]?.backgroundImage.match(/^url\((.*)\)$/)?.[1];
+    assert.equal(path,'/assets/inventory/pill-'+id+'-v5.png');
+    const image=fs.readFileSync('public'+path);
+    assert.equal(image.toString('ascii',1,4),'PNG');
+    return image.toString('base64');
+  });
+  assert.equal(new Set(icons).size,21);
   assert.match(fs.readFileSync('src/ui/ItemTradeDialog.tsx','utf8'),/<RyuCost value=\{card.price\} available=\{money\}/);
   assert.match(fs.readFileSync('src/ui/TsunadeRoulette.tsx','utf8'),/<RyuCost value=\{live.cost\} available=\{live.money\}/);
 });

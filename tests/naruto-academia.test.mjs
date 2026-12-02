@@ -13,8 +13,8 @@ test('Naruto Academia: Jutsu Sexy inicial e ultimate Tajū Kage Bunshin (vários
   assert.equal(ultimateBase(naruto).name, 'Rendan Uzumaki', 'a base de dano é o combo de clones');
   assert.equal(isProjectileUltimate('naruto'), true, 'vários clones disparados');
   assert.deepEqual(naruto.techniques.map(t => t.name), ['Jutsu Sexy', 'Shuriken', 'Kunai Tática', 'Rendan Uzumaki'], 'Kage Bunshin saiu do kit e virou a ultimate');
-  assert.equal(naruto.techniques[0].status, 'Atordoar', 'atordoa (statusProfiles.ts)');
-  // "Habilidade inicial do Naruto inicial do naruto academia precisa de buff": poder 1,9 e 60% de atordoar (simulate-early: deixa de
+  assert.equal(naruto.techniques[0].status, 'Encantar', 'encanta no contato (statusProfiles.ts)');
+  // "Habilidade inicial do Naruto inicial do naruto academia precisa de buff": poder 1,9 e 60% de chance de base (simulate-early: deixa de
   // ser o único inicial que não mata o comum de um golpe no 1º minuto).
   assert.equal(naruto.techniques[0].statusChance, .6);
   assert.ok(naruto.techniques[0].power > naruto.techniques[1].power, 'mais forte que a Shuriken');

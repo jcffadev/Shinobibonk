@@ -165,9 +165,9 @@ function jutsuGate(lengthSeconds:number,slackMs=120){
   return true;
 }
 // ---------- Rodada 43 — sons reais de jutsu (MP3 entregues pelo usuário, 12/11) ----------
-// Kage Bunshin no Jutsu → apenas o Naruto (família) · Ultimate do Pain (Yahiko) → som de Shinra Tensei.
+// Kage Bunshin usa a gravação original. A Ultimate do Pain usa o som de Shinra Tensei.
 const JUTSU_CLIP_RULES:{test:(t:Technique,ultimate:boolean,family:string)=>boolean;src:string}[]=[
-  {test:(t,_u,f)=>t.name==='Kage Bunshin'&&f==='naruto',src:'/assets/audio/kage-bunshin.mp3'},
+  {test:(t,u)=>!u&&t.name==='Kage Bunshin',src:'/assets/audio/kage-bunshin.mp3'},
   {test:(t,u,f)=>u&&f==='pain'&&t.name==='Shinra Tensei',src:'/assets/audio/shinra-tensei.mp3'},
 ];
 let activeJutsuClip:HTMLAudioElement|null=null;
@@ -197,11 +197,13 @@ function playJutsuClip(src:string){
   }catch{release();}
 }
 export function playTechniqueSound(t:Technique,ultimate=false,casterId?:string){
-  const now=performance.now();if(!ultimate&&now-lastCast<90)return;lastCast=now;
+  const now=performance.now();
+  const clip=jutsuClipFor(t,ultimate,casterId);
+  if(!clip&&!ultimate&&now-lastCast<90)return;
+  lastCast=now;
   const s=currentSettings(),volume=s.volume*s.sfxVolume;
   // Sons reais do usuário (rodada 43): têm prioridade e sozinhos representam o jutsu — sem efeito sintetizado
   // e sem fala em cima (regra do usuário: nenhum áudio por cima de outro, só quando o anterior terminar).
-  const clip=jutsuClipFor(t,ultimate,casterId);
   if(clip){playJutsuClip(clip);lastTechniqueVoice=now;lastVoiceByTechnique[t.name]=now;return;}
   if(activeJutsuClip)return;
   // Efeito do jutsu: respeita o gate "terminou antes do próximo" (o som anterior precisa acabar).

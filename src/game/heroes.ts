@@ -7,7 +7,7 @@ export type School='Taijutsu'|'Ninjutsu'|'Genjutsu';
 /** Gelo (Hyōton, 25/11/2026): natureza de linhagem do clã Yuki (Água + Vento no anime); é elemento próprio, como Madeira. */
 export type Element='Neutro'|'Fogo'|'Água'|'Vento'|'Terra'|'Raio'|'Madeira'|'Areia'|'Sombra'|'Sábio'|'Gelo';
 export type Shape='Projétil'|'Corpo a corpo'|'Cone'|'Onda'|'Em V'|'Linha'|'Área'|'Órbita'|'Buff';
-export type Control='Atordoar'|'Paralisar'|'Dormir'|'Empurrar'|'Lentidão'|'Congelar';
+export type Control='Encantar'|'Atordoar'|'Paralisar'|'Dormir'|'Empurrar'|'Lentidão'|'Congelar';
 export type Technique={name:string;school:School;element:Element;secondaryElement?:Element;ultimate?:boolean;gravity?:'pull'|'core'|'push';shape:Shape;color:string;power:number;range:number;cooldown:number;slow?:boolean;burn?:boolean;poison?:boolean;status?:Control;secondaryStatus?:Control;secondaryStatusChance?:number;statusChance:number;unlockLevel:number;setup?:Setup};
 /**
  * Técnica de setup (buff puro): não causa dano, é ativada automaticamente (com inimigo a até 9 m) e dá bônus temporários.
@@ -107,7 +107,7 @@ const L={
 const U={
  kageBunshin:t('Kage Bunshin','Taijutsu','Neutro','Projétil',1.2),
  rendan:t('Rendan Uzumaki','Taijutsu','Neutro','Cone',1.25),
- // 27/11/2026 — usuário: "Naruto academia a ultimate dele tem que ser o vários clones das sombras... a skill inicial tem que ser o jutsu sexy lembra?": o Jutsu Sexy é a técnica inicial do Naruto Academia (área que distrai e atordoa; status em statusProfiles.ts).
+ // 27/11/2026 — usuário: "Naruto academia a ultimate dele tem que ser o vários clones das sombras... a skill inicial tem que ser o jutsu sexy lembra?": o Jutsu Sexy é a técnica inicial do Naruto Academia (clone que corre e encanta; status em statusProfiles.ts).
  sexy:t('Jutsu Sexy','Ninjutsu','Neutro','Área',1.9),
  rasenshuriken:t('Rasenshuriken','Ninjutsu','Vento','Projétil',1.8),
  bijudama:t('Bijūdama','Ninjutsu','Neutro','Área',2),

@@ -33,3 +33,10 @@ Use Blender portátil em modo de linha de comando para preparar UVs, conferir cl
 ## Teste de aparência em partida
 
 Quando o usuário pedir uma prova jogável, use a entrada do hub **Mapa de teste 3D**. Reaproveite o mapa da região e os controles da missão com a comparação de aparência no mesmo ponto. Combine escala e âncora nos pés com o sprite ativo. A inspeção em repouso permite avaliar volume, perfil, solas e oclusão. Identifique o estado do rig e das animações no próprio teste. [Mapa de teste](../../docs/01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
+
+### Validação em movimento
+
+- No Blender, confira ilhas conectadas, sobretudo entre os pés. Verifique de frente, de costas e de perfil. Pinte os detalhes no UV em resolução final. A textura 4K deve acrescentar leitura ao acabamento existente.
+- Alinhe as solas ao piso da malha. O motor posiciona o ator em X/Z e determina a altura do pulo. O rig aciona as poses sem repetir esse deslocamento.
+- Leve repouso, corrida com braços para trás, pulo, dash, escalada, ataques, arremesso, selos, Ultimate, dano e queda ao teste jogável. Em ataques que coexistem com deslocamento, preserve o passo nas pernas.
+- Confira o arquivo exportado com o carregador do jogo e verifique deformação da malha em quadros distintos. Mostre o nome da animação durante o teste para distinguir falha de entrada, falha do GLB e problema visual.

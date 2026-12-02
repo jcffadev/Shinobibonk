@@ -23,6 +23,7 @@ export const STATUS_RULES = {
   electro: { targets: 3, radius: 6, share: .4 },
   scorch: { radius: 3, targets: 4 },
   sleepWake: .6,
+  charm: { seconds: 3.5, followDistance: 2.1 },
   poison: { maxStacks: 8, perStack: .15 },
   resist: { mega: .4, guardian: .4, bijuu: .25 },
   shatter: { radius: 3 },
@@ -41,6 +42,9 @@ export function controlResist(e: StatusTarget) {
   const r = STATUS_RULES.resist;
   return 1 - (e.bijuu ? r.bijuu : e.megaElite ? r.mega : e.guardian ? r.guardian : 0);
 }
+
+export const canCharm = (e: StatusTarget & { totem?: boolean }) => !e.bijuu && !e.totem;
+export const isCharmed = (e: StatusTarget) => e.control === 'Encantar' && (e.controlTime ?? 0) > 0;
 
 export const isFrozen = (e: StatusTarget) => e.control === 'Congelar' && (e.controlTime ?? 0) > 0;
 export const isAsleep = (e: StatusTarget) => e.control === 'Dormir' && (e.controlTime ?? 0) > 0;

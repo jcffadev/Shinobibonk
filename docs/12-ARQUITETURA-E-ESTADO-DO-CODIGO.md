@@ -129,7 +129,7 @@ O fluxo de movimento usa `playerMotion.ts` para selecionar poses conforme o esta
 
 ## Cena e simulação
 
-**Teste de aparência 3D.** `src/ui/AcademyModelTest.tsx` monta o `GameCanvas` com Konoha e o controle de pausa da comparação. A rota reaproveita `advancePlayer` para câmera, colisão, pulo e dash. A sessão de teste executa a exploração fora do ciclo de combate e progressão da missão. `src/scene/academyAppearance.ts` carrega o GLB autocontido por demanda, ancora a malha nos pés, alterna a visibilidade e libera os recursos ao sair. O ativo está em `public/assets/experimentos/naruto-academia.glb`. [Acesso e controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
+**Teste de aparência 3D.** `src/ui/AcademyModelTest.tsx` monta o `GameCanvas` com Konoha e o controle de pausa da comparação. A rota reaproveita `advancePlayer` para câmera, colisão, pulo e dash. A sessão de teste executa a exploração fora do ciclo de combate e progressão da missão. `src/scene/academyAppearance.ts` carrega o GLB autocontido por demanda, ancora a malha nos pés, aciona os clipes do rig pelo movimento, sincroniza pulo e dash com a simulação e libera os recursos ao sair. O ativo está em `public/assets/experimentos/naruto-academia.glb`. [Acesso e controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 
 - **Cena e câmera**:
   - Câmera ortográfica isométrica.
@@ -239,7 +239,7 @@ Na arena final, `bijuuSpawnPoint` posiciona a entrada a partir do yaw da câmera
   - **Técnicas**: `Technique.setup` (forma 'Buff'), `ultimateBase`, preparo de golpe dividido por `projectileSpeed`, Modo Sábio e linha Senjutsu (`SENJUTSU`, `hasSenjutsu`, `techniqueDetail` em `combat.ts`); snapshot `setups`. Hooks: `castDelayed`, `senjutsu`, `combat`, `setRunBuff`, `setGrowth`; `cast` resolve na hora. Ver docs/04.
   - **Altar de desafio**: 6 inimigos; vencer dá uma kunai grátis.
   - **Maldição de Orochimaru**: +20% de dificuldade, +25% de XP e saque.
-  - **Altares por raridade** (`ALTAR_RULES` em `GameCanvas.tsx`, `startAltar`/`tickAltar`, progresso por altar em `altarProgress`): pisar no círculo de 3 m inicia sem E (o E **não reinicia** — Rodada 49); sobe dentro, cai fora com taxa por raridade; 100% concede uma **bênção aleatória** — 2–3 atributos sorteados (3 em Raro+), magnitude = qualidade do altar × sorte (`ALTAR_BUFF_BASE`/`ALTAR_BUFF_POOL` em `GameCanvas.tsx`, Rodada 51; **PROPOSTO** — o usuário testa e ajusta).
+  - **Domine o Chakra das Bijū** (`ALTAR_RULES` em `GameCanvas.tsx`, `startAltar`/`tickAltar`, progresso por altar em `altarProgress`): pisar no círculo de 3 m inicia sem E (o E **não reinicia** — Rodada 49); sobe dentro, cai fora com taxa por raridade; a aparição usa `bijuuChakra.ts` e o sorteio de `altarBijuu` é preservado no salvamento. Em 100%, o jogador escolhe uma de três **bênçãos** — 2–3 atributos sorteados (3 em Raro+), magnitude = qualidade do altar × sorte (`ALTAR_BUFF_BASE`/`ALTAR_BUFF_POOL` em `GameCanvas.tsx`, Rodada 51; **PROPOSTO** — o usuário testa e ajusta).
   - **Mercador de armas**: troca cada kunai/shuriken guardada por 5 Ryu.
   - **Caça-Níquel da Tsunade** (evento `slot`, ex-"Roleta da Tsunade"; rodada 37: combos de 3 iguais + emboscada invertida + custo por zona): overlay `TsunadeRoulette` (3 rolos) pedindo giros via `CustomEvent('shinobi-roulette')`; regras puras em `src/game/roulette.ts` (`ROULETTE_RULES`, `SLOT_COMBOS`, `slotKakuzuRyu`, `rouletteWeights`, `rollRoulette`, `rouletteCost`, `spendBonuses`). Estado `roulette` pausa o loop (jogador seguro); ao sair, armadilhas shinobi (8 m) matam os monstros próximos; `ryuSpent` soma kunais, caça-níquel e Ichiraku. Hook `__shinobiTest.roulette`.
   - **Barraca Ichiraku** (sprite 5 de `environment-v2.png`, em x 13, z 21):
@@ -442,3 +442,7 @@ A direção de arte para volumes reais de personagens fica em `skills/criar-pers
 `src/game/missionArenas.ts` define limites, piso e posição da porta. `src/scene/missionArenas.ts` monta a Floresta da Morte, a sala e o Espaço do Sábio como grupos que só são construídos quando usados. Conserva o fundo e a névoa originais. `GameCanvas.tsx` define o piso da instância ativa, isola elenco, colisões e drops ao cruzar áreas, restaura a origem do C e salva `examRoom` e `examWon`. O começo da sala usa a condição de tempo e abates existente.
 
 `DEFEAT_SHEETS` em `fallenShinobi.ts` resolve a imagem da versão de forma exata. Mantém um cache de fontes, texturas independentes por corpo e oito quadros de duração fixa. O atlas fica em `public/assets/shinobi-defeat/`. O jogo usa a pose final restaurada enquanto aguarda E.
+
+### Arte das técnicas e recompensas · 01/12/2026
+
+`cloneTechniques.ts` centraliza os metadados do Jutsu Sexy e a relação de quantidade de clones com projéteis. `cloneRunSprite.ts` seleciona frente, costas e espelho da mesma folha usada em combate e na prévia. O controlador de combate resolve o hit e o Encanto no contato. `inventoryArt.ts` liga os 21 IDs de pílula aos PNGs aprovados. A carta do Iruka reutiliza o retrato do elenco.

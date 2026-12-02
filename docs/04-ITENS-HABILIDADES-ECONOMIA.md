@@ -257,3 +257,9 @@ Além de esquecer técnica ou pílula por Ryu, o Ichiraku tem a carta "Tente lem
 ## Malhas de guizo, onigiri e shuriken · 26/11/2026
 
 Os seis guizos usam a cor declarada em `src/game/guizos.ts`, corpo metálico com volume, badalo, aro próprio e sombra de contato. As geometrias ficam em cache. Chance, duração e efeitos seguem a tabela de Claude. O onigiri recebe grãos em relevo e nori. A Shuriken Amaldiçoada tem recorte vazado, lâminas e detalhes roxos. Na interface, dezenove pílulas ganharam pictogramas próprios de acordo com o efeito. Máscara ANBU e incenso conservam a arte dedicada. Custos em Ryu no chão e nos dois comerciantes usam os valores atuais da missão.
+
+### Clones, pílulas e recompensas · 01/12/2026
+
+- **Jutsu Sexy.** Um clone da forma feminina com roupa laranja corre ao alvo e causa dano em área. Os inimigos atingidos podem ficar encantados. Enquanto dura o efeito, seguem o jogador e suspendem ataques. Bijū e totens mantêm a imunidade ao Encanto. O nível, a chance de status e a duração usam as regras compartilhadas.
+- **Projéteis e clones.** Jutsu Sexy, Kage Bunshin, Bunshin no Jutsu e Rendan Uzumaki usam a quantidade base, os adicionais e a chance fracionária de projétil. A ultimate Tajū Kage Bunshin mantém o anel de 10 clones. Bunshin da Academia exibe a ilusão correndo e mantém o dano em área. Kage Bunshin comum toca o clipe gravado do jutsu.
+- **Cartas.** A recompensa de técnica exibe o ganho efetivo. A escala por raridade pode ser consultada na ficha e ao passar o mouse na barra de habilidades. O card **Iruka entra na equipe** usa a arte do personagem. As 21 pílulas têm PNGs próprios associados aos IDs do catálogo.

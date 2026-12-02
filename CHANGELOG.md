@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 01/12/2026 · Naruto Academia animado e Chakra das Bijū
+
+- Naruto Academia 3D com rig de 16 ossos, 14 clipes e albedo de 4096 × 4096. Removida a geometria solta entre os pés. O mapa de teste mostra a animação atual e oferece controles de golpe, arremesso, selos, ultimate, dano e queda.
+- Círculos **Domine o Chakra das Bijū** com uma das nove aparições sorteada e mantida no salvamento. O círculo progride até 100% e oferece três bênçãos. O Jūbi recebeu folha para um futuro evento.
+- **Jutsu Sexy** corre com sprite direcional próprio, causa dano no contato e pode Encantar. Kage Bunshin comum reproduz seu clipe de voz. Bunshin da Academia e Rendan Uzumaki mostram clones correndo. As quatro técnicas contam bônus de projéteis. Tajū Kage Bunshin mantém o anel de 10 clones.
+- Integrados os 21 sprites de pílula e o retrato de Iruka no card de recrutamento. Carta de nível mostra o ganho efetivo da técnica. Treino aleatório exclui velocidade de movimento.
+- Validação de rig e geometria por código e renders no Blender. Perfil equilibrado passou com tipos, 421 testes, cobertura e build. Revisão visual no navegador pendente.
+
 ## 01/12/2026 · Konoha para testar o Naruto Academia 3D
 
 - Adicionada a entrada **Mapa de teste 3D** no início. A exploração usa a câmera, terreno, colisões, pulo e dash de Konoha. Esc abre o menu de comparação do modelo e do sprite no mesmo local.

@@ -175,7 +175,7 @@ test('inimigo preso perto do jogador ataca de onde está (cerca, parede; 25/11/2
   assert.equal(stuckReach(moving, 2.0, 1, 1.3), 1, 'quem continua chegando perto não ganha alcance');
   assert.equal(stuckReach({}, 5, 1, 9), 1, 'longe: alcance normal');
   const canvas = src('scene/GameCanvas.tsx');
-  assert.ok(canvas.includes('reach=ranged?8:stuckReach(enemy.stuck??={},distance,enemy.megaElite?1.6:1,elapsed);'));
+  assert.ok(canvas.includes('ranged?8:stuckReach(enemy.stuck??={},distance,enemy.megaElite?1.6:1,elapsed);'));
 });
 
 test('dano no jogador: horda −30% e teto de 40% da vida por golpe, menos Guardião e Bijū (25/11/2026)', async () => {

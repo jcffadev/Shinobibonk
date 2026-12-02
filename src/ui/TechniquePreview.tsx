@@ -5,6 +5,8 @@ import { portraitRegion } from '../game/evolution';
 import { familyOf, type Technique } from '../game/heroes';
 import { animateTechniqueVisual, disposeObject, techniqueImpact, techniqueVisual } from '../scene/techniqueEffects';
 import { createAtlasEffect } from '../scene/atlasEffects';
+import { SEXY_JUTSU } from '../game/cloneTechniques';
+import { disguiseRunFrame } from '../scene/cloneRunSprite';
 import { createPlayerMotion } from '../scene/playerMotion';
 import { createGamabunta, GAMABUNTA_IGNITION, GAMABUNTA_TIME } from '../scene/gamabunta';
 import { createParticleFx } from '../scene/particleFx';
@@ -53,9 +55,10 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
     const impact=techniqueImpact(technique);impact.position.copy(dummies[0].position);scene.add(impact);
     const frog=familyOf(heroId)==='naruto'&&technique.name==='Invocação do Sapo'
       ?createGamabunta(texture('/assets/gamabunta-oil-v1.png'),player.position,dummies[0].position,forward):null;
-    const movingClone=technique.name==='Kage Bunshin'||technique.name==='Técnica de Substituição';
-    const clone=movingClone?actor(character,-2.6,0):null;
-    const cloneMotion=clone?createPlayerMotion(scene,clone,heroId,false):null;
+    const disguise=technique.name===SEXY_JUTSU.name?texture(SEXY_JUTSU.runSheet):null;
+    const movingClone=!!disguise||['Bunshin no Jutsu','Kage Bunshin','Técnica de Substituição','Rendan Uzumaki'].includes(technique.name);
+    const clone=movingClone?actor(disguise??character,-2.6,0):null;
+    const cloneMotion=clone&&!disguise?createPlayerMotion(scene,clone,heroId,false):null;
     const sage=technique.setup?.sage?createAtlasEffect('sage'):null;
     const puppetPath=puppetArt(technique.name);
     const puppet=puppetPath?createKuroari(texture(puppetPath),player.position,dummies[0].position,forward):null;
@@ -91,7 +94,9 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
         const pull=Math.max(0,Math.min(1,(age-.38)/.42));
         dummy.position.copy(dummyStarts[i]);
         if(technique.gravity==='pull')dummy.position.lerp(player.position,pull*.74);
-        dummy.material.color.set(hit&&contacted?'#ff796b':'#ffffff');
+        const charmed=disguise&&contacted&&age>=hitAt;
+        if(charmed)dummy.position.lerp(player.position,Math.min(.62,(age-hitAt)*.44));
+        dummy.material.color.set(hit&&contacted?'#ff796b':charmed?'#ffafd9':'#ffffff');
       }
       impact.position.copy(dummies[0].position);
       impact.material.opacity=hit?1-(age-hitAt)/.23:0;
@@ -101,6 +106,7 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
       if(clone){
         clone.visible=age>=.33&&age<hitAt;
         clone.position.copy(player.position).lerp(dummies[0].position,p);
+        if(disguise)disguiseRunFrame(disguise,age,false,false);
         cloneMotion?.update(dt,0,1,1,clone.visible,false,false,1,0,false,false,0,0);
         if(import.meta.env.DEV)renderer.domElement.dataset.clonePose=cloneMotion?.state()??'';
       }

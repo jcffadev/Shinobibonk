@@ -752,3 +752,7 @@ O catálogo de `77b8ec4` contém as 21 entradas anteriores. Há uma prévia exte
 ### Qual foi o processo do Naruto Academia em pixel art? · 30/11/2026
 
 O atlas da versão guiou a primeira prancha de volume em quatro vistas. A segunda etapa editou o acabamento com cores em degraus, contorno escuro e definição de pixels, preservando a escultura. Sakura Genin e Sasuke Genin usam a mesma receita; as pranchas e a prévia offline em Konoha ficam no material externo. Os três protótipos de volume ainda precisam de revisão de perfil, rig e animações. [Skill do projeto](../skills/criar-personagem-3d/SKILL.md#acabamento-pixel-art-do-time-7).
+
+### 01/12/2026 · Naruto 3D e artes da missão
+
+O mapa de teste de Konoha tem um GLB rigado com 14 clipes e albedo 4K. O áudio do Kage Bunshin comum, a corrida do Bunshin da Academia, o Encanto do Jutsu Sexy e os sprites das pílulas foram integrados. Iruka tem retrato no card de recrutamento. O sorteio de treino por nível exclui movimento. Os círculos de chakra usam aparições das nove Bijū. O Jūbi está preparado para evento futuro. A revisão visual em partida continua na fila.

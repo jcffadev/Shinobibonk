@@ -18,6 +18,22 @@ export const BIJUU = [
 ];
 
 export const BIJUU_BY_ID = Object.fromEntries(BIJUU.map(beast=>[beast.id,beast])) as Record<string, typeof BIJUU[number]>;
+/** Sorteio estável por missão, zona e círculo. O Jūbi pertence ao evento futuro. */
+export function altarBijuu(seed:number, zone:number, circle:number) {
+  let value=seed^Math.imul(zone,0x9e3779b1)^Math.imul(circle+1,0x85ebca77);
+  value=Math.imul(value^(value>>>16),0x7feb352d);
+  value=Math.imul(value^(value>>>15),0x846ca68b);
+  return BIJUU[((value^(value>>>16))>>>0)%BIJUU.length];
+}
+
+export const JUUBI_EVENT_ART = {
+  id: 'juubi', name: 'Jūbi', tails: 10,
+  sheet: '/assets/bijuu/juubi-motion-v1.png',
+  columns: 4, rows: 2,
+  poses: ['repouso', 'passo', 'preparo', 'rugido'] as const,
+  rowsByView: { front: 0, back: 1 },
+} as const;
+
 export const BIJUU_BOMB = attack('Bijūdama','Área','Sombra','#dfb2ff',2.8,3.3);
 export const beastPhase = (ratio: number) => ratio > 2/3 ? 1 : ratio > 1/3 ? 2 : 3;
 /**

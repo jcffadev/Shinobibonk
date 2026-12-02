@@ -496,3 +496,7 @@ Degraus: vida ×Π(1 + i), dano ×Π(1 + 0,5·i), defesa +0,03·k(k+1)/2 (até 9
 ## XP por centena de níveis e teto da horda · 26/11/2026
 
 `xpToLevelUp` × 1,1^floor(nível/100) (`XP_CENTURY`). Teto de vivos fora do Final Swarm × `HORDE_CAP_SCALE` (0,8).
+
+### Sorteio de treino após esgotar ofertas · 01/12/2026
+
+O treino automático concede +0,6% ao atributo elegível que sair no sorteio. Velocidade de movimento foi removida desse sorteio, inclusive nos ganhos que uma missão antiga carregava em `powerlevel.moveSpeed`. Crescimento normal por nível e bônus de movimento de itens, pílulas e passivas continuam calculados pelas fontes próprias.

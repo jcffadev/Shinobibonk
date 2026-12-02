@@ -298,10 +298,10 @@ assert.ok(difficultyAt('Kage',500,1.4).attackRate>difficultyAt('Genin',0).attack
  assert.deepEqual(portraitRegion('kuri'),{path:'/assets/shinobi-motion/kuri-1-walk-v1.png',cols:4,rows:2,index:0},'retrato da Kuri na célula (0,0)');
  assert.ok(!HEROES.some(h=>h.id==='kuri'||h.id==='kuroari'),'marionetes fora do roster jogável');
 }
-{// Rodada 43: sons reais de jutsu do usuário (Kage Bunshin — só Naruto · Ultimate do Pain — som de Shinra Tensei)
+{// Rodada 43: sons reais de jutsu do usuário (Kage Bunshin comum · Ultimate do Pain — som de Shinra Tensei)
  // + pose/levitação da Ultimate do Pain no playerMotion.
  const sfxSrc=fs.readFileSync('src/audio/sfx.ts','utf8');
- assert.ok(sfxSrc.includes("t.name==='Kage Bunshin'&&f==='naruto'")&&sfxSrc.includes('/assets/audio/kage-bunshin.mp3'),'regra do som Kage Bunshin (só Naruto) presente no sfx');
+ assert.ok(sfxSrc.includes("!u&&t.name==='Kage Bunshin'")&&sfxSrc.includes('/assets/audio/kage-bunshin.mp3'),'regra do som exclusivo da técnica comum Kage Bunshin presente no sfx');
  assert.ok(sfxSrc.includes("u&&f==='pain'&&t.name==='Shinra Tensei'")&&sfxSrc.includes('/assets/audio/shinra-tensei.mp3'),'regra do som da Ultimate do Pain presente no sfx');
  assert.ok(sfxSrc.includes('activeJutsuClip'),'gate anti-spam do som real (som anterior precisa terminar) presente');
  for(const p of ['/assets/audio/kage-bunshin.mp3','/assets/audio/shinra-tensei.mp3']){

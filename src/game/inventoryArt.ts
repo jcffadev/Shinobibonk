@@ -5,7 +5,7 @@ const itemPages = [
   ["tracker","ninjutsu","river-pebble","cooldown","jonin-vest","toxic-sludge","gate-band","wind-scarf","chakra-goggles","study-scroll","five-elements","chakra-shield","kubikiribocho","damage","training-weights","banner","executioner","luck","gama-chan","herb-tea","insignia","crit-seal","chidori-nagashi","speed","pill-gourd"],
   ["clone","samurai-armor","kyuubi-rage","shinigami-cloak","revive","recruit","wide-seal","iron-club","sage-infusion","haku-mirror","sage","rinne-tensei","red-moon","hokage-scroll","tenten","kurama-chakra","amaterasu","forbidden-scroll","lee"],
 ];
-const pills = ["soldado","elemental","ferro","vento","akimichi","clone","relampago","arremesso","falcao","nevoa","genjutsu","expansao","persistencia","cura","mercador","pergaminho","fortuna","ima","hiden"];
+const pills = ["soldado","elemental","ferro","vento","akimichi","clone","relampago","arremesso","falcao","nevoa","genjutsu","expansao","persistencia","cura","mercador","pergaminho","fortuna","ima","hiden","incenso","isca"];
 
 // Divisórias medidas em pixels nas regiões transparentes de cada imagem.
 const boundaries = [
@@ -33,8 +33,10 @@ const itemCells = Object.fromEntries(itemPages.flatMap((ids, page) =>
 const looseItems:Record<string,ReturnType<typeof atlasCell>>=Object.fromEntries(
   ['revive','rinne-tensei','ninja-info-cards'].map(id=>[id,{backgroundImage:`url(/assets/inventory/${id}-v1.png)`,backgroundSize:'100% 100%',backgroundPosition:'center'}]));
 export const itemArt = (id: string) => looseItems[id] ?? itemCells[id];
-export const pillArt = {
-  ...Object.fromEntries(pills.map(id => [id,{backgroundImage:`url(/assets/inventory/pill-${id}-v4.svg)`,backgroundSize:'contain',backgroundPosition:'center'}])),
-  incenso: { backgroundImage: 'url(/assets/inventory/pill-incenso-v1.png)', backgroundSize: 'contain', backgroundPosition: 'center' },
-  isca: { backgroundImage: 'url(/assets/inventory/pill-anbu-v1.png)', backgroundSize: 'contain', backgroundPosition: 'center' },
-} as Record<string, ReturnType<typeof atlasCell>>;
+export const pillArt: Record<string, ReturnType<typeof atlasCell>> = Object.fromEntries(
+  pills.map(id => [id, {
+    backgroundImage: `url(/assets/inventory/pill-${id}-v5.png)`,
+    backgroundSize: 'contain',
+    backgroundPosition: 'center',
+  }]),
+);

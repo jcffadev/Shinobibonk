@@ -3533,3 +3533,15 @@ Os primeiros testes de malha e queda do Naruto ficaram distantes do sprite. O us
 > Já posso testar?°
 
 **Resposta.** O início do jogo oferece **Mapa de teste 3D**. A sessão usa Konoha e o controle de câmera e movimento da partida. Com Esc, o jogador alterna o modelo 3D do Naruto Academia e o sprite animado no mesmo ponto. A exploração fica separada das missões da conta. A malha usa pose de repouso e o teste de jogo no navegador fica para a revisão do jogador.
+
+### 01/12/2026 · Naruto 3D, arte e combate
+
+O usuário pediu “Tudo que o sprite original consegue fazer, pular, esquivar/dash, correr com as mãos pra trás, todas as animações”. Comparou o detalhe com o sprite e apontou uma peça azul entre os pés. Ao abrir o mapa, relatou que o modelo parecia travado e pediu o andamento. A malha foi rigada e texturizada em 4K. O diagnóstico verificou as poses no Blender, as deformações no Three.js e o arquivo servido no Vite. O modo de teste agora atualiza mesmo quando o navegador interno perde o estado de foco e mostra o nome do clipe.
+
+O usuário pediu que os altares de raridade passem a se chamar **Domine o Chakra das Bijū**, com um sprite aleatório da Bijū, círculo até 100% e o mesmo buff. Pediu Jūbi de dez caudas preparado para evento futuro. Os círculos usam sorteio por missão, zona e local. A folha do Jūbi foi preparada com frente e costas, fora dos sorteios ativos.
+
+O usuário pediu retirar “dano ×1 da base” da frente da carta, corrigir o Bunshin e integrar as pílulas aprovadas. Confirmou que a ultimate Tajū Kage Bunshin está correta e pode seguir sem fala. Pediu a voz do Kage Bunshin comum e verificar a origem de Bunshin no Jutsu. O histórico aponta `a8920d5`, no lote do Claude Code para ampliar o pool da Academia. O clone comum ganhou imagem e corrida, e Kage Bunshin voltou a usar a gravação.
+
+O usuário pediu “colocar a fotinha do Iruka” no card “Iruka entra na equipe” e retirar velocidade de movimento do sorteio de bônus do treinamento por nível. O card usa o retrato de Iruka e o ganho foi retirado do sorteio e dos dados antigos de treino.
+
+O usuário descreveu o Jutsu Sexy como clone feminino de Naruto, pediu ícone e sprite de corrida, dano ao atingir, Encanto para o monstro seguir sem atacar e bônus de projéteis para gerar mais clones. Enviou referência com franja, dois rabos de cavalo, listras no rosto e expressão brincalhona. Foi preparada a folha chibi direcional com roupa laranja, retrato dedicado e Encanto ao contato. A revisão em partida cobre a leitura e o ritmo do efeito.

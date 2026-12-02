@@ -242,6 +242,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
     atlas: () => posePath,
     hurt: () => { hurt = HURT_BLINK.seconds; },
     setBodyScale(scale:number){targetBodyScale=scale;},
+    hideDashTrail(){trail?.forEach(ghost=>{ghost.visible=false;});},
     update(dt: number, floor: number, hp: number, maxHp: number, walkingInput: boolean, backwardView: boolean, leftward: boolean, level: number, jumpHeight: number, sliding: boolean, diagonalInput: boolean, jumpProgress: number, slideProgress: number, lateralInput = false) {
       if (!animatedMaps.has(sprite.material.map)) idleMap = sprite.material.map;
       if (level !== previousLevel) {

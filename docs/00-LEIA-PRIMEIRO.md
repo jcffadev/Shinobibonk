@@ -1,6 +1,6 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
-**Mapa de teste 3D** está no início. É uma exploração de Konoha com câmera e movimento da missão. O menu de pausa alterna entre a malha do Naruto Academia em repouso e o sprite animado. [Controles e escopo](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
+**Mapa de teste 3D** está no início. É uma exploração de Konoha com câmera e movimento da missão. O menu de pausa alterna entre o Naruto Academia 3D animado e o sprite original. [Controles e escopo](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 
 As quatro vilas receberam o mesmo sorteio de clima, com flocos de Haku, poeira de Gaara e areia dourada de Rasa. As 115 versões do elenco têm folhas próprias de derrota em oito poses. A temporada habilita 45 versões. Naruto Academia é o único inicial. As outras 70 ficam em “Em breve”. A Prova Chūnin tem uma floresta e uma sala de duelos. C leva ao espaço separado do Hagoromo. [Clima em missão](01-CAMERA-MAPAS-EVENTOS.md#clima-nas-quatro-vilas--26112026) · [Selamento](03-ALIADOS-E-SELAMENTO.md).
 
@@ -110,7 +110,7 @@ O WASD retém as teclas que permanecem pressionadas ao passar por escolhas e Tre
   - Plano do Shikamaru: até 3 vezes por zona; cada vez dá +1 kunai grátis quando o guardião é derrotado, sem penalidade.
   - Altar de desafio: horda de 6.
   - Maldição de Orochimaru: +20% de dificuldade e +25% de XP/saque.
-  - Altares por raridade (Normal → Lendário): pisar no círculo começa a contar (sem E; o E não reinicia — Rodada 49); fora do círculo a porcentagem cai, mais rápido quanto mais raro; ao completar, concede uma **bênção** (2–3 atributos aleatórios, raridade do altar × sorte — não é mais itens, Rodada 51) (`ALTAR_RULES` + `ALTAR_BUFF_POOL`, ver docs/01).
+  - Domine o Chakra das Bijū: cada círculo mostra uma das nove Bijū. Pisar no círculo começa a contar (sem E; o E não reinicia — Rodada 49); fora do círculo a porcentagem cai, mais rápido quanto mais raro; ao completar, concede uma **bênção** (2–3 atributos aleatórios, raridade do altar × sorte — não é mais itens, Rodada 51) (`ALTAR_RULES` + `ALTAR_BUFF_POOL`, ver docs/01).
   - Mercador de armas.
   - Caça-Níquel da Tsunade: overlay de 3 rolos com casas boas e ruins (incluindo 5 combos de 3 iguais), giro rápido segurando E, prêmios entregues ao sair, custo 30 × 1,70^giros (sobe com o tempo e a zona); ao sair, armadilhas shinobi matam os monstros próximos (jogador seguro durante a interação); Sorte melhora as chances (nunca 100%) e a dificuldade compensa.
   - **Barraca Ichiraku**: o sprite da barraca de lámen.

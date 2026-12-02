@@ -42,5 +42,5 @@ test('ataque base por nível: Comum é a base e cada raridade multiplica (sem mu
   const main = fs.readFileSync('src/main.tsx', 'utf8'), sheet = fs.readFileSync('src/ui/RunSheet.tsx', 'utf8'), canvas = fs.readFileSync('src/scene/GameCanvas.tsx', 'utf8');
   assert.ok(main.includes("' — '+levelScaleText(tech,world.skillLevels[skill],world.skillGrowth[skill]??NO_GROWTH)+' — '"), 'mouse na barra de habilidades');
   assert.ok(sheet.includes('<p className="level-scale">{levelScaleText(t,n,g)}</p>'), 'ficha');
-  assert.ok(canvas.includes("'Dano '+rarityScaleText(roll.rarity)+'. '"), 'carta de level-up');
+  assert.doesNotMatch(canvas, /rarityScaleText\(roll\.rarity\)/, 'o card de level-up exibe o ganho efetivo');
 });

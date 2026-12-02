@@ -31,7 +31,7 @@ const dist = (world: WorldSnapshot, x: number, z: number) => Math.hypot(x - worl
 function markerTone(m: Marker) {
   if (m.icon === 'bijuu-portal') return 'danger';
   if (m.kind === 'enemy') return m.id === 'naruto-totem' ? 'totem' : m.guardian ? 'guardian' : 'elite';
-  return EVENT_STYLE[m.id]?.tone ?? 'event';
+  return (m.id.startsWith('altar-') ? EVENT_STYLE.altar : EVENT_STYLE[m.id])?.tone ?? 'event';
 }
 function markerGroup(m: Marker) {
   if (m.kind === 'landmark') return 'Marco da vila';
@@ -47,7 +47,7 @@ export function MarkerIcon({ m, size }: { m: Marker; size: 'map' | 'mini' }) {
     {portrait ? <HeroPortrait id={portrait} /> : ['bijuu-portal','guardian-bijuu','akatsuki-cloud'].includes(glyph)
       ? <img src={'/assets/icons/'+glyph+'.svg'} alt="" />
       : <em>{glyph}</em>}
-    {portrait && <sup>{glyph}</sup>}
+    {portrait && !m.id.startsWith('altar-') && <sup>{glyph}</sup>}
   </span>;
 }
 export function MapPlayerIcon({heading=0}:{heading?:number}) {
