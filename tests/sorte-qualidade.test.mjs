@@ -53,7 +53,8 @@ test('Ebisu e lição do Iruka: o ganho tende ao máximo com Sorte, sempre dentr
 test('o jogo passa a Sorte do personagem para Hagoromo, Ebisu e Iruka', () => {
   const src = fs.readFileSync('src/scene/GameCanvas.tsx', 'utf8');
   assert.match(src, /rollHagoromoRarity\(Math\.random,luckQuality\(stats\.luck\)\)/);
-  assert.match(src, /rollToolOffers\(hagoromo\.tools,rarity,Math\.random,HAGOROMO\.offers,luckQuality\(stats\.luck\)\)/);
+  // 02/12/2026: também passa o nível das relíquias (repetidas podem voltar para subir de nível).
+  assert.match(src, /rollToolOffers\(hagoromo\.tools,rarity,Math\.random,HAGOROMO\.offers,luckQuality\(stats\.luck\),hagoromo\.levels\?\?\{\}\)/);
   assert.match(src, /rollEbisuDeals\(canLose,Math\.random,luckQuality\(stats\.luck\)\)/);
   assert.match(src, /rollIrukaLesson\(Math\.random,luckQuality\(stats\.luck\)\)/);
   assert.match(src, /buildAltarOffers\(tier,stats\.luck\)/);

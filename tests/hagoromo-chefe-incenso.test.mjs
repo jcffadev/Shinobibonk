@@ -17,7 +17,7 @@ test('todas as 34 ferramentas do Hagoromo mudam a ficha', async () => {
     const changed = Object.keys(s).filter(k => k !== 'extra' && JSON.stringify(s[k]) !== JSON.stringify(base[k]));
     assert.ok(changed.length || canvas.includes(`ex('${key}')`), `${tool.name}: ${key} precisa mudar um atributo ou ser usado em combate`);
   }
-  assert.ok(canvas.includes('Object.entries(toolBonuses(hagoromo.tools))'), 'as ferramentas somam na ficha');
+  assert.ok(canvas.includes('Object.entries(toolBonuses(hagoromo.tools,hagoromo.levels))'), 'as ferramentas somam na ficha');
 });
 
 test('carga da próxima técnica do chefe', async () => {

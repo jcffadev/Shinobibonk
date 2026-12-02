@@ -154,8 +154,28 @@ export const TOOL_BY_ID: Record<string, SageTool> = Object.fromEntries(SAGE_TOOL
 
 export type HagoromoEncounterHud = { rarity:Rarity; wave:number; total:number; remaining:number; double:boolean; loot:number; phase:'wave'|'boss'|'complete' };
 
-export type HagoromoState = { keys: number; progress: number; tools: string[] };
-export const createHagoromo = (): HagoromoState => ({ keys: 0, progress: 0, tools: [] });
+export type HagoromoState = { keys: number; progress: number; tools: string[]; /** Nível de cada ferramenta (1 se ausente) — 02/12/2026. */ levels?: Record<string, number> };
+export const createHagoromo = (): HagoromoState => ({ keys: 0, progress: 0, tools: [], levels: {} });
+/**
+ * Relíquias repetidas (02/12/2026 — usuário: "Relíquias do Hagoromo, se tirarmos 2 relíquias iguais, uma que já temos e outra que veio novamente na roleta, conseguimos upar o level da que temos, as duas se unem dando um buff maior.").
+ * A recompensa pode trazer uma ferramenta que o jogador já tem (até o nível máximo); escolher ela sobe o nível da que ele tem.
+ * Cada nível acima do 1 soma +50% do bônus, do dano e das parcelas da passiva: Nv 2 ×1,5 · Nv 3 ×2 · Nv 4 ×2,5 · Nv 5 ×3.
+ */
+export const TOOL_LEVEL = { max: 5, step: .5 } as const;
+export const toolLevelOf = (levels: Readonly<Record<string, number>> | undefined, id: string) => Math.max(1, Math.min(TOOL_LEVEL.max, levels?.[id] ?? 1));
+export const toolLevelMult = (level: number) => 1 + TOOL_LEVEL.step * (Math.max(1, Math.min(TOOL_LEVEL.max, level)) - 1);
+/** Sobe a ferramenta já possuída em 1 nível (até o máximo); devolve o novo nível. */
+export function levelUpTool(state: HagoromoState, id: string) {
+  const levels = state.levels ??= {};
+  levels[id] = Math.min(TOOL_LEVEL.max, toolLevelOf(levels, id) + 1);
+  return levels[id];
+}
+/** Passiva na força do nível: dano (power) e parcelas (share) multiplicados. */
+export function scaledPassive(p: ToolPassive | undefined, level: number): ToolPassive | undefined {
+  if (!p) return p;
+  const m = toolLevelMult(level);
+  return { ...p, power: p.power === undefined ? undefined : p.power * m, share: p.share === undefined ? undefined : p.share * m };
+}
 
 /** Soma abates ao progresso da chave. Não conta dentro do evento nem quando a recarga está parada. */
 export function addHagoromoKills(state: HagoromoState, kills: number, options: { inEvent: boolean; recharge: boolean }) {
@@ -177,8 +197,9 @@ export function rollHagoromoRarity(rng: () => number = Math.random, quality = 0)
 }
 
 /** Monta o pool da recompensa: `count` ferramentas diferentes que o jogador ainda não tem (raridade puxada pela do evento). */
-export function rollToolOffers(owned: readonly string[], eventRarity: Rarity, rng: () => number = Math.random, count: number = HAGOROMO.offers, quality = 0) {
-  const pool = SAGE_TOOLS.filter(t => !owned.includes(t.id));
+export function rollToolOffers(owned: readonly string[], eventRarity: Rarity, rng: () => number = Math.random, count: number = HAGOROMO.offers, quality = 0, levels?: Readonly<Record<string, number>>) {
+  // 02/12/2026: com `levels`, as que o jogador já tem também podem vir (abaixo do nível máximo) para subir de nível.
+  const pool = SAGE_TOOLS.filter(t => !owned.includes(t.id) || (levels !== undefined && toolLevelOf(levels, t.id) < TOOL_LEVEL.max));
   const tier = HAGOROMO_RARITIES.indexOf(eventRarity);
   const picks: SageTool[] = [];
   while (picks.length < count && pool.length) {
@@ -202,9 +223,9 @@ export function chooseTool(owned: readonly string[], newId: string, replace?: st
 }
 
 /** Bônus somados das ferramentas do jogador (entram na ficha como os itens). */
-export function toolBonuses(owned: readonly string[]): Bonuses {
+export function toolBonuses(owned: readonly string[], levels?: Readonly<Record<string, number>>): Bonuses {
   const total: Bonuses = {};
-  for (const id of owned) for (const [key, value] of Object.entries(TOOL_BY_ID[id]?.bonus ?? {})) total[key as keyof Bonuses] = (total[key as keyof Bonuses] ?? 0) + (value ?? 0);
+  for (const id of owned) { const m = toolLevelMult(toolLevelOf(levels, id)); for (const [key, value] of Object.entries(TOOL_BY_ID[id]?.bonus ?? {})) total[key as keyof Bonuses] = (total[key as keyof Bonuses] ?? 0) + (value ?? 0) * m; }
   return total;
 }
 

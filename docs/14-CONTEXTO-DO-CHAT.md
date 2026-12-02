@@ -3628,3 +3628,9 @@ O jogador pode acionar o dash durante o salto com o controle remapeável de Shif
 > suavizar as marcas de onde está o alcance das habilidades do jogador principalmente quando apertarmos \"h\" para tirar os efeitos e numeros
 
 **Resposta.** Mega Elites voltam a ser de todo o elenco da temporada; a liberação na conta segue as missões. XP do monstro passa a crescer 4,5% ao minuto composto (mortes iguais no simulador até os 30 min, mais XP no fim). Revives restantes ao lado do nome. Marcas de alcance mais suaves, bem fracas no modo H. **PENDENTE DE VALIDAÇÃO E2E.** **Publicado no GitHub.**
+
+## 02/12/2026 · Relíquias repetidas (Claude Code)
+
+> Relíquias do Hagoromo, se tirarmos 2 relíquias iguais, uma que já temos e outra que veio novamente na roleta, conseguimos upar o level da que temos, as duas se unem dando um buff maior.
+
+**Resposta.** A roleta do Hagoromo pode trazer a relíquia que você já tem; escolher sobe o nível dela (até 5), com +50% de bônus e de passiva por nível. Nível salvo e mostrado no ícone do HUD. **PENDENTE DE VALIDAÇÃO E2E.** **Publicado no GitHub.**

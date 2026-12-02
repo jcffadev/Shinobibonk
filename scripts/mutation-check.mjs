@@ -216,6 +216,7 @@ const MUTATIONS = [
   { regra: "XP do monstro composto no tempo", arquivo: 'src/game/enemyTiers.ts', de: "export const XP_TIME = { after: 3, perMinute: .045 } as const;", para: "export const XP_TIME = { after: 3, perMinute: .02 } as const;" },
   { regra: "revives restantes no HUD", arquivo: 'src/scene/GameCanvas.tsx', de: "revives:{big:Math.max(0,ex('revive60')-revives60),small:Math.max(0,ex('revive35')-revives35)},", para: "revives:{big:0,small:0}," },
   { regra: "marcas de alcance suaves no modo H", arquivo: 'src/scene/techniqueAreas.ts', de: "float lineA=outline*(minimal>.5?.2:.45+.15*flash);", para: "float lineA=outline*(minimal>.5?.62:.78+.22*flash);" },
+  { regra: "relíquia repetida sobe de nível", arquivo: 'src/game/hagoromoTraining.ts', de: "export const TOOL_LEVEL = { max: 5, step: .5 } as const;", para: "export const TOOL_LEVEL = { max: 5, step: 0 } as const;" },
   { regra: "afixos de dano pela metade", arquivo: 'src/game/combat.ts', de: "damage:{base:[22.5,40,67.5,112.5,187.5]", para: "damage:{base:[45,80,135,225,375]" },
   { regra: "Final Swarm entra com ×2", arquivo: 'src/game/progression.ts', de: "export const FINAL_SWARM={multiplier:2,", para: "export const FINAL_SWARM={multiplier:3," },
   { regra: "curva de dano por nível intacta", arquivo: 'src/game/progression.ts', de: "perLevel:.04,cubicDivisor:72,power:3};", para: "perLevel:.04,cubicDivisor:73,power:3};" },

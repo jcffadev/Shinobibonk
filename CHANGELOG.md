@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 02/12/2026 · Relíquias do Hagoromo repetidas sobem de nível (Claude Code)
+
+- **Pedido do usuário:** "Relíquias do Hagoromo, se tirarmos 2 relíquias iguais, uma que já temos e outra que veio novamente na roleta, conseguimos upar o level da que temos, as duas se unem dando um buff maior."
+- **Regra** (`TOOL_LEVEL`, `levelUpTool`, `toolLevelMult`, `scaledPassive` em `hagoromoTraining.ts`): a recompensa pode trazer uma relíquia que você já tem (até o Nv. 5); o card diz "Já tem · sobe para Nv. N (×…)". Escolher ela une com a sua e sobe o nível. Cada nível soma +50% do bônus de atributo, do dano e das parcelas da passiva (Nv 2 ×1,5 · Nv 3 ×2 · Nv 4 ×2,5 · Nv 5 ×3); Bashōsen e Shichiseiken também batem mais forte. No Nv. 5 ela não volta mais na roleta. O nível fica salvo com a partida e aparece no ícone da relíquia no HUD (selo dourado com o número) e no texto do mouse. Valores PROPOSTOS.
+- **Testes:** +1 em `tests/hagoromo.test.mjs` (e dois textos fixados atualizados), `hagoromo-passivas.test.mjs`, `hagoromo-chefe-incenso.test.mjs` e `sorte-qualidade.test.mjs` acompanham os níveis; 1 mutação nova, verificada à mão. **PENDENTE DE VALIDAÇÃO E2E:** relíquia repetida na roleta, nível no HUD e o efeito mais forte em partida.
+
 ## 02/12/2026 · Mega Elites de todo o elenco, XP composto no tempo, revives no HUD e marcas de alcance suaves (Claude Code)
 
 - **Pedidos do usuário:** "Os mega elites, podem aparecer TODOS, problema é os personagens que serão liberados para a conta, precisa das missões para ir liberando." · "a experiencia dos monstros também deve subir ao passar do tempo, para o leveling continuar progressivo, no final o que vai dizer se o personagem upa ou não é ele conseguir matar os monstros, que no late late game ficará mais dificil" · "Precisa mostrar no hud quantos itens de reviver temos, ao lado do nome do personagem ali no lado superior esquerdo pode ser ou embaixo da fotinha do personagem" · "suavizar as marcas de onde está o alcance das habilidades do jogador principalmente quando apertarmos \"h\" para tirar os efeitos e numeros"

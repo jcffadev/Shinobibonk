@@ -33,7 +33,7 @@ test('passivas de dano crescem com a raridade (média do poder por segundo)', ()
 
 test('a partida executa as passivas: tempo, abates, crítico, elites e bloqueio', () => {
   const canvas = fs.readFileSync('src/scene/GameCanvas.tsx', 'utf8');
-  assert.ok(canvas.includes("for(const id of hagoromo.tools){const tool=TOOL_BY_ID[id],p=tool?.passive;if(!p||p.kind==='guard'||p.kind==='critBurst'||p.kind==='eliteSmash')continue;"), 'laço por tempo');
+  assert.ok(canvas.includes("for(const id of hagoromo.tools){const tool=TOOL_BY_ID[id],p=scaledPassive(tool?.passive,toolLevelOf(hagoromo.levels,id));if(!p||p.kind==='guard'||p.kind==='critBurst'||p.kind==='eliteSmash')continue;"), 'laço por tempo');
   assert.ok(canvas.includes("if(p.kind==='killDrop'){"), 'por abates');
   assert.ok(canvas.includes("if(p.kind==='critBurst'&&critical&&now-(passiveAt[id]??-1e9)>=p.every){"), 'no crítico');
   assert.ok(canvas.includes("if(p.kind==='eliteSmash'&&(enemy.elite||enemy.megaElite||enemy.guardian||enemy.bijuu)&&"), 'em elites e chefes');

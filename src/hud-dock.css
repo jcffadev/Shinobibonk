@@ -284,3 +284,6 @@ tr.pool-card .training-star[aria-pressed=true]{color:#ffce61;border:1px solid #f
 /* 02/12/2026: revives restantes ao lado do nome no HUD. */
 .game-shell .game-level .hud-revives{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:0 6px;border:1px solid #ffe08a99;border-radius:8px;background:#3a2a10cc;color:#ffe9a8;font-size:12px;font-weight:800;line-height:18px;vertical-align:middle;white-space:nowrap}
 .game-shell .game-level .hud-revives.empty{opacity:.45;filter:grayscale(.6)}
+/* 02/12/2026: nível da relíquia do Hagoromo no ícone. */
+.sage-tool{position:relative}
+.sage-tool .sage-tool-level{position:absolute;right:-4px;bottom:-4px;min-width:14px;padding:0 3px;border-radius:7px;background:#ffd84a;color:#2a1a00;font-size:10px;font-weight:900;line-height:14px;text-align:center;box-shadow:0 1px 0 #0008}

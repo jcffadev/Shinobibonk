@@ -90,9 +90,10 @@ test('a partida liga o evento: tecla C, clareira, hordas, Mega Elite, recompensa
     'if(enemy.guardian){hagoromoBossDown=true;',
     'scheduleWeather();hagoromoBossDown=false;',
     'if(enemy.megaElite&&!enemy.guardian&&!enemy.hagoromo&&',
-    'choiceLevel=-11;choiceData=offers.map(tool=>toolCard(tool));',
+    // 02/12/2026: a repetida aparece como "Já tem · sobe para Nv. N".
+    'choiceLevel=-11;choiceData=offers.map(tool=>hagoromo.tools.includes(tool.id)?toolCard(tool,',
     'pendingTool=id;choiceLevel=-12;',
-    'Object.entries(toolBonuses(hagoromo.tools))',
+    'Object.entries(toolBonuses(hagoromo.tools,hagoromo.levels))',
     'if(!ally)toolHitHooks(enemy,damage,crit.tier>0);',
   ]) assert.ok(canvas.includes(wired), wired);
   assert.ok(settings.includes("hagoromo: 'c'"), 'tecla C remapeável');
@@ -180,4 +181,29 @@ test('Hagoromo: relíquia escolhida na sala, E recolhe os itens, X com hordas e 
   for (let i = 0; i < 31; i++) bossControlBreak(st, .1, false);
   assert.equal(st.immune, 0); assert.equal(bossControlBreak(st, .1, true), false, 'volta a poder ser controlado');
   assert.ok(canvas.includes("if((enemy.megaElite||enemy.guardian)&&!enemy.bijuu&&bossControlBreak(enemy.cc??={chain:0,immune:0},dt,(enemy.controlTime??0)>0&&enemy.control!=='Lentidão'))enemy.controlTime=0;"));
+});
+
+test('relíquia repetida sobe o nível da que já tem e dá buff maior (02/12/2026)', async () => {
+  // Usuário: "Relíquias do Hagoromo, se tirarmos 2 relíquias iguais, uma que já temos e outra que veio novamente na roleta, conseguimos upar o level da que temos, as duas se unem dando um buff maior."
+  const { TOOL_LEVEL, toolLevelMult, toolLevelOf, levelUpTool, scaledPassive } = await import('../src/game/hagoromoTraining.ts');
+  assert.deepEqual({ ...TOOL_LEVEL }, { max: 5, step: .5 });
+  assert.deepEqual([1, 2, 3, 4, 5].map(toolLevelMult), [1, 1.5, 2, 2.5, 3]);
+  const state = createHagoromo(); state.tools = ['shichiseiken'];
+  assert.equal(levelUpTool(state, 'shichiseiken'), 2);
+  assert.deepEqual(toolBonuses(state.tools, state.levels), { damage: .25 * 1.5 }, 'bônus ×1,5 no Nv. 2');
+  for (let i = 0; i < 9; i++) levelUpTool(state, 'shichiseiken');
+  assert.equal(toolLevelOf(state.levels, 'shichiseiken'), 5, 'para no máximo');
+  const owned = ['amuleto', 'espada', 'kohaku'];
+  const seen = new Set();
+  for (let i = 0; i < 300; i++) for (const t of rollToolOffers(owned, 'Raro', Math.random, 3, 0, {})) seen.add(t.id);
+  assert.ok(owned.some(id => seen.has(id)), 'as que já tem podem voltar na roleta');
+  const maxed = Object.fromEntries(owned.map(id => [id, 5]));
+  for (let i = 0; i < 300; i++) assert.ok(rollToolOffers(owned, 'Raro', Math.random, 3, 0, maxed).every(t => !owned.includes(t.id)), 'no máximo não voltam');
+  assert.ok(rollToolOffers(owned, 'Raro', seeded(3)).every(t => !owned.includes(t.id)), 'sem níveis, regra antiga');
+  const p = SAGE_TOOLS.find(t => t.id === 'etiqueta').passive;
+  assert.equal(scaledPassive(p, 3).power, p.power * 2, 'passiva mais forte');
+  const canvas = fs.readFileSync(new URL('../src/scene/GameCanvas.tsx', import.meta.url), 'utf8');
+  assert.ok(canvas.includes("if(hagoromo.tools.includes(id)){const lv=levelUpTool(hagoromo,id);"), 'escolher a repetida sobe o nível');
+  assert.ok(canvas.includes('Object.entries(toolBonuses(hagoromo.tools,hagoromo.levels))') && canvas.includes('p=scaledPassive(tool?.passive,toolLevelOf(hagoromo.levels,id));'));
+  assert.ok(canvas.includes("levels:{...(hagoromo.levels??{})}}") && canvas.includes('hagoromo.levels={...(s.hagoromo.levels??{})};'), 'salvo na partida');
 });

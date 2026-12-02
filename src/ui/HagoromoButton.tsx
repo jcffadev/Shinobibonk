@@ -41,11 +41,11 @@ export function HagoromoButton({ keys, progress, need, active, recharge, keyLabe
 }
 
 /** As 3 vagas das ferramentas do Sábio no cartão do personagem (abaixo do nível e do XP). */
-export function SageToolSlots({ tools }: { tools: readonly string[] }) {
+export function SageToolSlots({ tools, levels = {} }: { tools: readonly string[]; levels?: Readonly<Record<string, number>> }) {
   return <div className="sage-tool-slots" aria-label="Ferramentas do Sábio dos Seis Caminhos">
     {Array.from({ length: HAGOROMO.maxTools }, (_, i) => {
       const tool = tools[i] ? TOOL_BY_ID[tools[i]] : undefined;
-      return <span key={i} className={`sage-tool${tool ? ' rarity-' + tool.rarity.toLowerCase() : ' empty'}`} title={tool ? `${tool.name} · ${tool.rarity} · ${tool.stat}. ${tool.detail}` : 'Vaga livre · ganhe ferramentas no Treinamento do Hagoromo'}>{tool ? tool.icon : ''}</span>;
+      return <span key={i} className={`sage-tool${tool ? ' rarity-' + tool.rarity.toLowerCase() : ' empty'}`} title={tool ? `${tool.name} · Nv. ${levels[tool.id] ?? 1} · ${tool.rarity} · ${tool.stat}. ${tool.detail}` : 'Vaga livre · ganhe ferramentas no Treinamento do Hagoromo'}>{tool ? tool.icon : ''}{tool && (levels[tool.id] ?? 1) > 1 && <b className="sage-tool-level">{levels[tool.id]}</b>}</span>;
     })}
   </div>;
 }
