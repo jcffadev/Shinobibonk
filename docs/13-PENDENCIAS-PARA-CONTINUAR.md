@@ -1,5 +1,11 @@
 # Fila atual do ShinobiBonk · 30/11/2026
 
+## Codex · Água, Monte Hokage, horda e Hagoromo · 02/12/2026
+
+- **Integrado e conferido offline.** Malha e rota do Monte Hokage, água das quatro vilas e contador da horda separado do FPS. Simulação repovoou as zonas 2 e 3 com o ritmo de abertura e os bônus da missão.
+- **Integrado e conferido offline.** Hagoromo sorteia a raridade no C, e X com três chaves abre dois chefes e saque de seis itens. Itens ficam fora do banimento. Sorte aumenta a qualidade de técnicas e pílulas.
+- **Pendente em partida.** Checar visibilidade em câmera girando, subida física do mirante, FPS em água e horda, números do HUD após ambos os portais, abertura e coleta nos dois modos do Hagoromo.
+
 ## Codex · Corrida, ícones e Sapos Sábios · 02/12/2026
 
 - **Integrado e conferido offline.** Corrida com prioridade em oito direções, catálogo visual, aumento de escala dos Sapos Sábios e impactos das nove Bijū. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#corrida-ícones-e-bijū--02122026).

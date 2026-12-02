@@ -193,7 +193,7 @@ export function paintGround(map: GameMap, ground: (x: number, z: number) => numb
   const surfaces = new Uint8Array(size * size * 4);
   const grass = rgb(map.terrain.low), dirt = rgb(map.terrain.trail), rock = rgb(map.terrain.high);
   const plaza = rgb(map.id === 'folha' ? '#a3967d' : map.terrain.accent);
-  const water = rgb('#4b5d4c'), sand = rgb('#d4bf8b');
+  const water = rgb('#556855'), sand = rgb('#d4bf8b');
   const seed = (x: number, z: number) => ((Math.imul(x + 215, 73428767) ^ Math.imul(z + 311, 912931)) >>> 0) % 1021 / 1021;
   for (let j = 0; j < size; j++) {
     const z = (j / size - .5) * RENDERED_GROUND_SIZE;
@@ -206,10 +206,12 @@ export function paintGround(map: GameMap, ground: (x: number, z: number) => numb
       // Rodada 89: a água tem malha própria (water.ts); o chão embaixo dela é leito escuro e a margem é areia.
       const h0 = ground(x, z), shoreDistance = waterDistance(map.id, x, z, style?.waters).outside;
       const river = h0 < WATER.level + .02, shore = !river && shoreDistance < 1.4;
+      const bedBlend = river ? THREE.MathUtils.smoothstep(WATER.level - h0, 0, .72) : 0;
+      const bankBlend = river ? 1 - bedBlend : 1 - THREE.MathUtils.smoothstep(shoreDistance,.35,1.4);
       // Rodada 85: pedra nas encostas dos terraços (inclinação alta), com estrias horizontais como paredão de rocha.
       const slope = Math.hypot(ground(x + .5, z) - h0, ground(x, z + .5) - h0) / .5;
       const stone = !shore && (location==='rock'||slope > .55 || h0 > 4.2);
-      const color = river ? water : shore ? sand : inPlaza ? plaza : onPath ? dirt : stone ? rock : grass;
+      const color = river ? water : inPlaza ? plaza : onPath ? dirt : stone ? rock : grass;
       let shade = .88 + .18 * fleck + .08 * patch;
       if (inPlaza && !river) {
         const row = Math.floor(j / 6);
@@ -225,22 +227,28 @@ export function paintGround(map: GameMap, ground: (x: number, z: number) => numb
       } else if (!onPath && fleck > .94) shade += .14;
       const offset = 4 * (j * size + i);
       const maskOffset = 4 * ((size - 1 - j) * size + i);
-      if (!river && !shore && style?.bands) {
+      if (!river && style?.bands) {
         const bands=style.bands(x,z);
         const paving=Math.round(bands.plaza*255);
         const path=Math.round(bands.road*(255-paving));
-        surfaces[maskOffset+(stone?2:0)] = 255-paving-path;
-        surfaces[maskOffset+1] = path;
-        surfaces[maskOffset+3] = paving;
+        const dry=1-bankBlend;
+        surfaces[maskOffset+(stone?2:0)] = Math.round((255-paving-path)*dry);
+        surfaces[maskOffset+1] = Math.round(path*dry+106*bankBlend);
+        surfaces[maskOffset+3] = Math.round(paving*dry);
         for (let channel=0; channel<3; channel++) {
           const earth=stone?rock[channel]:grass[channel];
-          pixels.data[offset+channel]=(earth*(255-paving-path)+dirt[channel]*path+plaza[channel]*paving)*shade/255;
+          const pigment=(earth*(255-paving-path)+dirt[channel]*path+plaza[channel]*paving)/255;
+          pixels.data[offset+channel]=THREE.MathUtils.lerp(pigment,sand[channel],bankBlend)*shade;
         }
         pixels.data[offset+3]=255;
         continue;
       }
-      if (!river) surfaces[maskOffset + (inPlaza ? 3 : onPath || shore ? 1 : stone ? 2 : 0)] = 255;
-      for (let channel = 0; channel < 3; channel++) pixels.data[offset + channel] = color[channel] * shade;
+      if(!river)surfaces[maskOffset + (inPlaza ? 3 : onPath ? 1 : stone ? 2 : 0)]=Math.round(255*(1-bankBlend));
+      surfaces[maskOffset + 1]+=Math.round(106*bankBlend);
+      for (let channel = 0; channel < 3; channel++) {
+        const pigment = THREE.MathUtils.lerp(color[channel], sand[channel], bankBlend);
+        pixels.data[offset + channel] = pigment * shade;
+      }
       pixels.data[offset + 3] = 255;
     }
   }

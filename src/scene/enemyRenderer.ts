@@ -149,6 +149,27 @@ const ATLAS_ROWS = 4;
 const CELL = 256;
 export const ENEMY_FRAME = {attack:4, jump:5, dash:9} as const;
 
+/** Contagem de enquadramento para o HUD. Usa o mesmo alcance visual da névoa do renderizador. */
+export function countEnemiesInView(
+  enemies: readonly { sprite: THREE.Sprite }[],
+  frustum: THREE.Frustum,
+  origin: THREE.Vector3,
+  sightRadius = Infinity,
+) {
+  const bounds = new THREE.Sphere();
+  const sightSquared = sightRadius * sightRadius;
+  let count = 0;
+  for (const { sprite } of enemies) {
+    if (!sprite.visible) continue;
+    const dx = sprite.position.x - origin.x, dz = sprite.position.z - origin.z;
+    if (dx * dx + dz * dz >= sightSquared) continue;
+    bounds.center.copy(sprite.position);
+    bounds.radius = .5 * Math.hypot(sprite.scale.x, sprite.scale.y);
+    if (frustum.intersectsSphere(bounds)) count++;
+  }
+  return count;
+}
+
 export function createEnemyRenderer(scene: THREE.Scene) {
   const atlas = new THREE.TextureLoader().load('/assets/shinobi-enemy-front-v3.png');
   atlas.colorSpace = THREE.SRGBColorSpace;

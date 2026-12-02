@@ -29,6 +29,13 @@ export const rippleRadius = (age: number) => age < 0 || age > RIPPLES.life ? 0 :
 /** Superfície da água, profundidade máxima do leito e largura da margem (m, em coordenadas do mundo). */
 export const WATER = { level: -.35, bed: 1.3, bank: 5, shore: .12 } as const;
 
+export const WATER_LOOK: Record<MapId, { shallow: string; deep: string; sky: string }> = {
+  folha: { shallow: '#4eb8a3', deep: '#184d65', sky: '#9acbdc' },
+  areia: { shallow: '#6cbeb0', deep: '#215567', sky: '#bfd2d6' },
+  pedra: { shallow: '#5fadb7', deep: '#183d67', sky: '#a6bbd7' },
+  nevoa: { shallow: '#72a9a7', deep: '#284959', sky: '#bacfcd' },
+};
+
 export const leafRiver = (z: number) => 41.5 + Math.sin(z * .13) * 2;
 
 /** Corpos d'água por mapa. Longe do centro (onde o ninja nasce), da trilha e das construções. */
@@ -95,10 +102,15 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
   const meshes: THREE.Mesh[] = [];
   const uniforms = { waterTime: { value: 0 }, waterRipples: { value: Array.from({ length: RIPPLES.max }, () => new THREE.Vector4(0, 0, -99, 0)) } };
   let nextRipple = 0;
-  const material = new THREE.MeshStandardMaterial({ color: '#3f9bc4', roughness: .18, metalness: .05, transparent: true, depthWrite: false });
+  const look = WATER_LOOK[map];
+  const shallow = new THREE.Color(look.shallow), deep = new THREE.Color(look.deep), sky = new THREE.Color(look.sky);
+  const material = new THREE.MeshStandardMaterial({color:'#ffffff', roughness: .23, metalness: .025, transparent: true, depthWrite: false});
   material.onBeforeCompile = shader => {
     shader.uniforms.waterTime = uniforms.waterTime;
     shader.uniforms.waterRipples = uniforms.waterRipples;
+    shader.uniforms.waterShallow = { value: shallow };
+    shader.uniforms.waterDeep = { value: deep };
+    shader.uniforms.waterSky = { value: sky };
 
     shader.vertexShader = `
       attribute float waterDepth;
@@ -110,52 +122,68 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
       vWaterDepth = waterDepth;
       float move = sin(position.x * 1.15 + position.z * .47 - waterTime * 1.24)
         + sin(position.x * -.37 + position.z * 1.70 + waterTime * .79);
-      transformed.y += move * .024 * smoothstep(.035, .38, waterDepth);
+      transformed.y += move * .017 * smoothstep(.04, .48, waterDepth);
       vWaterWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
     `);
     shader.fragmentShader = `
       uniform float waterTime;
+      uniform vec3 waterShallow;
+      uniform vec3 waterDeep;
+      uniform vec3 waterSky;
       uniform vec4 waterRipples[${RIPPLES.max}];
       varying float vWaterDepth;
       varying vec3 vWaterWorld;
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
       #include <map_fragment>
-      float shoreWidth = .045 + fwidth(vWaterDepth);
       if (vWaterDepth <= 0.0) discard;
       vec2 channel = vWaterWorld.xz;
-      float a = dot(channel, vec2(1.48, .57)) - waterTime * 1.23;
-      float b = dot(channel, vec2(-.53, 1.95)) + waterTime * .81;
-      float c = dot(channel + vec2(.2, -.32) * waterTime, vec2(3.65, 3.17));
-      vec3 waterNormal = normalize(vec3(.11*cos(a) - .065*cos(b) + .027*cos(c), 1.0,
-        .045*cos(a) + .10*cos(b) + .022*cos(c)));
+      float slowWave = dot(channel, vec2(.51, .72)) - waterTime * .61;
+      float crossing = dot(channel, vec2(-.80, .43)) + waterTime * .39;
+      vec2 current = channel + .24 * vec2(sin(crossing), cos(slowWave));
+      float a = dot(current, vec2(1.20, .49)) - waterTime * 1.02;
+      float b = dot(current, vec2(-.48, 1.74)) + waterTime * .71;
+      float c = dot(current, vec2(2.8, 3.16)) - waterTime * 1.63;
+
+      vec3 waterNormal = normalize(vec3(.098*cos(a) - .053*cos(b) + .027*cos(c), 1.0,
+        .04*cos(a) + .092*cos(b) + .030*cos(c)));
       vec3 eye = normalize(cameraPosition - vWaterWorld);
-      float fresnel = .032 + .66 * pow(1.0 - max(dot(eye, waterNormal), 0.0), 4.0);
-      float depthMix = smoothstep(.025, 1.08, vWaterDepth);
-      vec3 shallows = vec3(.105, .48, .40);
-      vec3 deep = vec3(.018, .155, .29);
-      vec3 reflection = mix(vec3(.49, .72, .75), vec3(.32, .56, .74), smoothstep(.1, .8, eye.y));
-      float sunHighlight = pow(max(dot(reflect(-normalize(vec3(-.40, .85, .32)), waterNormal), eye), 0.0), 86.0);
-      float stream = a * 1.8 + .72 * sin(b * .61) + .38 * sin(c * .41 + a * .27);
-      float caustics = pow(.5 + .5 * sin(stream), 5.0)
-        * (.35 + .65 * smoothstep(-.8, .9, sin(b * .48 + stream * .19)));
-      vec3 water = mix(shallows + vec3(.085, .13, .088) * caustics * (1.0 - depthMix), deep, depthMix);
-      water = mix(water, reflection, fresnel) + sunHighlight * vec3(.65, .71, .67) * .52;
-      float breakup = .032 * sin(stream) + .018 * sin(c * .68 + b);
-      float foam = (1.0 - smoothstep(.045, .19, vWaterDepth + breakup))
-        * smoothstep(.015, .09, vWaterDepth) * (.24 + .34 * smoothstep(-.68,.85,sin(c * .68)));
+      vec3 reflected = reflect(-eye, waterNormal);
+      float angle = clamp(dot(eye, waterNormal), 0.0, 1.0);
+      float fresnel = .026 + .73 * pow(1.0 - angle, 4.2);
+      float depthMix = smoothstep(.015, .94, vWaterDepth);
+      vec3 skyColor = mix(waterSky * .72, waterSky, smoothstep(0.04, .42, reflected.y));
+      float cloudBand = sin(reflected.x * 9.4 + sin(reflected.z * 7.0) * 1.5 + waterTime * .09);
+      skyColor += waterSky * .24 * smoothstep(.46, .94, cloudBand) * smoothstep(.08, .71, reflected.y);
+      vec3 lightRay = normalize(vec3(-.41, .83, .29));
+      float facingSun = max(dot(reflected, lightRay), 0.0);
+      float specular = .21 * pow(facingSun, 27.0) + .46 * pow(facingSun, 94.0);
+
+      // Curved interference bands give a sunlit riverbed without repeating a tiled grid.
+      float vein = sin(2.37*a + .91*sin(b*.77) + .44*sin(c*.51 + slowWave));
+      float refraction = pow(1.0 - abs(vein), 4.5);
+      float caustics = refraction * (.26 + .74 * smoothstep(-.3, .94, cos(1.18*b + .52*sin(a))));
+      vec3 waterColor = mix(waterShallow, waterDeep, depthMix);
+      waterColor += waterShallow * 1.2 * caustics * (1.0 - depthMix) * smoothstep(0.0, .07, vWaterDepth);
+      waterColor = mix(waterColor, skyColor, fresnel) + specular * vec3(.86, .91, .85);
+
+      float foamDepth = vWaterDepth + .027*sin(a*1.64 + .82*sin(b)) + .019*sin(c + .5*a);
+      float edgeAA = max(.012, fwidth(vWaterDepth) * .72);
+      float foam = (1.0 - smoothstep(edgeAA, .085 + edgeAA, abs(foamDepth - .061)))
+        * smoothstep(.013, .047, vWaterDepth) * (.25 + .42 * smoothstep(-.38,.91,sin(c*.57 + b)));
       float rings = 0.0;
       for (int i = 0; i < ${RIPPLES.max}; i++) {
         vec4 r = waterRipples[i];
         float age = waterTime - r.z;
         if (age < 0.0 || age > ${RIPPLES.life.toFixed(2)}) continue;
         float front = .15 + age * ${RIPPLES.speed.toFixed(2)};
-        float distanceToRing = abs(length(channel - r.xy) - front);
-        rings += r.w * (1.0 - age / ${RIPPLES.life.toFixed(2)})
-          * (1.0 - smoothstep(.027, .17 + age * .035, distanceToRing));
+        float lag = length(channel - r.xy) - front;
+        float crest = 1.0 - smoothstep(.031, .145 + age*.04, abs(lag));
+        float wake = 1.0 - smoothstep(.025, .095, abs(lag + .22));
+        rings += r.w * (1.0 - age / ${RIPPLES.life.toFixed(2)}) * (crest + wake * .3);
       }
-      diffuseColor.rgb = mix(water, vec3(.78, .91, .88), clamp(foam + rings * .67, 0.0, .82));
-      float shoreFade = smoothstep(0.0, shoreWidth, vWaterDepth);
-      diffuseColor.a = shoreFade * (mix(.29, .91, smoothstep(.015, 1.05, vWaterDepth)) + foam * .14);
+      diffuseColor.rgb = mix(waterColor, vec3(.73, .87, .83), clamp(foam * .59 + rings * .67, 0.0, .85));
+      float shoreFade = smoothstep(0.0, .046 + edgeAA, vWaterDepth);
+      diffuseColor.a = shoreFade * clamp(mix(.32, .91, depthMix) + fresnel * .25 + foam * .10, 0.0, .96);
     `);
     shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>', `
       #include <normal_fragment_maps>

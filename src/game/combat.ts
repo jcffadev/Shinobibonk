@@ -5,9 +5,15 @@ import type { Stats } from './progression.ts';
 export type SkillGrowth={damage:number;area:number;haste:number;duration:number};
 export const NO_GROWTH:SkillGrowth={damage:0,area:0,haste:0,duration:0};
 export const RARITY_ORDER:Rarity[]=['Comum','Incomum','Raro','Épico','Lendário'];
-/** Sorteia o índice de raridade (0 Comum … 4 Lendário) pelos pesos de Sorte de luckRarityWeights (mesma curva de itens/técnicas/pílulas). */
+/** Qualidade das cartas de técnica e pílula. A Sorte reforça mais os graus altos. */
+export function trainingRarityWeights(luck: number) {
+ const focus = Math.min(1, Math.max(0, luck) / 50);
+ const modifiers = [1, 1.05 + .06 * focus, 1.16 + .16 * focus, 1.30 + .24 * focus, 1.40 + .36 * focus];
+ return luckRarityWeights(luck).map((weight, tier) => weight * modifiers[tier]);
+}
+/** Sorteia o índice de raridade das técnicas e pílulas. */
 export function rollRarityTier(luck:number,rng=Math.random):number{
- const weights=luckRarityWeights(luck);let value=rng()*weights.reduce((a,b)=>a+b,0);
+ const weights=trainingRarityWeights(luck);let value=rng()*weights.reduce((a,b)=>a+b,0);
  for(let i=0;i<5;i++){value-=weights[i];if(value<0)return i;}
  return 4;
 }

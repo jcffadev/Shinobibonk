@@ -51,6 +51,9 @@ Rodada 53: manter somente personagens da obra Naruto, com técnicas e efeitos ba
 
 ## 3. Decisões permanentes do usuário
 
+- **02/12/2026 · Hagoromo.** C sorteia o grau da arena e dá 1/1/2/3/4 itens conforme a raridade. X aparece com três chaves e as consome para abrir dois chefes com atributos ×1,3 e seis itens ao término.
+- **02/12/2026 · Banimento e Sorte.** Só técnicas e pílulas podem ser banidas na missão. A qualidade dessas cartas tem pesos próprios com reforço por Sorte.
+
 - **02/12/2026 · Corrida do jogador.** Enquanto houver direção pressionada, golpes automáticos usam o ciclo de corrida. Ao parar, o personagem pode exibir o golpe em curso. A técnica pode exigir pose própria. Esta regra sucede a orientação anterior de manter os quadros de ataque do jogador durante toda a corrida.
 - **02/12/2026 · Oficina dos Sapos Sábios.** O NPC de fusões usa a escala das Bijū para ser reconhecível no mapa.
 
@@ -129,6 +132,10 @@ Decisões de longa duração. Mudança de qualquer item = nova entrada aqui com 
 O usuário exige vistas distintas para todas as versões. W e S usam costas e frente retas, A e D perfil, combos diagonais em três quartos. A ficha e a seleção compartilham o retrato em três quartos. A faixa infantil usa Gaara Genin como mínimo. Adultos mantêm a altura do grupo, com Zabuza acima dela. Câmera mantém o jogador central e visível sobre relevo e inimigos sobrepostos.
 
 ## 4. Registro cronológico de P/R (todas as rodadas)
+
+### Água, Monte Hokage e desafios do Hagoromo · 02/12/2026
+
+O usuário pediu acabamento de cenário, revisão do respawn nas últimas zonas, recompensas por raridade no Hagoromo, desafio de três chaves, bloqueio do banimento de itens e Sorte menos restritiva. A arte do Monte e da água foi conferida em render offline. A contagem passou a mostrar enquadramento e total, e o respawn das três zonas foi simulado. Os cinco graus do Hagoromo e o desafio duplo foram cobertos por testes de regra. A vistoria em partida permanece na fila.
 
 ### Revisão geral de arte em missão · 02/12/2026
 

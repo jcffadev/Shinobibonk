@@ -1,5 +1,7 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
+A água das quatro vilas e o Monte Hokage foram revisados. Na missão, o HUD mostra zona, enquadramento da câmera e inimigos vivos. O desafio duplo do Hagoromo usa três chaves com X. Banimento vale para técnicas e pílulas. [Detalhes](01-CAMERA-MAPAS-EVENTOS.md#água-monte-hokage-e-hagoromo--02122026).
+
 A corrida continua durante golpes automáticos e cede a poses obrigatórias. Os Sapos Sábios têm escala de Bijū. Ícones de técnicas, itens e pílulas e os golpes das Bijū passaram pela [auditoria offline](24-AUDITORIA-DE-EFEITOS.md#corrida-ícones-e-bijū--02122026).
 
 Shift permite dar dash durante o salto. O dash usa a mesma recarga da ação no chão. Os 13 jutsus sinalizados na auditoria ganharam efeitos animados na prévia e em combate. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).

@@ -42,4 +42,3 @@
 .game-shell .minimap{zoom:calc(var(--hud-scale,1) * var(--minimap-scale,1));opacity:var(--hud-opacity,1)}
 .game-shell.hide-minimap .minimap{display:none}
 .game-shell.hide-toasts .world-toast{display:none}
-.game-shell.hide-fps .runtime-readout{display:none}

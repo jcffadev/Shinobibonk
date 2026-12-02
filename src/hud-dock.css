@@ -277,3 +277,7 @@ tr.pool-card .training-star[aria-pressed=true]{color:#ffce61;border:1px solid #f
 .choice-art .choice-ally-portrait{display:block;position:relative;overflow:hidden;width:clamp(50px,9vh,84px);height:clamp(50px,9vh,84px);filter:none}
 .choice-ally-portrait .cs-cropped-sprite,.choice-ally-portrait .hero-sprite{display:block;width:100%;height:100%;transform-origin:top left;filter:none}
 .choice-ally-portrait .hero-sprite{filter:drop-shadow(0 2px 1px #251a1c90)}
+
+.hagoromo-actions{display:flex;align-items:stretch;gap:5px}
+.game-shell .skill-dock>.ability-bar .hagoromo-button.hagoromo-double{border-color:#d5afef;background:linear-gradient(155deg,#422854,#22152f);color:#f4e5ff;padding:6px;min-width:55px}
+.hagoromo-double-name{font-size:10px;font-weight:800;white-space:nowrap}

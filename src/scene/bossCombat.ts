@@ -48,7 +48,7 @@ export { BIJUU_SIZE };
 export const BIJUU_ARRIVAL = 1.2;
 /** Curva da entrada (0 → 1), suave no fim. */
 export function arrivalProgress(remaining:number){const k=1-Math.max(0,Math.min(BIJUU_ARRIVAL,remaining))/BIJUU_ARRIVAL;return 1-(1-k)*(1-k);}
-export type BossHost = { sprite: THREE.Sprite; hp: number; heroId?: string; guardian?: boolean; bossDamageScale?:number; boss?: BossState };
+export type BossHost = { sprite: THREE.Sprite; hp: number; heroId?: string; guardian?: boolean; bossDamageScale?:number; bossAttackRate?:number; boss?: BossState };
 
 export type BossContext = {
   scene: THREE.Scene;
@@ -240,13 +240,14 @@ export function createBossCombat(ctx: BossContext) {
     const phase=state.phase?beastPhase(ratio):undefined;
     if(phase&&phase!==state.phase){state.phase=phase;state.cooldown=Math.min(state.cooldown,.25);state.lastRatio=-1;}
     state.bar.position.set(host.sprite.position.x, host.sprite.position.y + host.sprite.scale.y * .62, host.sprite.position.z);
+    const castDelta=dt*(host.bossAttackRate??1);
     if (state.cast) {
-      state.cast.windup -= dt;
+      state.cast.windup -= castDelta;
       const progress = 1 - Math.max(0, state.cast.windup) / state.cast.total;
       state.cast.marker.traverse((child) => { if (child instanceof THREE.Mesh) (child.material as THREE.MeshBasicMaterial).opacity = .18 + progress * .5; });
       if (state.cast.windup <= 0) fire(host, state);
     } else if (canAct && (!phase || state.arrival===undefined)) {
-      state.cooldown -= dt;
+      state.cooldown -= castDelta;
       if (state.cooldown <= 0) { startCast(host, state); state.cooldown = state.phase ? [0,2.2,1.35,.68][state.phase] : BOSS_RULES.cooldownByZone[Math.min(2, Math.max(0, ctx.zone() - 1))] * (state.guardian ? .8 : 1) * (.85 + Math.random() * .3); state.cooldownTotal = state.cooldown; }
     }
     if(phase){

@@ -81,3 +81,7 @@ O HUD exibe o HP inteiro atual e máximo. Os mesmos valores aparecem no sprite d
 ## Cronômetro de clima e preço em Ryu · 26/11/2026
 
 O tempo de clima aparece junto ao nome do clima na barra da missão. As partículas ficam atrás do HUD e deixam passar cliques. O Mercador e a Tsunade mostram o mesmo custo usado pela transação, com selo de moeda e destaque quando falta saldo. O preço na cena aparece perto do item ou ponto de interação elegível, com o mesmo realce.
+
+## HUD da horda · 02/12/2026
+
+A barra ao pé da tela distingue a zona, a quantidade no enquadramento da câmera e o total vivo da área atual. O primeiro número considera enquadramento e alcance da névoa, inclusive sprites parcialmente dentro da câmera. A oclusão por paredes e terreno é resolvida na imagem. A preferência Mostrar FPS controla apenas o FPS. As cartas de saque de itens ficam sem a ação Banir.

@@ -73,6 +73,7 @@ test('pool vazio treina uma vez e fecha a escolha também ao banir a última car
   assert.match(handler, /snapshotTimer=0/);
   assert.match(handler, /if\(choiceData\)\{keys\.clear\(\);return;\}[\s\S]+grantTraining\(\)/);
   assert.match(canvas, /choiceLevel=level;openLevelReward\(\)/);
-  assert.equal(canvas.match(/else openLevelReward\(\)/g)?.length, 2, 'atualizar e banir usam o mesmo tratamento');
+  assert.match(canvas, /else if\(choiceLevel===0\)choiceData=rollMegaLoot\(\);\s*else openLevelReward\(\)/, 'atualizar usa o tratamento do nível');
+  assert.match(canvas, /if\(banning\)[^\n]+uses\.ban--[^\n]+openLevelReward\(\)/, 'banir usa o tratamento do nível');
   assert.doesNotMatch(canvas, /choiceData=choiceLevel===0\?rollMegaLoot\(\):rollLevelOffers\(\)/);
 });

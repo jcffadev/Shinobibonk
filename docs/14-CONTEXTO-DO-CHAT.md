@@ -1,5 +1,23 @@
 # Contexto do chat do ShinobiBonk
 
+## 02/12/2026 · Água, Monte Hokage, contagem e desafios do Hagoromo
+
+> Faça melhoria na água do jogo, precisamos refazer também a montanha com o rosto dos Kages, não está mais nos moldes de qualidade do  nosso projeto
+
+> Após passar a zona 1, não sei se zona 2 e 3 estao com a contagem certa dos inimigos em tela... Pelo menos no fps ali no canto não mostra, mas não sei se é só um problema de contagem ali ou no respawn tmabém...
+
+> Ao derrotar o boss do Hagoromo precisamos dropar por grau de dificuldade quantidade de itens 4 lendario, 3 epico, 2 raro, 1 incomum, 1 comum
+
+> a raridade vem aleatório ao apertar C
+> Outra coisa, ao juntar 3 chaves do Hagoromo, podemos apertar X, aparecer o X, também... ai a gente invocaria 2 bosses, com 30% mais todos os atributos, porém eles dropam 6 itens.
+>
+> Outra coisa:
+> Revisar se esta sendo possivel banir ITENS, se esta, não pode.
+>
+> Aliviar um pouco o rng considerando a sorte para vir skills/pilulas de qualidades melhores, esta muiito rigido.
+
+O Monte foi refeito em volume e a água ganhou resposta por profundidade e direção de visão. A contagem do HUD ficou independente do FPS e a simulação confirmou a retomada de spawn após os portais. C e X usam raridade sorteada para o saque e a saída conserva a escolha de ferramenta. Itens não entram em banimento. O sorteio de técnicas e pílulas recebeu pesos maiores para as raridades altas.
+
 ## 02/12/2026 · Revisão geral de arte, corrida e Sapos Sábios
 
 > Veja tudo que está sem ícone, habilidades, revise animações de habilidades, tudo, faça uma revisão geral das coisas.

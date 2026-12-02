@@ -1,4 +1,4 @@
-import type { Bonuses, Rarity } from './catalog';
+import { ITEMS, type Bonuses, type Item, type Rarity } from './catalog.ts';
 
 /**
  * Treinamento do Hagoromo (pedido do usuário, 15/11/2026; especificação em docs/01 → "Evento Treinamento do Hagoromo").
@@ -6,7 +6,7 @@ import type { Bonuses, Rarity } from './catalog';
  * - 1 chave a cada `killsPerKey` abates (até `maxKeys`); abates dentro do evento não contam.
  * - Clássico: depois do chefe da zona a chave para de recarregar naquela zona. Sobrevivência: sempre recarrega.
  * - Raridade sorteada a cada ativação → hordas × monstros; no fim, um Mega Elite.
- * - Recompensa: 1 de 3 ferramentas (ou nenhuma); no máximo `maxTools`, com troca.
+ * - Recompensas: itens do grau da arena e uma escolha de ferramenta. Três chaves abrem dois chefes reforçados.
  */
 export const HAGOROMO = { killsPerKey: 500, maxKeys: 3, maxTools: 3, offers: 3, arenaRadius: 13, waveRing: [9, 12] as const } as const;
 
@@ -16,6 +16,45 @@ export const HAGOROMO_WAVES: Record<Rarity, { waves: number; perWave: number }> 
   Comum: { waves: 3, perWave: 50 }, Incomum: { waves: 4, perWave: 100 }, Raro: { waves: 5, perWave: 150 },
   'Épico': { waves: 6, perWave: 200 }, 'Lendário': { waves: 7, perWave: 400 },
 };
+export const HAGOROMO_DROP_COUNT: Readonly<Record<Rarity, number>> = {
+  Comum: 1, Incomum: 1, Raro: 2, 'Épico': 3, Lendário: 4,
+};
+export const HAGOROMO_DOUBLE = { keys: 3, bosses: 2, multiplier: 1.3, drops: 6 } as const;
+
+export function strengthenHagoromoBoss(boss: {
+  hp: number; maxHp?: number; speed: number; defense?: number;
+  dmgMult?: number; bossDamageScale?: number; bossAttackRate?: number;
+}) {
+  const factor = HAGOROMO_DOUBLE.multiplier;
+  boss.hp = Math.ceil(boss.hp * factor);
+  boss.maxHp = boss.hp;
+  boss.speed *= factor;
+  boss.defense = Math.min(.97, (boss.defense ?? 0) * factor);
+  boss.dmgMult = (boss.dmgMult ?? 1) * factor;
+  boss.bossDamageScale = (boss.bossDamageScale ?? 1) * factor;
+  boss.bossAttackRate = factor;
+}
+
+export function rollHagoromoLoot(rarity: Rarity, double: boolean, bag: readonly Item[], owned: Readonly<Record<string, number>>, rng = Math.random) {
+  const preferred = new Set(bag.map(item => item.id));
+  const counts = { ...owned };
+  const result: Item[] = [];
+  const tier = ITEMS.filter(item => item.rarity === rarity);
+  const count = double ? HAGOROMO_DOUBLE.drops : HAGOROMO_DROP_COUNT[rarity];
+  for (let n = 0; n < count; n++) {
+    const eligible = tier.filter(item => (counts[item.name] ?? 0) < item.max);
+    const distinct = eligible.filter(item => !result.includes(item));
+    const choices = distinct.length ? distinct : eligible;
+    const selected = choices.filter(item => preferred.has(item.id));
+    const pool = selected.length ? selected : choices;
+    if (!pool.length) break;
+    const item = pool[Math.min(pool.length - 1, Math.floor(rng() * pool.length))];
+    result.push(item);
+    counts[item.name] = (counts[item.name] ?? 0) + 1;
+  }
+  return result;
+}
+
 /** Peso de cada raridade no sorteio da ativação (PROPOSTO). */
 export const RARITY_WEIGHTS: Record<Rarity, number> = { Comum: 45, Incomum: 27, Raro: 16, 'Épico': 9, 'Lendário': 3 };
 
@@ -113,7 +152,7 @@ export const TOOL_PASSIVES: Readonly<Record<string, { passive: ToolPassive; deta
 for (const tool of SAGE_TOOLS) { const p = TOOL_PASSIVES[tool.id]; if (p) { tool.passive = p.passive; tool.detail = p.detail; } }
 export const TOOL_BY_ID: Record<string, SageTool> = Object.fromEntries(SAGE_TOOLS.map(t => [t.id, t]));
 
-export type HagoromoEncounterHud = { rarity:Rarity; wave:number; total:number; remaining:number; phase:'wave'|'boss'|'complete' };
+export type HagoromoEncounterHud = { rarity:Rarity; wave:number; total:number; remaining:number; double:boolean; loot:number; phase:'wave'|'boss'|'complete' };
 
 export type HagoromoState = { keys: number; progress: number; tools: string[] };
 export const createHagoromo = (): HagoromoState => ({ keys: 0, progress: 0, tools: [] });
@@ -170,10 +209,10 @@ export function toolBonuses(owned: readonly string[]): Bonuses {
 }
 
 /** Próxima etapa depois que o último inimigo da etapa atual foi derrotado. */
-export function nextHagoromoStage(rarity:Rarity,wavesStarted:number,enemiesRemaining:boolean,bossSpawned:boolean) {
+export function nextHagoromoStage(rarity:Rarity,wavesStarted:number,enemiesRemaining:boolean,bossSpawned:boolean,directBoss=false) {
   if(enemiesRemaining)return 'wait';
   if(bossSpawned)return 'reward';
-  return wavesStarted<HAGOROMO_WAVES[rarity].waves?'wave':'boss';
+  return !directBoss&&wavesStarted<HAGOROMO_WAVES[rarity].waves?'wave':'boss';
 }
 
 /** Posições de uma horda: anel entre `waveRing[0]` e `waveRing[1]` m em volta de (x, z). */

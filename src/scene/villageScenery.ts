@@ -8,6 +8,7 @@ import { MEMORIAL } from './leafLandmarkLayout';
 import { HAGOROMO_ARENA } from './terrainArt';
 import { KONOHA_SQUARES, villageRandom } from './villageDistricts';
 import { HOKAGE_MOUNTAIN_ROUTE, makeLandmarkRelief } from './landmarkRelief';
+import { createHokageMountain } from './hokageMountain';
 import { createVillageArchitecture } from './villageArchitecture';
 import { bridgeHeight, villageSurface, type VillageLayout } from './villageLayout';
 import { waterDistance, type WaterBody } from './water';
@@ -134,34 +135,42 @@ export function createVillageScenery(
     if(item.art!=='leaf')continue;
     const {x,z,width,height,index}=item;
     const y=ground(x,z);
-    const texture=pixelTexture('/assets/leaf-landmarks-v1.png');
-    texture.repeat.x=1/3;
-    texture.offset.x=index/3;
-    textures.set('leaf-'+index,texture);
-    const stone=surface(index===0?'#a69a87':'#bfb9b4',2);
+    const stone=surface(index===0?'#bd9c76':'#bfb9b4',2);
     stone.side=THREE.DoubleSide;
-    const depth=index===0?12:1.5;
-    const base=y-(index===0?.55:.035);
-    const footing=index===0?(dx:number,dz:number)=>ground(x+dx,z+dz)-base:undefined;
-    const monument=makeLandmarkRelief(index,width,height,depth,texture,stone,{footing,backArt:index===0?undefined:statueBacks});
-    monument.name=index===0?'monte-hokage':index===1?'estatua-hashirama':'estatua-madara';
-    monument.position.set(x,base,z);
-    architecture.add(monument);
     if(index===0){
+      const map=pixelTexture('/assets/monte-hokage-v2.webp');
+      map.minFilter=THREE.LinearMipmapLinearFilter;
+      map.generateMipmaps=true;
+      textures.set('monte-hokage',map);
+      const cliff=createHokageMountain(width,height,12,map,(dx,dz)=>ground(x+dx,z+dz)-y);
+      cliff.position.set(x,y,z);
+      architecture.add(cliff);
+      const trailMap=map.clone();
+      trailMap.needsUpdate=true;
+      trailMap.repeat.x=.48;
+      trailMap.offset.x=.51;
+      textures.set('monte-hokage-trilha',trailMap);
+      const trailRock=new THREE.MeshStandardMaterial({map:trailMap,color:'#e2cbb1',roughness:.94});
+      materials.set('monte-hokage-trilha',trailRock);
       solids.addBox(x,z-3.5,width*.43,3.49,y+height*.22);
       // Saliências conectam a trilha do lado oeste ao mirante atrás dos rostos.
       for(const shelf of HOKAGE_MOUNTAIN_ROUTE){
         const cx=x+shelf.dx,cz=z+shelf.dz,top=y+height*shelf.height;
-        const footing=ground(cx,cz)-.35;
-        const geometry=new THREE.BoxGeometry(shelf.width,top-footing,shelf.depth,5,4,3);
+        const terrace=shelf.width>10;
+        const footing=terrace?top-2.6:ground(cx,cz)-.35;
+        const geometry=new THREE.BoxGeometry(shelf.width,top-footing,shelf.depth,Math.ceil(shelf.width / 1.2),8,5);
         const points=geometry.attributes.position,span=top-footing;
         for(let i=0;i<points.count;i++){
           const x=points.getX(i),y=points.getY(i),z=points.getZ(i),t=y/span+.5;
-          const weathering=(1-t)*(.075+.07*Math.sin(x*2.4+z*1.7+y*1.5));
-          points.setXYZ(i,x*(1-weathering),y+.13*(1-t)*Math.sin(x*2.5+z*1.75),z*(1-weathering));
+          const below=1-t, anchored=below**1.45;
+          const weathering=below*(.16+.08*Math.sin(x*1.4+z*1.7+y*1.1));
+          const skirt=terrace?2.8:Math.min(3.0,span*.32);
+          const chisel=terrace?.31*Math.sin(x*1.13+y*.67)*Math.sin(Math.PI*below):0;
+          points.setXYZ(i,x*(terrace?1+weathering*.45:1-weathering),
+            y+.18*below*Math.sin(x*2+z*1.35),z*(1-weathering)+anchored*skirt+chisel);
         }
         geometry.computeVertexNormals();
-        const rock=new THREE.Mesh(geometry,stone);
+        const rock=new THREE.Mesh(geometry,trailRock);
         rock.name='monte-hokage-trilha';
         rock.position.set(cx,(top+footing)*.5,cz);
         rock.castShadow=true;rock.receiveShadow=true;
@@ -169,6 +178,15 @@ export function createVillageScenery(
         solids.addBox(cx,cz,shelf.width/2,shelf.depth/2,top);
       }
     }else {
+      const texture=pixelTexture('/assets/leaf-landmarks-v1.png');
+      texture.repeat.x=1/3;
+      texture.offset.x=index/3;
+      textures.set('leaf-'+index,texture);
+      const depth=1.5;
+      const statue=makeLandmarkRelief(index,width,height,depth,texture,stone,{backArt:statueBacks});
+      statue.name=index===1?'estatua-hashirama':'estatua-madara';
+      statue.position.set(x,y-.035,z);
+      architecture.add(statue);
       solids.addBox(x,z-depth*.45,width*.31,depth*.48,y+height*.22);
     }
   }

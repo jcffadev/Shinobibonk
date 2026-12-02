@@ -1,5 +1,11 @@
 # Câmera, mapa, eventos e performance
 
+## Água, Monte Hokage e Hagoromo · 02/12/2026
+
+O Monte Hokage usa uma malha fechada com textura frontal de cinco rostos, laterais e costas. O anel inferior se enterra no chão em todo o perímetro. O mirante tem apoio nas mesmas etapas da subida oeste. A arte antiga fica no atlas dos mapas básicos. A água usa profundidade do leito, margem graduada, brilho direcional e ondas de contato. O leito, as pontes e o apoio sobre a água seguem as alturas da vila. Renders em OpenGL conferiram as quatro vilas e os três ângulos do monumento.
+
+O C gasta uma chave e sorteia Comum, Incomum, Raro, Épico ou Lendário. Após hordas e o Mega Elite, caem respectivamente 1, 1, 2, 3 ou 4 itens da raridade. O X fica disponível com três chaves, sorteia a raridade e abre direto dois chefes. Vida, dano, defesa e velocidade recebem fator 1,3 e suas conjurações seguem ritmo 1,3. A vitória sobre os dois solta seis itens da raridade. O sorteio prioriza a bolsa, completa pelo catálogo quando necessário e respeita o limite de cópias. Se toda a raridade estiver no limite, pode cair menos. Os pergaminhos podem ser recolhidos ao passar por cima. E recolhe o que restou ao voltar e abre a escolha da ferramenta. Um save entre a vitória e E mantém os itens restantes para a retomada.
+
 ## Sapos Sábios · 02/12/2026
 
 A Oficina dos Sapos Sábios usa a mesma escala nominal das Bijū, 5,5 unidades de altura. A descoberta considera a área ocupada acima dos pés, a colocação procura 5 m livres e o E funciona até 6,2 m do centro, distância também usada pelo aviso. Pendente em partida nas quatro vilas e em diferentes ângulos de câmera.

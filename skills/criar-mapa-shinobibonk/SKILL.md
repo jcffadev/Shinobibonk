@@ -58,6 +58,8 @@ Siga também, na mesma tarefa:
 
 ## 3.1 Água e paisagem
 
+- Pinte a transição da margem pelo mesmo leito escavado no terreno. Combine gradiente de profundidade, espuma e brilho direcional de baixa frequência. Confira em uma câmera rasa e outra de cima, com o efeito de passo ativo.
+- Monte Hokage tem silhueta em malha fechada, rostos em relevo, arte contínua nas laterais e no verso, fundação enterrada e rota preservada ao mirante. Confira frente, perfil, costas e cotas de apoio.
 - Água sempre cavada no terreno (`carveWater`), com margem baixando até o nível 0 em 5 m: nunca uma superfície flutuando sobre terraço. Longe do começo (> 15 m), da trilha e das construções (> 8 m); o teste confere.
 - Árvores e rochas não nascem a menos de 1,5 m da água. O leito escuro e a areia da margem têm variação contínua. O shader reduz a opacidade ao se aproximar da borda e mantém as ondas de contato.
 - A paisagem de fundo tem uma forma por vila em `LANDSCAPE_SHAPES` (camada longe e perto) e detalhes pintados (Monte Hokage, cachoeiras, estratos, névoa). Mapa novo = nova entrada nos dois e na paleta.

@@ -123,5 +123,5 @@ test('coletáveis nunca nascem dentro de casas nem de escadarias, mesmo no meio 
     if (x === 0 && z === 6) assert.ok(!outside(old), 'o freeSpot antigo deixava o ponto na escadaria');
   }
   const src = fs.readFileSync('src/scene/GameCanvas.tsx', 'utf8');
-  assert.match(src, /function spawnPickup\(kind:MapPickup\['kind'\],x:number,z:number\)\{[\s\S]*?else \(\{x,z\}=solids\.safeSpot\(x,z\)\);/);
+  assert.match(src, /function spawnPickup\(kind:MapPickup\['kind'\],x:number,z:number,lootName\?:string\)\{[\s\S]*?else \(\{x,z\}=solids\.safeSpot\(x,z\)\);/);
 });

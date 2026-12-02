@@ -500,3 +500,9 @@ Degraus: vida ×Π(1 + i), dano ×Π(1 + 0,5·i), defesa +0,03·k(k+1)/2 (até 9
 ### Sorteio de treino após esgotar ofertas · 01/12/2026
 
 O treino automático concede +0,6% ao atributo elegível que sair no sorteio. Velocidade de movimento foi removida desse sorteio, inclusive nos ganhos que uma missão antiga carregava em `powerlevel.moveSpeed`. Crescimento normal por nível e bônus de movimento de itens, pílulas e passivas continuam calculados pelas fontes próprias.
+
+## Qualidade das cartas de técnica e pílula · 02/12/2026
+
+A Sorte aumenta os pesos dos graus mais altos via `trainingRarityWeights`. Com Sorte 15, rara ou melhor passa de 5,04% para 6,11%. Com Sorte 50, passa de 17,21% para 21,72% e lendária de 1,19% para 1,90%. Os pesos de saque de itens mantêm a curva de `luckRarityWeights`.
+
+O relógio local, o orçamento de spawn e os inimigos vivos reiniciam no portal de zona. A simulação de 60 s confirma repovoamento nas zonas 2 e 3 nos quatro graus de missão. Bônus de densidade aumenta o resultado nas três zonas.

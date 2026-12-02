@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 02/12/2026 · Monte Hokage, água das vilas, horda e Hagoromo
+
+- Monte Hokage refeito em malha fechada, com cinco rostos em relevo, laterais e verso de rocha e base enterrada. A trilha oeste continua dando acesso ao mirante.
+- Água das quatro vilas com paletas locais, reflexo direcional, clareamento do leito raso, espuma e ondas duplas de contato. A margem mistura os pigmentos da areia e do leito.
+- O HUD mostra a zona, os inimigos no enquadramento e o total vivo. Ocultar FPS mantém os dois contadores. O orçamento de nascimento e os limites de cada zona foram verificados em simulação.
+- Hagoromo: C sorteia a raridade e o chefe deixa 1 Comum, 1 Incomum, 2 Raros, 3 Épicos ou 4 Lendários conforme o desafio. X aparece com três chaves, gasta todas e invoca diretamente dois chefes com +30% de vida, dano, defesa, velocidade e ritmo de ataque. Ao vencer os dois, caem seis itens da raridade sorteada. As ferramentas seguem com a escolha após a saída.
+- Banimento da missão vale para técnicas e pílulas. Missões salvas descartam banimentos antigos de itens.
+- Com 50 de Sorte, carta rara ou melhor de técnica e pílula passa de 17,2% para 21,7%. O sorteio de itens mantém os pesos anteriores.
+- Tipos, 438 testes e build passaram sem navegador. Cinco mutações dirigidas provocaram as falhas esperadas. O shader da água também foi compilado e renderizado em OpenGL.
+
 ## 02/12/2026 · Corrida, ícones e Sapos Sábios
 
 - O jogador corre nas oito direções durante ataques automáticos. Ao parar, os quadros de ataque voltam quando há um golpe em curso. Ultimates, preparações e chutes com pose própria podem prevalecer. Pulo e dash conservam suas poses.

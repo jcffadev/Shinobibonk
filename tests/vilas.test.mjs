@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { installCanvasStub,load } from './helpers/load.mjs';
 import { decodePng } from '../scripts/audit-walk-sheets.mjs';
@@ -680,13 +680,13 @@ test('margens curvas usam malha fina conectada ao restante do chão',async()=>{
 test('monumentos têm relevo dentro da silhueta e é possível escalar até o mirante',async()=>{
   const {HOKAGE_MOUNTAIN_ROUTE}=await load('/src/scene/landmarkRelief.ts');
   const {layout,ground,waters,solids,scenery}=sceneFor('folha',6308);
-  for(const name of ['monte-hokage','estatua-hashirama','estatua-madara']){
+  for(const name of ['estatua-hashirama','estatua-madara']){
     const monument=scenery.root.getObjectByName(name);
     assert.ok(monument&&monument.children.length===2);
     const relief=monument.getObjectByName('landmark-rock-relief');
     relief.geometry.computeBoundingBox();
     assert.ok(relief.geometry.boundingBox.min.z<-.6);
-    assert.ok(relief.geometry.boundingBox.max.z<(name==='monte-hokage'?.551:.001),'apoio acompanha o contorno da face');
+    assert.ok(relief.geometry.boundingBox.max.z<.001,'apoio acompanha o contorno da face');
   }
   for(const statue of layout.buildings.filter(landmark=>landmark.art==='leaf'&&landmark.index>0)){
     assert.equal(waterSurfaceAt('folha',statue.x,statue.z,waters),-Infinity);
@@ -711,22 +711,34 @@ test('monumentos têm relevo dentro da silhueta e é possível escalar até o mi
   assert.ok(previous.height>16);
 });
 
-test('a base do Monte Hokage entra no terreno de frente e de costas',()=>{
+test('Monte Hokage é uma malha fechada com relevos e base enterrada em toda a volta',()=>{
   const {scenery,ground}=sceneFor('folha',6308);
   const mountain=scenery.root.getObjectByName('monte-hokage');
-  mountain.updateWorldMatrix(true,true);
-  const vertex=new THREE.Vector3();
-  for(const part of mountain.children){
-    const {position,uv}=part.geometry.attributes;
-    let buried=0;
-    for(let i=0;i<position.count;i++){
-      if(uv.getY(i)<.08 || uv.getY(i)>.205)continue;
+  assert.ok(mountain.isMesh);
+  mountain.updateWorldMatrix(true,false);
+  const {position,uv,normal}=mountain.geometry.attributes;
+  const index=mountain.geometry.index, point=new THREE.Vector3(), edges=new Map(), welded=[];
+  let buried=0, front=0, back=0;
+  for(let i=0;i<position.count;i++){
+    point.fromBufferAttribute(position,i).applyMatrix4(mountain.matrixWorld);
+    welded.push(point.toArray().map(n=>Math.round(n*10000)).join(','));
+    if(uv.getY(i)===0){
       buried++;
-      vertex.fromBufferAttribute(position,i).applyMatrix4(part.matrixWorld);
-      assert.ok(vertex.y<ground(vertex.x,vertex.z)-.25,'a borda do alfa e o verso ficam enterrados');
+      assert.ok(point.y<ground(point.x,point.z)-.25,'base entra no terreno');
     }
-    assert.ok(buried>10);
+    if(uv.getY(i)>.50&&uv.getY(i)<.70){
+      if(uv.getX(i)>.10&&uv.getX(i)<.40&&normal.getZ(i)>.3)front++;
+      if(uv.getX(i)>.60&&uv.getX(i)<.90&&normal.getZ(i)<-.3)back++;
+    }
   }
+  for(let i=0;i<index.count;i+=3)for(let j=0;j<3;j++){
+    const a=welded[index.getX(i+j)], b=welded[index.getX(i+(j+1)%3)];
+    const edge=[a,b].sort().join('|');
+    edges.set(edge,(edges.get(edge)??0)+1);
+  }
+  assert.ok(buried>70&&front>50&&back>50,'frente e costas têm volume, com a base enterrada em toda a volta');
+  assert.ok([...edges.values()].every(n=>n===2),'costura UV soldada e extremidades fechadas');
+  assert.ok(existsSync('public/assets/monte-hokage-v2.webp'));
 });
 
 test('os versos das estátuas do Vale usam suas próprias áreas da arte',()=>{
@@ -794,9 +806,14 @@ test('Konoha varia arquitetura e a água usa profundidade, luz e margem local',(
   scene.children[0].material.onBeforeCompile(shader);
   assert.match(shader.fragmentShader,/fresnel/);
   assert.match(shader.fragmentShader,/vWaterDepth\s*<=\s*0.0/);
-  assert.match(shader.fragmentShader,/foam \+ rings/);
-  assert.match(shader.fragmentShader,/shoreFade \* \(mix/);
+  assert.match(shader.fragmentShader,/foam \* \.59 \+ rings/);
+  assert.match(shader.fragmentShader,/shoreFade \* clamp/);
+  assert.match(shader.fragmentShader,/refraction.*pow/);
   assert.ok(shader.uniforms.waterRipples);
+  water.update(12);
+  water.ripple(41.5,24,.8);
+  assert.equal(shader.uniforms.waterTime.value,12);
+  assert.deepEqual(shader.uniforms.waterRipples.value[0].toArray(),[41.5,24,12,.8]);
   water.dispose();
   assert.equal(scene.children.length,0);
 });

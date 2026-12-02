@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   HAGOROMO, HAGOROMO_WAVES, SAGE_TOOLS, TOOL_BY_ID, addHagoromoKills, chooseTool, createHagoromo, hagoromoRecharges, nextHagoromoStage,
-  rollHagoromoRarity, rollToolOffers, toolBonuses, waveSpots,
+  rollHagoromoRarity, rollToolOffers, toolBonuses, waveSpots, HAGOROMO_DOUBLE, rollHagoromoLoot, strengthenHagoromoBoss,
 } from '../src/game/hagoromoTraining.ts';
 
 const seeded = (seed = 1) => () => (seed = seed * 48271 % 2147483647) / 2147483647;
@@ -121,4 +121,38 @@ test('Treinamento do Hagoromo: a horda continua animada com o relógio da missã
   assert.ok(canvas.includes('      animClock+=dt;\n') || canvas.includes('      animClock+=dt;\r\n'), 'relógio de animação sempre anda');
   assert.ok(canvas.includes(':movingEnemy?Math.floor(animClock*10+sprite.id%4)%4:1;'), 'caminhada da horda usa o relógio de animação');
   assert.ok(!/Math\.floor\(elapsed\*\d+[^)]*\)%4/.test(canvas), 'nenhum quadro de animação preso ao elapsed');
+});
+
+test('C sorteia a raridade e entrega 1/1/2/3/4 itens; três chaves no X entregam seis após dois chefes', () => {
+  const expected = [['Comum',1], ['Incomum',1], ['Raro',2], ['Épico',3], ['Lendário',4]];
+  const rng = seeded(16);
+  for (const [rarity, count] of expected) {
+    const loot = rollHagoromoLoot(rarity, false, [], {}, rng);
+    assert.equal(loot.length, count);
+    assert.ok(loot.every(item => item.rarity === rarity));
+    const double = rollHagoromoLoot(rarity, true, [], {}, rng);
+    assert.equal(double.length, 6);
+    assert.ok(double.every(item => item.rarity === rarity));
+  }
+  const starter = rollHagoromoLoot('Lendário', false, [], {}, seeded(19))[0];
+  assert.equal(rollHagoromoLoot('Lendário', false, [starter], {}, rng)[0], starter);
+  assert.ok(!rollHagoromoLoot('Lendário', false, [starter], {[starter.name]: starter.max}, rng).includes(starter));
+  assert.equal(HAGOROMO_DOUBLE.keys, 3);
+  assert.equal(HAGOROMO_DOUBLE.bosses, 2);
+  assert.equal(nextHagoromoStage('Lendário', 0, false, false, true), 'boss');
+  assert.equal(nextHagoromoStage('Lendário', 0, true, true, true), 'wait');
+  assert.equal(nextHagoromoStage('Lendário', 0, false, true, true), 'reward');
+  const boss = {hp:1000, maxHp:1000, speed:2, defense:.4, dmgMult:1.5, bossDamageScale:2};
+  strengthenHagoromoBoss(boss);
+  assert.deepEqual({...boss,dmgMult:+boss.dmgMult.toFixed(3)}, {
+    hp:1300, maxHp:1300, speed:2.6, defense:.52, dmgMult:1.95, bossDamageScale:2.6, bossAttackRate:1.3,
+  });
+  const canvas=fs.readFileSync('src/scene/GameCanvas.tsx','utf8');
+  assert.match(canvas,/if\(key==='c'\)activateHagoromo\(\);if\(key==='x'/);
+  assert.match(canvas,/const rarity=rollHagoromoRarity/);
+  assert.match(canvas,/hagoromo.keys-=cost/);
+  assert.match(canvas,/enemyList.some\(e=>e.hagoromo\),megas.length>0/);
+  assert.match(canvas,/spawnPickup\('sageLoot'/);
+  assert.match(canvas,/hagoromoLoot:hagoromoEvent\?\.completed/);
+  assert.match(canvas,/for\(const name of s.hagoromoLoot\?\?\[\]\)grantItem\(name\)/);
 });
