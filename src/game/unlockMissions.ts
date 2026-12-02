@@ -4,6 +4,7 @@ import { unlockedHeroes } from './account.ts';
 import { ROSTER_EXPANSION } from './rosterExpansion.ts';
 import { KAKASHI_DMS } from './susanoo.ts';
 import { SEASON_ROSTER, hasSeasonMission, type SeasonRank } from './season.ts';
+import { academyFor } from './academyVersions.ts';
 
 /**
  * Missões de desbloqueio (pedido do usuário em 06/11/2026). Para cada shinobi bloqueado:
@@ -95,8 +96,9 @@ const ALL_MISSIONS: Record<string, UnlockMission> = {
  * Lendários (Kages de primeira versão) pedem Kage, retrato oculto e aparecem só no fim da partida.
  */
 const SEASON_NEW_MISSIONS: Record<string, UnlockMission> = {
-  sasuke: { map: 'folha', difficulty: 'Genin', minute: 1, kills: 120, title: 'O Último Uchiha', story: 'O melhor aluno da turma treina sozinho perto do distrito Uchiha.' },
-  sakura: { map: 'folha', difficulty: 'Genin', minute: 1, kills: 130, requires: ['sasuke'], title: 'Time 7', story: 'Sakura segue Sasuke até o campo de treino do Time 7.' },
+  // 02/12/2026: com a versão da Academia pronta, o Genin sai jogando com ela (como o Naruto Genin); sem ela, segue a missão antiga.
+  sasuke: academyFor('sasuke') ? V(academyFor('sasuke')!, 'folha', 'Genin', 3, 300, 'A Bandana de Sasuke', 'Jogando com Sasuke Academia, forme-se no exame e entre no Time 7.') : { map: 'folha', difficulty: 'Genin', minute: 1, kills: 120, title: 'O Último Uchiha', story: 'O melhor aluno da turma treina sozinho perto do distrito Uchiha.' },
+  sakura: academyFor('sakura') ? V(academyFor('sakura')!, 'folha', 'Genin', 3, 300, 'A Bandana de Sakura', 'Jogando com Sakura Academia, forme-se no exame e entre no Time 7.') : { map: 'folha', difficulty: 'Genin', minute: 1, kills: 130, requires: ['sasuke'], title: 'Time 7', story: 'Sakura segue Sasuke até o campo de treino do Time 7.' },
   asuma: { map: 'folha', difficulty: 'Chunin', minute: 3, kills: 320, requires: ['shikamaru'], title: 'O Mestre do Time 10', story: 'Shikamaru leva você ao tabuleiro de shōgi do Asuma.' },
 };
 const SEASON_PATCH: Record<string, Partial<UnlockMission>> = { yamato: { requires: ['kakashi'] }, mei: { requires: ['zabuza'] } };
@@ -120,4 +122,19 @@ export const LEGENDARY = new Set(Object.entries(UNLOCK_MISSIONS).filter(([, m]) 
 export function missingRequirements(id: string, sealed: ReadonlySet<string>, playable: (id: string) => boolean = (r) => unlockedHeroes().has(r)) {
   const m = UNLOCK_MISSIONS[id];
   return [...(m?.requires ?? []).filter((r) => !sealed.has(r)), ...(m?.playWith && !playable(m.playWith) ? [m.playWith] : [])];
+}
+
+/**
+ * Encontros pelo progresso (02/12/2026 — usuário: "temos que fazer os personagens ir aparecendo de acordo com as missões sendo feitas... não pode tipo aparecer hiruzen para capturar se ainda não fizemos todo o progresso dele... No começo mesmo só serão os personagens da academia").
+ * Mega Elite, Mega do clima e chefe do Hagoromo só usam quem já está LIBERADO na conta (no começo, só a Academia). Os outros
+ * aparecem apenas pela própria missão ("Shinobi para selar"), que já pede mapa, dificuldade, tempo, abates e pré-requisitos.
+ * Akatsuki e fora da temporada nunca. O parâmetro dos selados fica para regras futuras.
+ */
+export function encounterOpen(id: string, unlocked: ReadonlySet<string>, _sealed?: ReadonlySet<string>) {
+  return !!SEASON_ROSTER[id] && SEASON_ROSTER[id] !== 'akatsuki' && unlocked.has(id);
+}
+/** Versão da família que pode aparecer: a pedida, se aberta; senão a mais avançada aberta (ou undefined). */
+export function openEncounterVersion(versions: readonly string[], preferred: string, unlocked: ReadonlySet<string>, sealed: ReadonlySet<string>) {
+  const open = versions.filter(id => encounterOpen(id, unlocked, sealed));
+  return open.includes(preferred) ? preferred : open.at(-1);
 }

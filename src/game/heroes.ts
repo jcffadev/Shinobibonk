@@ -1,4 +1,5 @@
 import type { Bonuses } from './catalog';
+import { ACADEMY_ART_READY, type AcademyVersionId } from './academyVersions.ts';
 import { EXPANSION_BY_ID, ROSTER_EXPANSION } from './rosterExpansion.ts';
 import { lineageNatures } from './techniqueMerge.ts';
 import { applyStatusProfile } from './statusProfiles.ts';
@@ -117,6 +118,8 @@ const U={
  amaterasu:t('Amaterasu','Ninjutsu','Fogo','Área',1.4),
  indra:t('Flecha de Indra','Ninjutsu','Raio','Linha',1.9),
  shannaro:t('Shannaro!','Taijutsu','Terra','Corpo a corpo',1.3),
+ // 02/12/2026: técnica única do Sasuke Academia — o arremesso de shuriken que o irmão Itachi ensinava na infância (Narutopedia).
+ shurikenUchiha:t('Shuriken Uchiha','Taijutsu','Neutro','Projétil',1.2),
  impacto:t('Impacto de Sakura','Taijutsu','Terra','Área',1.5),
  cemGolpes:t('Golpe dos Cem Selos','Taijutsu','Terra','Área',1.9),
  caixao:t('Caixão de Areia','Ninjutsu','Areia','Área',1.5),
@@ -303,6 +306,15 @@ const expansionHeroes = ROSTER_EXPANSION.map(spec => {
     family: spec.family, form: spec.form, title: spec.title };
 });
 HERO_VERSIONS.push(...expansionHeroes.filter(hero => hero.id !== hero.family));
+/**
+ * Sasuke Academia e Sakura Academia (academyVersions.ts): forma 0, antes do Genin, um pouco mais fracos (passo −1). Só entram
+ * quando a arte estiver pronta (ACADEMY_ART_READY). Kits da fase da Academia; 1 técnica única cada.
+ */
+const ACADEMY_KITS:Record<AcademyVersionId,()=>Hero>={
+  'sasuke-academia':()=>version('sasuke','sasuke-academia','Academia',0,-1,'Prodígio Uchiha · +10% dano de ninjutsu.',{element:.1},[L.shuriken,U.shurikenUchiha,L.kunai,L.bolaFogo],'Gōkakyū no Jutsu','Projéteis e fogo'),
+  'sakura-academia':()=>version('sakura','sakura-academia','Academia',0,-1,'Controle de Chakra · +10% dano de taijutsu e +0,3 HP/s.',{normal:.1,regen:.3},[L.kunai,L.shuriken,L.chute,U.shannaro],'Sakura Interior: Shannaro!','Taijutsu e precisão'),
+};
+for(const id of ACADEMY_ART_READY)HERO_VERSIONS.push(ACADEMY_KITS[id]());
 HEROES.push(...expansionHeroes.filter(hero => hero.id === hero.family), ...HERO_VERSIONS);
 /** Família (id do shinobi base) de qualquer id; ids que não são shinobis jogáveis voltam como estão. */
 export function familyOf(id:string){return HERO_FAMILY[id]??id;}

@@ -1,3 +1,4 @@
+import { ACADEMY_ART_READY } from './academyVersions.ts';
 /**
  * Elenco da temporada, captura com 3 tentativas e o evento "Uma nova Organização surge!" (27/11/2026). Lógica pura.
  *
@@ -20,6 +21,8 @@ export type SeasonRank = 'academia' | 'genin' | 'chunin' | 'jonin' | 'epico' | '
 
 export const SEASON_ROSTER: Readonly<Record<string, SeasonRank>> = {
   naruto: 'academia',
+  // 02/12/2026: Sasuke e Sakura da Academia, quando a arte estiver pronta (academyVersions.ts).
+  ...Object.fromEntries(ACADEMY_ART_READY.map(id => [id, 'academia' as SeasonRank])),
   // Genin (missões), com o Trio do Som; Hanabi e Haku também saem por missão.
   'naruto-genin': 'genin', sasuke: 'genin', sakura: 'genin', ino: 'genin', shikamaru: 'genin', choji: 'genin', kiba: 'genin',
   hinata: 'genin', shino: 'genin', lee: 'genin', neji: 'genin', tenten: 'genin', gaara: 'genin', temari: 'genin',
@@ -36,7 +39,8 @@ export const SEASON_ROSTER: Readonly<Record<string, SeasonRank>> = {
   // Akatsuki: só pelo evento "Uma nova Organização surge!".
   'itachi-akatsuki': 'akatsuki', kisame: 'akatsuki',
 };
-export const SEASON_STARTERS: readonly string[] = ['naruto'];
+/** Iniciais: os da Academia (Naruto e, com a arte pronta, Sasuke e Sakura — 02/12/2026). */
+export const SEASON_STARTERS: readonly string[] = ['naruto', ...ACADEMY_ART_READY];
 export const SEASON_RANK_LABEL: Readonly<Record<SeasonRank, string>> = {
   academia: 'Academia', genin: 'Genin', chunin: 'Chūnin', jonin: 'Jōnin', epico: 'Épico', lendario: 'Lendário', akatsuki: 'Akatsuki',
 };
@@ -110,7 +114,7 @@ export function organizationReady(t: OrganizationTarget, run: { map: string; dif
  * temporada vai para o fim ("Em breve").
  */
 export const SEASON_TEAMS: readonly { name: string; members: readonly string[] }[] = [
-  { name: 'Time 7', members: ['naruto', 'naruto-genin', 'sasuke', 'sakura', 'kakashi', 'yamato'] },
+  { name: 'Time 7', members: ['naruto', ...ACADEMY_ART_READY, 'naruto-genin', 'sasuke', 'sakura', 'kakashi', 'yamato'] },
   { name: 'Time 8', members: ['kiba', 'hinata', 'shino', 'kurenai'] },
   { name: 'Time 10', members: ['ino', 'shikamaru', 'choji', 'asuma'] },
   { name: 'Time Guy', members: ['lee', 'neji', 'tenten', 'guy'] },

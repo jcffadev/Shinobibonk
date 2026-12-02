@@ -3610,3 +3610,12 @@ A fila atual prioriza os apoios do jogador em Konoha. A revisão passou a usar a
 > Continua a fila
 
 O jogador pode acionar o dash durante o salto com o controle remapeável de Shift. O jogo preserva o rumo inicial, a trajetória vertical e a recarga. A fila avançou com animações para cada um dos 13 jutsus da auditoria. Foram feitas verificações por código e prévias renderizadas offline. A revisão em partida e as Bijū continuam na fila. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).
+
+## 02/12/2026 · Progresso do elenco, Academia e Hagoromo (Claude Code)
+
+> Revise sua fila, temos que fazer os personagens ir aparecendo de acordo com as missões sendo feitas... não pode tipo aparecer hiruzen para capturar se ainda não fizemos todo o progresso dele... No começo mesmo só serão os personagens da academia
+> Quais personagens da academia nós temos liberados? O certo seria ter Naruto, Sasuke, Sakura da academia. Ai liberaria Naruto Genin/Sasuke Genin/Sakura Genin... por ai vai"
+> "Precisa ter o que eu falei, se não temos, precisamos colocar no projeto
+> Precisa arrumar o Hagoromo, ao selecionar a relíquia ninja, eestá tirando a gente do mapa, sem pegar os pergaminhos no chão. Também quando apertarmos X, não esta nascendo monstros para matar, só os 2 bosses. E os 2 bosses estão tomando dano parado sem atacar até uns 20% de hp.
+
+**Resposta.** Só havia o Naruto Academia. Sasuke e Sakura Academia ficaram com toda a lógica pronta; entram quando o Codex entregar a arte (ACADEMY_ART_READY). Mega Elite, clima e Hagoromo só usam personagens já liberados. Hagoromo: relíquia na sala, E recolhe os itens, X com hordas, chefes se soltam de atordoamento em cadeia. **PENDENTE DE VALIDAÇÃO E2E.** **Publicado no GitHub.**
