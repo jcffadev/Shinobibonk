@@ -22,7 +22,7 @@ O HUD dos ajudantes mostra retrato, nome, afinidade e a recarga compartilhada da
 
 O hub inclui ranking local de temporada, Top 100, clãs e fichas com builds e missões. [Regras do ranking e proposta de publicação online](docs/development/RANKING-E-CLAS.md).
 
-No início, **Mapa de teste 3D** abre Konoha com o Naruto Academia. Explore com os controles da missão e pressione Esc para comparar o modelo animado com o sprite no mesmo lugar. O protótipo tem corrida, pulo, dash, escalada e controles para testar golpes, selos, impacto e queda. [Detalhes do teste](docs/01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
+O protótipo de exploração 3D está pausado. [Mapa de teste 3D](docs/01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 
 ## Começar
 

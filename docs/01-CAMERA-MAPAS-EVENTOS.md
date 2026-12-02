@@ -540,7 +540,7 @@ As prévias de geometria foram renderizadas sem navegador. Percorrer as duas tra
 
 ## Mapa de teste 3D · Naruto Academia
 
-Em **Início → Mapa de teste 3D → Explorar Konoha**, o Naruto Academia percorre o cenário de missão com a vila, relevo e colisões reais. Use as teclas de movimento configuradas, Espaço para pular, Shift para deslizar, mouse para orbitar e roda para aproximar. Esc libera o ponteiro e abre a comparação. A opção **Sprite original** usa as folhas animadas, na mesma posição e com a mesma câmera.
+**Pausado em 01/12/2026 a pedido do usuário.** O botão do menu inicial e a rota de exploração 3D foram removidos. O protótipo comparava o modelo e o sprite do Naruto Academia na vila, com os controles da missão.
 
 A vila usa uma semente fixa para repetição. A sessão é de exploração. As missões, o ranking, o progresso e os salvamentos da conta ficam separados. A malha 3D gira na direção do movimento e apoia os pés na superfície. O rig de 16 ossos aciona 14 clipes pelo movimento e pelos comandos. A interface mostra a animação atual. No modo 3D, **1** executa golpe, **2** arremesso, **E** selos, **R** ultimate, **3** reação de dano e **4** queda. Golpe, arremesso e selos têm variantes em corrida. O sprite original também cobre os estados de carregamento e falha do GLB.
 

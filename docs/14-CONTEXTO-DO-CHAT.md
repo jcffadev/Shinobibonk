@@ -3545,3 +3545,7 @@ O usuário pediu retirar “dano ×1 da base” da frente da carta, corrigir o B
 O usuário pediu “colocar a fotinha do Iruka” no card “Iruka entra na equipe” e retirar velocidade de movimento do sorteio de bônus do treinamento por nível. O card usa o retrato de Iruka e o ganho foi retirado do sorteio e dos dados antigos de treino.
 
 O usuário descreveu o Jutsu Sexy como clone feminino de Naruto, pediu ícone e sprite de corrida, dano ao atingir, Encanto para o monstro seguir sem atacar e bônus de projéteis para gerar mais clones. Enviou referência com franja, dois rabos de cavalo, listras no rosto e expressão brincalhona. Foi preparada a folha chibi direcional com roupa laranja, retrato dedicado e Encanto ao contato. A revisão em partida cobre a leitura e o ritmo do efeito.
+
+### 01/12/2026 · Pausa no protótipo 3D
+
+O usuário pediu “me mostre um gif do 3d andando no mapa”, corrigiu a primeira prévia com “elke ta andando  nao correndo” e depois decidiu “por enquanto esquece isso... pode retirar o mapa de teste”. A segunda prévia e a revisão da passada foram arquivadas. Ele vai experimentar gerar um modelo no Comfy e enviar para revisão da animação. Ao perguntar “o que temos mais na lista?”, recebeu as pendências de arte, cenário, teste em partida e balanceamento da fila compartilhada.

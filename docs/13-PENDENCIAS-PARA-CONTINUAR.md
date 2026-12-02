@@ -2,8 +2,8 @@
 
 ## Codex · Teste 3D em Konoha · 01/12/2026
 
-- **Implementado.** Entrada **Mapa de teste 3D** no início com Naruto Academia, controles reais e alternância entre malha e sprite. A geometria e o UV saíram do ComfyUI local e o apoio foi limpo no Blender. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
-- **Pendente.** Revisão do jogador com giro, zoom, pulo, dash, corrida, selos e queda no mapa de teste. Rig, correção da geometria das sandálias e textura 4K já integrados ao protótipo. Sakura e Sasuke continuam como estudos externos.
+- **Pausado.** Acesso ao **Mapa de teste 3D** retirado do menu inicial. O modelo revisto no ComfyUI será fornecido pelo usuário quando quiser retomar. O rig e a prévia da corrida ficam no estudo local. [Registro](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
+- **Para a retomada.** Revisar proporção, silhueta e deformação do modelo enviado pelo usuário em repouso, corrida, pulo, dash, selos e queda. Sakura e Sasuke seguem como estudos externos.
 
 ## Retomada de Codex e Claude · 30/11/2026
 

@@ -756,3 +756,7 @@ O atlas da versão guiou a primeira prancha de volume em quatro vistas. A segund
 ### 01/12/2026 · Naruto 3D e artes da missão
 
 O mapa de teste de Konoha tem um GLB rigado com 14 clipes e albedo 4K. O áudio do Kage Bunshin comum, a corrida do Bunshin da Academia, o Encanto do Jutsu Sexy e os sprites das pílulas foram integrados. Iruka tem retrato no card de recrutamento. O sorteio de treino por nível exclui movimento. Os círculos de chakra usam aparições das nove Bijū. O Jūbi está preparado para evento futuro. A revisão visual em partida continua na fila.
+
+### 01/12/2026 · Pausa no teste jogável de Naruto 3D
+
+O usuário pediu para suspender o protótipo. O botão e a rota interna do mapa de teste foram removidos. A revisão da corrida foi arquivada. Quando o usuário enviar seu modelo do Comfy, a revisão do rig pode ser retomada. As demais pendências de arte e balanceamento continuam na fila.

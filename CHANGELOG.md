@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 01/12/2026 · Pausa no mapa de teste 3D
+
+- Retirados do hub o botão e a navegação para o Mapa de teste 3D. O rig revisado e a prévia da corrida foram arquivados para retomada. Tipos, 16 testes de interface e malha, verificação de regras e build passaram. O pacote compilado ficou sem o botão e a rota do protótipo.
+
+
 ## 01/12/2026 · Naruto Academia animado e Chakra das Bijū
 
 - Naruto Academia 3D com rig de 16 ossos, 14 clipes e albedo de 4096 × 4096. Removida a geometria solta entre os pés. O mapa de teste mostra a animação atual e oferece controles de golpe, arremesso, selos, ultimate, dano e queda.

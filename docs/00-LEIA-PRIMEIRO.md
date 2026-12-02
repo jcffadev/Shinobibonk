@@ -1,6 +1,6 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
-**Mapa de teste 3D** está no início. É uma exploração de Konoha com câmera e movimento da missão. O menu de pausa alterna entre o Naruto Academia 3D animado e o sprite original. [Controles e escopo](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
+O **Mapa de teste 3D** foi retirado do menu inicial a pedido do usuário. O protótipo está pausado. [Registro](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 
 As quatro vilas receberam o mesmo sorteio de clima, com flocos de Haku, poeira de Gaara e areia dourada de Rasa. As 115 versões do elenco têm folhas próprias de derrota em oito poses. A temporada habilita 45 versões. Naruto Academia é o único inicial. As outras 70 ficam em “Em breve”. A Prova Chūnin tem uma floresta e uma sala de duelos. C leva ao espaço separado do Hagoromo. [Clima em missão](01-CAMERA-MAPAS-EVENTOS.md#clima-nas-quatro-vilas--26112026) · [Selamento](03-ALIADOS-E-SELAMENTO.md).
 
