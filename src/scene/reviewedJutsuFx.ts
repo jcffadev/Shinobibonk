@@ -25,7 +25,8 @@ const Y = new THREE.Vector3(0, 1, 0);
 const Z = new THREE.Vector3(0, 0, 1);
 
 export function reviewedJutsuVisual(t: Technique) {
-  const motion = (REVIEWED_JUTSU as Readonly<Record<string, Motion>>)[t.name];
+  const profile = t.name === 'Sakura Interior: Shannaro!' ? 'Shannaro!' : t.name;
+  const motion = (REVIEWED_JUTSU as Readonly<Record<string, Motion>>)[profile];
   if (!motion) return undefined;
   const group = new THREE.Group();
   group.userData.reviewedMotion = motion;
@@ -121,7 +122,7 @@ export function reviewedJutsuVisual(t: Technique) {
     const heel = t.name === 'Chute Celestial';
     const seal = t.name === 'Golpe dos Cem Selos';
     const regen = t.name === 'Criação do Renascimento';
-    const shannaro = t.name === 'Shannaro!';
+    const shannaro = t.name.endsWith('Shannaro!');
     const color = regen ? '#a1efcd' : seal ? '#c9a3ff' : heel ? '#ffe3ac' : '#ffd0e0';
     const count = shannaro ? 6 : 9;
     for (let i = 0; i < count; i++) {

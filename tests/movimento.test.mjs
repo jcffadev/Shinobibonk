@@ -332,3 +332,66 @@ test('Sapos Sábios ocupam a escala de uma bijū e conservam a base no chão', a
   iruka.dispose();
   actors.dispose();
 });
+
+test('Academia tem folhas próprias completas e acrobacias nas oito direções', async t => {
+  const { academyMotionArt } = await load('/src/game/academyVersions.ts');
+  const { formAt } = await load('/src/game/evolution.ts');
+  const { DEFEAT_SHEETS } = await load('/src/scene/fallenShinobi.ts');
+  const { handSealArt, acrobaticsArt, cardinalWalkArt, lateralWalkArt } = await load('/src/game/directionalArt.ts');
+  t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({ width: 416, height: path.includes('acrobatics') ? 1040 : 208, path }));
+  const views = { S: 0, W: 1, D: 2, A: 2, SD: 3, SA: 3, WD: 4, WA: 4 };
+  for (const family of ['sasuke', 'sakura']) {
+    const id = family + '-academia';
+    const art = academyMotionArt(id);
+    assert.equal(formAt(id, 99).level, 0, id);
+    assert.equal(formAt(family).level, 1);
+    assert.deepEqual(menuPortraitRegion(id), portraitRegion(id));
+    assert.notEqual(portraitRegion(id).path, portraitRegion(family).path);
+    const paths = new Map([
+      [art.walk, 5], [art.run, 5], [art.action, 2], [art.seals, 2], [art.acrobatics, 10],
+      [DEFEAT_SHEETS[id], 2], ...(art.strike ? [[art.strike, 4]] : []),
+    ]);
+    for (const [path, rows] of paths) {
+      const img = decodePng('public' + path);
+      const size = path.includes('/shinobi-defeat/') ? 116 : 104;
+      assert.equal(img.width, size * 4, path);
+      assert.equal(img.height, rows * size, path);
+      for (let row = 0; row < rows; row++) for (let col = 0; col < 4; col++) {
+        const x = col * size, y = row * size, edge = size - 1;
+        assert.ok(!cellShape(img, x, y, size, size).empty, path + ' ' + row + '/' + col);
+        for (let i = 0; i < size; i++) {
+          assert.equal(img.alpha(x+i, y) + img.alpha(x+i, y+edge) + img.alpha(x, y+i) + img.alpha(x+edge, y+i), 0, path);
+        }
+      }
+    }
+    assert.deepEqual(cardinalWalkArt(family, 0), { path: art.walk, rows: 5, front: 0, back: 1, side: 2 });
+    assert.deepEqual(lateralWalkArt(family, 0), { path: art.walk, rows: 5, row: 2 });
+    assert.equal(acrobaticsArt(family,0).rows, 10);
+    assert.equal(handSealArt(family,0).path, art.seals);
+
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.Texture() }));
+    const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false, 1, true);
+    for (const [keys, [vertical, horizontal]] of Object.entries(dirs)) {
+      const { back, left, diagonal } = M.movementFacing(vertical, horizontal);
+      const lateral = vertical === 0 && horizontal !== 0;
+      for (const dash of [false, true]) {
+        for (const [frame, progress] of [.1, .35, .6, .85].entries()) {
+          motion.update(.03, 0, 1, 1, true, back, left, 1, dash ? 0 : 1, dash, diagonal, progress, progress, lateral);
+          const { map } = sprite.material;
+          assert.equal(motion.atlas(), art.acrobatics, id);
+          assert.equal(Math.round(9 - map.offset.y * 10), views[keys] + (dash ? 5 : 0), id + ' ' + keys);
+          assert.equal(map.repeat.x < 0, left);
+          assert.equal(Math.round(map.offset.x * 4) - Number(left), frame);
+        }
+      }
+    }
+    motion.attack(false, false, true, undefined, true, true);
+    motion.update(.2, 0, 1, 1, false, true, false, 1, 0, false, false, 0, 0);
+    assert.equal(motion.atlas(), art.seals);
+    assert.equal(sprite.material.map.offset.y, 0, id + ' selos de costas');
+    motion.attack(false, false, true, art.strike ? 'punch' : undefined, false, false);
+    motion.update(.2, 0, 1, 1, false, false, false, 1, 0, false, false, 0, 0);
+    assert.equal(motion.atlas(), art.strike ?? art.action, id + ' golpe específico');
+    motion.dispose();
+  }
+});

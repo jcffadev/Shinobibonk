@@ -14,9 +14,11 @@ import { CHUNIN_EXAM, eventUnlocks } from '../src/game/events.ts';
 
 const ids = Object.keys(SEASON_ROSTER), byRank = r => ids.filter(id => SEASON_ROSTER[id] === r).sort();
 
-test('elenco: só o Naruto Academia inicial, épicos, lendários e Akatsuki pedidos', () => {
+test('elenco: trio da Academia inicial, épicos, lendários e Akatsuki pedidos', () => {
   for (const id of ids) assert.ok(HERO_BY_ID[id], id + ' existe');
-  assert.deepEqual([...SEASON_STARTERS], ['naruto']); assert.deepEqual([...STARTER_HEROES], ['naruto']);
+  const starters = ['naruto', 'sasuke-academia', 'sakura-academia'];
+  assert.deepEqual(SEASON_STARTERS, starters);
+  assert.deepEqual(STARTER_HEROES, starters);
   assert.deepEqual(byRank('epico'), ['jiraiya', 'orochimaru', 'tsunade']);
   assert.deepEqual(byRank('lendario'), ['gengetsu', 'hashirama', 'hiruzen', 'mei', 'onoki', 'raikage-quarto', 'raikage-terceiro', 'rasa', 'tobirama']);
   assert.deepEqual(byRank('akatsuki'), ['itachi-akatsuki', 'kisame']);
@@ -27,9 +29,12 @@ test('elenco: só o Naruto Academia inicial, épicos, lendários e Akatsuki pedi
     assert.ok(!inSeason(id) && comingSoon(id), id + ' fica "Em breve"');
 });
 
-test('jogável: fora da temporada nunca, nem com TEST_UNLOCK_ALL', () => {
-  assert.equal(TEST_UNLOCK_ALL, true, 'liberação de teste continua ligada para o elenco da temporada');
-  assert.equal(isHeroPlayable('naruto'), true); assert.equal(isHeroPlayable('sasuke'), true);
+test('conta nova joga com a Academia e precisa progredir para liberar os Genin', () => {
+  assert.equal(TEST_UNLOCK_ALL, false);
+  for (const id of STARTER_HEROES) assert.equal(isHeroPlayable(id), true, id);
+  for (const id of ['naruto-genin', 'sasuke', 'sakura', 'kakashi']) assert.equal(isHeroPlayable(id), false, id);
+  assert.equal(activeMission('sasuke').playWith, 'sasuke-academia');
+  assert.equal(activeMission('sakura').playWith, 'sakura-academia');
   for (const id of ['naruto-shippuden', 'madara', 'pain']) assert.equal(isHeroPlayable(id), false, id);
   assert.equal(HEROES.filter(h => !inSeason(h.id)).length, HEROES.length - ids.length);
 });
@@ -92,7 +97,7 @@ test('lista por time: Time 7 primeiro (Naruto, Sasuke, Sakura, Kakashi) e "Em br
   assert.ok(teamOrder('madara') > teamOrder('kisame')); assert.equal(seasonTeam('madara'), 'Em breve');
 });
 
-test('mapas e dificuldades pelo progresso, mesmo com TEST_UNLOCK_ALL', () => {
+test('mapas e dificuldades pelo progresso', () => {
   assert.equal(isMapUnlocked('folha'), true); assert.equal(isMapUnlocked('areia'), false, 'Areia só depois do Kage da Folha');
   for (const map of ['areia', 'pedra', 'nevoa']) assert.equal(isMapUnlocked(map), false, map + ' fechado no começo');
   const account = fs.readFileSync('src/game/account.ts', 'utf8'), maps = fs.readFileSync('src/ui/MapSelect.tsx', 'utf8');
@@ -144,7 +149,7 @@ test('ficha mostra o que foi banido na run (27/11/2026)', () => {
   assert.ok(canvas.includes('banned:[...banned]'), 'o snapshot leva os banidos');
 });
 
-test('liberação na conta só por missão; Mega Elite pode ser qualquer um; Sasuke e Sakura da Academia prontos para a arte (02/12/2026)', async () => {
+test('liberação na conta só por missão; Mega Elite pode ser qualquer um; Sasuke e Sakura da Academia no elenco (02/12/2026)', async () => {
   // Usuário: "Os mega elites, podem aparecer TODOS, problema é os personagens que serão liberados para a conta, precisa das missões para ir liberando."
   const { ACADEMY_VERSIONS, ACADEMY_ART_READY } = await import('../src/game/academyVersions.ts');
   const { missingRequirements } = await import('../src/game/unlockMissions.ts');
@@ -157,4 +162,18 @@ test('liberação na conta só por missão; Mega Elite pode ser qualquer um; Sas
   assert.ok(heroes.includes("'sasuke-academia':()=>version('sasuke','sasuke-academia','Academia',0,-1,") && heroes.includes("'sakura-academia':()=>version('sakura','sakura-academia','Academia',0,-1,"), 'kits prontos');
   assert.ok(heroes.includes('for(const id of ACADEMY_ART_READY)HERO_VERSIONS.push(ACADEMY_KITS[id]());'), 'entram só com a arte');
   assert.ok(missions.includes("sasuke: academyFor('sasuke') ? V(academyFor('sasuke')!, 'folha', 'Genin', 3, 300,"), 'Sasuke Genin sai jogando com o da Academia');
+});
+
+test('os dois kits Academia têm ícones próprios e o Katon do Sasuke segue como projétil', async () => {
+  const { signatureEffectTile } = await import('../src/game/techniqueVisualProfiles.ts');
+  const { isProjectileUltimate, ultimateBase } = await import('../src/game/heroes.ts');
+  const sasuke = HERO_BY_ID['sasuke-academia'], sakura = HERO_BY_ID['sakura-academia'];
+  const cards = [sasuke.techniques[1].name, sasuke.ultimate, sakura.ultimate].map(signatureEffectTile);
+  assert.deepEqual(cards.map(card => card.cell), [0, 1, 2]);
+  assert.ok(cards.every(card => card.path === cards[0].path && card.cols === 3));
+  assert.ok(fs.existsSync('public' + cards[0].path));
+  assert.equal(ultimateBase(sasuke).element, 'Fogo');
+  assert.equal(ultimateBase(sakura).school, 'Taijutsu');
+  assert.equal(isProjectileUltimate(sasuke.id), true);
+  assert.equal(isProjectileUltimate(sakura.id), false);
 });

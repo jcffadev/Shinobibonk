@@ -116,7 +116,7 @@ export function headProportion(idleHeight: number, cellHeight: number, idleHead:
 }
 
 const CHILD_FORMS:Record<string,readonly number[]>={
-  naruto:[1,10],sasuke:[1],sakura:[1],gaara:[1],choji:[1],lee:[1],neji:[1],hinata:[1],tenten:[1],
+  naruto:[1,10],sasuke:[0,1],sakura:[0,1],gaara:[1],choji:[1],lee:[1],neji:[1],hinata:[1],tenten:[1],
   temari:[1],kankuro:[1],shikamaru:[1],hanabi:[1],kiba:[1],ino:[1],shino:[1],obito:[1],
 };
 /**
@@ -332,14 +332,20 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       const painUltimate = family === 'pain' && ultimate && state === 'ultimate';
       const useSeal = attacking && handSign && !!sealMap?.image;
       if (useSeal && sealMap && sealSheet) {
-        const frame = (rear ? 2 : 0) + Number(attackProgress >= .22);
+        const directional = sealSheet.directional === true;
+        const rows = sealSheet.rows ?? 4;
+        const row = sealSheet.row + (directional ? Number(rear) : 0);
+        const frame = directional ? Math.min(3, Math.floor(attackProgress * 4)) : (rear ? 2 : 0) + Number(attackProgress >= .22);
         frameShown = frame;
-        sealMap.repeat.set(mirror ? -.25 : .25, .25);
-        sealMap.offset.set((frame + Number(mirror)) / 4, (3 - sealSheet.row) / 4);
+        sealMap.repeat.set(mirror ? -.25 : .25, 1 / rows);
+        sealMap.offset.set((frame + Number(mirror)) / 4, (rows - 1 - row) / rows);
       }
       const useAcrobatics = acrobatic && !!acrobaticsMap?.image && (acrobaticsSheet?.kind !== 'rear-acrobatics' || backwardView);
       const poseSheet = useAcrobatics ? acrobaticsSheet : actionSheet;
-      const poseMap = useAcrobatics ? acrobaticsMap : actionMap;
+      const strikePath = attacking && !throwingWeapon && strike && actionSheet && 'strikePath' in actionSheet ? actionSheet.strikePath : undefined;
+      const strikeMap = strikePath ? sheetTexture(strikePath) : undefined;
+      const useStrike = !!strikeMap?.image;
+      const poseMap = useAcrobatics ? acrobaticsMap : useStrike ? strikeMap : actionMap;
       const rearAcrobatics = poseSheet?.kind === 'rear-acrobatics';
       const directionalAcrobatics = poseSheet?.kind === 'directional-acrobatics';
       const acrobatics = poseSheet?.kind === 'acrobatics' && (state === 'jump' || state === 'dash');
@@ -356,9 +362,11 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         frameShown = frame;
         const secondRow = (acrobatics && ('directional' in poseSheet ? backwardView : true)) || (poseSheet.kind === 'cast' && rear) || (poseSheet.kind === 'taijutsu' && strike === 'kick');
         const flip = acrobatic ? leftward : mirror;
-        const rows=poseSheet.rows??2;
-        const row = directionalAcrobatics
-          ? (state === 'dash' ? 2 : 0) + Number(backwardView)
+        const rows = useStrike ? 4 : poseSheet.rows ?? 2;
+        const row = useStrike ? (strike === 'kick' ? 2 : 0) + Number(rear) : directionalAcrobatics
+          ? ('fiveViews' in poseSheet
+            ? (state === 'dash' ? 5 : 0) + runningRow(backwardView, diagonalInput, lateralInput)
+            : (state === 'dash' ? 2 : 0) + Number(backwardView))
           : rearAcrobatics ? poseSheet.firstRow + Number(state === 'dash')
           : fullAction ? (poseSheet.firstRow ?? 0) + (attacking ? (painUltimate ? 2 + Number(rear) : Number(rear)) : 2 + Number(separateAcrobatics ? state === 'dash' : backwardView))
           : (poseSheet.firstRow ?? 0) + Number(secondRow);
@@ -379,7 +387,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         directionMap.offset.set((frame + Number(flip)) / 4, (directionSheet.rows - 1 - row) / directionSheet.rows);
       }
       const usesSheet = useExact || useSeal || useAsuma || useAction || useDirection || !!casting || !!walking;
-      posePath = useExact ? exactSheet!.path : useSeal ? sealSheet!.path : useAsuma ? ASUMA_ATLAS : useAction ? poseSheet!.path : useDirection ? directionSheet!.path
+      posePath = useExact ? exactSheet!.path : useSeal ? sealSheet!.path : useAsuma ? ASUMA_ATLAS : useAction ? (useStrike ? strikePath! : poseSheet!.path) : useDirection ? directionSheet!.path
         : casting ? '/assets/naruto-academia-throw-v1.png' : walking ? (walkAtlas === diagonal ? '/assets/naruto-academia-diagonal-v1.png' : '/assets/naruto-academia-walk-v1.png') : '';
       sprite.material.map = useExact ? exactMap! : useSeal ? sealMap! : useAsuma ? asuma : useAction ? poseMap! : useDirection ? directionMap! : casting ? throwing : walking ? walkAtlas : idleMap;
       sprite.material.alphaTest = usesSheet ? .55 : .18;

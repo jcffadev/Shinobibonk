@@ -487,7 +487,12 @@ export function techniqueVisual(t: Technique, clone?: () => THREE.Sprite): THREE
         const edge=blade([[0,0],[.1,.14],[.41,.23],[.21,-.09]],'#c5d6e9');
         edge.rotateOnWorldAxis(UP,i*TAU/4);
       }
-      ring(.074,'#303951').rotation.x=Math.PI/2;
+      ring(.074,name==='Shuriken Uchiha'?'#a34f4c':'#303951').rotation.x=Math.PI/2;
+      if(name==='Shuriken Uchiha'){
+        const gleam=ring(.31,'#8ab4d7',Math.PI*.85);
+        gleam.rotation.x=Math.PI/2;
+        gleam.position.y=.018;
+      }
       group.userData.spin=22;
     } else if(name.includes('Senbon')) {
       for(const x of [-.12,0,.12])mesh(new THREE.CylinderGeometry(.007,.017,.63,5),'#e1f4f8',x,.14,.15).rotation.x=Math.PI/2;
@@ -516,7 +521,19 @@ export function techniqueVisual(t: Technique, clone?: () => THREE.Sprite): THREE
   } else if (t.element==='Fogo') {
     const dark=name==='Amaterasu', blue=t.color==='#69c9ff'||t.color==='#81e5ff';
     const edge=dark?'#23102f':blue?'#43a9ff':'#e74e20', core=dark?'#67428b':blue?'#d8faff':'#ffc253';
-    if(name==='Bola de Fogo') mesh(new THREE.SphereGeometry(.42,10,8),core,0,.27,.04);
+    const fireball=name==='Gōkakyū no Jutsu';
+    if(name==='Bola de Fogo'||fireball) {
+      const radius=fireball?.85:.42;
+      mesh(new THREE.SphereGeometry(radius,12,8),core,0,.27,.04);
+      if(fireball){
+        for(let i=0;i<6;i++){
+          const theta=i*TAU/6;
+          const flame=mesh(new THREE.ConeGeometry(.35,1.15,6),i%2?edge:'#fb8a2d',Math.cos(theta)*.48,.27+Math.sin(theta)*.48,-.46);
+          flame.rotation.set(-Math.PI/2,0,0);
+        }
+        group.userData.directed=true;
+      }
+    }
     for (let i=0;i<5;i++) {
       const x=(i-2)*.18;
       mesh(round(.21),edge,x,i%2*.19,.05).scale.set(.92,1.65,1.1);

@@ -11,8 +11,7 @@ import { ACADEMY_ART_READY } from './academyVersions.ts';
  * 'Uma nova Organização surge!' Faça quests difíceis de serem atingidas para liberar Itachi e Kisame... com chance de
  * aparecimento e chance de captura baixa, lembrando que todas as capturas devem apenas ser possível tentar 3x o selamento, se
  * não o personagem escapa · Aviso na tela quando eles escaparem".
- * Escolhas do usuário na mesma conversa: começa só o Naruto Academia; Kages só de primeira versão; os bloqueados aparecem como
- * "Em breve"; entre os Jōnins líderes de time também Minato Jonin e Yamato.
+ * O trio da Academia começa liberado. Kages só de primeira versão; entre os Jōnins líderes também Minato e Yamato.
  *
  * Iruka é Chūnin na obra (Narutopedia: classificação Chūnin, professor da Academia), então vem pelo evento: completar o Exame
  * Chūnin libera o Iruka. Chances, rotação e metas do evento são PROPOSTAS — ajustar depois de jogar.

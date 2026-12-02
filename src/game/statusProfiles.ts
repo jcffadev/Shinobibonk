@@ -11,7 +11,7 @@ import type { Control, Technique } from './heroes.ts';
 type Profile = { status?: Control; statusChance?: number; burn?: boolean; poison?: boolean; gravity?: Technique['gravity'] };
 
 /** Golpes de precisão que continuam só com bônus de crítico. */
-export const CRIT_ONLY: readonly string[] = ['Shuriken', 'Kunai Tática', 'Kunai Hiraishin', 'Kunai do Instrutor', 'Espada Kusanagi', 'Estilo Acrobático das Sete Espadas', 'Bisturi de Chakra'];
+export const CRIT_ONLY: readonly string[] = ['Shuriken', 'Shuriken Uchiha', 'Kunai Tática', 'Kunai Hiraishin', 'Kunai do Instrutor', 'Espada Kusanagi', 'Estilo Acrobático das Sete Espadas', 'Bisturi de Chakra'];
 
 export const STATUS_PROFILES: Record<string, Profile> = {
   // Ninjutsu neutro

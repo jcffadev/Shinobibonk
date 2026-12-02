@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 02/12/2026 · Sakura e Sasuke da Academia
+
+- Sakura e Sasuke da Academia entram ao lado do Naruto como iniciais. As versões Genin têm suas missões. O atalho global de testes fica desligado no jogo normal.
+- Duas versões chibi próprias com repouso em três quartos, caminhada e corrida em cinco vistas, arremesso, selos, pulo e dash em cinco vistas e oito quadros de queda até ajoelhar. Sakura tem quadros próprios de soco e chute. Seleção, ranking e ficha usam o mesmo retrato por versão.
+- O Sasuke ganha ícone e brilho giratório do Shuriken Uchiha e projeta a bola de fogo do Gōkakyū após a preparação. A Sakura ganha ícone do ultimate, pose de soco e impacto animado. A graduação de encontros e dos bônus de ajudantes existentes segue a mesma.
+- Prancha offline, verificação de tipos, 445 testes com cobertura e build passaram na revisão da Academia. **PENDENTE DE VALIDAÇÃO E2E:** comparar os dois personagens em partida, com rotação de câmera, zoom, arremesso, selos e as duas ultimates.
+
 ## 02/12/2026 · Relíquias do Hagoromo repetidas sobem de nível (Claude Code)
 
 - **Pedido do usuário:** "Relíquias do Hagoromo, se tirarmos 2 relíquias iguais, uma que já temos e outra que veio novamente na roleta, conseguimos upar o level da que temos, as duas se unem dando um buff maior."

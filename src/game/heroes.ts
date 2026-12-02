@@ -228,7 +228,7 @@ export const ACADEMY:Technique[]=[
 /** Mínimo de técnicas no pool inicial de qualquer versão, sem ter selado ninguém (27/11/2026). */
 export const MIN_STARTING_POOL = 8;
 /** Técnica-base da Ultimate (elemento/escola/cor): a última técnica de ataque do kit (setups não contam). */
-export function isProjectileUltimate(id:string){if(id==='naruto-hokage'||id==='kisame'||id==='kidomaru')return true;const family=familyOf(id);/* 27/11/2026: a ultimate do Naruto Academia (Tajū Kage Bunshin) é de projéteis, como a das outras versões. */return family==='naruto'||family==='tenten'||family==='minato';}
+export function isProjectileUltimate(id:string){if(id==='naruto-hokage'||id==='kisame'||id==='kidomaru'||id==='sasuke-academia')return true;const family=familyOf(id);/* 27/11/2026: a ultimate do Naruto Academia (Tajū Kage Bunshin) é de projéteis, como a das outras versões. */return family==='naruto'||family==='tenten'||family==='minato';}
 /**
  * VERSÕES SEPARADAS (pedido do usuário, 06/11/2026): cada forma de evolution.ts virou um personagem jogável próprio, com kit,
  * passiva e atributos da fase. O id do shinobi base continua sendo a PRIMEIRA versão (ex.: `naruto` = Naruto Academia), por isso
@@ -319,17 +319,19 @@ HEROES.push(...expansionHeroes.filter(hero => hero.id === hero.family), ...HERO_
 /** Família (id do shinobi base) de qualquer id; ids que não são shinobis jogáveis voltam como estão. */
 export function familyOf(id:string){return HERO_FAMILY[id]??id;}
 const HERO_FAMILY:Record<string,string>=Object.fromEntries(HEROES.map(x=>[x.id,x.family??x.id]));
-/** Versões de uma família, em ordem de forma (a primeira é o próprio id base). */
+/** Versões de uma família, em ordem de forma, incluindo as da Academia. */
 export function familyVersions(family:string){return HEROES.filter(x=>x.family===family).sort((a,b)=>(a.form??1)-(b.form??1));}
 /** Passo da versão na família (0 = primeira versão, 1 = segunda…). */
-export function versionStep(id:string){return Math.max(0,familyVersions(familyOf(id)).findIndex(x=>x.id===id));}
+export function versionStep(id:string){return Math.max(0,encounterVersions(familyOf(id)).findIndex(x=>x.id===id));}
+// As novas formas da Academia antecedem os Genin no desbloqueio sem alterar a graduação anterior de aliados e encontros.
+const encounterVersions = (family: string) => familyVersions(family).filter(hero => hero.form !== 0);
 const DIFFICULTY_STEP:Record<string,number>={Genin:0,Chunin:1,Jonin:2,Kage:3};
 /**
  * Versão da família que aparece como Mega Elite / ajudante (decisão de 06/11/2026): Genin na zona 1 → versão inicial;
  * Kage na zona 3 → versão mais avançada. Escala 0–5 = dificuldade (0–3) + zona − 1 (0–2), distribuída pelas versões.
  */
 export function versionForEncounter(family:string,zone:number,difficulty:string){
-  const list=familyVersions(family);if(list.length<=1)return list[0]?.id??family;
+  const list=encounterVersions(family);if(list.length<=1)return list[0]?.id??family;
   const score=Math.max(0,Math.min(5,(DIFFICULTY_STEP[difficulty]??0)+Math.max(0,zone-1)));
   return list[Math.round(score/5*(list.length-1))].id;
 }

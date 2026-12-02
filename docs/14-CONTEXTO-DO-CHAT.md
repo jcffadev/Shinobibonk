@@ -3634,3 +3634,13 @@ O jogador pode acionar o dash durante o salto com o controle remapeável de Shif
 > Relíquias do Hagoromo, se tirarmos 2 relíquias iguais, uma que já temos e outra que veio novamente na roleta, conseguimos upar o level da que temos, as duas se unem dando um buff maior.
 
 **Resposta.** A roleta do Hagoromo pode trazer a relíquia que você já tem; escolher sobe o nível dela (até 5), com +50% de bônus e de passiva por nível. Nível salvo e mostrado no ícone do HUD. **PENDENTE DE VALIDAÇÃO E2E.** **Publicado no GitHub.**
+
+## 02/12/2026 · Completar Sakura e Sasuke da Academia (Codex)
+
+> Verificar que o Claude ta criando a sakura/sasuke academia para ficar liberado de inicio e voce precisa criar a arte deles no  nosso padrão de qualidade e movimentos, habilidades.
+> Acredito que ele ja colocou na pasta local
+>
+> Precisa ter todas as folhas de movimentação para criar certinho viu?
+> Só essa ai não tem todos.
+
+A base do Claude já tinha os kits e o desbloqueio dos Genin. A arte, o controle, os ícones e os efeitos foram integrados e o trio está disponível no início. A conferência de partida continua pendente. [Elenco e folhas](21-ELASTAO-DE-HEROIS.md#trio-da-academia--02122026).

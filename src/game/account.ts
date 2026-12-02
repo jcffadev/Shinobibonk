@@ -6,7 +6,7 @@
  * - Técnicas de outros shinobis precisam de 100% de pesquisa para entrar no Plano de build (passiva "Pesquisa" acelera).
  * Tudo em localStorage com try/catch; sem armazenamento, vale só nesta sessão.
  */
-// 27/11/2026: temporada com só o Naruto Academia inicial (src/game/season.ts); antes Naruto, Sasuke, Sakura e Asuma.
+// Os três shinobis da Academia são iniciais, inclusive ao carregar contas existentes.
 export const STARTER_HEROES = [...SEASON_STARTERS];
 const UNLOCKED_KEY = 'sb_unlocked_heroes_v1';
 import { SEASON_STARTERS, inSeason } from './season.ts';
@@ -36,7 +36,7 @@ export function unlockedHeroes(): Set<string> {
   return new Set([...STARTER_HEROES, ...read<string[]>(UNLOCKED_KEY, [])]);
 }
 /** TESTE (pedido do usuário, 11/11/2026): todo o elenco liberado para testar. Volte para false para reativar as missões de desbloqueio. */
-export const TEST_UNLOCK_ALL = true;
+export const TEST_UNLOCK_ALL = false;
 /** Jogável: da temporada e liberado (TEST_UNLOCK_ALL libera só o elenco da temporada; fora dela fica "Em breve", 27/11/2026). */
 export function isHeroPlayable(id: string) { if (testMode()) return true; if (!inSeason(id)) return false; return TEST_UNLOCK_ALL || allUnlockedOverride || unlockedHeroes().has(id); }
 /** Fora do elenco da temporada: aparece com cadeado "Em breve". */

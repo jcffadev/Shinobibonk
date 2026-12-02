@@ -19,6 +19,8 @@ import * as THREE from 'three';
 export const FALLEN_TIMING = { stagger: .34, kneel: 1.04, settle: 1.42 } as const;
 export const DEFEAT_SHEETS: Readonly<Partial<Record<string,string>>> = {
   naruto: '/assets/shinobi-defeat/naruto-derrota-v1.png',
+  'sakura-academia': '/assets/shinobi-defeat/sakura-academia-derrota-v1.png',
+  'sasuke-academia': '/assets/shinobi-defeat/sasuke-academia-derrota-v1.png',
   zabuza: '/assets/shinobi-defeat/zabuza-derrota-v1.png',
   gaara: '/assets/shinobi-defeat/gaara-derrota-v1.png',
   haku: '/assets/shinobi-defeat/haku-derrota-v1.png',

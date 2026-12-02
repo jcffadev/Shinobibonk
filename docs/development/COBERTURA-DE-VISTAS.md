@@ -1,12 +1,12 @@
 # Cobertura das vistas de caminhada · 14/11/2026
 
-O controlador usa cinco vistas e quatro quadros por vista nas **115 versões selecionáveis**. W exibe costas e S, frente. A e D usam a vista em perfil. WD e WA usam três quartos de costas, SD e SA, três quartos de frente. A, WA e SA espelham o recorte correspondente e a transição conserva a fase da caminhada.
+O controlador usa cinco vistas e quatro quadros por vista nas **117 versões do elenco**. W exibe costas e S, frente. A e D usam a vista em perfil. WD e WA usam três quartos de costas, SD e SA, três quartos de frente. A, WA e SA espelham o recorte correspondente e a transição conserva a fase da caminhada.
 
-Os Mega Elites e os ajudantes que usam essas versões consultam as mesmas folhas. Quatro modelos de inimigo comum passaram a usar perfil na perseguição lateral, além das vistas dianteira e traseira que já usavam. Akamaru e Kuri têm ciclos próprios. O retrato da seleção e da ficha usa a vista em perfil da mesma versão.
+Os Mega Elites e os ajudantes que usam essas versões consultam as mesmas folhas. Quatro modelos de inimigo comum passaram a usar perfil na perseguição lateral, além das vistas dianteira e traseira que já usavam. Akamaru e Kuri têm ciclos próprios. A seleção e a ficha usam o retrato da versão escolhida. Nas duas versões novas da Academia, a pose é em três quartos.
 
-O dash acompanha o vetor e o lado das oito direções, com quatro fases de frente e de costas. A arte de perfil dedicada do dash está no Naruto Academia. Para as demais versões o dash e o pulo continuam apoiados nas vistas frontal e traseira. A aprovação visual dos ângulos, poses e transições em partida está pendente conforme a [política de testes](TESTING_POLICY.md).
+O dash acompanha o vetor e o lado das oito direções, com quatro fases de frente e de costas. A arte de perfil dedicada do dash está no Naruto Academia. Sasuke e Sakura da Academia têm pulo e dash nas cinco vistas. Nas outras versões, as acrobacias usam as vistas frontal e traseira. A aprovação visual dos ângulos, poses e transições em partida está pendente conforme a [política de testes](TESTING_POLICY.md).
 
-A corrida é a animação do deslocamento normal de todas as 115 versões. As mesmas entradas escolhem as cinco vistas dos atlas `corrida-01.png` a `corrida-57.png` em `public/assets/shinobi-motion`. A associação por versão fica em `src/game/runningArt.ts`. A tabela abaixo indica as folhas de caminhada usadas como referência de identidade e disponíveis durante o carregamento.
+A corrida é a animação do deslocamento normal de todas as 117 versões. As mesmas entradas escolhem as cinco vistas dos atlas próprios e dos atlas partilhados `corrida-01.png` a `corrida-57.png` em `public/assets/shinobi-motion`. A associação por versão fica em `src/game/runningArt.ts`. A tabela abaixo indica as folhas de caminhada usadas como referência de identidade e disponíveis durante o carregamento.
 
 As imagens de corrida foram geradas com ImageGen usando retrato e quadros do próprio jogo como modelos. O pedido por dupla de versões foi uma grade 4 × 10 transparente, com tronco inclinado, braços para trás e quatro fases das pernas, preservando traje, cabelos e acessórios nas cinco vistas. Após a seleção, cada quadro foi recortado a partir dos vãos da folha original e ancorado pela base.
 
@@ -16,11 +16,15 @@ Chiriku agora usa três atlas próprios com o traje da obra. As outras oito vers
 
 Kakashi dos Dois Mangekyō tem 20 quadros de corrida em `kakashi-dms-run-v1.png`, repouso, selo e golpe em `kakashi-dms-poses-v1.png` e acrobacias em `kakashi-30-acrobatics-v3.png`.
 
+Sasuke Academia e Sakura Academia usam atlas próprios com cinco vistas em caminhada, corrida, pulo e dash. Em cada conjunto, as fileiras são frente, costas, perfil direito, diagonal frontal direita e diagonal traseira direita. A acrobacia reúne as cinco fileiras do pulo seguidas das cinco do dash. Cada fileira tem quatro quadros. Seleção, ficha e ranking usam o primeiro quadro da folha de arremesso. Os selos têm duas fileiras e a queda tem oito quadros em duas fileiras. Sakura tem outras quatro fileiras de soco e chute.
+
 Linhas das folhas começam em zero. A suíte em `tests/movimento.test.mjs` inspeciona os recortes efetivamente usados pelo controlador, os quatro quadros, o espelho e a margem transparente das células dos 26 atlas dedicados. Os atlas foram repaginados a partir dos originais para evitar recorte e vazamento da fileira vizinha.
 
 | Versão | S/W · frente/costas | A/D · perfil | Diagonais · frente/costas |
 | --- | --- | --- | --- |
 | naruto | naruto-academia-cardinal-v2.png · 0/1 | naruto-academia-cardinal-v2.png · 2 | naruto-academia-diagonal-v1.png · 0/1 |
+| sasuke-academia | sasuke-academia-walk-v1.png · 0/1 | sasuke-academia-walk-v1.png · 2 | sasuke-academia-walk-v1.png · 3/4 |
+| sakura-academia | sakura-academia-walk-v1.png · 0/1 | sakura-academia-walk-v1.png · 2 | sakura-academia-walk-v1.png · 3/4 |
 | gaara | walk-cardinal-1.png · 0/1 | walk-side-1.png · 0 | gaara-1-motion-v3.png · 0/1 |
 | madara | walk-cardinal-6.png · 0/1 | walk-side-4.png · 0 | madara-walk-v1.png · 0/1 |
 | hashirama | walk-cardinal-6.png · 6/7 | walk-side-4.png · 3 | hashirama-walk-v1.png · 0/1 |

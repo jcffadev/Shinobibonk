@@ -2294,7 +2294,8 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
             if(!signature)object.userData.particleHead=true;
             object.position.copy(launchOrigin);
             animateTechniqueVisual(object,0,aim);
-            if(!sizeReviewedJutsu(object,range,radius,radius))object.scale.multiplyScalar(ATTACK_SCALE);
+            if(t.name==='Gōkakyū no Jutsu')object.scale.setScalar(radius/.85);
+            else if(!sizeReviewedJutsu(object,range,radius,radius))object.scale.multiplyScalar(ATTACK_SCALE);
             if(t.name==='Ruptura do Solo')object.position.y=standHeight(object.position.x,object.position.z)+.21;
             object.visible=!hiddenEffects;
             scene.add(object);
@@ -2344,7 +2345,8 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       if(!t.ultimate){
         const kick=/Furacão da Folha|Lótus Primária|Lótus Oculta|Chute Celestial|Chute Giratório|Chute Ascendente/.test(t.name);
         const pose=t.school==='Taijutsu' ? kick?'kick':'punch' : undefined;
-        motion?.attack(t.school==='Taijutsu'||academyThrow,direction.dot(v2)<0,false,pose,!academyThrow,direction.dot(v1)>.001,
+        const academyContact=casterId==='sakura-academia'&&(kick||t.shape==='Corpo a corpo');
+        motion?.attack(!academyContact&&(t.school==='Taijutsu'||academyThrow),direction.dot(v2)<0,false,pose,!academyThrow&&!academyContact,direction.dot(v1)>.001,
           t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)),kick);
       }
       if(!ally)playTechniqueSound(t,false,casterId);return true;
@@ -2378,11 +2380,20 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       for(const shot of enemyShots)if(shot.life>0&&Math.hypot(shot.object.position.x-player.position.x,shot.object.position.z-player.position.z)<PEIN_RIKUDO.pretaRadius){shot.life=0;hp=Math.min(stats.maxHp,hp+stats.maxHp*PEIN_RIKUDO.pretaHeal);if(!hiddenEffects)peinFx.cast('preta',shot.object.position);}
       if(rikudo.t>=PEIN_RIKUDO.duration){rikudo=null;eventToast='Os Seis Caminhos de Pain se retiram.';}
     }
-    function castUltimate(){if(chakra<100||defeated||pausedRef.current||choiceData||sealing||roulette||rikudo)return;chakra=0;playerMotion.attack(false,undefined,true,familyOf(heroId)==='lee'?'kick':familyOf(heroId)==='guy'?'punch':undefined,/Bunshin/.test(hero.ultimate));if(ex('ultReset')>0){for(const k of Object.keys(cooldowns))cooldowns[k]=0;ultBuffTimer=6;eventToast='Pergaminho do Hokage: técnicas recarregadas e +30% de velocidade de ataque';}playSfx('ultimate');if(hero.ultimate===PEIN_RIKUDO.name){rikudo={t:-1e-6};updateRikudo(0);eventToast='Kuchiyose: Pein Rikudō · os Seis Caminhos de Pain entram na luta por '+PEIN_RIKUDO.duration+' s';snapshotTimer=0;return;}const projectile=isProjectileUltimate(heroId),base=ultimateBase(hero),repulsion=hero.ultimate==='Shinra Tensei',t:Technique={...base,...(repulsion?{element:'Neutro' as const,burn:false,status:undefined,statusChance:0,gravity:'push' as const,color:'#e1eaff'}:heroId==='kakuzu'?{secondaryElement:'Fogo' as const,burn:true}:{}),name:hero.ultimate,power:6,range:Math.max(8,ultimateBase(hero).range),ultimate:true,shape:projectile?'Projétil':'Área',setup:undefined};playTechniqueSound(t,true,heroId);/* 27/11: Naruto Academia — Kage Bunshin com 10 clones em volta */if(heroId==='naruto'){castShadowClones(t);return;}const susanooStyle=susanooStyleFor(heroId,t.name);if(projectile||susanooStyle==='kakashi'){castTechnique(t,player.position,NO_GROWTH,false,projectile);return;}const ultRadius=4.2*Math.sqrt(stats.area);areas.mark(t,player.position,player.position,player.position,ultRadius,ultRadius,0,0,hiddenEffects);if(!hiddenEffects){const near=selectCombatTarget(enemyList,player.position,ultRadius,activeFocus()),aim=near?near.sprite.position.clone().sub(player.position).setY(0).normalize():new THREE.Vector3(0,0,1);
+    function castUltimate(){if(chakra<100||defeated||pausedRef.current||choiceData||sealing||roulette||rikudo)return;chakra=0;playerMotion.attack(false,undefined,true,familyOf(heroId)==='lee'?'kick':familyOf(heroId)==='guy'||heroId==='sakura-academia'?'punch':undefined,heroId==='sasuke-academia'||/Bunshin/.test(hero.ultimate));if(ex('ultReset')>0){for(const k of Object.keys(cooldowns))cooldowns[k]=0;ultBuffTimer=6;eventToast='Pergaminho do Hokage: técnicas recarregadas e +30% de velocidade de ataque';}playSfx('ultimate');if(hero.ultimate===PEIN_RIKUDO.name){rikudo={t:-1e-6};updateRikudo(0);eventToast='Kuchiyose: Pein Rikudō · os Seis Caminhos de Pain entram na luta por '+PEIN_RIKUDO.duration+' s';snapshotTimer=0;return;}const projectile=isProjectileUltimate(heroId),base=ultimateBase(hero),repulsion=hero.ultimate==='Shinra Tensei',t:Technique={...base,...(repulsion?{element:'Neutro' as const,burn:false,status:undefined,statusChance:0,gravity:'push' as const,color:'#e1eaff'}:heroId==='kakuzu'?{secondaryElement:'Fogo' as const,burn:true}:{}),name:hero.ultimate,power:6,range:Math.max(8,ultimateBase(hero).range),ultimate:true,shape:projectile?'Projétil':'Área',setup:undefined};playTechniqueSound(t,true,heroId);/* 27/11: Naruto Academia — Kage Bunshin com 10 clones em volta */if(heroId==='naruto'){castShadowClones(t);return;}const susanooStyle=susanooStyleFor(heroId,t.name);if(heroId==='sasuke-academia'){
+        pendingHits.push({time:.32,run:()=>castTechnique(t,player.position,NO_GROWTH,false,true)});return;
+      }if(projectile||susanooStyle==='kakashi'){castTechnique(t,player.position,NO_GROWTH,false,projectile);return;}const ultRadius=4.2*Math.sqrt(stats.area);areas.mark(t,player.position,player.position,player.position,ultRadius,ultRadius,0,0,hiddenEffects);if(!hiddenEffects){const near=selectCombatTarget(enemyList,player.position,ultRadius,activeFocus()),aim=near?near.sprite.position.clone().sub(player.position).setY(0).normalize():new THREE.Vector3(0,0,1);
         particles.footprint(t,player.position,aim,player.position,ultRadius,ultRadius,0);
         if(susanooStyle)susanoo.trigger(susanooStyle,player.position,aim,near?.sprite.position??player.position,ultRadius,true);
         else if(puppetArt(t.name))showPuppet(player.position,near?.sprite.position??player.position,puppetArt(t.name));
         else if(t.name==='Shinra Tensei'){const object=techniqueVisual(t);object.position.copy(player.position);object.position.y=terrainHeight(player.position.x,player.position.z)+.32;object.scale.set(ultRadius,2,ultRadius);scene.add(object);visuals.push({object,life:.66});}
+        else if(heroId==='sakura-academia'){
+          const object=techniqueVisual(t);
+          object.position.set(player.position.x,standHeight(player.position.x,player.position.z)+.04,player.position.z);
+          sizeReviewedJutsu(object,ultRadius,ultRadius,ultRadius);
+          animateTechniqueVisual(object,0,aim);
+          scene.add(object);visuals.push({object,life:.55});
+        }
         else{particles.cast(t,player.position,aim,player.position,ultRadius,ultRadius,ultRadius*.3);
           if(t.secondaryElement)particles.cast({...t,element:t.secondaryElement},player.position,aim,player.position,ultRadius,ultRadius,ultRadius*.3);
           if(hasSignatureVisual(t,false)){const object=techniqueVisual(t,()=>makeHero(heroId,level));object.position.copy(player.position);if(object.userData.iceMirrors)object.position.y=terrainHeight(player.position.x,player.position.z);object.scale.multiplyScalar(object.userData.iceMirrors?ultRadius:2.8);scene.add(object);visuals.push({object,life:.7});}}}

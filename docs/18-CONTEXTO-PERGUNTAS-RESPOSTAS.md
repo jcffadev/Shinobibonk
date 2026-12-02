@@ -23,6 +23,8 @@ Survivor/roguelite de ninja (temática Naruto, identidade 100% original) para na
 
 ## 2. Direção atual
 
+**02/12/2026.** Naruto, Sasuke e Sakura na Academia são os iniciais. As suas versões Genin são desbloqueadas por missões jogadas com a versão da Academia da mesma família. [Elenco e arte](21-ELASTAO-DE-HEROIS.md#trio-da-academia--02122026).
+
 O protótipo do Naruto Academia gerado no ComfyUI ganhou uma exploração em Konoha para revisão do jogador. O mapa usa a câmera e a locomoção da partida. A pose de repouso e a ausência de rig ficam explícitas no teste. [Mapa de teste](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 
 **25/11/2026.** Codex assume imagem, arte, animação e apresentação visual. Claude Code e Qwen assumem balanceamento e regressões de sistemas. A fila por responsável está em [docs/13](13-PENDENCIAS-PARA-CONTINUAR.md#divisão-entre-os-agentes--25112026).
@@ -132,6 +134,12 @@ Decisões de longa duração. Mudança de qualquer item = nova entrada aqui com 
 O usuário exige vistas distintas para todas as versões. W e S usam costas e frente retas, A e D perfil, combos diagonais em três quartos. A ficha e a seleção compartilham o retrato em três quartos. A faixa infantil usa Gaara Genin como mínimo. Adultos mantêm a altura do grupo, com Zabuza acima dela. Câmera mantém o jogador central e visível sobre relevo e inimigos sobrepostos.
 
 ## 4. Registro cronológico de P/R (todas as rodadas)
+
+### Sakura e Sasuke da Academia · 02/12/2026
+
+**P.** Confirmar o que o Claude montou e completar a arte das duas versões com todas as folhas de movimento e habilidades.
+
+**R.** Kits e missões integrados aos atlas chibi próprios. Caminhada, corrida, pulo e dash cobrem as cinco vistas base. Os dois passam a integrar o trio inicial após a validação por código. A conferência em partida continua pendente. [Registro da entrega](21-ELASTAO-DE-HEROIS.md#trio-da-academia--02122026).
 
 ### Água, Monte Hokage e desafios do Hagoromo · 02/12/2026
 

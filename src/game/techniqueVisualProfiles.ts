@@ -24,7 +24,12 @@ const factionNames:Record<string,number>={
   'Fogo e Vento: Mar de Chamas':3,'Dança das Clematites':15,
   'Bisturi de Chakra: Corte Cirúrgico':7,
 };
+const ACADEMY_EFFECTS: Readonly<Record<string,number>> = {
+  'Shuriken Uchiha':0, 'Gōkakyū no Jutsu':1, 'Sakura Interior: Shannaro!':2,
+};
 export function signatureEffectTile(name:string) {
+  const academy = ACADEMY_EFFECTS[name];
+  if (academy !== undefined) return {path:'/assets/technique-academy-v1.png',cell:academy,rows:1,cols:3};
   if(/Hakugeki/.test(name))return {path:'/assets/technique-kabuto-v1.png',cell:1,rows:1,cols:2};
   if(name==='Muki Tensei')return {path:FACTION_EFFECT_ATLAS,cell:8,rows:4};
   const detail=factionDetails[name];
@@ -39,7 +44,7 @@ const profiles:readonly (readonly [RegExp,number])[]=[
   [/Amaterasu/,1],
   [/Chidori|Raikiri|Kirin|Relâmpago|Faísca|Estocada Infernal|Dedo Único|Lança do Inferno|Liger Bomb/,0],
   [/Fênix de Fogo/,3],
-  [/Bola de Fogo|Chamas Majestosas|Katon|Chamas de Kannabi|Liberação dos Cinco Elementos|Formação dos Cinco Elementos/,2],
+  [/Bola de Fogo|Gōkakyū|Chamas Majestosas|Katon|Chamas de Kannabi|Liberação dos Cinco Elementos|Formação dos Cinco Elementos/,2],
   [/Pavão da Manhã/,15],
   [/Tigre do Meio-Dia/,14],
   [/Dragão de Água/,5],
@@ -55,7 +60,7 @@ const profiles:readonly (readonly [RegExp,number])[]=[
   [/Possessão em Massa|Agulhas da Sombra/,10],
   [/Punho Gentil|Leões Gêmeos/,12],
   [/Chuva de Senbon/,18],
-  [/^Chute (Ascendente|Giratório)$|Combo do Leão|Punho da Folha/,9],
+  [/^Chute (Ascendente|Giratório)$|Combo do Leão|Punho da Folha|Sakura Interior/,9],
   [/Palma|Kaiten|Trigramas|Mil Braços|Byakugan/,12],
   [/Corrente|Correntes|Adamantina/,13],
   [/Chōjū Giga|Corvos/,21],

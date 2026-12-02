@@ -1,6 +1,7 @@
 import { glossary } from '../src/game/glossary.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { ACADEMY_ART_READY } from '../src/game/academyVersions.ts';
 import { ROSTER_EXPANSION } from '../src/game/rosterExpansion.ts';
 import { HEROES,HERO_BY_ID,heroOrganizations,skillPool,sandSynergy,versionForEncounter,isProjectileUltimate } from '../src/game/heroes.ts';
 import { calculateStats,rollCritical,difficultyAt,heroDamageScale,heroHpScale,xpToLevelUp,effectiveLootLuck } from '../src/game/progression.ts';
@@ -12,7 +13,7 @@ import { ASUMA_ATLAS,FORMS,formAt,portraitRegion } from '../src/game/evolution.t
 import { actionArt, directionalArt } from '../src/game/directionalArt.ts';
 import { choiceCount,choiceUses,purchase,refund,NEW_ADMIN } from '../src/game/preparation.ts';
 // Cada forma de evolution.ts é um personagem jogável. A base de 57 inclui Kakashi dos Dois Mangekyō.
-assert.equal(HEROES.length,57+ROSTER_EXPANSION.length);
+assert.equal(HEROES.length,57+ROSTER_EXPANSION.length+ACADEMY_ART_READY.length);
 assert.equal(new Set(HEROES.map(h=>h.family)).size,24+ROSTER_EXPANSION.filter(h=>h.id===h.family).length);
 for(const id of ['chomei','gyuki']){
  const portrait=portraitRegion(id);
@@ -38,7 +39,7 @@ for (const hero of HEROES) {
   const sheet=directionalArt(id,level);
   assert.ok(sheet && fs.existsSync('public'+sheet.path),`folha ausente: ${id} nível ${level}`);
   const row = sheet.firstRow ?? 0;
-  assert.ok(row>=0 && row%2===0 && row+1<sheet.rows,`dupla frente/costas inválida: ${id} nível ${level}`);
+  assert.ok(Number.isInteger(row) && row>=0 && row+1<sheet.rows,`dupla frente/costas inválida: ${id} nível ${level}`);
   const pair = `${sheet.path}:${row}`;
   assert.ok(!motionPairs.has(pair),`folha compartilhando quadros entre formas: ${pair}`);
   motionPairs.add(pair);
@@ -64,15 +65,18 @@ assert.equal(motionForms,HEROES.length);assert.equal(versionForms.size,HEROES.le
 {// Cadeia de missões das versões: jogar com a anterior, dificuldade/abates crescentes, legado de saves pelo id base.
  const {UNLOCK_MISSIONS,missingRequirements}=await import('../src/game/unlockMissions.ts');const {HERO_BY_ID,familyVersions}=await import('../src/game/heroes.ts');const {STARTER_HEROES}=await import('../src/game/account.ts');
  const rank={Genin:1,Chunin:2,Jonin:3,Kage:4};
- for(const h of HEROES){if(h.family===h.id){assert.ok(STARTER_HEROES.includes(h.id)||UNLOCK_MISSIONS[h.id],h.id+' sem missão');continue;}
-  const m=UNLOCK_MISSIONS[h.id];assert.ok(m,'versão sem missão: '+h.id);const list=familyVersions(h.family),prev=list[list.findIndex(x=>x.id===h.id)-1];
+ for(const h of HEROES){
+  if(STARTER_HEROES.includes(h.id))continue;
+  const m=UNLOCK_MISSIONS[h.id];assert.ok(m,'versão sem missão: '+h.id);
+  const list=familyVersions(h.family),prev=list[list.findIndex(x=>x.id===h.id)-1];
+  if(!prev)continue;
   assert.equal(m.playWith,prev.id,h.id+' exige jogar com '+prev.id);
   const pm=UNLOCK_MISSIONS[prev.id];if(pm){assert.ok(rank[m.difficulty]>=rank[pm.difficulty]&&m.kills>pm.kills&&m.minute>=pm.minute,h.id+' mais difícil que a missão de '+prev.id);}
   assert.ok(m.kills>=300,h.id+' pede abates de versão');}
  assert.deepEqual(missingRequirements('naruto-genin',new Set(),()=>false),['naruto']);
  assert.deepEqual(missingRequirements('naruto-genin',new Set()),[],'Naruto Academia é inicial');
  assert.deepEqual(missingRequirements('naruto-shippuden',new Set()),['naruto-genin'],'Shippuden exige liberar o Genin');
- for(const id of ['naruto','sasuke','sakura','asuma'])assert.equal(HERO_BY_ID[id].form,1,'id antigo = primeira versão (saves)');}
+ for(const id of ['naruto','sasuke','sakura','asuma'])assert.equal(HERO_BY_ID[id].form,1,'id antigo preserva a forma já salva');}
 {// Regra do usuário: 1–2 técnicas únicas por versão; pool respeita elemento; únicas de outros só após selar.
  const {uniqueTechniques,allowedElements,techniquePool,sameTechniqueOwner}=await import('../src/game/heroes.ts');
  for(const h of HEROES){const n=uniqueTechniques(h.id).length;assert.ok(n>=1&&n<=2,h.id+' tem '+n+' únicas');const allowed=allowedElements(h.id);for(const t of techniquePool(h.id))assert.ok(allowed.has(t.element),h.id+' não pode aprender '+t.name+' ('+t.element+')');}

@@ -1,3 +1,4 @@
+import { academyFormArt } from './academyVersions.ts';
 import { runningArt } from './runningArt.ts';
 import { ROSTER_EXPANSION, chibiMotionArt, expansionSheet } from './rosterExpansion.ts';
 import { directionalArt, refinedChibiArt } from './directionalArt.ts';
@@ -10,8 +11,8 @@ export const FORMS:Record<string,Form[]>={
  gaara:[{level:1,name:'Genin'},{level:15,name:'Kazekage',outfit:'#a34943'},{level:30,name:'Aliança Shinobi',outfit:'#9b5d4d'}],
  madara:[{level:1,name:'Armadura Uchiha'},{level:15,name:'Rinnegan',detail:'rinnegan'},{level:30,name:'Seis Caminhos',outfit:'#e5e0ce',detail:'sage'}],
  hashirama:[{level:1,name:'Primeiro Hokage'},{level:20,name:'Modo Sábio',detail:'sage'}],
- sasuke:[{level:1,name:'Clássico',outfit:'#3f568d'},{level:15,name:'Shippuden',outfit:'#c4bfd0'},{level:30,name:'Rinnegan',outfit:'#333344',detail:'rinnegan'}],
- sakura:[{level:1,name:'Clássico'},{level:15,name:'Shippuden',outfit:'#bf3c62'},{level:30,name:'Byakugou',detail:'diamond'}],
+ sasuke:[{level:0,name:'Academia'},{level:1,name:'Clássico',outfit:'#3f568d'},{level:15,name:'Shippuden',outfit:'#c4bfd0'},{level:30,name:'Rinnegan',outfit:'#333344',detail:'rinnegan'}],
+ sakura:[{level:0,name:'Academia'},{level:1,name:'Clássico'},{level:15,name:'Shippuden',outfit:'#bf3c62'},{level:30,name:'Byakugou',detail:'diamond'}],
  kakashi:[{level:1,name:'Jonin'},{level:25,name:'Sexto Hokage',outfit:'#e6e2d1'}],
  itachi:[{level:1,name:'ANBU',outfit:'#7b8291',detail:'vest'},{level:15,name:'Akatsuki',outfit:'#252236',detail:'cloud'}],
  minato:[{level:1,name:'Jonin',outfit:'#668666',detail:'vest'},{level:15,name:'Quarto Hokage',outfit:'#f1e5cb',detail:'cloak'}],
@@ -33,7 +34,7 @@ export const FORMS:Record<string,Form[]>={
  * (`Hero.form`): o nível da run não troca mais a forma. Ids fora do elenco (NPCs) seguem a tabela por nível.
  */
 export function formAt(id:string,level=1){const hero=HERO_BY_ID[id],family=familyOf(id),list=FORMS[family]??[{level:1,name:'Shinobi'}];if(hero)return list.find(f=>f.level===(hero.form??1))??list[0];return [...list].reverse().find(f=>level>=f.level)??list[0];}
-export function spriteFile(id:string,level=1){if(id===KAKASHI_DMS)return null;const family=familyOf(id),form=formAt(id,level);if(expansionSheet(family,form.level))return null;if(family==='naruto')return `/assets/shinobis/${NARUTO_FORMS.find(f=>f.name===form.name)!.file}.svg`;if(HERO_BY_ID[family]?.atlas!==undefined&&form.level===1)return null;return `/assets/shinobis/${family}-${form.level}.svg`;}
+export function spriteFile(id:string,level=1){if(id===KAKASHI_DMS)return null;const family=familyOf(id),form=formAt(id,level);if(academyFormArt(family,form.level)||expansionSheet(family,form.level))return null;if(family==='naruto')return `/assets/shinobis/${NARUTO_FORMS.find(f=>f.name===form.name)!.file}.svg`;if(HERO_BY_ID[family]?.atlas!==undefined&&form.level===1)return null;return `/assets/shinobis/${family}-${form.level}.svg`;}
 /** Nível de liberação da técnica `index` do kit (fonte única: `unlockLevel` em heroes.ts, ajustado por fase da obra). */
 export function requiredLevel(heroId:string,index:number){return HERO_BY_ID[heroId]?.techniques[index]?.unlockLevel??[1,5,12,20][index];}
 const evolvedCells=Object.entries(FORMS).flatMap(([id,forms])=>id==='naruto'?[]:forms.filter(f=>f.level>1).map(f=>id+'-'+f.level));
@@ -45,6 +46,8 @@ export const ASUMA_ATLAS = '/assets/asuma-motion-v1.png';
 export function portraitRegion(versionId:string,level=1){
  // Versões usam o retrato da forma da família (ex.: `naruto-shippuden` → célula Shippuden do Naruto).
  const id=familyOf(versionId);level=HERO_BY_ID[versionId]?formAt(versionId).level:level;
+ const academy=academyFormArt(id,level);
+ if(academy)return {path:academy.action,cols:4,rows:2,index:0};
  const refined=refinedChibiArt(id,level);
  if(refined)return {path:refined.path,cols:4,rows:refined.rows,index:0};
  const expansion=expansionSheet(id,level);
@@ -72,7 +75,7 @@ export function portraitRegion(versionId:string,level=1){
 
 export function menuPortraitRegion(id:string) {
  const family=familyOf(id), form=formAt(id).level;
- if(chibiMotionArt(id)||refinedChibiArt(family,form))return portraitRegion(id);
+ if(academyFormArt(family,form)||chibiMotionArt(id)||refinedChibiArt(family,form))return portraitRegion(id);
  if(family==='naruto'&&form===1)return {path:'/assets/naruto-academia-diagonal-v1.png',cols:4,rows:2,index:0};
  if(id==='killer-b'){
    const running=runningArt(id);

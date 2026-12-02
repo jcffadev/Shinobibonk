@@ -1,7 +1,7 @@
 import type { Bonuses, StatKey } from './catalog';
 import { EXPANSION_BY_ID } from './rosterExpansion.ts';
 import { NPC_RULES } from './npcs.ts';
-import { HEROES, familyOf, familyVersions, type School } from './heroes.ts';
+import { HEROES, familyOf, versionStep, type School } from './heroes.ts';
 
 /**
  * Buff passivo único que cada shinobi dá ao grupo quando é ajudante (selado na run).
@@ -62,7 +62,7 @@ const mainSchool: Record<string, School> = { itachi: 'Genjutsu', shikamaru: 'Gen
 for (const hero of HEROES) {
   const family = familyOf(hero.id);
   const base = ALLY_BUFFS[family] ?? { title:hero.passive.split(' · ')[0], bonuses:{} };
-  const step = familyVersions(family).findIndex(v => v.id === hero.id);
+  const step = versionStep(hero.id);
   const medical = family === 'tsunade' || family === 'sakura' && step > 0 || EXPANSION_BY_ID.get(hero.id)?.medical;
   const bonuses = { ...base.bonuses };
   let title = base.title;

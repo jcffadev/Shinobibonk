@@ -1,3 +1,4 @@
+import { academyMotionArt } from './academyVersions.ts';
 import { chibiMotionArt } from './rosterExpansion.ts';
 import { KAKASHI_DMS } from './susanoo.ts';
 
@@ -76,6 +77,8 @@ runners.forEach((pair, page) => {
 
 export function runningArt(heroId: string) {
   if (heroId === KAKASHI_DMS) return {path:'/assets/shinobi-motion/kakashi-dms-run-v1.png',rows:VIEWS_PER_RUNNER,firstRow:0};
+  const academy = academyMotionArt(heroId);
+  if (academy) return {path:academy.run,rows:VIEWS_PER_RUNNER,firstRow:0};
   const chibi=chibiMotionArt(heroId);
   return chibi ? {path:chibi.run,rows:VIEWS_PER_RUNNER,firstRow:0} : sheets.get(heroId);
 }

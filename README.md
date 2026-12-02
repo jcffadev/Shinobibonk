@@ -18,7 +18,7 @@ Repositório: https://github.com/jcffadev/Shinobibonk
 
 [Retomada de 23/11/2026](docs/27-RETOMADA-MAPAS-23-11.md) registra as branches, os mapas em revisão e o trabalho publicado nas rodadas 97–103.
 
-As 115 versões do elenco usam a corrida com braços para trás no deslocamento normal. São cinco vistas e quatro quadros por vista. A ficha e a seleção compartilham o retrato em perfil. [Matriz por versão](docs/development/COBERTURA-DE-VISTAS.md).
+As 117 versões do elenco usam a corrida com braços para trás, em cinco vistas com quatro quadros por vista. Naruto, Sasuke e Sakura da Academia são os iniciais. Sasuke e Sakura têm folhas próprias de pulo e dash nas cinco vistas e compartilham o retrato em três quartos entre seleção, ficha e ranking. [Matriz por versão](docs/development/COBERTURA-DE-VISTAS.md).
 
 Nas quatro vilas, os NPCs de missão usam a pixel art original com movimento de repouso, vistas direcionais quando disponíveis e interação no mesmo ponto do cenário. [Mapas e eventos](docs/01-CAMERA-MAPAS-EVENTOS.md). Em novas missões de Konoha, abra o mapa para traçar uma rota até **Academia · Balanço** ou **Pedra Memorial**.
 

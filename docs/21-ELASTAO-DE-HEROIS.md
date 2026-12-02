@@ -12,6 +12,14 @@ A [auditoria chibi](development/AUDITORIA-CHIBI-ELENCO.md#transições-e-referê
 
 O [quadro de portadores do Susanoo](24-AUDITORIA-DE-EFEITOS.md#versões-jogáveis-e-caminhos-de-execução) identifica as nove versões jogáveis que têm acesso, incluindo as formas que dependem de desbloqueio no pool.
 
+## Trio da Academia · 02/12/2026
+
+Sasuke e Sakura da Academia são formas 0, com IDs próprios. Naruto Academia mantém seu ID. Os três ficam disponíveis para contas novas e existentes. Os Genin são desbloqueados pela missão da versão Academia da mesma família. Sasuke e Sakura pedem Konoha Genin, três minutos e 300 abates.
+
+Sasuke tem gola alta azul-escura, símbolo Uchiha nas costas e testa descoberta. As poses do Sasuke usam arremesso e selos. O efeito de Gōkakyū usa uma bola de fogo lançada após os selos, e o Shuriken Uchiha tem lâminas giratórias com brilho metálico. A Sakura usa cabelo rosa com laço vermelho e roupa rosa-escura, com poses próprias de chute e soco. Sakura Interior: Shannaro! adapta a Sakura Interior para um golpe de área em jogo. [Sakura e Sasuke na infância](https://naruto-official.com/en/anime/naruto2/list/01_925), [Sasuke aprende Katon com Fugaku](https://naruto-official.com/en/news/01_1856), [Treino de shuriken com Itachi](https://naruto-official.com/en/news/01_1814), [Sakura e Ino na Academia](https://naruto-official.com/en/news/01_1743).
+
+A caminhada e a corrida têm quatro quadros em cada uma das cinco vistas. Pulo e dash têm a mesma distribuição. Há duas vistas de arremesso, selo e ataque, além de oito quadros de queda até ajoelhar. A arte de repouso em três quartos é compartilhada entre seleção, ficha e ranking. [Matriz das vistas](development/COBERTURA-DE-VISTAS.md).
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.

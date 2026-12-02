@@ -1,3 +1,4 @@
+import { academyFormArt } from './academyVersions.ts';
 import { ROSTER_EXPANSION, chibiMotionArt, expansionSheet } from './rosterExpansion.ts';
 import { KAKASHI_DMS_FORM } from './susanoo.ts';
 type DirectionalSheet = { path: string; rows: number; firstRow?: number; cast?: boolean };
@@ -43,6 +44,8 @@ const revisedDirectionalId = (family: string, form: number) => expandedIdsByForm
 const revisedDirectionalPath = (family: string) => `/assets/shinobi-motion/${family}-directional-v2.png`;
 
 export function acrobaticsArt(family:string,form:number){
+  const academy = academyFormArt(family, form);
+  if (academy) return {path:academy.acrobatics,kind:'directional-acrobatics' as const,rows:10,firstRow:0,fiveViews:true};
   const formId = `${family}-${form}`;
   const chibi=chibiMotionArt(revisedDirectionalId(family,form));
   if(chibi)return {path:chibi.acrobatics,kind:'directional-acrobatics' as const,rows:4,firstRow:0};
@@ -90,6 +93,8 @@ const narutoSealForms = [1, 10, 25, 50];
  */
 const EXTRA_SEAL_SHEETS: Record<string, string> = {zabuza:'/assets/shinobi-motion/zabuza-seal-v1.png'};
 export function handSealArt(family: string, level: number) {
+  const academy = academyFormArt(family, level);
+  if (academy) return { path: academy.seals, row: 0, rows: 2, directional: true };
   const row = family === 'naruto' ? narutoSealForms.indexOf(level) : -1;
   if (row >= 0) return { path: NARUTO_HAND_SEALS, row };
   const extra = EXTRA_SEAL_SHEETS[family];
@@ -97,6 +102,8 @@ export function handSealArt(family: string, level: number) {
 }
 
 export function actionArt(hero: string, formLevel: number) {
+  const academy = academyFormArt(hero, formLevel);
+  if (academy) return {path:academy.action,kind:'full' as const,rows:2,firstRow:0,separateAcrobatics:true,strikePath:academy.strike};
   const refined = refinedChibiArt(hero, formLevel);
   if (refined) return {...refined, kind:'full' as const, separateAcrobatics:true};
   const expansion=expansionSheet(hero,formLevel);
@@ -156,6 +163,8 @@ const rosterForms: Record<string, readonly number[]> = {
 };
 
 export function directionalArt(hero: string, formLevel: number): DirectionalSheet | undefined {
+  const academy = academyFormArt(hero, formLevel);
+  if (academy) return {path:academy.walk,rows:5,firstRow:3};
   if (hero === 'kakashi' && formLevel === KAKASHI_DMS_FORM) return {path:'/assets/shinobi-motion/kakashi-dms-run-v1.png',rows:5};
   const id = revisedDirectionalId(hero, formLevel);
   const chibi=chibiMotionArt(id);
@@ -194,6 +203,8 @@ cardinalPairs.forEach((ids,page)=>ids.forEach((key,index)=>{
 type WalkRows = { path: string; rows: number; front: number; back?: number; side?: number; dashSide?: number };
 /** Vistas independentes de caminhada. A ausência de vista específica mantém o recorte direcional existente. */
 export function cardinalWalkArt(family: string, form: number): WalkRows | undefined {
+  const academy = academyFormArt(family, form);
+  if (academy) return {path:academy.walk,rows:5,front:0,back:1,side:2};
   const exact=cardinalByForm.get(`${family}-${form}`);
   if(exact)return exact;
   if(family==='naruto'&&form===1)

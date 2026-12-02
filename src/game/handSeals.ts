@@ -25,7 +25,7 @@ export const SEAL_RULES = { step: .1, interval: 2.5, minRandom: 2, maxRandom: 4 
 
 /** Sequências da obra (Narutopedia). O Dragão de Água tem 44 selos; aqui ficam os 6 primeiros. */
 const KNOWN: readonly [RegExp, readonly HandSeal[]][] = [
-  [/Grande Bola de Fogo|^Bola de Fogo$/, ['serpente', 'carneiro', 'macaco', 'javali', 'cavalo', 'tigre']],
+  [/Grande Bola de Fogo|^Bola de Fogo$|Gōkakyū no Jutsu/, ['serpente', 'carneiro', 'macaco', 'javali', 'cavalo', 'tigre']],
   [/^Fênix de Fogo$/, ['rato', 'tigre', 'cachorro', 'boi', 'coelho', 'tigre']],
   [/Chidori|Raikiri/, ['boi', 'coelho', 'macaco']],
   [/^Invocação/, ['javali', 'cachorro', 'passaro', 'macaco', 'carneiro']],
