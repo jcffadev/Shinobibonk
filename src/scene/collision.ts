@@ -1,4 +1,5 @@
 import { boxExit, foundationBlocks, foundationDistance, foundationNormal, type Foundation } from './villageCollision.ts';
+import type { RoofHeight } from './villageRoof';
 
 /**
  * Colisão de movimento com o cenário (11/11/2026). Só bloqueia DESLOCAMENTO: hits, projéteis e áreas de técnica
@@ -33,7 +34,7 @@ export const COLLISION_RULES = {
    */
   enemyStepUp: .3,
 };
-export type Solid = Foundation & { big: boolean; stair?: boolean };
+export type Solid = Foundation & { big: boolean; stair?: boolean; roof?: RoofHeight };
 type Point = { x: number; z: number };
 
 export function createSolids() {
@@ -89,7 +90,7 @@ export function createSolids() {
     let removed = 0;
     for (let i = all.length - 1; i >= 0; i--) {
       const s = all[i];
-      if (s.big||s.stair) continue;
+      if (s.big||s.stair||s.roof) continue;
       if (big.some(b => foundationDistance(s.x,s.z,b)<s.r+margin)) { all.splice(i, 1); onRemove(s); removed++; }
     }
     return removed;
@@ -134,10 +135,11 @@ export function createSolids() {
       if(best){p.x+=best.ux*best.d;p.z+=best.uz*best.d;}
       return true;
     },
-    stairTop(x:number,z:number,from:number) {
+    stairTop(x:number,z:number,from:number,sideMargin=COLLISION_RULES.playerRadius) {
       let height=-Infinity;
       for(const stair of stairs) {
-        if(stair.top!<=from+.205&&foundationDistance(x,z,stair)<COLLISION_RULES.playerRadius)
+        if(stair.top!<=from+.205&&Math.abs(x-stair.x)<stair.r+sideMargin
+          &&foundationDistance(x,z,stair)<COLLISION_RULES.playerRadius)
           height=Math.max(height,stair.top!);
       }
       return height;

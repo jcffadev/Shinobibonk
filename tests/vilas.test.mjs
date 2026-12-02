@@ -266,6 +266,84 @@ test('dash percorre os degraus sem atravessar as escadas de Konoha',()=>{
   }
 });
 
+test('telhados das casas de Konoha apoiam os pés na malha até o beiral',()=>{
+  for(const seed of [0,3497,6308]){
+    const {layout,ground,solids,scenery}=sceneFor('folha',seed);
+    const buildings=scenery.root.children.filter(child=>child.name==='village-architecture');
+    scenery.root.updateMatrixWorld(true);
+    for(const lot of layout.lots){
+      assert.ok(solids.big.some(s=>s.x===lot.x&&s.z===lot.z&&s.roof), 'cada lote tem cobertura andável');
+    }
+    const examples=[
+      layout.lots.find(lot=>lot.shape==='rect'&&!lot.turns&&!lot.style&&lot.use==='house'),
+      layout.lots.find(lot=>lot.shape==='round'&&!lot.turns&&!lot.style&&lot.use==='house'),
+      layout.lots.find(lot=>lot.shape==='rect'&&lot.turns&&!lot.style&&lot.use==='house'),
+    ].filter(Boolean);
+    assert.ok(examples.length>=2);
+    for(const lot of examples){
+      const {x,z}=lot;
+      const shell=solids.big.find(s=>s.x===x&&s.z===z&&s.roof);
+      const direction={x:-1,z:0};
+      const player={x:x+shell.r+.28,z};
+      const traversal=createVillageTraversal(solids.all);
+      const base=ground(player.x,z);
+      const rim={x:x+shell.r+.12,z};
+      const edgeHeight=shell.roof(rim.x,rim.z);
+      assert.ok(edgeHeight>shell.top,'apoio além da parede');
+      assert.ok(shell.roof(x,z)>edgeHeight+.40,'o topo segue a inclinação');
+      for(const probe of [rim,{x:x+shell.r*.61,z},{x,z}]){
+        const ray=new THREE.Raycaster(new THREE.Vector3(probe.x,40,probe.z),new THREE.Vector3(0,-1,0));
+        const hit=ray.intersectObjects(buildings,false)[0];
+        assert.ok(hit&&Math.abs(shell.roof(probe.x,probe.z)-hit.point.y)<.002);
+      }
+      assert.equal(traversal.jump(player,direction,base),true);
+      for(let i=0;i<100&&traversal.climbing;i++){
+        moveVillageActor(player,direction,.10,0,1/60,traversal,solids,ground,WORLD_LIMIT);
+      }
+      assert.equal(traversal.climbing,false);
+      traversal.restore(player,traversal.elevation,base);
+      assert.ok(Math.abs(traversal.elevation-shell.roof(player.x,player.z))<.003);
+
+      // Da parede ao ponto alto e de volta ao beiral em um dash, sempre com o pé na face de apoio.
+      const move=(heading,stride)=>moveVillageActor(player,heading,stride,0,stride/15,traversal,solids,ground,WORLD_LIMIT);
+      while(player.x>x+.31){
+        const before=player.x;
+        assert.ok(Math.abs(move(direction,.24)-shell.roof(player.x,player.z))<.003);
+        assert.ok(player.x<before-.20,'parede não barra quem já chegou ao telhado');
+      }
+      while(player.x<rim.x-.002){
+        const stride=Math.min(.52,rim.x-player.x);
+        const before=player.x;
+        assert.ok(Math.abs(move({x:1,z:0},stride)-shell.roof(player.x,player.z))<.003);
+        assert.ok(player.x>before+stride-.002);
+      }
+      const beforeFall=traversal.elevation;
+      for(let i=0;i<45;i++)moveVillageActor(player,{x:1,z:0},i===0?.68:0,0,1/60,traversal,solids,ground,WORLD_LIMIT);
+      assert.ok(traversal.elevation<beforeFall-1,'ao sair do beiral volta a cair');
+      assert.ok(Math.abs(traversal.elevation-ground(player.x,player.z))<.01);
+    }
+  }
+});
+
+test('lateral alta da escadaria bloqueia o dash vindo da rua',()=>{
+  const {solids,ground}=sceneFor('folha',6308);
+  const player={x:5.7,z:-16.7};
+  const traversal=createVillageTraversal(solids.all);
+  const base=ground(player.x,player.z);
+  const edge=7.85-2.22/2;
+  for(let i=0;i<6;i++){
+    const height=moveVillageActor(player,{x:1,z:0},.76,0,.05,traversal,solids,ground,WORLD_LIMIT);
+    assert.ok(player.x<=edge-COLLISION_RULES.playerRadius+.005);
+    assert.ok(height<base+.30,'permanece na rua, sem entrar no bloco ou subir pela lateral');
+  }
+  const tread=solids.all.find(s=>s.stair&&s.x===7.85&&s.z>-13.6);
+  const alongside={x:edge-.12,z:tread.z};
+  const street=ground(alongside.x,alongside.z);
+  assert.ok(tread.top>street+.10);
+  assert.ok(Math.abs(moveVillageActor(alongside,{x:0,z:0},0,0,.05,createVillageTraversal(solids.all),solids,ground,WORLD_LIMIT)-street)<.01,
+    'o alcance do corpo pela lateral não dá apoio fora do degrau');
+});
+
 test('cidades sorteiam lotes, entrada e eventos por semente sem bloquear os bairros',()=>{
   for(const map of Object.keys(VILLAGES)){
     const seed=6308;

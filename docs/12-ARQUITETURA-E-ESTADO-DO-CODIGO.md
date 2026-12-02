@@ -8,6 +8,8 @@ Atualizado em 11/11/2026 após leitura do código, `tsc -b`, `vite build` e `scr
 
 `sageToolFx.ts` anima as ferramentas com malhas instanciadas, acionadas por eventos do GameCanvas. `fusionVisual.ts` resolve a animação pelo nome da receita e roda em `techniqueEffects.ts`, na prévia e em combate. `peinRikudoFx.ts` apresenta os seis corpos, com dois quadros por corpo e efeitos temporizados pelos eventos de `peinRikudo.ts`. `peinRikudoFx.ts` também controla a rotação visual das oito criaturas do Caminho Animal e reutiliza as texturas por quadro e orientação. A tecla H governa a visibilidade dos efeitos. [Auditoria de efeitos](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).
 
+Em Konoha, `villageArchitecture.ts` registra a parede e o perfil de apoio separadamente. `villageRoof.ts` interpola a altura nas faces voltadas para cima das malhas prontas. `villageTraversal.ts` usa o mesmo apoio nos subpassos de caminhada e dash, e `collision.ts` diferencia o espaço de contato da escadaria do apoio dos pés. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).
+
 `targetFocus.ts` escolhe o alvo em distância horizontal e mede o contato dos projéteis no caminho percorrido a cada quadro. `GameCanvas.tsx` usa a mesma seleção no preparo, no lançamento e no ricochete. Cone e linha partem da posição do lançamento. O alcance e as áreas de cada técnica seguem as regras de combate.
 
 `combat.ts` centraliza o dano por acerto em `techniqueHitDamage`, usado pela cena, pela ficha e pelo simulador. A cena resolve os bônus condicionais, o crítico e a defesa do alvo. [Auditoria de itens e dano](04-ITENS-HABILIDADES-ECONOMIA.md#dano-por-acerto-e-itens--24112026).

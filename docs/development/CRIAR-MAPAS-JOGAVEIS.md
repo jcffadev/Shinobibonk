@@ -19,6 +19,10 @@ A semente determina o posicionamento, a escala e os materiais dos lotes. Terreno
 Construa o piso e os espelhos a partir de um só perfil de degraus. Evite a sobreposição de acabamento e corpo no plano superior. Cada degrau compartilha sua largura, profundidade e altura com a fundação. Conecte o patamar a outra via, a um pátio ou à entrada de uma construção e exercite a travessia nos dois sentidos. Meça a área urbana pela grade jogável, incluindo áreas públicas. Reserve a água e os espaços de eventos antes de distribuir as casas.
 
 
+## Coberturas acessíveis
+
+A parede pode ter uma base menor que a cobertura. Em Konoha, o registro do apoio lê as faces de cima da própria malha após escala e rotação. Casas e marcos permanecem escaláveis. Portões e outros apoios suspensos respeitam a altura livre de passagem. Ao ajustar telhas, beirais ou cumeeira, confira as alturas do chão, da escalada, da borda e do dash em várias sementes.
+
 ## Marcos de referência e detalhe gráfico
 
 Use referências verificadas da obra para as proporções, os materiais, a composição e os elementos de identificação. Modele volumes com frente, lados e fundo. Eventos, NPCs e portais de missão mantêm orientação de mundo. Nos monumentos texturizados, alinhe o verso ao contorno da arte e faça o apoio coincidir com o chão. Quando um mirante precisa ser acessível, siga o caminho de saliências no código e teste o contato desde a primeira subida.

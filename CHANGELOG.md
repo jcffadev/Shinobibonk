@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 02/12/2026 · Apoios do jogador nos telhados e escadas de Konoha
+
+- Casas de Konoha, Academia, coberturas do portão e torre do Hokage oferecem apoio nas faces visíveis, incluindo inclinação e beiral. O pé sobe pela parede e segue a malha ao correr ou usar dash.
+- A escadaria de pedra mantém a subida por degrau e bloqueia a entrada pela lateral alta. Perto da lateral do trecho baixo, o apoio exige contato do pé com o piso. A circulação embaixo do portão segue aberta.
+- Foram conferidos os beirais dos 465 lotes de três sementes e a passagem sob o portão nos dois sentidos. As duas mutações focadas foram detectadas. Tipos, 427 testes e build passaram no perfil equilibrado. A prévia foi renderizada offline. A conferência visual em partida segue pendente.
+
 ## 02/12/2026 · Invocações do Caminho Animal de Pain
 
 - A ultimate do Nagato alterna entre rinoceronte, cão de três cabeças, ave de bico-broca, boi, camaleão com cauda de serpente, centopeia, crustáceo e panda. O rinoceronte preserva a arte. As sete novas criaturas usam poses de chegada e ataque em pixel art.

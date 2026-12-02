@@ -628,6 +628,10 @@ Com autorização para seguir na fila de arte, foram integrados efeitos para as 
 
 A primeira versão mostrava só o rinoceronte. O Caminho Animal agora alterna entre as oito criaturas de referência do anime e mangá, uma por ataque em área. O dano, o atordoamento e os horários de acerto seguem o mesmo cronograma. A revisão visual em partida continua pendente. [Caminho Animal](24-AUDITORIA-DE-EFEITOS.md#caminho-animal--02122026).
 
+### 02/12/2026 · Como ficou o primeiro item da fila de Konoha?
+
+O jogador agora se apoia nas faces das coberturas, inclusive beirais. A escadaria bloqueia a entrada pelo lado alto, permite o dash subindo pelos degraus e exige apoio dos pés no piso. A verificação por código e os renders de três pontos são offline. A revisão em partida segue pendente. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).
+
 ## 5. Estado atual do projeto
 
 O protótipo **Mapa de teste 3D** está pausado. As missões usam o elenco com sprites. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).

@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { MapId } from '../game/maps';
-import type { createSolids } from './collision';
+import type { Solid, createSolids } from './collision';
 import { KONOHA_SQUARES, villageLots, villageRandom, type UrbanLot } from './villageDistricts';
 import type { VillageLayout } from './villageLayout';
+import { roofHeightFrom } from './villageRoof';
 
 type Ground = (x:number,z:number)=>number;
 type Solids = ReturnType<typeof createSolids>;
@@ -48,7 +49,11 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
   const sphereIndexed=new THREE.SphereGeometry(.5,12,6);
   const sphere=sphereIndexed.toNonIndexed();sphereIndexed.dispose();
   const state=new THREE.Object3D();
+  const inKonoha=layout.map==='folha';
   let frontage:UrbanLot|undefined;
+  function supportRoof(solid:Solid,parts:THREE.BufferGeometry[]) {
+    if(inKonoha)solid.roof=roofHeightFrom(parts);
+  }
 
   function add(geo:THREE.BufferGeometry,key:Surface,x:number,y:number,z:number,w:number,h:number,d:number,
     tint=0xffffff,axis=0,lit=false,name='village-architecture') {
@@ -77,9 +82,10 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     let batch=batches.get(id);
     if(!batch){batch={items:[],lit,name};batches.set(id,batch);}
     batch.items.push(g);
+    return g;
   }
   function box(key:Surface,x:number,y:number,z:number,w:number,h:number,d:number,tint?:number,axis?:number,lit?:boolean) {
-    add(boxSource,key,x,y,z,w,h,d,tint,axis,lit);
+    return add(boxSource,key,x,y,z,w,h,d,tint,axis,lit);
   }
   function cylinder(key:Surface,x:number,y:number,z:number,w:number,h:number,d:number,top=1,tint?:number) {
     let geo=cylinders.get(top);
@@ -87,14 +93,14 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
       const original=new THREE.CylinderGeometry(top*.5,.5,1,16);
       geo=original.toNonIndexed();original.dispose();cylinders.set(top,geo);
     }
-    add(geo,key,x,y,z,w,h,d,tint);
+    return add(geo,key,x,y,z,w,h,d,tint);
   }
   const circular=(key:Surface,x:number,y:number,z:number,w:number,h:number,d:number,tint?:number) =>
     add(sphere,key,x,y,z,w,h,d,tint);
 
   function slabRoof(key:Surface,x:number,z:number,y:number,w:number,d:number,rise:number,tint=0xffffff) {
     const width=w+.66,depth=d+.60;
-    box('dark',x,y,z,width+.10,.15,depth+.08);
+    const eaves=box('dark',x,y,z,width+.10,.15,depth+.08);
     const ratio=Math.max(.23,Math.min(.72,Math.round((w-d*.46)/width*20)/20));
     let roof=roofs.get(ratio);
     if(!roof){
@@ -110,8 +116,9 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
       roof.computeVertexNormals();
       roofs.set(ratio,roof);
     }
-    add(roof,key,x,y+.07,z,width,rise,depth,tint);
-    box(key,x,y+rise+.09,z,width*ratio+.14,.14,.18,tint);
+    const slope=add(roof,key,x,y+.07,z,width,rise,depth,tint);
+    const ridge=box(key,x,y+rise+.09,z,width*ratio+.14,.14,.18,tint);
+    return [eaves,slope,ridge];
   }
 
   function sash(x:number,y:number,z:number,width:number,height:number,front:number,covered:boolean,wall:Surface) {
@@ -161,16 +168,16 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     const {x,z,width:w,depth:d,body:h}=lot;
     box('stone',x,y+.15,z,w+.3,.30,d+.3);
     box('vermillion',x,y+h*.44,z,w,h*.88,d,0xe69a82);
-    slabRoof('red',x,z,y+h*.88,w,d,.66);
+    const roof=slabRoof('red',x,z,y+h*.88,w,d,.66);
     const doorZ=z+d/2;
     box('wood',x,y+.98,doorZ,.98,1.82,.21);
     box('dark',x,y+1,doorZ+.09,.76,1.52,.12);
     for(const side of [-1,1]){
       const towerX=x+side*(w*.467);
       cylinder('plaster',towerX,y+h*.5,z-.22,1.47,h,2.3);
-      cylinder('red',towerX,y+h+.36,z-.22,1.72,.79,2.44,.55);
+      const towerRoof=cylinder('red',towerX,y+h+.36,z-.22,1.72,.79,2.44,.55);
       sash(towerX,y+2.68,z+.96,.52,.65,1,false,'wood');
-      solids.add(towerX,z-.22,.72,true,y+h+.76);
+      supportRoof(solids.add(towerX,z-.22,.72,true,inKonoha?y+h:y+h+.76),[towerRoof]);
     }
     const badge=new THREE.CylinderGeometry(.5,.5,1,32).rotateX(Math.PI/2);
     const badgeMesh=badge.toNonIndexed();
@@ -178,7 +185,7 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     add(badgeMesh,'vermillion',x,y+h*.85,doorZ+.32,1.53,1.53,.062,0xffab92);
     badgeMesh.dispose();badge.dispose();
     plaque('忍','#362523','#bc6550',x,y+h*.85,doorZ+.353,1.46,1.46,true);
-    solids.addBox(x,z,w/2,d/2,y+h*.88+.73);
+    supportRoof(solids.addBox(x,z,w/2,d/2,y+h*.88+(inKonoha?0:.73)),roof);
   }
 
   const colors=palettes[layout.map];
@@ -191,6 +198,8 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     const wall=colors.wall[palette],trim=colors.trim;
     const roof=style==='uzumaki'?'red':style==='bathhouse'?'blue':colors.roof[palette];
     const rise=layout.map==='areia'?.75:use==='terrace'?1.07:.78;
+    const wallTop=y+pier+body;
+    const roofParts:THREE.BufferGeometry[]=[];
     const sideZ=z+front*(d*.5);
     if(layout.map==='nevoa') {
       for(const sign of [-1,1])for(const side of [-1,1])
@@ -205,21 +214,21 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
         circular(roof,x,y+pier+body+.24,z,w*.86,rise*1.48,d*.83);
         box(roof,x,y+pier+body+rise+.12,z,w*.38,.13,d*.36);
       } else {
-        cylinder(roof,x,y+pier+body+rise*.56,z,w+.55,rise,d+.58,.56);
-        cylinder(roof,x,y+pier+body+rise+.09,z,w*.57,.14,d*.56);
+        roofParts.push(cylinder(roof,x,wallTop+rise*.56,z,w+.55,rise,d+.58,.56));
+        roofParts.push(cylinder(roof,x,wallTop+rise+.09,z,w*.57,.14,d*.56));
       }
     } else {
       box(wall,x,y+pier+body/2,z,w,body,d);
       box(trim,x,y+pier+body-.10,z,w+.05,.20,d+.09);
-      slabRoof(roof,x,z,y+pier+body,w,d,rise,style==='bathhouse'?0xaed092:0xffffff);
+      roofParts.push(...slabRoof(roof,x,z,wallTop,w,d,rise,style==='bathhouse'?0xaed092:0xffffff));
       for(const s of [-1,1])for(const a of [-1,1])
         box(trim,x+s*(w/2-.055),y+pier+body/2,z+a*(d/2-.058),.14,body,.14);
     }
     const top=y+pier+body+rise+.17;
-    if(round) {
-      // A forma circular da fundação segue o corpo e exclui o vão dos beirais.
-      solids.add(x,z,Math.min(w,d)*.49,true,top);
-    } else solids.addBox(x,z,(lot.turns?d:w)*.5,(lot.turns?w:d)*.5,top);
+    const climbTop=inKonoha?wallTop:top;
+    const shell=round ? solids.add(x,z,Math.min(w,d)*.49,true,climbTop)
+      : solids.addBox(x,z,(lot.turns?d:w)*.5,(lot.turns?w:d)*.5,climbTop);
+    supportRoof(shell,roofParts);
     box(trim,x,y+pier+.82,sideZ,1.08,1.67,.13);
     box('dark',x,y+pier+.80,sideZ+front*.075,.79,1.51,.13);
     box('bronze',x+.24,y+pier+.84,sideZ+front*.15,.075,.09,.07);
@@ -230,7 +239,9 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
       sash(x+side*w*.23,y+pier+body*.62,z-front*d*(round?.45:.5),.61,.63,-front,false,trim);
     }
     if(layout.map==='folha'&&lot.turns){
-      slabRoof(roof,x,sideZ+front*.38,y+pier+1.91,w*.86,1.04,.41);
+      const porchTop=y+pier+1.91;
+      const porch=slabRoof(roof,x,sideZ+front*.38,porchTop,w*.86,1.04,.41);
+      supportRoof(solids.add(x+lot.turns*front*(d*.5+.38),z,.82,false,porchTop,porchTop-.075,w*.43),porch);
       for(const side of [-1,1]){
         box('wood',x+side*w*.41,y+pier+.91,sideZ+front*.89,.10,1.77,.13);
         cylinder('wood',x+side*w*.39,y+.25,sideZ+front*.54,.45,.50,.45,.94);
@@ -256,12 +267,13 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
       const floor=top-.12;
       cylinder('plaster',x,floor+.67,z,w*.54,1.46,d*.54);
       cylinder('dark',x,floor+1.30,z,w*.58,.13,d*.58);
-      cylinder('red',x,floor+1.58,z,w*.64,.54,d*.64,.58);
+      const roof=cylinder('red',x,floor+1.58,z,w*.64,.54,d*.64,.58);
       sash(x,floor+.63,z+d*.262,.65,.65,1,false,'wood');
       sash(x,floor+.63,z-d*.262,.65,.65,-1,false,'wood');
       cylinder('stone',x-.38,floor+1.90,z-.32,.56,.61,.56);
       box('glass',x+.48,floor+1.91,z+.13,.67,.10,.50,0x7091a6);
-      solids.add(x,z,w*.31,true,floor+1.84,top);
+      supportRoof(solids.add(x,z,inKonoha?Math.min(w,d)*.27:w*.31,true,
+        floor+(inKonoha?1.3:1.84),inKonoha?floor-.06:top),[roof]);
     }else if(style==='bathhouse'){
       const facade=sideZ+front*.115;
       box('moss',x,y+1.03,facade,1.54,1.78,.17,0xe0ead5);
@@ -357,7 +369,9 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     if(leaf){
       box('plaster',x,y+h*.714,z+.45,w*.88,.52,.73,0xf1e1cf);
       box('vermillion',x,y+h*.766,z,w,.26,1.45);
-      slabRoof('red',x,z,y+h*.79,w,1.76,1.02);
+      const height=y+h*.79;
+      const roof=slabRoof('red',x,z,height,w,1.76,1.02);
+      supportRoof(solids.add(x,z,w*.5,false,height,y+h*.75-.215,.88),roof);
     }
     else {
       box(base,x,y+h*.84,z,w+1,.75,1.78);
@@ -380,12 +394,12 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     cylinder('stone',x,y+.36,z,diameter,.72,diameter);
     cylinder(body,x,y+height*.234,z,diameter*.92,height*.34,diameter*.92);
     cylinder(plinth,x,y+height*.414,z,diameter*.95,.32,diameter*.95);
-    cylinder(roof,x,y+height*.478,z,diameter,height*.13,diameter,.76);
+    const firstRoof=cylinder(roof,x,y+height*.478,z,diameter,height*.13,diameter,.76);
     cylinder(body,x,y+height*.65,z,diameter*.74,height*.25,diameter*.74);
     cylinder(plinth,x,y+height*.773,z,diameter*.77,.29,diameter*.77);
-    cylinder(roof,x,y+height*.84,z,diameter*.82,height*.13,diameter*.82,.59);
+    const secondRoof=cylinder(roof,x,y+height*.84,z,diameter*.82,height*.13,diameter*.82,.59);
     if(sand)circular('clay',x,y+height*.91,z,diameter*.49,height*.39,diameter*.49);
-    else cylinder(roof,x,y+height*.97,z,diameter*.48,height*.13,diameter*.48,.19);
+    const capRoof=sand?undefined:cylinder(roof,x,y+height*.97,z,diameter*.48,height*.13,diameter*.48,.19);
     for(let i=0;i<12;i++){
       const a=i*Math.PI/6;
       for(const [radius,level] of [[.46,.27],[.37,.66]] as const) {
@@ -397,10 +411,12 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     for(let i=0;i<4;i++)box('stone',x,y+.06+i*.11,z+diameter*.42+(4-i)*.39,2.5,.15,1.08);
     box('dark',x,y+1.36,z+diameter*.463,1.76,2.56,.24);
     plaque(leaf?'火':sand?'風':mist?'水':'土','#872a1d','#eed4a3',x,y+height*.67,z+diameter*.382,1.08,.69);
-    const ledge=y+height*.41;
-    solids.add(x,z,diameter*.49,true,ledge);
-    solids.add(x,z,diameter*.37,true,y+height*.77,ledge);
-    solids.add(x,z,diameter*.24,true,y+height*1.035,y+height*.77);
+    const ledge=y+height*(leaf?.413:.41);
+    const secondLedge=y+height*(leaf?.775:.77);
+    supportRoof(solids.add(x,z,diameter*(leaf?.46:.49),true,ledge),[firstRoof]);
+    supportRoof(solids.add(x,z,diameter*.37,true,secondLedge,leaf?y+height*.525:ledge),[secondRoof]);
+    const cap=solids.add(x,z,diameter*.24,true,y+height*(leaf?.905:1.035),leaf?y+height*.905:secondLedge);
+    if(capRoof)supportRoof(cap,[capRoof]);
   }
 
   if(layout.map==='folha')tower(-1,-39,11.4,11.4);

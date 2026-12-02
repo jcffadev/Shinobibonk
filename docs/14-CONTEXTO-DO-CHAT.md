@@ -3563,3 +3563,12 @@ O Codex avançou o lote de arte da fila. As 34 ferramentas do Hagoromo ganharam 
 > Não faltou as outras invocações desse caminho de pain?
 
 Sim. A primeira entrega mostrava apenas o rinoceronte no Caminho Animal. Foram desenhados o cão de três cabeças, a ave de bico-broca, o boi, o camaleão com cauda de serpente, a centopeia, o crustáceo e o panda. O jogo alterna uma criatura por ataque do Caminho Animal e duas por ultimate quando há alvo. Dano, área e atordoamento seguem as regras existentes. [Caminho Animal](24-AUDITORIA-DE-EFEITOS.md#caminho-animal--02122026).
+
+
+### 02/12/2026 · Próximo item da fila: revisão de Konoha
+
+> o que temos mais na lista?
+>
+> Revisar
+
+A fila atual prioriza os apoios do jogador em Konoha. A revisão passou a usar as faces visíveis das coberturas para a corrida e o dash. A escadaria mantém o contato antecipado no sentido dos degraus e o apoio lateral passa a acompanhar a largura do piso. Foram geradas três vistas offline. A conferência visual em partida continua pendente. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).

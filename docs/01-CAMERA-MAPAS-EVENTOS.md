@@ -272,11 +272,17 @@ Nada disso foi visto na tela pelos agentes (sem navegador). Tudo está **PENDENT
 9. **Fenda:** desenho em "Fila" acima (portal, arena, ondas, chefe com tempo, relíquias em 3 vagas com subpassiva).
 10. **Balancear os status:** muitas técnicas só dão crítico (Pedra e Água inclusive).
 
+## Telhados e escadas de Konoha · 02/12/2026
+
+O apoio nas coberturas lê as faces elevadas da malha em coordenadas do mapa. A parede permite a escalada até a cobertura, e a altura do pé segue as telhas, o beiral e a cumeeira. O portão mantém o vão sob a cobertura. A escada antecipa o contato na direção dos degraus e exige a margem do pé nas laterais. O dash usa os mesmos passos curtos e o mesmo apoio que a caminhada. O selamento, o balanceamento e a trajetória de projéteis seguem as regras da missão.
+
+Testes em três sementes comparam casas redondas, retangulares e giradas, além da escalada, do dash e da perda do apoio ao sair da borda. Também há teste de entrada pela lateral e de travessia do terraço nos dois sentidos. Foram renderizados enquadramentos do jogo offline para a revisão. Falta a conferência visual em partida.
+
 ### Anotação do usuário para o Codex · 26/11/2026 · telhado das casas como chão
 
 - "o telhado das casas deve ser 'chão' para os personagens correrem em cima, hoje o personagem cai".
-- **O que existe:** pular contra a parede escala a construção (`jump`/`advance` em `src/scene/villageTraversal.ts`) e `roofAt` mantém o apoio no topo enquanto o ponto está dentro da base (`foundationDistance < .045`). Só vale para sólidos com `top` (`solids.addBox` em villageArchitecture.ts e memorialStone.ts).
-- **O que conferir:** construções registradas só como círculo (`addBuilding`, sem `top`) não têm telhado andável; e o telhado desenhado (beiral e inclinação) é maior e mais alto que a caixa de colisão, então na beirada o personagem perde o apoio e cai. O sólido de cada casa precisa ter o `top` na altura do telhado e cobrir a área desenhada; junto da escadaria (anotação acima).
+- **Antes da revisão:** a base de colisão terminava na parede e usava uma altura única. Na revisão de 02/12, `roofAt` passou a consultar a altura do polígono real nas coberturas de Konoha.
+- **O que conferir em partida:** travessia da cumeeira, apoio no beiral, dash, entrada pela parede e recuperação de salvamento sobre o telhado.
 - Responsável: Codex (mapa e construções). Mandar prévia ao usuário.
 
 ### Anotação do usuário para o Codex · 26/11/2026 · arte dos guizos
