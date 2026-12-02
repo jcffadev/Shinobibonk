@@ -2,6 +2,14 @@
 
 A tabela abaixo registra a auditoria anterior das 56 versões. A tabela indica o caminho implementado e orienta a revisão visual em partida. A coluna de técnica inclui o kit de cada shinobi e as básicas do pool. A arte de cada ícone vem de SkillIcon.tsx, que usa atlas por técnica quando há uma célula registrada e ícone por elemento ou forma para o restante.
 
+## Arte de combate · 01/12/2026
+
+- **Ferramentas do Hagoromo.** Perfis das 34 ferramentas em `src/scene/sageToolFx.ts`. O efeito aparece quando a ferramenta dispara, por exemplo ao bloquear, curar, gerar Ryu, acertar um crítico ou ativar uma explosão. Yata mostra o escudo, Kiba desenha o raio no alvo e Totsuka marca o selamento. [Itachi e Totsuka](https://naruto-official.com/en/news/01_1316).
+- **Fusões.** As 24 receitas usam perfis em `src/scene/fusionVisual.ts`. Animação compartilhada entre prévia e jogo, com geometria por família e variações por receita. O combate determina a origem, a direção e a área. As Combinações seguem os efeitos de origem.
+- **Seis Caminhos.** Os seis corpos usam duas poses em atlas, com invocações para Animal e Naraka. Deva repele, Asura lança mísseis, Humano puxa a alma, Animal invoca o rinoceronte, Preta atrai projéteis absorvidos e Naraka evoca o Rei do Inferno. O visual dos corpos segue a câmera. [Ataque de Pain](https://naruto-official.com/en/news/01_1321).
+
+Testes por código verificam o cadastro de todos os efeitos e os ciclos de animação, visibilidade e limpeza. As prévias mostram os efeitos isolados em render offline. A leitura em combate, incluindo terreno irregular, câmera e horda, segue pendente.
+
 ## Registro anterior · 105 técnicas
 
 | Técnica | Elemento e forma | Caminho visual |

@@ -3549,3 +3549,10 @@ O usuário descreveu o Jutsu Sexy como clone feminino de Naruto, pediu ícone e 
 ### 01/12/2026 · Pausa no protótipo 3D
 
 O usuário pediu “me mostre um gif do 3d andando no mapa”, corrigiu a primeira prévia com “elke ta andando  nao correndo” e depois decidiu “por enquanto esquece isso... pode retirar o mapa de teste”. A segunda prévia e a revisão da passada foram arquivadas. Ele vai experimentar gerar um modelo no Comfy e enviar para revisão da animação. Ao perguntar “o que temos mais na lista?”, recebeu as pendências de arte, cenário, teste em partida e balanceamento da fila compartilhada.
+
+
+### 01/12/2026 · Continuação da arte de combate
+
+> Pode seguir criando
+
+O Codex avançou o lote de arte da fila. As 34 ferramentas do Hagoromo ganharam efeitos nos gatilhos reais de combate. As 24 receitas de fusão ganharam efeitos animados na prévia e na partida. Os seis corpos do Nagato receberam sprites e animações ligadas às ações da ultimate. Três prévias renderizadas offline foram enviadas. Falta conferir a leitura em partida. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).

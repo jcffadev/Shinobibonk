@@ -75,7 +75,7 @@ A recuperação de contexto em 23/11 está em [Retomada dos mapas e estado das b
 
 Preparação e táticas em [docs/11](11-HUB-ELENCO-PLANO-ECONOMIA.md). Selamento no campo em [docs/03](03-ALIADOS-E-SELAMENTO.md). As novas folhas e seus prompts estão no [manifesto de arte](arte-atlas-2026-11-07.json).
 
-A [auditoria dos efeitos](24-AUDITORIA-DE-EFEITOS.md) inventaria o caminho visual das técnicas e Ultimates.
+A [auditoria dos efeitos](24-AUDITORIA-DE-EFEITOS.md) inventaria o caminho visual das técnicas e ultimates. O [registro de arte de combate](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026) cobre as ferramentas, as fusões e os Seis Caminhos do Nagato.
 
 ### Rodada 53
 

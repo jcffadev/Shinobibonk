@@ -125,6 +125,7 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
       }else{
         effect.visible=age>=.33&&age<(technique.setup?1.65:1.23)&&(!movingClone||technique.name==='Técnica de Substituição'&&age>=hitAt);
         effect.position.copy(anchored&&!movingClone?player.position:travel?player.position.clone().lerp(dummies[0].position,p):dummies[0].position);
+        if(effect.userData.fusionMotif&&!effect.userData.fusionTravel)effect.position.y=0;
         effect.scale.setScalar(technique.setup?1+p:Math.max(.65,p*1.45));
         if(sage){sage.frame(Math.floor(age*9)%4);effect.scale.set(2.6,2.6,1);}
         else if(movingClone&&effect.userData.atlasFrame)effect.userData.atlasFrame(Math.max(0,age-hitAt));

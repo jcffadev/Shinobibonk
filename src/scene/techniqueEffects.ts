@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createFusionVisual, animateFusionVisual } from './fusionVisual';
 import { createAtlasEffect } from './atlasEffects';
 import { expansionVisual } from '../game/rosterExpansion';
 import { BATTLE_EFFECT_ATLAS, FACTION_EFFECT_ATLAS, FACTION_EFFECT_ATLAS_DETAIL, battleEffectCell, signatureEffectTile } from '../game/techniqueVisualProfiles';
@@ -41,6 +42,8 @@ const forward = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 /** Geometria dos efeitos em espaço local. A direção de viagem é +Z. */
 export function techniqueVisual(t: Technique, clone?: () => THREE.Sprite): THREE.Object3D {
+  const fusion = createFusionVisual(t);
+  if (fusion) return fusion;
   const group = new THREE.Group();
   const solid = new Map<string, THREE.MeshBasicMaterial>();
   const mesh = (geometry: THREE.BufferGeometry, color: string, x = 0, y = 0, z = 0) => {
@@ -85,7 +88,7 @@ export function techniqueVisual(t: Technique, clone?: () => THREE.Sprite): THREE
     }
     return group;
   }
-  const overlay = !/Kunai Tática|Kunai Hiraishin|Kunai do Instrutor|^Shuriken$|Senbon|Barras de Chakra|Receptores de Chakra|^Rasengan|Rasenshuriken|Bijūdama|Chute Giratório|Substituição|Bunshin|Invocação do Sapo|Gamabunta|Kuroari|Bansho Tenin|Shinra Tensei|Chibaku Tensei|Susanoo|Espada de Totsuka/.test(name);
+  const overlay = !/Kunai Tática|Kunai Hiraishin|Kunai do Instrutor|^Shuriken$|Senbon|Barras de Chakra|Receptores de Chakra|^Rasengan|Rasenshuriken|Bijūdama|Chute Giratório|Substituição|Bunshin|Invocação do Sapo|Gamabunta|Kuroari|Bansho Tenin|Shinra Tensei|Chibaku Tensei|Susanoo|Espada de Totsuka|Mísseis de Asura/.test(name);
   const namedAtlas=signatureEffectTile(name)?.path;
   const factionArt=namedAtlas===FACTION_EFFECT_ATLAS||namedAtlas===FACTION_EFFECT_ATLAS_DETAIL;
   if(overlay||factionArt)group.add(battleSprite(t));
@@ -333,6 +336,12 @@ export function techniqueVisual(t: Technique, clone?: () => THREE.Sprite): THREE
   } else if (name==='Chute Giratório') {
     for(let i=0;i<3;i++){const blade=ring(.39+i*.12,i%2?'#e7f9ff':'#ffd7a0',Math.PI*1.12);blade.position.y=.05+i*.09;blade.rotation.set(Math.PI*.5,0,-i*.42);}
     group.userData.spin=15;
+  } else if (name==='Mísseis de Asura') {
+    mesh(new THREE.CylinderGeometry(.13,.13,.56,7).rotateX(Math.PI/2),'#78778d',0,.41,.17);
+    mesh(new THREE.ConeGeometry(.14,.31,7).rotateX(Math.PI/2),'#dce0e8',0,.41,.57);
+    mesh(new THREE.ConeGeometry(.11,.55,6).rotateX(-Math.PI/2),'#ff843c',0,.41,-.25);
+    mesh(new THREE.ConeGeometry(.065,.35,6).rotateX(-Math.PI/2),'#fff5b8',0,.41,-.35);
+    group.userData.directed=true;
   } else if (name==='Kaiten'||name==='Palmas Protetoras'||name==='Oito Trigramas') {
     const dome=mesh(new THREE.SphereGeometry(.87,24,10,0,TAU,0,Math.PI*.5),'#7bdcff');
     dome.material.opacity=.19;
@@ -583,6 +592,7 @@ const motionParts=new WeakMap<THREE.Object3D,MotionPart[]>();
 export function animateTechniqueVisual(object: THREE.Object3D, dt: number, direction?: THREE.Vector3, absoluteAge?: number) {
   const age=absoluteAge??((object.userData.battleAge??0)+dt);
   object.userData.battleAge=age;
+  if(object.userData.fusionMotif){animateFusionVisual(object,age,direction);return;}
   const sprite=object.getObjectByName('jutsu-sprite');
   if(sprite instanceof THREE.Sprite){
     const life=object.userData.motionShape==='Projétil'||object.userData.motionShape==='Em V'||object.userData.motionShape==='Onda' ? .46 : .30;

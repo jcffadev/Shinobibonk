@@ -5,12 +5,17 @@
 - **Pausado.** Acesso ao **Mapa de teste 3D** retirado do menu inicial. O modelo revisto no ComfyUI será fornecido pelo usuário quando quiser retomar. O rig e a prévia da corrida ficam no estudo local. [Registro](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 - **Para a retomada.** Revisar proporção, silhueta e deformação do modelo enviado pelo usuário em repouso, corrida, pulo, dash, selos e queda. Sakura e Sasuke seguem como estudos externos.
 
+## Codex · Arte de combate · 01/12/2026
+
+- **Integrado e conferido offline.** Efeitos acionados em combate para as 34 ferramentas do Hagoromo, animação para as 24 fusões com receita e os seis corpos do Nagato com suas ações. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).
+- **Pendente em partida.** Conferir legibilidade com horda, áreas de acerto, poses, H e encerramento dos efeitos nas transições de zona. A conferência de climas, Exame, Hagoromo, Bijū e quedas continua na fila.
+
 ## Retomada de Codex e Claude · 30/11/2026
 
 - **Codex · Time 7 em pixel art 3D.** Naruto Academia, Sakura Genin e Sasuke Genin têm pranchas de volume e pranchas com o acabamento pixel art. As malhas de teste em repouso foram renderizadas numa composição offline de Konoha na escala do jogador. Faltam UVs contínuas nas laterais, rig e animação de queda no acabamento aprovado. [Receita de criação](../skills/criar-personagem-3d/SKILL.md#acabamento-pixel-art-do-time-7).
 
 - **Codex · arte dos consumíveis.** A base conferida (`77b8ec4`) tem 21 IDs no catálogo de pílulas. O estudo externo traz uma silhueta em PNG por efeito, com controle de leitura em 30 px. Os 21 PNGs foram conectados aos IDs do catálogo. Falta a revisão de leitura no HUD em partida.
-- **Codex · animação e cenário.** Jutsu Sexy tem nova arte, prévia e Encanto. Tajū Kage Bunshin mantém a sequência aprovada. Falta conferir em partida o Encanto, o áudio do Kage Bunshin e os círculos. O Jūbi tem arte para evento futuro. Próximos lotes incluem efeitos próprios das ferramentas do Hagoromo, Seis Caminhos de Pain e fusões. Refinamento de Teuchi e Shikamaru no Blender continua como estudo externo. Telhados, escadaria para o jogador, cabaça do Gaara e conferência visual das quedas, climas, Exame Chūnin, Hagoromo e Bijū continuam na fila.
+- **Codex · animação e cenário.** Jutsu Sexy tem nova arte, prévia e Encanto. Tajū Kage Bunshin mantém a sequência aprovada. Falta conferir em partida o Encanto, o áudio do Kage Bunshin e os círculos. O Jūbi tem arte para evento futuro. Refinamento de Teuchi e Shikamaru no Blender continua como estudo externo. Telhados, escadaria para o jogador, cabaça do Gaara e conferência visual das quedas, climas, Exame Chūnin, Hagoromo e Bijū continuam na fila.
 - **Claude Code · gameplay.** Último lote publicado em `77b8ec4`. Ficaram implementados a temporada e seus desbloqueios, desvio de obstáculos, as 25 passivas de ferramentas, 10 clones na ultimate do Naruto Academia, a lista de banidos, o pool inicial de 9 a 12 técnicas, uma união por zona e a exibição de quem ensina, nível e escala. Os próximos passos registrados são revisão da curva de Guardião e Final Swarm e validação em partida de combate, progressão e desbloqueios. A prioridade aguarda a decisão do usuário.
 - **Elenco conferido.** Existem 115 IDs e 115 folhas de queda. A nota de 26/11 menciona 118 referências de arte. A temporada contém 45 IDs, com 70 versões restantes em “Em breve”. A auditoria de retomada executou 18 testes de elenco, arenas e arte offline.
 
@@ -57,7 +62,7 @@ Os blocos abaixo registram o que foi entregue e preservam a fila das rodadas ant
 - **Resolvido (26/11):** teto de 10% da vida máxima por segundo na cura por roubo de vida e por abate (src/game/healCap.ts).
 - **Resolvido (26/11):** roleta da Tsunade e kunais/pergaminhos agora sobem só +20% por uso.
 - **Elenco da temporada (27/11) · feito:** 45 versões, só Naruto Academia inicial, "Em breve" para o resto, selamento com 3 tentativas e faixa de fuga, evento rotativo da Akatsuki, lista por time e mapas pelo progresso (src/game/season.ts). **PENDENTE DE VALIDAÇÃO E2E.** Codex pode refazer o visual dos cards "Em breve", dos títulos de time, da faixa de fuga e do painel do evento. Guy jovem: evento futuro.
-- **Codex (27/11):** efeitos visuais das 25 passivas das ferramentas do Hagoromo (hoje só anéis coloridos) e dos 10 clones da ultimate do Naruto Academia; animação do **Jutsu Sexy** (técnica inicial do Naruto Academia desde 27/11; hoje usa o efeito genérico de área neutra) e da ultimate **Tajū Kage Bunshin** (vários Clones das Sombras); mandar prévia ao usuário antes de aplicar.
+- **Codex (27/11 → 01/12):** ferramentas com efeitos animados, Jutsu Sexy com corrida e Encanto e Tajū Kage Bunshin com a sequência de dez clones. Falta a conferência visual em partida.
 - **Fila do Claude Code (27/11):** (1) ~~todos os personagens com pelo menos 8 habilidades iniciais~~ feito em 27/11; (2) ~~combinação/fusão 1 por zona no planejador~~ feito em 27/11; (3) ~~habilidade compartilhada mostra de quem é~~ feito em 27/11; (4) ~~ao passar o mouse, nível e ataque base por nível~~ feito em 27/11; (6) ~~mostrar na ficha o que foi banido na run~~ feito em 27/11; (5) ~~chefes e totem do Naruto nascendo dentro das casas~~ feito em 27/11 (PENDENTE DE VALIDAÇÃO E2E).
 - **Hagoromo e barras de chefe (27/11) · feito:** barra do Mega no Hagoromo, fúria em destaque, carga da próxima técnica, aviso abaixo da faixa do treino e Incenso Repelente com +Ryu/+XP e onda a 30% de HP. **PENDENTE DE VALIDAÇÃO E2E:** ver tudo em partida. Codex pode refinar o visual das barras.
 - **Armadilhas sem ninjas (27/11) · resolvido:** a Shuriken Amaldiçoada sempre invoca os seus ninjas e os das duas armadilhas não somem no corte de 1.600 nem nascem dentro de casas. **PENDENTE DE VALIDAÇÃO E2E:** pegar a shuriken e investigar um corpo com a horda cheia.
@@ -65,7 +70,7 @@ Os blocos abaixo registram o que foi entregue e preservam a fila das rodadas ant
 - **Codex (26/11):** telhado das casas como chão (personagem cai; sólidos sem topo ou menores que o telhado desenhado) — docs/01.
 - **Codex (26/11):** arte dos 6 guizos (referência do usuário: guizos prateados com cordão), prévia antes de aplicar (docs/01).
 - **Codex (26/11):** efeitos de tela de Haku (névoa/tempestade de gelo não apareceu), Gaara e Zabuza; mandar prévia ao usuário antes de aplicar (docs/01).
-- **Codex (26/11):** arte e animação dos Seis Caminhos de Pain na ultimate do Nagato (Kuchiyose: Pein Rikudō), referências em docs/01. **PENDENTE DE VALIDAÇÃO E2E:** jogar com o Nagato e usar a ultimate.
+- **Codex (26/11):** arte e animação dos Seis Caminhos de Pain na ultimate do Nagato (Kuchiyose: Pein Rikudō) integradas em 01/12, com referências em docs/01. **PENDENTE DE VALIDAÇÃO E2E:** jogar com o Nagato e usar a ultimate.
 - **Codex (26/11):** escadaria de pedra da Vila da Folha sem sólido: jogador atravessa e monstros se escondem dentro dela (docs/01). **27/11 · monstros resolvidos pelo Claude Code** (degraus sólidos para a horda, sobem um degrau por vez); falta ao Codex conferir o jogador e o desenho.
 - **Bijū que não apareceu depois do portal da arena (26/11):** o usuário está investigando; o código do caminho portal → arena → Bijū foi conferido pelo Claude Code e não mostrou falha.
 

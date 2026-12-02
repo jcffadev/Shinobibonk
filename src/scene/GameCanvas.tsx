@@ -7,6 +7,8 @@ import { createInstanceArenas } from './missionArenas';
 import { constrainArena, EXAM_ENTRANCE, EXAM_SPAWN, INSTANCE_FLOOR, type InstanceArena } from '../game/missionArenas';
 import { CLONE_COUNT_CAP, SEXY_JUTSU, techniqueCloneCount } from '../game/cloneTechniques';
 import { disguiseRunFrame, loadDisguiseRunSheet } from './cloneRunSprite';
+import { createPeinRikudoFx } from './peinRikudoFx';
+import { createSageToolFx } from './sageToolFx';
 import { createBijuuChakra } from './bijuuChakra';
 import { createBossCombat, BIJUU_SIZE, type BossState } from './bossCombat';
 import { bossCharge } from '../game/bossCharge';
@@ -295,6 +297,11 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
     runCleanups.push(()=>{susanoo.dispose();particles.dispose();});
     // Rodada 55: contorno + preenchimento das áreas reais das técnicas do jogador (só visual; src/scene/techniqueAreas.ts).
     const areas=createTechniqueAreas(scene,terrainHeight);runCleanups.push(()=>areas.dispose());
+    const sageFx=createSageToolFx(scene,standHeight),peinFx=createPeinRikudoFx(scene,standHeight);
+    runCleanups.push(sageFx.dispose,peinFx.dispose);
+    function showSageTool(id:string,origin:THREE.Vector3,radius?:number,target?:THREE.Vector3){
+      if(!hiddenEffects)sageFx.emit(id,origin,{radius,target});
+    }
     const groundLook=village&&waters
       ?createGroundMaterial(MAP,terrainHeight,{
         waters, seed:village.seed, surface:(x,z)=>villageSurface(village,x,z),
@@ -1210,25 +1217,25 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       const near=(r:number,cx=player.position.x,cz=player.position.z)=>enemyList.filter(e=>(!hagoromoEvent||e.hagoromo)&&Math.hypot(e.sprite.position.x-cx,e.sprite.position.z-cz)<r);
       if(lastToolKills>kills)lastToolKills=kills;
       while(kills-lastToolKills>=100){lastToolKills+=100;
-        if(hasTool('amuleto')){for(const e of near(6))if(!e.bijuu){e.control='Paralisar';e.controlTime=Math.max(e.controlTime||0,1);}addRing(player.position,'#ffe08a',6);}
-        if(hasTool('benihisago')){const ryu=Math.round(kunaiPrice()*1.5);runMoney+=ryu;eventToast='Benihisago: +'+compactNumber(ryu)+' Ryu';}
+        if(hasTool('amuleto')){for(const e of near(6))if(!e.bijuu){e.control='Paralisar';e.controlTime=Math.max(e.controlTime||0,1);}showSageTool('amuleto',player.position,6);}
+        if(hasTool('benihisago')){const ryu=Math.round(kunaiPrice()*1.5);runMoney+=ryu;eventToast='Benihisago: +'+compactNumber(ryu)+' Ryu';showSageTool('benihisago',player.position);}
       }
-      if(hasTool('particulas')&&(toolTimers.polar-=dt)<=0){toolTimers.polar=8;for(const drop of drops.near(player.position.x,player.position.z,7))if(drop.mesh.position.distanceTo(player.position)<7)pullDrop(drop);addRing(player.position,'#b9e6ff',7);}
-      if(hasTool('shakujo')&&(toolTimers.spread-=dt)<=0){toolTimers.spread=6;const source=near(8).find(e=>(e.controlTime||0)>0&&e.control);if(source){for(const e of near(3,source.sprite.position.x,source.sprite.position.z).filter(e=>e!==source&&!e.bijuu).slice(0,2)){e.control=source.control;e.controlTime=Math.max(e.controlTime||0,source.controlTime||1);}addRing(source.sprite.position,'#d8b7ff',3);}}
-      if(hasTool('bashosen')&&(toolTimers.wind-=dt)<=0){toolTimers.wind=8;for(const e of near(8)){takeDamage(e,toolDamage(3),'#c8f5ff',false,0,'Bashōsen');if(!e.bijuu&&!e.guardian){const away=e.sprite.position.clone().sub(player.position).setY(0);if(away.lengthSq()>1e-6)e.sprite.position.addScaledVector(away.normalize(),2);}}addRing(player.position,'#c8f5ff',8);}
+      if(hasTool('particulas')&&(toolTimers.polar-=dt)<=0){toolTimers.polar=8;for(const drop of drops.near(player.position.x,player.position.z,7))if(drop.mesh.position.distanceTo(player.position)<7)pullDrop(drop);showSageTool('particulas',player.position,7);}
+      if(hasTool('shakujo')&&(toolTimers.spread-=dt)<=0){toolTimers.spread=6;const source=near(8).find(e=>(e.controlTime||0)>0&&e.control);if(source){for(const e of near(3,source.sprite.position.x,source.sprite.position.z).filter(e=>e!==source&&!e.bijuu).slice(0,2)){e.control=source.control;e.controlTime=Math.max(e.controlTime||0,source.controlTime||1);}showSageTool('shakujo',source.sprite.position,3);}}
+      if(hasTool('bashosen')&&(toolTimers.wind-=dt)<=0){toolTimers.wind=8;for(const e of near(8)){takeDamage(e,toolDamage(3),'#c8f5ff',false,0,'Bashōsen');if(!e.bijuu&&!e.guardian){const away=e.sprite.position.clone().sub(player.position).setY(0);if(away.lengthSq()>1e-6)e.sprite.position.addScaledVector(away.normalize(),2);}}showSageTool('bashosen',player.position,8);}
       // Passivas das 25 ferramentas de atributo (TOOL_PASSIVES em hagoromoTraining.ts).
       const control=(e:Enemy,p:ToolPassive)=>{if(!p.status||e.bijuu||e.totem)return;if(p.status==='Empurrar'){if(immovableBoss(e))return;const away=e.sprite.position.clone().sub(player.position).setY(0);if(away.lengthSq()>1e-6)e.sprite.position.addScaledVector(away.normalize(),2);return;}e.control=p.status;e.controlTime=Math.max(e.controlTime||0,(p.statusTime??1)*stats.duration);};
       for(const id of hagoromo.tools){const tool=TOOL_BY_ID[id],p=tool?.passive;if(!p||p.kind==='guard'||p.kind==='critBurst'||p.kind==='eliteSmash')continue;
-        if(p.kind==='killDrop'){if(passiveKills[id]===undefined||passiveKills[id]>kills)passiveKills[id]=kills;while(kills-passiveKills[id]>=p.every){passiveKills[id]+=p.every;if(p.drop==='ryu'){const ryu=Math.max(1,Math.round(kunaiPrice()*(p.share??.5)));runMoney+=ryu;eventToast=tool.name+': +'+compactNumber(ryu)+' Ryu';}else{addDrop(player.position.clone(),'xp',Math.max(1,Math.round(xpToLevelUp(level)*(p.share??.1))));addRing(player.position,p.color,1.2);}}continue;}
+        if(p.kind==='killDrop'){if(passiveKills[id]===undefined||passiveKills[id]>kills)passiveKills[id]=kills;while(kills-passiveKills[id]>=p.every){passiveKills[id]+=p.every;if(p.drop==='ryu'){const ryu=Math.max(1,Math.round(kunaiPrice()*(p.share??.5)));runMoney+=ryu;eventToast=tool.name+': +'+compactNumber(ryu)+' Ryu';}else{addDrop(player.position.clone(),'xp',Math.max(1,Math.round(xpToLevelUp(level)*(p.share??.1))));}showSageTool(id,player.position);}continue;}
         passiveTimers[id]=(passiveTimers[id]??p.every)-dt;if(passiveTimers[id]>0)continue;passiveTimers[id]=p.every;
-        if(p.kind==='heal'){cappedHeal(stats.maxHp*(p.share??0));addRing(player.position,p.color,1.3);continue;}
+        if(p.kind==='heal'){cappedHeal(stats.maxHp*(p.share??0));showSageTool(id,player.position);continue;}
         const reach=(p.radius??4)*Math.sqrt(stats.area);
-        if(p.kind==='volley'){const list=near(reach).filter(e=>!e.totem);list.sort(p.strongest?(a,b)=>b.hp-a.hp:(a,b)=>a.sprite.position.distanceTo(player.position)-b.sprite.position.distanceTo(player.position));for(const e of list.slice(0,p.count??1)){if(p.power)takeDamage(e,toolDamage(p.power),p.color,false,0,tool.name);control(e,p);addRing(e.sprite.position,p.color,.8);}continue;}
+        if(p.kind==='volley'){const list=near(reach).filter(e=>!e.totem);list.sort(p.strongest?(a,b)=>b.hp-a.hp:(a,b)=>a.sprite.position.distanceTo(player.position)-b.sprite.position.distanceTo(player.position));for(const e of list.slice(0,p.count??1)){showSageTool(id,player.position,.8,e.sprite.position);if(p.power)takeDamage(e,toolDamage(p.power),p.color,false,0,tool.name);control(e,p);}continue;}
         let hits=0;for(const e of near(reach)){if(e.totem)continue;if(p.power)takeDamage(e,toolDamage(p.power),p.color,false,0,tool.name);control(e,p);hits++;}
         if(p.kind==='drain'&&hits)cappedHeal(stats.maxHp*(p.share??0)*Math.min(5,hits));
-        addRing(player.position,p.color,reach);
+        showSageTool(id,player.position,reach);
       }
-      if(hasTool('shichiseiken')&&(toolTimers.blades-=dt)<=0){toolTimers.blades=7;for(const e of near(15).sort((a,b)=>b.hp-a.hp).slice(0,7)){takeDamage(e,toolDamage(8),'#fff6c2',false,0,'Shichiseiken');addRing(e.sprite.position,'#fff6c2',1);}}
+      if(hasTool('shichiseiken')&&(toolTimers.blades-=dt)<=0){toolTimers.blades=7;for(const e of near(15).sort((a,b)=>b.hp-a.hp).slice(0,7)){showSageTool('shichiseiken',player.position,1,e.sprite.position);takeDamage(e,toolDamage(8),'#fff6c2',false,0,'Shichiseiken');}}
     }
     const hagoromoPhase=()=>hagoromoEvent?.completed?'complete':hagoromoEvent?.mega?'boss':hagoromoEvent?'wave':null;
     function hagoromoStage():HagoromoEncounterHud|undefined{
@@ -1241,17 +1248,17 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       const now=performance.now()/1000;
       if(critical&&hasTool('espada')&&now-toolCritAt>=.4){toolCritAt=now;
         const dir=enemy.sprite.position.clone().sub(player.position).setY(0);
-        if(dir.lengthSq()>1e-6){dir.normalize();let cut=0;for(const e of [...enemyList]){if(e===enemy||cut>=3)continue;const rel=e.sprite.position.clone().sub(enemy.sprite.position).setY(0),along=rel.dot(dir);if(along>0&&along<6&&rel.addScaledVector(dir,-along).length()<.9){takeDamage(e,damage*.5,'#ffd27a',false,0,'Espada');cut++;}}}
+        if(dir.lengthSq()>1e-6){dir.normalize();if(!hiddenEffects)showSageTool('espada',enemy.sprite.position,undefined,enemy.sprite.position.clone().addScaledVector(dir,6));let cut=0;for(const e of [...enemyList]){if(e===enemy||cut>=3)continue;const rel=e.sprite.position.clone().sub(enemy.sprite.position).setY(0),along=rel.dot(dir);if(along>0&&along<6&&rel.addScaledVector(dir,-along).length()<.9){takeDamage(e,damage*.5,'#ffd27a',false,0,'Espada');cut++;}}}
       }
       if(critical&&hasTool('kohaku')&&now-toolSmokeAt>=2){toolSmokeAt=now;
         for(const e of enemyList)if(!e.bijuu&&Math.hypot(e.sprite.position.x-enemy.sprite.position.x,e.sprite.position.z-enemy.sprite.position.z)<4){e.slow=Math.max(e.slow??0,2);e.hitTimer=Math.max(e.hitTimer,2);}
-        addRing(enemy.sprite.position,'#d9d9d9',4);
+        showSageTool('kohaku',enemy.sprite.position,4);
       }
       for(const id of hagoromo.tools){const tool=TOOL_BY_ID[id],p=tool?.passive;if(!p)continue;
-        if(p.kind==='critBurst'&&critical&&now-(passiveAt[id]??-1e9)>=p.every){passiveAt[id]=now;const r=p.radius??2.5;for(const e of [...enemyList])if(e!==enemy&&!e.totem&&Math.hypot(e.sprite.position.x-enemy.sprite.position.x,e.sprite.position.z-enemy.sprite.position.z)<r)takeDamage(e,damage*(p.share??.3),p.color,false,0,tool.name);addRing(enemy.sprite.position,p.color,r);}
-        if(p.kind==='eliteSmash'&&(enemy.elite||enemy.megaElite||enemy.guardian||enemy.bijuu)&&now-(smashAt.get(enemy)??-1e9)>=p.every){smashAt.set(enemy,now);takeDamage(enemy,toolDamage(p.power??3),p.color,false,0,tool.name);if(p.status&&!enemy.bijuu){enemy.control=p.status==='Empurrar'?'Atordoar':p.status;enemy.controlTime=Math.max(enemy.controlTime||0,(p.statusTime??1)*stats.duration);}addRing(enemy.sprite.position,p.color,1.2);}
+        if(p.kind==='critBurst'&&critical&&now-(passiveAt[id]??-1e9)>=p.every){passiveAt[id]=now;const r=p.radius??2.5;for(const e of [...enemyList])if(e!==enemy&&!e.totem&&Math.hypot(e.sprite.position.x-enemy.sprite.position.x,e.sprite.position.z-enemy.sprite.position.z)<r)takeDamage(e,damage*(p.share??.3),p.color,false,0,tool.name);showSageTool(id,enemy.sprite.position,r);}
+        if(p.kind==='eliteSmash'&&(enemy.elite||enemy.megaElite||enemy.guardian||enemy.bijuu)&&now-(smashAt.get(enemy)??-1e9)>=p.every){smashAt.set(enemy,now);takeDamage(enemy,toolDamage(p.power??3),p.color,false,0,tool.name);if(p.status&&!enemy.bijuu){enemy.control=p.status==='Empurrar'?'Atordoar':p.status;enemy.controlTime=Math.max(enemy.controlTime||0,(p.statusTime??1)*stats.duration);}showSageTool(id,player.position,1.2,enemy.sprite.position);}
       }
-      if(hasTool('kokinjo')&&(enemy.elite||enemy.megaElite)&&!enemy.bijuu&&now-(ropeAt.get(enemy)??-1e9)>=10){ropeAt.set(enemy,now);enemy.control='Paralisar';enemy.controlTime=Math.max(enemy.controlTime||0,1.5);addRing(enemy.sprite.position,'#ffd64a',1.2);}
+      if(hasTool('kokinjo')&&(enemy.elite||enemy.megaElite)&&!enemy.bijuu&&now-(ropeAt.get(enemy)??-1e9)>=10){ropeAt.set(enemy,now);enemy.control='Paralisar';enemy.controlTime=Math.max(enemy.controlTime||0,1.5);showSageTool('kokinjo',player.position,1.2,enemy.sprite.position);}
     }
     function chooseLevelOffer(index:number){const offer=choiceData?.[index];if(!offer||offer.disabled)return;
       if(choiceLevel===-11||choiceLevel===-12){chooseHagoromoOffer(offer);return;}
@@ -1400,6 +1407,7 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       hiddenEffects=value;
       particles.setHidden(value);
       susanoo.setHidden(value);
+      if(value){sageFx.root.visible=false;peinFx.root.visible=false;}
       for(const effect of effects)effect.visible=!value;
       for(const shot of shots)shot.mesh.visible=!value;
       for(const fx of visuals)fx.object.visible=!value;
@@ -1600,7 +1608,7 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
     function damagePlayer(raw:number,attacker?:Enemy,slow=0,source:HitSource=hitSource(attacker),label?:string){
       if(invulnerability>0||defeated||debugState.god)return false;
       // 27/11/2026: passiva "guard" das ferramentas do Hagoromo (Hitai-ate, Espelho de Yata) anula o próximo golpe a cada recarga.
-      {const now=performance.now()/1000;for(const id of hagoromo.tools){const p=TOOL_BY_ID[id]?.passive;if(p?.kind==='guard'&&now-(passiveAt[id]??-1e9)>=p.every){passiveAt[id]=now;invulnerability=.25;addRing(player.position,p.color,1.1);eventToast=TOOL_BY_ID[id].name+' anulou o golpe!';return false;}}}
+      {const now=performance.now()/1000;for(const id of hagoromo.tools){const p=TOOL_BY_ID[id]?.passive;if(p?.kind==='guard'&&now-(passiveAt[id]??-1e9)>=p.every){passiveAt[id]=now;invulnerability=.25;addRing(player.position,p.color,1.1);eventToast=TOOL_BY_ID[id].name+' anulou o golpe!';if(!hiddenEffects)showSageTool(id,attacker?.sprite.position??player.position.clone().add(heading),undefined,player.position);return false;}}}
       if(ex('shield')>0&&shieldReady){shieldReady=false;shieldTimer=14;invulnerability=.25;addRing(player.position,'#7fd3ff',1.1);eventToast='Escudo de Chakra bloqueou o golpe!';return false;}
       if(Math.random()<stats.evasion)return false;
       const hpBefore=hp;
@@ -1907,7 +1915,7 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       for(const p of pickups)scene.remove(p.mesh);pickups.length=0;activeBody=undefined;
       for(const shot of shots){scene.remove(shot.mesh);disposeObject(shot.mesh);}shots.length=0;
       for(const fx of visuals){scene.remove(fx.object);disposeObject(fx.object);}visuals.length=0;
-      pendingHits.length=0;particles.clear();susanoo.clear();totem=null;totemBar?.dispose();totemBar=null;totemDiscovered=false;
+      pendingHits.length=0;particles.clear();susanoo.clear();sageFx.clear();peinFx.clear();totem=null;totemBar?.dispose();totemBar=null;totemDiscovered=false;
       pendingSeals.length=0;while(fallenMegas.length)removeFallenMega(fallenMegas[0]);lockedTarget=null;currentPing=null;clearRoute();exploredCells.clear();
       defenseAltar=null;defenseActive=false;defenseTime=0;defenseDone=false;altarCircle.visible=false;altarProgress.clear();
       ebisuDeals=null;irukaLesson=null;irukaScroll=null;npcEvent=null;
@@ -2260,7 +2268,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
           if(susanooStyle){if(instant||delay<=0)susanoo.trigger(susanooStyle,origin,direction,center,radius);}
           else{particles.cast(t,origin,direction,center,radius,range,half);if(t.secondaryElement)particles.cast({...t,element:t.secondaryElement},origin,direction,center,radius,range,half);}
           const puppet=puppetArt(t.name);if(puppet)showPuppet(origin,target.sprite.position,puppet);
-          if(visuals.length<36&&hasSignatureVisual(t,false)&&!puppet&&!susanooStyle){const object=cachedTechniqueVisual(t);object.position.copy(center);if(object.userData.iceMirrors)object.position.y=terrainHeight(center.x,center.z);animateTechniqueVisual(object,0,direction);object.scale.multiplyScalar(Math.max(.55,radius));scene.add(object);visuals.push({object,life:.35});}}
+          if(visuals.length<36&&hasSignatureVisual(t,false)&&!puppet&&!susanooStyle){const object=cachedTechniqueVisual(t);object.position.copy(center);if(object.userData.iceMirrors||object.userData.fusionMotif)object.position.y=standHeight(center.x,center.z);animateTechniqueVisual(object,0,direction);object.scale.multiplyScalar(Math.max(.55,radius));scene.add(object);visuals.push({object,life:.35});}}
         if(sageArea)addRing(center,SENJUTSU.color,Math.min(radius,4));};
         const delay=(t.school==='Taijutsu'?IMPACT_DELAY.Taijutsu:IMPACT_DELAY.other)/Math.max(.3,stats.projectileSpeed);
         const susanooStyle=susanooStyleFor(casterId,t.name);
@@ -2283,24 +2291,25 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       if(e.path==='naraka'){
         if(e.action==='heal')hp=Math.min(stats.maxHp,hp+stats.maxHp*PEIN_RIKUDO.healShare);
         else for(const key of Object.keys(cooldowns))cooldowns[key]*=1-PEIN_RIKUDO.cooldownCut;
-        if(!hiddenEffects)addRing(player.position,'#c9a8ff',1.6);return;
+        if(!hiddenEffects)peinFx.cast('naraka',player.position,1.6);return;
       }
       if(e.path==='deva'){const t=rikudoTech(e.power??0,{name:info.power,shape:'Área',gravity:'push',color:'#e1eaff'});
         for(const enemy of [...enemyList])if(Math.hypot(enemy.sprite.position.x-player.position.x,enemy.sprite.position.z-player.position.z)<areaRadius)hit(enemy,t,NO_GROWTH,player.position);
-        if(!hiddenEffects)addRing(player.position,'#e1eaff',areaRadius);return;}
-      if(e.path==='asura'){castTechnique(rikudoTech(e.power??0,{name:info.power,shape:'Projétil',burn:true,element:'Fogo',color:'#ff9b46'}),player.position,NO_GROWTH,false,true);return;}
+        if(!hiddenEffects)peinFx.cast('deva',player.position,areaRadius);return;}
+      if(e.path==='asura'){const fired=castTechnique(rikudoTech(e.power??0,{name:info.power,shape:'Projétil',burn:true,element:'Fogo',color:'#ff9b46'}),player.position,NO_GROWTH,false,true);if(fired&&!hiddenEffects)peinFx.cast('asura',player.position,.85);return;}
       const target=selectCombatTarget(enemyList,player.position,9,activeFocus());if(!target)return;
-      if(e.path==='human'){hit(target,rikudoTech(e.power??0,{name:info.power,shape:'Projétil',status:'Paralisar',statusChance:1,color:'#9fd8ff'}),NO_GROWTH,player.position);if(!hiddenEffects)addRing(target.sprite.position,'#9fd8ff',.9);return;}
+      if(e.path==='human'){hit(target,rikudoTech(e.power??0,{name:info.power,shape:'Projétil',status:'Paralisar',statusChance:1,color:'#9fd8ff'}),NO_GROWTH,player.position);if(!hiddenEffects)peinFx.cast('human',target.sprite.position,.9);return;}
       // Animal: as invocações pisoteiam o grupo em volta do alvo.
       const at=target.sprite.position.clone(),stomp=2.6*Math.sqrt(stats.area),t=rikudoTech(e.power??0,{name:info.power,shape:'Área',status:'Atordoar',statusChance:1,color:'#d9b27a'});
       for(const enemy of [...enemyList])if(Math.hypot(enemy.sprite.position.x-at.x,enemy.sprite.position.z-at.z)<stomp)hit(enemy,t,NO_GROWTH,at);
-      if(!hiddenEffects)addRing(at,'#d9b27a',stomp);
+      if(!hiddenEffects){areas.mark(t,player.position,heading,at,stomp,stomp,0,0,false);peinFx.cast('animal',at,stomp);}
     }
     function updateRikudo(dt:number){
       if(!rikudo)return;const previous=rikudo.t;rikudo.t+=dt;
+      if(previous<0)peinFx.start(player.position,heading);
       for(const e of rikudoDue(previous,rikudo.t)){if(defeated)break;runRikudo(e);}
       // Preta: absorve os projéteis inimigos perto do Nagato e cura um pouco por projétil.
-      for(const shot of enemyShots)if(shot.life>0&&Math.hypot(shot.object.position.x-player.position.x,shot.object.position.z-player.position.z)<PEIN_RIKUDO.pretaRadius){shot.life=0;hp=Math.min(stats.maxHp,hp+stats.maxHp*PEIN_RIKUDO.pretaHeal);}
+      for(const shot of enemyShots)if(shot.life>0&&Math.hypot(shot.object.position.x-player.position.x,shot.object.position.z-player.position.z)<PEIN_RIKUDO.pretaRadius){shot.life=0;hp=Math.min(stats.maxHp,hp+stats.maxHp*PEIN_RIKUDO.pretaHeal);if(!hiddenEffects)peinFx.cast('preta',shot.object.position);}
       if(rikudo.t>=PEIN_RIKUDO.duration){rikudo=null;eventToast='Os Seis Caminhos de Pain se retiram.';}
     }
     function castUltimate(){if(chakra<100||defeated||pausedRef.current||choiceData||sealing||roulette||rikudo)return;chakra=0;playerMotion.attack(false,undefined,true,familyOf(heroId)==='lee'?'kick':familyOf(heroId)==='guy'?'punch':undefined,/Bunshin/.test(hero.ultimate));if(ex('ultReset')>0){for(const k of Object.keys(cooldowns))cooldowns[k]=0;ultBuffTimer=6;eventToast='Pergaminho do Hokage: técnicas recarregadas e +30% de velocidade de ataque';}playSfx('ultimate');if(hero.ultimate===PEIN_RIKUDO.name){rikudo={t:-1e-6};updateRikudo(0);eventToast='Kuchiyose: Pein Rikudō · os Seis Caminhos de Pain entram na luta por '+PEIN_RIKUDO.duration+' s';snapshotTimer=0;return;}const projectile=isProjectileUltimate(heroId),base=ultimateBase(hero),repulsion=hero.ultimate==='Shinra Tensei',t:Technique={...base,...(repulsion?{element:'Neutro' as const,burn:false,status:undefined,statusChance:0,gravity:'push' as const,color:'#e1eaff'}:heroId==='kakuzu'?{secondaryElement:'Fogo' as const,burn:true}:{}),name:hero.ultimate,power:6,range:Math.max(8,ultimateBase(hero).range),ultimate:true,shape:projectile?'Projétil':'Área',setup:undefined};playTechniqueSound(t,true,heroId);/* 27/11: Naruto Academia — Kage Bunshin com 10 clones em volta */if(heroId==='naruto'){castShadowClones(t);return;}const susanooStyle=susanooStyleFor(heroId,t.name);if(projectile||susanooStyle==='kakashi'){castTechnique(t,player.position,NO_GROWTH,false,projectile);return;}const ultRadius=4.2*Math.sqrt(stats.area);areas.mark(t,player.position,player.position,player.position,ultRadius,ultRadius,0,0,hiddenEffects);if(!hiddenEffects){const near=selectCombatTarget(enemyList,player.position,ultRadius,activeFocus()),aim=near?near.sprite.position.clone().sub(player.position).setY(0).normalize():new THREE.Vector3(0,0,1);
@@ -2661,7 +2670,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       for(let i=effects.length-1;i>=0;i--){const fx=effects[i];fx.scale.multiplyScalar(1+dt*2.4);const mat=fx.material as THREE.MeshBasicMaterial;mat.opacity-=dt*1.35;if(mat.opacity<=0){scene.remove(fx);if(!ringGeometries.has(fx.geometry))fx.geometry.dispose();mat.dispose();effects.splice(i,1);}}
       // Partículas/Susanoo avançam só com o jogo rodando (pausa congela). Aura contínua dos setups ativos.
       if(!hiddenEffects)for(const s of activeSetups){const st=techniques.find(x=>x.name===s.name);if(st)particles.aura(st,player.position,false,dt);}
-      particles.update(dt);areas.update(dt);susanoo.update(dt,camera);
+      particles.update(dt);areas.update(dt);susanoo.update(dt,camera);sageFx.update(dt,hiddenEffects);peinFx.update(dt,player.position,camera,hiddenEffects);
       for(let i=visuals.length-1;i>=0;i--){const fx=visuals[i];fx.life-=dt;fx.tick?.(dt);animateTechniqueVisual(fx.object,dt);if(fx.object instanceof THREE.LineSegments&&fx.object.userData.impact){fx.object.quaternion.copy(camera.quaternion);fx.object.scale.setScalar(1.4-3*fx.life);fx.object.material.opacity=Math.max(0,fx.life*5);}if(fx.life<=0){scene.remove(fx.object);disposeObject(fx.object);visuals.splice(i,1);}}
       for(let i=numbers.length-1;i>=0;i--){const n=numbers[i];n.life-=dt;n.sprite.position.y+=dt*1.3;n.sprite.material.opacity=Math.max(0,n.life/.8);if(n.life<=0){damageNumbers.recycle(n.sprite);numbers.splice(i,1);}}
       // Só registra o evento depois que ele entra no campo visível da câmera.

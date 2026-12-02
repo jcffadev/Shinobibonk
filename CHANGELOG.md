@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 01/12/2026 · Efeitos das ferramentas, fusões e Seis Caminhos
+
+- As 34 ferramentas do Hagoromo ganham animações acionadas pelo efeito em combate. Usa malhas instanciadas e limita os efeitos simultâneos.
+- As 24 receitas de fusão têm perfis animados compartilhados pela prévia e pela partida. As Combinações seguem o visual das técnicas de origem.
+- A ultimate do Nagato invoca os seis corpos em pixel art, com pose de ação e efeitos ligados à onda de Deva, aos mísseis de Asura, à alma, ao rinoceronte, à absorção e ao Rei do Inferno.
+- A tecla H oculta os efeitos. Dano, status e cronogramas seguem as regras existentes. Prévias renderizadas offline.
+- Tipos, 424 testes e build de produção passaram no perfil equilibrado. A conferência visual em partida segue pendente.
+
 ## 01/12/2026 · Pausa no mapa de teste 3D
 
 - Retirados do hub o botão e a navegação para o Mapa de teste 3D. O rig revisado e a prévia da corrida foram arquivados para retomada. Tipos, 16 testes de interface e malha, verificação de regras e build passaram. O pacote compilado ficou sem o botão e a rota do protótipo.
