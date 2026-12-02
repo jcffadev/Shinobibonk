@@ -1,5 +1,6 @@
 import { techniqueProc } from '../game/combat';
 import * as THREE from 'three';
+import { BIJUU_SIZE } from '../game/worldScale';
 import { compactNumber } from '../game/format';
 import { BIJUU, BIJUU_BY_ID, BIJUU_BOMB, BIJUU_FRONT_SHEETS, BIJUU_BACK_SHEETS, beastPhase, bijuuFacesAway, bijuuSheetCell } from '../game/bijuu';
 import { HERO_BY_ID, SHAPE_POWER, ultimateBase, type Technique } from '../game/heroes';
@@ -7,6 +8,7 @@ import { susanooStyleFor } from '../game/susanoo';
 import type { createSusanooFx } from './susanooFx';
 import { animateTechniqueVisual, techniqueVisual, disposeObject } from './techniqueEffects';
 import { sizeReviewedJutsu } from './reviewedJutsuFx';
+import { BOSS_CONE_HALF_ANGLE, BOSS_V_HALF_ANGLE, bossRingInner, createBijuuImpact, type BossCastShape } from './bijuuImpact';
 
 /**
  * Mega elites e guardiões (chefes):
@@ -27,7 +29,7 @@ export const BOSS_RULES = {
   slowSeconds: 1.2,
 };
 
-type CastShape = 'circle' | 'cone' | 'line' | 'lineV' | 'ring';
+type CastShape = BossCastShape;
 type Cast = { technique: Technique; shape: CastShape; center: THREE.Vector3; dir: THREE.Vector3; range: number; width: number; windup: number; total: number; power: number; marker: THREE.Group; ultimate: boolean; susanoo?: boolean };
 export type BossState = { name: string; maxHp: number; guardian: boolean; cooldown: number; /** Duração da espera atual até a próxima técnica (barra de carga do HUD). */ cooldownTotal?: number; next: number; ultimateUsed: boolean; cast?: Cast; bar: THREE.Sprite; canvas: HTMLCanvasElement; lastRatio: number; lastCasting: string; hpText?:string; phase?:number; castCount:number; motionTime:number; recoil:number; motionMap?:THREE.Texture; motionRow?:number;
   /** Rodada 55: espelho com histerese, posição anterior (andar = deslocamento real) e quadro exibido (testes). */
@@ -42,7 +44,8 @@ export type BossState = { name: string; maxHp: number; guardian: boolean; cooldo
  *   (antes 5 × 5,5: esticava 10% na vertical);
  * - entrada: surge do chão em BIJUU_ARRIVAL s (escala e opacidade) antes de começar o combate.
  */
-export const BIJUU_SIZE = 5.5, BIJUU_ARRIVAL = 1.2;
+export { BIJUU_SIZE };
+export const BIJUU_ARRIVAL = 1.2;
 /** Curva da entrada (0 → 1), suave no fim. */
 export function arrivalProgress(remaining:number){const k=1-Math.max(0,Math.min(BIJUU_ARRIVAL,remaining))/BIJUU_ARRIVAL;return 1-(1-k)*(1-k);}
 export type BossHost = { sprite: THREE.Sprite; hp: number; heroId?: string; guardian?: boolean; bossDamageScale?:number; boss?: BossState };
@@ -167,10 +170,10 @@ export function createBossCombat(ctx: BossContext) {
     const marker = new THREE.Group();
     const y = ctx.height(center.x, center.z) + .22;
     if (shape === 'circle') { const m = flat(new THREE.CircleGeometry(range, 40)); marker.add(m); const edge = flat(new THREE.RingGeometry(range - .12, range, 40)); marker.add(edge); }
-    else if (shape === 'ring') { marker.add(flat(new THREE.RingGeometry(Math.max(.6, range - 1.6), range, 40))); }
-    else if (shape === 'cone') { const m = flat(new THREE.CircleGeometry(range, 24, -Math.PI / 4.5, Math.PI / 2.25)); m.rotation.z = Math.atan2(-dir.z, dir.x); marker.add(m); } // rotation.x=-90° leva +Y local para -Z do mundo
+    else if (shape === 'ring') { marker.add(flat(new THREE.RingGeometry(bossRingInner(range), range, 40))); }
+    else if (shape === 'cone') { const m = flat(new THREE.CircleGeometry(range, 24, -BOSS_CONE_HALF_ANGLE, 2 * BOSS_CONE_HALF_ANGLE)); m.rotation.z = Math.atan2(-dir.z, dir.x); marker.add(m); } // rotation.x=-90° leva +Y local para -Z do mundo
     else {
-      for (const angle of shape === 'lineV' ? [-.28, .28] : [0]) {
+      for (const angle of shape === 'lineV' ? [-BOSS_V_HALF_ANGLE, BOSS_V_HALF_ANGLE] : [0]) {
         const d = dir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
         const m = flat(new THREE.PlaneGeometry(range, width)); m.geometry.translate(range / 2, 0, 0); m.rotation.z = Math.atan2(-d.z, d.x); marker.add(m);
       }
@@ -189,9 +192,9 @@ export function createBossCombat(ctx: BossContext) {
   function playerInside(c: Cast) {
     const px = ctx.player.position.x - c.center.x, pz = ctx.player.position.z - c.center.z, d = Math.hypot(px, pz);
     if (c.shape === 'circle') return d <= c.range;
-    if (c.shape === 'ring') return d <= c.range && d >= Math.max(.6, c.range - 1.6) - .4; // borda interna tolera o hitbox do jogador
-    if (c.shape === 'cone') { if (d > c.range) return false; if (d < .4) return true; return (px * c.dir.x + pz * c.dir.z) / d > Math.cos(Math.PI / 4.5); }
-    const dirs = c.shape === 'lineV' ? [-.28, .28] : [0];
+    if (c.shape === 'ring') return d <= c.range && d >= bossRingInner(c.range) - .4; // borda interna tolera o hitbox do jogador
+    if (c.shape === 'cone') { if (d > c.range) return false; if (d < .4) return true; return (px * c.dir.x + pz * c.dir.z) / d > Math.cos(BOSS_CONE_HALF_ANGLE); }
+    const dirs = c.shape === 'lineV' ? [-BOSS_V_HALF_ANGLE, BOSS_V_HALF_ANGLE] : [0];
     return dirs.some((angle) => { const v = c.dir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), angle); const along = px * v.x + pz * v.z, cross = Math.abs(px * v.z - pz * v.x); return along >= 0 && along <= c.range && cross <= c.width / 2 + .3; });
   }
 
@@ -203,7 +206,15 @@ export function createBossCombat(ctx: BossContext) {
       const controls=Boolean(t.status&&t.status!=='Empurrar')&&Math.random()<techniqueProc(t.statusChance);
       ctx.hitPlayer(BOSS_RULES.baseDamage*c.power*(host.bossDamageScale??1),controls?BOSS_RULES.slowSeconds:0,t.gravity,c.center,host,t.name);
     }
-    if (!ctx.hidden() && !c.susanoo) {
+    const visible = !ctx.hidden() && !c.susanoo;
+    const bijuuImpact = visible && state.phase ? createBijuuImpact(c.technique, c.shape, c.range, c.width, c.dir) : undefined;
+    if (bijuuImpact) {
+      const { object } = bijuuImpact;
+      object.position.set(c.center.x, ctx.height(c.center.x, c.center.z) + .04, c.center.z);
+      animateTechniqueVisual(object, 0);
+      ctx.scene.add(object);
+      flashes.push(bijuuImpact);
+    } else if (visible) {
       const visual = techniqueVisual(c.technique);
       animateTechniqueVisual(visual,0,c.dir);
       if(visual.userData.reviewedMotion!=='travel'&&sizeReviewedJutsu(visual,c.range,c.range,c.width/2+.3)){
@@ -297,7 +308,7 @@ export function createBossCombat(ctx: BossContext) {
 
   /** Efeitos de impacto (somem sozinhos). */
   function updateEffects(dt: number) {
-    for (let i = flashes.length - 1; i >= 0; i--) { const f = flashes[i]; f.life -= dt; animateTechniqueVisual(f.object,dt); if (f.life <= 0) { ctx.scene.remove(f.object); disposeObject(f.object); flashes.splice(i, 1); } }
+    for (let i = flashes.length - 1; i >= 0; i--) { const f = flashes[i]; f.life -= dt; f.object.visible=!ctx.hidden(); animateTechniqueVisual(f.object,dt); if (f.life <= 0) { ctx.scene.remove(f.object); disposeObject(f.object); flashes.splice(i, 1); } }
   }
 
   /** Reescala o HP máximo quando o multiplicador de HP do debug muda. */

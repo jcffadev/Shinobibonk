@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { portraitRegion } from '../game/evolution';
 import { familyOf, type Technique } from '../game/heroes';
+import { aimedCenter } from '../game/combat';
 import { sizeReviewedJutsu } from '../scene/reviewedJutsuFx';
 import { animateTechniqueVisual, disposeObject, techniqueImpact, techniqueVisual } from '../scene/techniqueEffects';
 import { createAtlasEffect } from '../scene/atlasEffects';
@@ -66,8 +67,7 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
     const effect=frog?.group??puppet?.group??sage?.sprite??techniqueVisual(technique);
     scene.add(effect);
     const travel=movingClone||(!technique.gravity&&['Projétil','Em V','Onda'].includes(technique.shape));
-    // Rodada 78: a Órbita acerta no alvo (como a Área); cone, linha e golpe de contato saem do shinobi.
-    const anchored=technique.gravity==='pull'||technique.setup||['Cone','Linha','Corpo a corpo'].includes(technique.shape);
+    const anchored=!!technique.setup||aimedCenter(technique)==='origin';
     const resize=()=>{
       const w=Math.max(1,box.clientWidth),h=Math.max(1,box.clientHeight),ratio=w/h;
       camera.left=-3.05*ratio;camera.right=3.05*ratio;camera.updateProjectionMatrix();
@@ -136,7 +136,7 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
         }
         else if(sage){sage.frame(Math.floor(age*9)%4);effect.scale.set(2.6,2.6,1);}
         else if(movingClone&&effect.userData.atlasFrame)effect.userData.atlasFrame(Math.max(0,age-hitAt));
-        else if(technique.gravity==='pull'){effect.scale.setScalar(technique.range);effect.userData.atlasFrame?.(Math.max(0,age-.33));}
+        else if(technique.gravity==='pull'){effect.scale.setScalar(technique.range);animateTechniqueVisual(effect,dt,forward,Math.max(0,age-.33));}
         else animateTechniqueVisual(effect,dt,forward,Math.max(0,age-.33));
       }
       renderer.render(scene,camera);

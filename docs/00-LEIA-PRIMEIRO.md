@@ -1,5 +1,7 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
+A corrida continua durante golpes automáticos e cede a poses obrigatórias. Os Sapos Sábios têm escala de Bijū. Ícones de técnicas, itens e pílulas e os golpes das Bijū passaram pela [auditoria offline](24-AUDITORIA-DE-EFEITOS.md#corrida-ícones-e-bijū--02122026).
+
 Shift permite dar dash durante o salto. O dash usa a mesma recarga da ação no chão. Os 13 jutsus sinalizados na auditoria ganharam efeitos animados na prévia e em combate. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).
 
 Em Konoha, caminhar ou usar dash no telhado usa as faces da malha até o beiral. A escadaria preserva o apoio por degrau e o bloqueio lateral. A validação por código passou. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).

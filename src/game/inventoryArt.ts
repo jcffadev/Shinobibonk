@@ -27,12 +27,28 @@ function atlasCell(path: string, index: number, sheet: number) {
   };
 }
 
+const revisedNames = [
+  'Doton: Pedregulho', 'Parede de Terra', 'Ruptura do Solo', 'Shannaro!',
+  'Chute Celestial', 'Agulhas de Cabelo', 'Barras de Chakra', 'Agulhas de Karasu',
+  'Flecha de Indra', 'Impacto de Sakura', 'Golpe dos Cem Selos', 'Púrpura Elétrica',
+  'Criação do Renascimento', 'Armadilha de Fios', 'Canto dos Sapos',
+];
+function revisedIcon(cell: number) {
+  return {
+    backgroundImage: 'url(/assets/inventory/tecnicas-revisadas-v1.png)',
+    backgroundSize: '400% 400%',
+    backgroundPosition: `${(cell % 4) * 100 / 3}% ${Math.floor(cell / 4) * 100 / 3}%`,
+  };
+}
+const revisedSkillIcons = new Map(revisedNames.map((name, i) => [name, revisedIcon(i)]));
+export const revisedSkillArt = (name: string) => revisedSkillIcons.get(name);
+
 const itemCells = Object.fromEntries(itemPages.flatMap((ids, page) =>
   ids.map((id, index) => [id, atlasCell(`/assets/inventory-v3-${page + 1}.png`, index, page)])));
 /** Ícones próprios usam PNGs avulsos até ganharem uma célula no atlas. */
 const looseItems:Record<string,ReturnType<typeof atlasCell>>=Object.fromEntries(
   ['revive','rinne-tensei','ninja-info-cards'].map(id=>[id,{backgroundImage:`url(/assets/inventory/${id}-v1.png)`,backgroundSize:'100% 100%',backgroundPosition:'center'}]));
-export const itemArt = (id: string) => looseItems[id] ?? itemCells[id];
+export const itemArt = (id: string) => id === 'ice-breaker' ? revisedIcon(15) : looseItems[id] ?? itemCells[id];
 export const pillArt: Record<string, ReturnType<typeof atlasCell>> = Object.fromEntries(
   pills.map(id => [id, {
     backgroundImage: `url(/assets/inventory/pill-${id}-v5.png)`,

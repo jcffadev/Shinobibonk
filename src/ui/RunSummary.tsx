@@ -57,7 +57,7 @@ export function RunSummary({world,hero,mission,reward=null,rank=null,onlineRankS
         <section className="summary-col">
           <h2 className="stripe blue">Dano por técnica <small>{damageRows.length} fontes</small></h2>
           {damageRows.length?<ol className="summary-damage">{damageRows.map(([name,value])=>{const t=techniqueByName[name],share=world.totalDamage>0?value/world.totalDamage*100:0;return <li key={name}>
-            {t?<SkillIcon heroId={hero.id} name={name}/>:<span className="summary-dot"/>}
+            {t||name===HERO_BY_ID[hero.id]?.ultimate?<SkillIcon heroId={hero.id} name={name}/>:<span className="summary-dot"/>}
             <div><b>{name}{world.skillLevels[name]?<small> Nv. {world.skillLevels[name]}</small>:null}</b><span className="summary-bar"><i style={{width:`${value/topDamage*100}%`}}/></span><small>{big(value,0)} · {fmt(share)}%{elapsed>0?` · ${big(value/elapsed)} DPS`:''}</small></div>
           </li>;})}</ol>:<p className="summary-empty">Nenhum dano registrado.</p>}
           {world.allyDamage>0&&<p className="summary-note">Aliados causaram {big(world.allyDamage,0)} de dano ({allDamage>0?fmt(world.allyDamage/allDamage*100):0}% do dano combinado), contado à parte do dano total do herói.</p>}

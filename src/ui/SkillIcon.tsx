@@ -5,11 +5,13 @@ import { kekkeiFusion } from '../game/techniqueMerge';
 import { BATTLE_EFFECT_ATLAS, battleEffectCell, hasNamedBattleEffect, signatureEffectTile } from '../game/techniqueVisualProfiles';
 import { expansionVisual } from '../game/rosterExpansion';
 import { puppetArt } from '../scene/kuroari';
-import { HEROES, HERO_BY_ID, familyOf, ultimateBase } from '../game/heroes';
-const techniques = new Map(HEROES.flatMap(h=>h.techniques).map(t=>[t.name,t]));
+import { ACADEMY, HEROES, HERO_BY_ID, familyOf, ultimateBase } from '../game/heroes';
+import { BIJUU } from '../game/bijuu';
+import { revisedSkillArt } from '../game/inventoryArt';
+const techniques = new Map([...ACADEMY,...HEROES.flatMap(h=>h.techniques),...BIJUU.flatMap(beast=>beast.attacks)].map(t=>[t.name,t]));
 const sageFaces:Record<string,number>={naruto:0,hashirama:1,jiraiya:2,minato:3,kabuto:4,orochimaru:5};
 const namedIcons: Record<string,number> = {
-  'Shuriken':0,'Kunai Tática':1,'Kunai Hiraishin':1,'Kunai Explosiva':1,
+  'Tajū Kage Bunshin':3,'Shuriken':0,'Kunai Tática':1,'Kunai Hiraishin':1,'Kunai Explosiva':1,
   'Rasengan':2,'Kage Bunshin':3,'Bunshin no Jutsu':3,'Rasenshuriken Supremo':4,'Rasenshuriken':4,'Espada Chidori':10,'Púrpura Elétrica':10,'Flecha de Indra':10,'Cento e Vinte e Oito Palmas':16,'Lótus Oculta':17,'Sepultamento':12,'Grande Sepultamento Imperial':12,
   'Técnica de Substituição':6,'Bomba de Fumaça':7,'Dragão de Água':9,
   'Chidori':10,'Raikiri':10,'Kirin':10,'Palma de Ar':16,'Kaiten':16,'Sessenta e Quatro Palmas':16,
@@ -30,6 +32,8 @@ export function SkillIcon({heroId:versionId,index=0,name}:{heroId:string;index?:
     style={{background:'url('+SEXY_JUTSU.icon+') center / contain no-repeat',imageRendering:'pixelated'}}/>;
   if (name === 'Chute Giratório') return <span className="skill-art" role="img" aria-label={name}
     style={{background:'url(/assets/inventory/skill-chute-giratorio-v1.png) center 118% / 130% auto no-repeat',imageRendering:'pixelated'}}/>;
+  const revised=revisedSkillArt(name);
+  if(revised)return <span className="skill-art" role="img" aria-label={name} style={revised}/>;
   const recipe=kekkeiFusion(name);
   if(recipe){
     const i=recipe.icon;
@@ -46,7 +50,7 @@ export function SkillIcon({heroId:versionId,index=0,name}:{heroId:string;index?:
   const puppet=puppetArt(name);
   if(puppet)return <span className="skill-art" role="img" aria-label={name} style={{backgroundImage:'url('+puppet+')',backgroundSize:'400% 100%',backgroundPosition:'66.6667% 50%',backgroundRepeat:'no-repeat',imageRendering:'pixelated'}}/>;
   const hero=HERO_BY_ID[versionId];
-  const technique=techniques.get(name)??(hero?.ultimate===name?{...ultimateBase(hero),name}:undefined);
+  const technique=hero?.techniques.find(t=>t.name===name)??techniques.get(name)??(hero?.ultimate===name?{...ultimateBase(hero),name}:undefined);
   if(name.startsWith('Espaço ')) return <span className="skill-art empty-skill-art" aria-label={name}>+</span>;
   const signature=expansionVisual(name);
   const tile=signatureEffectTile(name);

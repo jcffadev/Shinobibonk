@@ -1,5 +1,7 @@
 # Arquitetura e estado do código
 
+Em 02/12/2026, `playerMotion.ts` recebeu prioridade de corrida para o jogador em `GameCanvas.tsx`. `techniqueEffects.ts` conserva animadores de quadros ao usar o cache e usa a arte de invocação apenas nas técnicas correspondentes. `bijuuImpact.ts` reaproveita as medidas de cone, V e anel dos avisos de chefe. `missionNpcs.ts` obtém a altura da Oficina dos Sapos de `worldScale.ts`.
+
 Atualizado em 11/11/2026 após leitura do código, `tsc -b`, `vite build` e `scripts/verify-rules.mjs`. Este é o inventário da base presente, não uma promessa de produto final.
 
 ## Mapa de arquivos

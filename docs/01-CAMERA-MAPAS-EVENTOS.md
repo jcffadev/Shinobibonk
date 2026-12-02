@@ -1,5 +1,9 @@
 # Câmera, mapa, eventos e performance
 
+## Sapos Sábios · 02/12/2026
+
+A Oficina dos Sapos Sábios usa a mesma escala nominal das Bijū, 5,5 unidades de altura. A descoberta considera a área ocupada acima dos pés, a colocação procura 5 m livres e o E funciona até 6,2 m do centro, distância também usada pelo aviso. Pendente em partida nas quatro vilas e em diferentes ângulos de câmera.
+
 **CONFIRMADO** — Mundo explorável amplo, top-down/ângulo livre, rotação horizontal de 360°, mouse para orientar câmera, salto para alcançar elevações e descobrir áreas ocultas. Terreno e construções podem impedir visão/navegação, mas **não bloqueiam acerto** quando alvo está dentro da área válida da habilidade.
 
 ## Mapas planejados

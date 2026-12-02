@@ -5,6 +5,8 @@ description: Cria e revisa efeitos Three.js/WebGL de jutsus do ShinobiBonk, alin
 
 # Animação dos jutsus no ShinobiBonk
 
+Em revisão de catálogo, confira o recorte alfa e o caminho de arquivo de cada ícone. Reserve o desenho do card para a interface. Em combate, o efeito muda por quadro e acompanha o alcance do golpe. Use atlas no mapa para invocações ou efeitos com quadros próprios. No jogador em movimento, os golpes automáticos preservam a corrida, com exceção de técnicas que exigem pose própria.
+
 Leia a [auditoria de efeitos](../../docs/24-AUDITORIA-DE-EFEITOS.md). Confira a técnica e o usuário na Narutopedia ou na fonte oficial citada na auditoria. Use a versão da obra que corresponde ao personagem jogável. Siga a skill `criar-arte-shinobibonk` para a arte original e a skill `movimentar-shinobi` para a pose.
 
 1. Parta do ID, nome e forma em `src/game/heroes.ts` ou `rosterExpansion.ts`. Abra `GameCanvas.tsx`, `techniqueEffects.ts`, `particleFx.ts` e a prévia em `TechniquePreview.tsx`. Rastreie o preparo, o lançamento, o acerto e a expiração. Confirme se já existe efeito dedicado para preservar o que funciona.

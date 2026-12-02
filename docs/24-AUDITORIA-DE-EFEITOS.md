@@ -1,5 +1,12 @@
 # Auditoria de efeitos e ícones · 12/11/2026
 
+## Corrida, ícones e Bijū · 02/12/2026
+
+- A auditoria percorreu 224 técnicas do elenco e da Academia, 115 entradas de ultimate, 24 fusões e 19 golpes das Bijū. Também conferiu 96 itens, 21 pílulas e os 34 ícones das ferramentas do Hagoromo. As texturas de catálogo existem e seus recortes têm conteúdo visível. Técnicas sem arte exclusiva podem usar o atlas do elemento ou da forma.
+- O atlas `public/assets/inventory/tecnicas-revisadas-v1.png` tem 16 células de 192 px com margem transparente. Inclui os 13 jutsus revisados, Armadilha de Fios, Canto dos Sapos e Quebra-Gelo.
+- Efeitos gerais usam malhas animadas ou partículas. Atlas figura em combate quando compõe uma invocação ou efeito com quadros próprios. A prévia obtém a âncora pela mesma função do combate. Os golpes das Bijū têm efeitos na área anunciada, com espigões, garras, investidas, nuvem, caudas, vento ou explosão conforme o golpe.
+- Validação de catálogo, alteração por quadro e dissipação executada por código. Conferência em partida com terreno, câmera, horda e efeitos reduzidos pendente.
+
 A tabela abaixo registra a auditoria anterior das 56 versões. A tabela indica o caminho implementado e orienta a revisão visual em partida. A coluna de técnica inclui o kit de cada shinobi e as básicas do pool. A arte de cada ícone vem de SkillIcon.tsx, que usa atlas por técnica quando há uma célula registrada e ícone por elemento ou forma para o restante.
 
 ## Arte de combate · 01/12/2026

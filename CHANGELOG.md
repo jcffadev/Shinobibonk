@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 02/12/2026 · Corrida, ícones e Sapos Sábios
+
+- O jogador corre nas oito direções durante ataques automáticos. Ao parar, os quadros de ataque voltam quando há um golpe em curso. Ultimates, preparações e chutes com pose própria podem prevalecer. Pulo e dash conservam suas poses.
+- Dezesseis novos ícones, incluindo o Quebra-Gelo. Corrigida a arte de pílulas, ultimates e técnicas na ficha, no resumo e nos componentes de texto.
+- Os efeitos gerais deixam de usar imagens de card como efeito de arena. A prévia usa a mesma regra de alvo que o combate. Os 19 golpes das Bijū têm efeitos animados junto da área de acerto.
+- Os Sapos Sábios ficam na escala das Bijū, com folga na colocação, descoberta pela silhueta e interação a até 6,2 m do centro.
+- A auditoria offline conferiu 382 entradas de técnica e 117 itens e pílulas. O perfil equilibrado passou com tipos, 433 testes e build. Os testes detectaram as duas regressões provocadas de corrida e escala. A conferência visual em partida está na fila.
+
 ## 02/12/2026 · Dash aéreo e revisão visual de 13 jutsus
 
 - Shift aciona o dash durante o salto, com direção capturada no início. O arco do pulo continua avançando. A pose retoma o salto se o dash terminar antes da aterrissagem. A recarga, a proteção e o bloqueio durante a escalada seguem as regras existentes.

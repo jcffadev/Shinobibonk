@@ -3,15 +3,14 @@ import { animateReviewedJutsu, reviewedJutsuVisual } from './reviewedJutsuFx';
 import { createFusionVisual, animateFusionVisual } from './fusionVisual';
 import { createAtlasEffect } from './atlasEffects';
 import { expansionVisual } from '../game/rosterExpansion';
-import { BATTLE_EFFECT_ATLAS, FACTION_EFFECT_ATLAS, FACTION_EFFECT_ATLAS_DETAIL, battleEffectCell, signatureEffectTile } from '../game/techniqueVisualProfiles';
+import { SUMMON_EFFECT_ATLAS, signatureEffectTile } from '../game/techniqueVisualProfiles';
 import type { Technique } from '../game/heroes';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const TAU = Math.PI * 2;
 const effectMaps = new Map<string,THREE.Texture>();
 const effectAtlases = new Map<string,THREE.Texture>();
-function battleSprite(t:Technique) {
-  const {path,cell,rows,cols=4}=signatureEffectTile(t.name)??{path:BATTLE_EFFECT_ATLAS,cell:battleEffectCell(t),rows:6};
+function summonSprite({path,cell,rows,cols=4}:NonNullable<ReturnType<typeof signatureEffectTile>>) {
   const key=path+':'+cell;
   let map=effectMaps.get(key);
   if(!map) {
@@ -30,7 +29,7 @@ function battleSprite(t:Technique) {
     map.offset.set(cell%cols/cols,(rows-1-Math.floor(cell/cols))/rows);
     effectMaps.set(key,map);
   }
-  const material=new THREE.SpriteMaterial({map,transparent:true,alphaTest:.54,depthWrite:false});
+  const material=new THREE.SpriteMaterial({map,transparent:true,alphaTest:.16,depthWrite:false});
   const sprite=new THREE.Sprite(material);
   sprite.position.set(0,.42,.22);
   sprite.scale.set(1.3,1.3,1);
@@ -91,10 +90,8 @@ export function techniqueVisual(t: Technique, clone?: () => THREE.Sprite): THREE
     }
     return group;
   }
-  const overlay = !/Kunai Tática|Kunai Hiraishin|Kunai do Instrutor|^Shuriken$|Senbon|Barras de Chakra|Receptores de Chakra|^Rasengan|Rasenshuriken|Bijūdama|Chute Giratório|Substituição|Bunshin|Invocação do Sapo|Gamabunta|Kuroari|Bansho Tenin|Shinra Tensei|Chibaku Tensei|Susanoo|Espada de Totsuka|Mísseis de Asura/.test(name);
-  const namedAtlas=signatureEffectTile(name)?.path;
-  const factionArt=namedAtlas===FACTION_EFFECT_ATLAS||namedAtlas===FACTION_EFFECT_ATLAS_DETAIL;
-  if(overlay||factionArt)group.add(battleSprite(t));
+  const summon=signatureEffectTile(name);
+  if(summon?.path===SUMMON_EFFECT_ATLAS)group.add(summonSprite(summon));
 
   const signature = expansionVisual(name);
   if(signature && !/Rasengan|Rasenshuriken|Bijūdama|Receptores de Chakra/.test(name)) {
@@ -565,7 +562,11 @@ export function cachedTechniqueVisual(t: Technique, clone?: () => THREE.Sprite):
   if (/Bunshin|Substituição|Tensei|Caixão|Sepultamento|Oito Trigramas|Kaiten|Palmas Protetoras|Kamui/.test(t.name)) return techniqueVisual(t, clone);
   const cacheKey=t.name+'|'+t.element+'|'+t.color;
   let template = visualCache.get(cacheKey);
-  if (!template) { template = techniqueVisual(t); visualCache.set(cacheKey, template); }
+  if (!template) {
+    template = techniqueVisual(t);
+    if (template.userData.atlasFrame) return template;
+    visualCache.set(cacheKey, template);
+  }
   const copy = template.clone();
   copy.userData.shared = true;
   const poster=copy.getObjectByName('jutsu-sprite');

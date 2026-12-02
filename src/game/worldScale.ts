@@ -2,6 +2,7 @@ export const MAP_SIZE = 160;
 export const WORLD_LIMIT = MAP_SIZE / 2 - 4;
 export const ZONE_SECONDS = 600;
 export const ACTOR_SCALE = .68;
+export const BIJUU_SIZE = 5.5;
 export const ATTACK_SCALE = .7;
 
 /**

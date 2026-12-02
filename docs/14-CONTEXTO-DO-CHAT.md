@@ -1,5 +1,16 @@
 # Contexto do chat do ShinobiBonk
 
+## 02/12/2026 · Revisão geral de arte, corrida e Sapos Sábios
+
+> Veja tudo que está sem ícone, habilidades, revise animações de habilidades, tudo, faça uma revisão geral das coisas.
+> Uma coisa que eu quero também, ao clicar para andar, independente do lado o personagem fica com a animação dele de correr, ao parar ai sim ele vai ficar com a animação de ataque, a não ser que alguma de suas habilidades o force a fazer alguma animação
+
+> Precisamos aumentar o tamanho do NPC sapo também, ele precisa ser bem visível no mapa, já que ele é grande do tamanho de uma Bijuu
+
+> O que ainda temos na fila?
+
+A resposta registrou a escala de Bijū para o NPC, a corrida durante ataques comuns, os 16 ícones, as correções da ficha e os impactos das Bijū. A fila de validação em partida inclui corrida, ícones, Sapos, golpes e entrada de Bijū, quedas, climas, arenas e as quatro vilas. O protótipo 3D segue pausado até chegar um modelo do ComfyUI.
+
 Registro cronológico dos pedidos do usuário e das respostas do assistente. Complementa o [changelog](../CHANGELOG.md), que registra as mudanças do jogo, e a [fila de pendências](13-PENDENCIAS-PARA-CONTINUAR.md), que registra o trabalho restante.
 
 Para cada nova solicitação, acrescente a mensagem do usuário e a resposta final. Registre também instruções complementares recebidas antes da resposta. Se houver dados sensíveis, resuma a parte necessária sem copiá-los.

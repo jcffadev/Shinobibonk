@@ -1,14 +1,19 @@
 # Fila atual do ShinobiBonk · 30/11/2026
 
+## Codex · Corrida, ícones e Sapos Sábios · 02/12/2026
+
+- **Integrado e conferido offline.** Corrida com prioridade em oito direções, catálogo visual, aumento de escala dos Sapos Sábios e impactos das nove Bijū. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#corrida-ícones-e-bijū--02122026).
+- **Pendente em partida.** Conferir a escala e o E nos Sapos em vilas diferentes, a troca de pose entre corrida e ataque, a leitura dos novos ícones no HUD e os golpes e a entrada das Bijū com câmera girando e horda. Continuam na fila as quedas, os climas, o Exame, Hagoromo, a travessia e o desempenho das quatro vilas.
+
 ## Codex · Dash aéreo e revisão dos jutsus · 02/12/2026
 
 - **Integrado.** Shift aciona o dash durante o pulo. Confirmar em partida sobre os beirais, escadas e no retorno ao chão com a câmera girando.
-- **Integrado.** Os 13 efeitos da auditoria usam modelos animados na prévia e em combate. Conferir alcance e impacto com horda e com guardiões. A próxima etapa de arte cobre a entrada e os ataques das nove Bijū. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).
+- **Integrado.** Os 13 efeitos da auditoria usam modelos animados na prévia e em combate. Conferir alcance e impacto com horda e com guardiões. Os impactos das nove Bijū foram animados na revisão seguinte. A entrada e a integração dos golpes ficam para conferir em partida. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).
 
 ## Codex · Telhados e escadas de Konoha · 02/12/2026
 
 - **Corrigido e testado offline.** Os pés seguem as inclinações e os beirais em Konoha. A subida do jogador e o dash seguem os degraus. A lateral alta permanece sólida e a lateral baixa dá apoio somente ao pisar na escada.
-- **Pendente em partida.** Conferir apoios com a câmera em diferentes ângulos, passagem sob o portão e retomada de um salvamento no telhado. A revisão das Bijū segue na fila de arte. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).
+- **Pendente em partida.** Conferir apoios com a câmera em diferentes ângulos, passagem sob o portão e retomada de um salvamento no telhado. A entrada e os impactos das Bijū seguem na fila de validação gráfica. [Travessia da vila](01-CAMERA-MAPAS-EVENTOS.md#telhados-e-escadas-de-konoha--02122026).
 
 ## Codex · Teste 3D em Konoha · 01/12/2026
 
@@ -54,7 +59,7 @@
 1. Conferir em partida retrato, selo animado, contador e avisos de onda, chefe e saída no Hagoromo.
 2. Conferir em partida as folhas de derrota das 115 versões, o clima e as transições do Exame e do Hagoromo. O teste offline confere o cadastro do elenco, 16 rumos de câmera e a liberação do E. [Cobertura](development/COBERTURA-DE-VISTAS.md#derrota-antes-do-selamento--27112026).
 3. Revisar os modelos externos de Teuchi e Shikamaru refeitos no Blender. A comparação com os sprites inclui repouso, interação, perfil e costas. Os arquivos editáveis ficam na pasta externa. [Skill de personagens 3D](../skills/criar-personagem-3d/SKILL.md).
-4. Conferir em partida os 13 jutsus da auditoria. Refinar a transição da área de acerto aos impactos e a entrada das nove Bijū. Continuar a revisão das transições do elenco e do material 3D dos mapas.
+4. Conferir em partida os 13 jutsus da auditoria. Conferir a transição da área de acerto para os novos impactos e avaliar a entrada das nove Bijū. Continuar a revisão das transições do elenco e do material 3D dos mapas.
 5. Conferir desempenho visual com horda máxima, água, vegetação, sombras, efeitos e zoom. A validação gráfica em navegador segue a política vigente.
 
 ## Próximas prioridades sugeridas

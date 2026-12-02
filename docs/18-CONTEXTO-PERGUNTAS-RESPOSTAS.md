@@ -51,6 +51,9 @@ Rodada 53: manter somente personagens da obra Naruto, com técnicas e efeitos ba
 
 ## 3. Decisões permanentes do usuário
 
+- **02/12/2026 · Corrida do jogador.** Enquanto houver direção pressionada, golpes automáticos usam o ciclo de corrida. Ao parar, o personagem pode exibir o golpe em curso. A técnica pode exigir pose própria. Esta regra sucede a orientação anterior de manter os quadros de ataque do jogador durante toda a corrida.
+- **02/12/2026 · Oficina dos Sapos Sábios.** O NPC de fusões usa a escala das Bijū para ser reconhecível no mapa.
+
 **25/11/2026.** Cada drop permanece onde caiu até ser atraído pelo jogador. Novos abates continuam deixando drops independentemente das recompensas já no chão. Guardiões crescem sem teto artificial de HP, e a defesa das Bijū deve ser calibrada como muito superior à dos Guardiões. Na derrota para captura, o shinobi fica ajoelhado até o selamento.
 
 - **24/11/2026 · Oficina dos Sapos Sábios.** Fundir ou combinar só com os dois ataques no nível máximo da partida.
@@ -126,6 +129,10 @@ Decisões de longa duração. Mudança de qualquer item = nova entrada aqui com 
 O usuário exige vistas distintas para todas as versões. W e S usam costas e frente retas, A e D perfil, combos diagonais em três quartos. A ficha e a seleção compartilham o retrato em três quartos. A faixa infantil usa Gaara Genin como mínimo. Adultos mantêm a altura do grupo, com Zabuza acima dela. Câmera mantém o jogador central e visível sobre relevo e inimigos sobrepostos.
 
 ## 4. Registro cronológico de P/R (todas as rodadas)
+
+### Revisão geral de arte em missão · 02/12/2026
+
+O usuário pediu auditoria de ícones e animações, prioridade de corrida do jogador e Sapos Sábios grandes. Foram integrados 16 ícones, correções na ficha e no resumo, a corrida em oito direções, impactos de Bijū e escala de 5,5 unidades para os Sapos. Testes de catálogo e movimento executados por código. A fila distingue as checagens que ainda exigem partida.
 
 **Rodada 67 (14/11)** — ranking na inicial, Top 100, clãs e fichas com builds e missões foram integrados entre os perfis do navegador. O usuário perguntou pela publicação compartilhada. PostgreSQL, Supabase Auth e API autenticada são [proposta](development/RANKING-E-CLAS.md). O jogo de referência informa que guarda os registros no servidor, sem especificar o produto de banco em sua política pública.
 

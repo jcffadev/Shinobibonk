@@ -17,7 +17,7 @@ test('jogador do tamanho do monstro comum (rodada 77: "aumente os ninja para fic
   assert.ok(Math.abs(adult * PLAYER_SIZE - MONSTER_VISIBLE_HEIGHT) < .03, `ninja ${(adult * PLAYER_SIZE).toFixed(2)} × monstro ${MONSTER_VISIBLE_HEIGHT}`);
   assert.ok(PLAYER_SIZE > .6, 'não volta a ficar minúsculo');
   assert.match(canvas, /makeHero\(heroId,1,PLAYER_SIZE\)/);
-  assert.match(canvas, /createPlayerMotion\(scene,player,heroId,true,PLAYER_SIZE\)/);
+  assert.match(canvas, /createPlayerMotion\(scene,player,heroId,true,PLAYER_SIZE,true\)/);
 });
 
 test('o corpo do jogador cabe no tamanho desenhado', () => {

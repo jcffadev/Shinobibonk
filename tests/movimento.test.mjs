@@ -279,3 +279,56 @@ test('Jūzō alterna corrida, golpe e repouso como jogador e como ajudante', (t)
   };
   assert.deepEqual(simulate(true), simulate(false));
 });
+
+test('corrida nas oito direções mantém o ciclo durante ataques comuns e cede a ataques forçados', t => {
+  t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({ path, width: 128, height: 128 }));
+  const scene = new THREE.Scene();
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
+  const motion = M.createPlayerMotion(scene, sprite, 'naruto', false, 1, true);
+  const step = (v, h, walking = true, dt = 1 / 60) =>
+    motion.update(dt, 0, 50, 50, walking, v > 0, h < 0, 1, 0, false, !!v && !!h, 1, 1, v === 0);
+  const rows = { S: 0, W: 1, D: 2, A: 2, SD: 3, SA: 3, WD: 4, WA: 4 };
+  const art = runningArt('naruto');
+  motion.attack(true, true, false, undefined, false, true, .8);
+  for (const [key, [v, h]] of Object.entries(dirs)) {
+    step(v, h);
+    assert.equal(motion.state(), 'walk', key);
+    assert.equal(sprite.material.map.image.path, art.path, key);
+    assert.equal(motion.debug().flip, h < 0, key);
+    assert.ok(Math.abs(sprite.material.map.offset.y - (art.rows - 1 - art.firstRow - rows[key]) / art.rows) < 1e-8, key);
+  }
+  step(0, 0, false);
+  assert.equal(motion.state(), 'attack');
+  step(-1, 0, true, .9);
+  motion.attack(false, false, false, 'kick', false, false, .4, true);
+  step(-1, 0);
+  assert.equal(motion.state(), 'attack');
+  motion.attack(false, false, true);
+  step(-1, 0);
+  assert.equal(motion.state(), 'ultimate');
+  step(-1, 0, true, .6);
+  assert.equal(motion.state(), 'walk');
+  motion.dispose();
+});
+
+test('Sapos Sábios ocupam a escala de uma bijū e conservam a base no chão', async t => {
+  const { createMissionNpcs, missionNpcForEvent, SAGE_TOADS_PRESENTATION } = await load('/src/scene/missionNpcs.ts');
+  const { BIJUU_SIZE } = await load('/src/game/worldScale.ts');
+  t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture());
+  const actors = createMissionNpcs();
+  const sages = actors.create(missionNpcForEvent('sapos-sabios'));
+  const iruka = actors.create('iruka');
+  assert.equal(sages.root.scale.y, BIJUU_SIZE);
+  assert.equal(iruka.root.scale.y, 1);
+  const hitbox = sages.root.getObjectByName('alvo-interacao');
+  sages.root.updateMatrixWorld(true);
+  const bounds = new THREE.Box3().setFromObject(hitbox);
+  assert.deepEqual([bounds.min.y, bounds.max.y], [0, BIJUU_SIZE]);
+  assert.ok(SAGE_TOADS_PRESENTATION.approach > bounds.max.x);
+  assert.ok(SAGE_TOADS_PRESENTATION.clearance > bounds.max.x);
+  assert.match(canvas, /frustum\.intersectsSphere\(sageToadsBounds\)/);
+  assert.equal((canvas.match(/=nearestFieldEvent\(\)/g) ?? []).length, 2);
+  sages.dispose();
+  iruka.dispose();
+  actors.dispose();
+});

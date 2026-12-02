@@ -29,7 +29,7 @@ export function stableFacing(holder: { facing?: FacingMemory }, vertical: number
 }
 
 export type StrikePose = 'punch' | 'kick';
-type Strike = { castSeconds?:number; weapon: boolean; left?: boolean; special: boolean; pose?: StrikePose; seal: boolean; back?: boolean };
+type Strike = { forcePose: boolean; castSeconds?:number; weapon: boolean; left?: boolean; special: boolean; pose?: StrikePose; seal: boolean; back?: boolean };
 /** Fração do golpe a partir da qual um novo ataque pode encadear. Antes disso o pedido fica na fila (o mais recente vence)
  *  e começa assim que a soltura (3º quadro) terminou de aparecer; assim, com velocidade de ataque alta, o golpe nunca
  *  reinicia no quadro de preparação nem fica piscando. A Ultimate entra na hora. */
@@ -131,7 +131,7 @@ export function actorVisibleHeight(family:string,form:number) {
   return ADULT_HEIGHT;
 }
 
-export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, heroId: string, healthBar=true, sizeMultiplier=1) {
+export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, heroId: string, healthBar=true, sizeMultiplier=1, prioritizeRun=false) {
   // Versões usam as folhas da família na forma da versão (ex.: naruto-shippuden → folhas do Naruto no nível 25).
   const family = familyOf(heroId);
   const runningSheet = runningArt(heroId);
@@ -188,7 +188,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
   let cardinalSheet: ReturnType<typeof cardinalWalkArt>,sideSheet: ReturnType<typeof lateralWalkArt>;
   let cardinalMap: THREE.Texture|undefined,sideMap: THREE.Texture|undefined;
   let sealMap: THREE.Texture | undefined;
-  let handSign = false;
+  let handSign = false, forcePose = false;
   let strike: StrikePose | undefined;
   const directionTextures = new Map<string, THREE.Texture>();
   const animatedMaps = new Set<THREE.Texture | null>([walk, diagonal, throwing, asuma]);
@@ -217,6 +217,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
     throwingWeapon = next.weapon;
     strike = next.pose;
     handSign = next.seal;
+    forcePose = next.forcePose;
     if (next.back !== undefined) rear = next.back;
     if (next.left !== undefined) mirror = next.left;
   };
@@ -227,9 +228,9 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
   }) : null;
   const trailHistory: THREE.Vector3[] = [];
   return {
-    attack: (weapon = false, left?: boolean, special = false, pose?: StrikePose, seal = false, back?: boolean, castSeconds?:number) => {
+    attack: (weapon = false, left?: boolean, special = false, pose?: StrikePose, seal = false, back?: boolean, castSeconds?:number, forcePose = false) => {
       if (ultimate && attack > 0 && !special) return;
-      const next: Strike = { weapon, left, special, pose, seal, back, castSeconds };
+      const next: Strike = { weapon, left, special, pose, seal, back, castSeconds, forcePose };
       // Golpe em andamento e ainda antes do ponto de encadeamento: não reinicia, guarda o pedido.
       if (!special && attack > 0 && 1 - attack / attackDuration < CHAIN_AT) { queued = next; return; }
       begin(next);
@@ -268,13 +269,10 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       // Rodada 45 — fase contínua: antes, ao parar, stepTime zerava e a caminhada 'reiniciava' do quadro 0 ao retomar (o 'snap'/falha que o usuário via). Agora a fase segue, e o ciclo de passos continua de onde parou (mais fluido, como uma caminhada real).
       stepTime += dt;
       hurt = Math.max(0, hurt - dt);
-      if (sliding || (walkingInput && !attack)) { mirror = leftward; rear = backwardView; }
-      // Pulo e dash têm prioridade sobre o dano: no meio da horda o jogador recebe golpes o tempo todo e o estado 'hurt'
-      // (0,23 s a cada acerto) escondia os quadros de pulo/dash do Naruto Academia. O dano continua visível pela tinta vermelha.
-      // Andar atacando (pedido do usuário 11/11): o deslocamento nunca para (ele é da simulação, não daqui) e o golpe
-      // toca INTEIRO pelos quadros de ataque da folha de ação; a passada continua nas pernas do próprio quadro
-      // (deformação do playerPose, na mesma fase da caminhada), então ao terminar o golpe a caminhada segue sem pulo.
-      const showAttack = attack > 0 && (actionSheet?.kind === 'full' || hurt === 0);
+      // Ataques automáticos continuam resolvendo enquanto a corrida ocupa a animação do jogador.
+      const showAttack = attack > 0 && (actionSheet?.kind === 'full' || hurt === 0)
+        && (!prioritizeRun || !walkingInput || ultimate || forcePose);
+      if (sliding || (walkingInput && !showAttack)) { mirror = leftward; rear = backwardView; }
       state = sliding ? 'dash' : jumpHeight > 0 ? 'jump' : showAttack ? (ultimate ? 'ultimate' : 'attack')
         : walkingInput ? 'walk' : hurt > 0 ? 'hurt' : 'idle';
       // Pernas no passo durante o golpe: fora a Ultimate (pose especial), o chute de Lee/Guy (a perna é o golpe)

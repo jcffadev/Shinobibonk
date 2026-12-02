@@ -1,5 +1,6 @@
 :root{--run-ink:#faf6ee;--run-muted:#cfc3af;--run-card:#392c23;--run-panel:#2c2119;--run-line:#ffffff12}
 .skill-art{width:48px;height:48px;flex:none;filter:drop-shadow(0 3px 3px #0005)}
+span.skill-art:not(.merged-skill-art){display:inline-block;background-repeat:no-repeat;image-rendering:pixelated}
 .skill-chips .skill-art{width:28px;height:28px;vertical-align:middle;margin-right:8px}
 .inv-icon>.catalog-icon{width:100%;height:100%;border-radius:6px}.passive-art>.catalog-icon{width:64px;height:64px}
 .ability-bar button>.skill-art{display:block;width:43px;height:43px;margin:0 auto 3px}.ability-bar button{min-height:74px;max-width:74px;min-width:64px;padding:5px}.ability-bar button small{margin:0;font-size:11px}.ability-bar button.unlearned{opacity:.45;filter:grayscale(.65)}.ability-bar .ultimate>.skill-art{width:42px;height:42px}.ability-bar .ultimate em{font-size:11px}.vitamin-row{bottom:145px}.ability-bar .ultimate-auto-mark{bottom:-8px}.choice-art>.skill-art{width:80px;height:80px}

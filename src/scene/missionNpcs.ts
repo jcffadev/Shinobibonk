@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { cardinalWalkArt, handSealArt, lateralWalkArt } from '../game/directionalArt';
 import { formAt, portraitRegion } from '../game/evolution';
 import { familyOf } from '../game/heroes';
+import { BIJUU_SIZE } from '../game/worldScale';
+
+export const SAGE_TOADS_PRESENTATION = { height: BIJUU_SIZE, approach: 6.2, clearance: 5 } as const;
 
 const eventNpcs = {
   shikamaru: 'shikamaru-estrategista',
@@ -106,6 +109,7 @@ export function createMissionNpcs() {
   function create(id: MissionNpcId) {
     const root = new THREE.Group();
     root.name = 'npc-pixel-' + id;
+    if (id === 'sapos-sabios') root.scale.setScalar(SAGE_TOADS_PRESENTATION.height);
     const front = portraitRegion(id);
     const family = familyOf(id);
     const form = formAt(id).level;
