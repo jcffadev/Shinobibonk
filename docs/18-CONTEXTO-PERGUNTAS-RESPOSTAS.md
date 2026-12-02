@@ -624,6 +624,10 @@ Os retratos usam o enquadramento de corpo inteiro da seleção. Nome e afinidade
 
 Com autorização para seguir na fila de arte, foram integrados efeitos para as 34 ferramentas do Hagoromo, as 24 fusões com receita e a ultimate dos Seis Caminhos de Pain. Foram entregues três prévias renderizadas offline. A conferência em partida segue a política de testes. [Auditoria de efeitos](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).
 
+### 02/12/2026 · Faltaram invocações do Caminho Animal?
+
+A primeira versão mostrava só o rinoceronte. O Caminho Animal agora alterna entre as oito criaturas de referência do anime e mangá, uma por ataque em área. O dano, o atordoamento e os horários de acerto seguem o mesmo cronograma. A revisão visual em partida continua pendente. [Caminho Animal](24-AUDITORIA-DE-EFEITOS.md#caminho-animal--02122026).
+
 ## 5. Estado atual do projeto
 
 O protótipo **Mapa de teste 3D** está pausado. As missões usam o elenco com sprites. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).

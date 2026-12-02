@@ -3,6 +3,20 @@ import { PEIN_RIKUDO, type RikudoPath } from '../game/peinRikudo.ts';
 
 export const RIKUDO_ART = '/assets/shinobi-motion/pein-rikudo-invocacao-v1.png';
 export const RIKUDO_SUMMONS = '/assets/shinobi-motion/pein-rikudo-invocacoes-v1.png';
+export const CHIKUSHODO_ART = '/assets/shinobi-motion/pein-chikushodo-criaturas-v1.png';
+
+export const CHIKUSHODO_SUMMONS = [
+  { id: 'rinoceronte', height: .90, advance: .90, arc: .04 },
+  { id: 'cao', height: .48, advance: 1.15, arc: .23 },
+  { id: 'ave', height: 1.82, advance: 1.24, arc: .70 },
+  { id: 'boi', height: .22, advance: 1.31, arc: .02 },
+  { id: 'camaleao', height: .25, advance: .67, arc: .08 },
+  { id: 'centopeia', height: .05, advance: .93, arc: .02 },
+  { id: 'crustaceo', height: .44, advance: .31, arc: .04 },
+  { id: 'panda', height: .63, advance: .12, arc: .02 },
+] as const;
+
+type AnimalCast = { index: number; toward: THREE.Vector3 };
 
 const ORDER: readonly RikudoPath[] = ['deva', 'asura', 'human', 'animal', 'preta', 'naraka'];
 const PAINT: Record<RikudoPath, string> = {
@@ -12,7 +26,7 @@ const LIFE: Record<RikudoPath, number> = { deva: .48, asura: .26, human: .57, an
 type PathActor = { sprite: THREE.Sprite; ring: THREE.Mesh; map: THREE.Texture; castUntil: number; x: number; z: number };
 type PathEvent = {
   path: RikudoPath; at: THREE.Vector3; floor: number; radius: number; age: number;
-  stage: THREE.Object3D; paint: THREE.MeshBasicMaterial | THREE.SpriteMaterial;
+  stage: THREE.Object3D; paint: THREE.MeshBasicMaterial | THREE.SpriteMaterial; animal?: AnimalCast;
 };
 
 export function createPeinRikudoFx(scene: THREE.Scene, ground: (x: number, z: number) => number) {
@@ -31,9 +45,11 @@ export function createPeinRikudoFx(scene: THREE.Scene, ground: (x: number, z: nu
   });
   const actors = new Map<RikudoPath, PathActor>();
   const events: PathEvent[] = [];
-  const summons = new Map<RikudoPath, THREE.Texture>();
+  const animals = new Map<number, THREE.Texture>();
   let sheet: THREE.Texture | undefined;
-  let summonsSheet: THREE.Texture | undefined;
+  let animalSheet: THREE.Texture | undefined;
+  let narakaMap: THREE.Texture | undefined;
+  let nextAnimal = 0;
   let clock = Infinity;
   const center = new THREE.Vector3();
   let heading = 0;
@@ -64,15 +80,24 @@ export function createPeinRikudoFx(scene: THREE.Scene, ground: (x: number, z: nu
       actors.set(path, { sprite, ring, map, castUntil: 0, x, z });
     }
   }
-  function summonTexture(path: RikudoPath) {
-    let map = summons.get(path);
+  function animalTexture(index: number, striking: boolean, left: boolean) {
+    const columns = CHIKUSHODO_SUMMONS.length;
+    const key = index * 4 + Number(striking) * 2 + Number(left);
+    let map = animals.get(key);
     if (map) return map;
-    summonsSheet ??= load(RIKUDO_SUMMONS);
-    map = summonsSheet.clone();
-    map.repeat.set(.5, 1);
-    map.offset.x = path === 'animal' ? 0 : .5;
-    summons.set(path, map);
+    animalSheet ??= load(CHIKUSHODO_ART);
+    map = animalSheet.clone();
+    map.repeat.set((left ? -1 : 1) / columns, .5);
+    map.offset.set((index + Number(left)) / columns, striking ? 0 : .5);
+    animals.set(key, map);
     return map;
+  }
+  function narakaTexture() {
+    if (narakaMap) return narakaMap;
+    narakaMap = load(RIKUDO_SUMMONS);
+    narakaMap.repeat.set(.5, 1);
+    narakaMap.offset.x = .5;
+    return narakaMap;
   }
   function remove(e: PathEvent) {
     e.stage.removeFromParent();
@@ -94,8 +119,16 @@ export function createPeinRikudoFx(scene: THREE.Scene, ground: (x: number, z: nu
       if (events.length >= 18) return;
       const y = ground(at.x, at.z);
       let stage: THREE.Object3D, paint: PathEvent['paint'];
-      if (path === 'animal' || path === 'naraka') {
-        paint = new THREE.SpriteMaterial({ map: summonTexture(path), opacity: .85, transparent: true, depthWrite: false, alphaTest: .22 });
+      let animal: AnimalCast | undefined;
+      if (path === 'animal') {
+        const toward = at.clone().sub(center).setY(0);
+        if (toward.lengthSq() < 1e-6) toward.set(Math.sin(heading), 0, Math.cos(heading));
+        animal = { index: nextAnimal, toward: toward.normalize() };
+        nextAnimal = (nextAnimal + 1) % CHIKUSHODO_SUMMONS.length;
+      }
+      if (animal || path === 'naraka') {
+        const map = animal ? animalTexture(animal.index, false, false) : narakaTexture();
+        paint = new THREE.SpriteMaterial({ map, opacity: .85, transparent: true, depthWrite: false, alphaTest: .22 });
         stage = new THREE.Sprite(paint);
       } else {
         paint = new THREE.MeshBasicMaterial({
@@ -137,7 +170,7 @@ export function createPeinRikudoFx(scene: THREE.Scene, ground: (x: number, z: nu
       const point = at.clone();
       stage.name = path + '-efeito';
       root.add(stage);
-      events.push({ path, at: point, floor: y, radius, age: 0, stage, paint });
+      events.push({ path, at: point, floor: y, radius, age: 0, stage, paint, animal });
     },
     update(dt: number, origin: THREE.Vector3, camera: THREE.Camera, hidden: boolean) {
       clock += dt;
@@ -173,9 +206,23 @@ export function createPeinRikudoFx(scene: THREE.Scene, ground: (x: number, z: nu
         e.paint.opacity = fade * (e.path === 'preta' ? .62 : .9);
         const p = Math.min(1, t * 3.5);
         const stage = e.stage;
-        if (e.path === 'animal' || e.path === 'naraka') {
-          const size = (e.path === 'animal' ? Math.max(2.35, e.radius * 1.69) : 3.5) * (.77 + .23 * p);
-          stage.position.set(x, e.floor + size * .48 + (e.path === 'animal' ? (1 - p) * .9 : Math.sin(t * Math.PI) * .43), z);
+        if (e.animal) {
+          const { index, toward } = e.animal;
+          const motion = CHIKUSHODO_SUMMONS[index];
+          const sprite = stage as THREE.Sprite;
+          const right = camera.matrixWorld.elements;
+          const left = right[0] * toward.x + right[2] * toward.z < 0;
+          sprite.material.map = animalTexture(index, t >= .18, left);
+          const size = Math.max(2.35, e.radius * 1.69) * (.86 + .14 * p);
+          const approach = (1 - p) * Math.min(e.radius * .32, 1) * motion.advance;
+          const sx = x - toward.x * approach, sz = z - toward.z * approach;
+          const lift = (1 - p) * motion.height + Math.sin(t * Math.PI) * motion.arc;
+          stage.position.set(sx, ground(sx, sz) + size * (.5 - 12 / 256) + lift, sz);
+          stage.scale.set(size, size, 1);
+          stage.visible = !!sprite.material.map.image;
+        } else if (e.path === 'naraka') {
+          const size = 3.5 * (.77 + .23 * p);
+          stage.position.set(x, e.floor + size * .48 + Math.sin(t * Math.PI) * .43, z);
           stage.scale.set(size, size, 1);
           stage.visible = !!(e.paint as THREE.SpriteMaterial).map?.image;
         } else if (e.path === 'human') {
@@ -206,9 +253,10 @@ export function createPeinRikudoFx(scene: THREE.Scene, ground: (x: number, z: nu
         actor.map.dispose();
         actor.sprite.material.dispose();
       }
-      summons.forEach(map => map.dispose());
+      animals.forEach(map => map.dispose());
+      animalSheet?.dispose();
+      narakaMap?.dispose();
       sheet?.dispose();
-      summonsSheet?.dispose();
       circle.dispose(); orb.dispose(); spirit.dispose(); portal.dispose(); actorRing.dispose();
     },
   };

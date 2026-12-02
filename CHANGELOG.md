@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 02/12/2026 · Invocações do Caminho Animal de Pain
+
+- A ultimate do Nagato alterna entre rinoceronte, cão de três cabeças, ave de bico-broca, boi, camaleão com cauda de serpente, centopeia, crustáceo e panda. O rinoceronte preserva a arte. As sete novas criaturas usam poses de chegada e ataque em pixel art.
+- A rotação é visual. Os dois pulsos, a área de acerto, o dano e o atordoamento seguem a mesma tabela da ultimate. [Guia e referências](docs/24-AUDITORIA-DE-EFEITOS.md#caminho-animal--02122026).
+- Tipos, 425 testes e build de produção passaram no perfil equilibrado. A conferência visual em partida está pendente.
+
 ## 01/12/2026 · Efeitos das ferramentas, fusões e Seis Caminhos
 
 - As 34 ferramentas do Hagoromo ganham animações acionadas pelo efeito em combate. Usa malhas instanciadas e limita os efeitos simultâneos.

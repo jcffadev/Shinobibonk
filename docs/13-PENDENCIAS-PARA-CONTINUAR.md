@@ -8,6 +8,7 @@
 ## Codex · Arte de combate · 01/12/2026
 
 - **Integrado e conferido offline.** Efeitos acionados em combate para as 34 ferramentas do Hagoromo, animação para as 24 fusões com receita e os seis corpos do Nagato com suas ações. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).
+- **02/12 · Caminho Animal.** As oito criaturas estão integradas com duas aparições por ultimate, alternadas entre os usos. Falta conferir a legibilidade e a direção com terreno, câmera e horda em partida. [Caminho Animal](24-AUDITORIA-DE-EFEITOS.md#caminho-animal--02122026).
 - **Pendente em partida.** Conferir legibilidade com horda, áreas de acerto, poses, H e encerramento dos efeitos nas transições de zona. A conferência de climas, Exame, Hagoromo, Bijū e quedas continua na fila.
 
 ## Retomada de Codex e Claude · 30/11/2026

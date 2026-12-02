@@ -3556,3 +3556,10 @@ O usuário pediu “me mostre um gif do 3d andando no mapa”, corrigiu a primei
 > Pode seguir criando
 
 O Codex avançou o lote de arte da fila. As 34 ferramentas do Hagoromo ganharam efeitos nos gatilhos reais de combate. As 24 receitas de fusão ganharam efeitos animados na prévia e na partida. Os seis corpos do Nagato receberam sprites e animações ligadas às ações da ultimate. Três prévias renderizadas offline foram enviadas. Falta conferir a leitura em partida. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).
+
+
+### 02/12/2026 · Invocações do Caminho Animal
+
+> Não faltou as outras invocações desse caminho de pain?
+
+Sim. A primeira entrega mostrava apenas o rinoceronte no Caminho Animal. Foram desenhados o cão de três cabeças, a ave de bico-broca, o boi, o camaleão com cauda de serpente, a centopeia, o crustáceo e o panda. O jogo alterna uma criatura por ataque do Caminho Animal e duas por ultimate quando há alvo. Dano, área e atordoamento seguem as regras existentes. [Caminho Animal](24-AUDITORIA-DE-EFEITOS.md#caminho-animal--02122026).

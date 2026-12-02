@@ -1,6 +1,6 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
-As 34 ferramentas do Hagoromo e as 24 fusões com receita têm efeitos animados. A ultimate do Nagato apresenta os seis corpos e suas ações. A conferência visual em partida está pendente. [Auditoria de efeitos](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).
+As 34 ferramentas do Hagoromo e as 24 fusões com receita têm efeitos animados. A ultimate do Nagato apresenta os seis corpos e suas ações. O Caminho Animal alterna entre oito criaturas. A conferência visual em partida está pendente. [Auditoria de efeitos](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).
 
 O **Mapa de teste 3D** foi retirado do menu inicial a pedido do usuário. O protótipo está pausado. [Registro](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 

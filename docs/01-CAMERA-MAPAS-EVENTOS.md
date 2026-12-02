@@ -301,7 +301,7 @@ Nada disso foi visto na tela pelos agentes (sem navegador). Tudo está **PENDENT
   1. **Deva (Tendō)** — Yahiko; onda de repulsão (Shinra Tensei) em volta do Nagato no segundo 0 e no 5. Cor de referência #e1eaff.
   2. **Asura (Shuradō)** — corpo mecânico com braços extras e lâminas; dispara mísseis (5 rajadas). Cor #ff9b46.
   3. **Humano (Ningendō)** — põe a mão na cabeça do alvo e puxa a alma (silhueta azulada saindo do inimigo). Cor #9fd8ff.
-  4. **Animal (Chikushōdō)** — a única mulher dos seis; invoca criaturas grandes (rinoceronte, cão de várias cabeças, centopeia, ave) que pisoteiam um grupo. Cor #d9b27a.
+  4. **Animal (Chikushōdō)** usa o corpo de Ajisai. Os dois ataques em área, aos 1,5 e 6,5 s, alternam entre as oito criaturas por ordem de aparição no atlas. A variante muda a pose e a aproximação visual no ponto de acerto. [Caminho Animal](24-AUDITORIA-DE-EFEITOS.md#caminho-animal--02122026).
   5. **Preta (Gakidō)** — corpo largo e baixo; absorve chakra: kunais e projéteis inimigos perto do Nagato são sugados e somem.
   6. **Naraka (Jigokudō)** — invoca o Rei do Inferno (cabeça gigante com língua que "restaura"); cura o Nagato na chegada e no 8º segundo acelera as técnicas. Cor #c9a8ff.
 - Responsável: Codex (arte, sprites e efeitos). A regra de jogo fica com o Claude Code.

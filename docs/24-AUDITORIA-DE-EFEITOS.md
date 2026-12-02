@@ -6,9 +6,15 @@ A tabela abaixo registra a auditoria anterior das 56 versões. A tabela indica o
 
 - **Ferramentas do Hagoromo.** Perfis das 34 ferramentas em `src/scene/sageToolFx.ts`. O efeito aparece quando a ferramenta dispara, por exemplo ao bloquear, curar, gerar Ryu, acertar um crítico ou ativar uma explosão. Yata mostra o escudo, Kiba desenha o raio no alvo e Totsuka marca o selamento. [Itachi e Totsuka](https://naruto-official.com/en/news/01_1316).
 - **Fusões.** As 24 receitas usam perfis em `src/scene/fusionVisual.ts`. Animação compartilhada entre prévia e jogo, com geometria por família e variações por receita. O combate determina a origem, a direção e a área. As Combinações seguem os efeitos de origem.
-- **Seis Caminhos.** Os seis corpos usam duas poses em atlas, com invocações para Animal e Naraka. Deva repele, Asura lança mísseis, Humano puxa a alma, Animal invoca o rinoceronte, Preta atrai projéteis absorvidos e Naraka evoca o Rei do Inferno. O visual dos corpos segue a câmera. [Ataque de Pain](https://naruto-official.com/en/news/01_1321).
+- **Seis Caminhos.** Os seis corpos usam duas poses em atlas, com invocações para Animal e Naraka. Deva repele, Asura lança mísseis, Humano puxa a alma, Animal invoca uma criatura (inicialmente o rinoceronte), Preta atrai projéteis absorvidos e Naraka evoca o Rei do Inferno. O visual dos corpos segue a câmera. [Ataque de Pain](https://naruto-official.com/en/news/01_1321).
 
 Testes por código verificam o cadastro de todos os efeitos e os ciclos de animação, visibilidade e limpeza. As prévias mostram os efeitos isolados em render offline. A leitura em combate, incluindo terreno irregular, câmera e horda, segue pendente.
+
+## Caminho Animal · 02/12/2026
+
+A ultimate do Nagato faz duas invocações com alvo por uso, aos 1,5 e 6,5 s. Elas percorrem a ordem do atlas e a rotação continua no próximo uso. As oito criaturas são rinoceronte, cão de três cabeças, ave de bico-broca, boi, camaleão com cauda de serpente, centopeia, crustáceo e panda. O giro é apresentação do ShinobiBonk. Os dois acertos em área, o atordoamento e o dano continuam a seguir a tabela existente. [Luta de Pain e Jiraiya](https://naruto-official.com/en/news/01_1316) · [Catálogo do Caminho Animal](https://naruto-wiki.com/wiki/animal-path/).
+
+O atlas `public/assets/shinobi-motion/pein-chikushodo-criaturas-v1.png` usa oito colunas e duas fileiras de 256 px. A ordem é a da rotação. As sete criaturas novas alternam o desenho de chegada com o de ação. O rinoceronte reutiliza a arte existente com movimento no mundo. A ave baixa em mergulho, o boi avança com os chifres e o panda se firma. Todos seguem o ponto do ataque e espelham a pose conforme a câmera. Testes por código conferem os oito recortes, a troca de pose, o espelho, o avanço e a dissipação. Falta conferir a leitura em partida.
 
 ## Registro anterior · 105 técnicas
 
