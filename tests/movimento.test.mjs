@@ -280,7 +280,7 @@ test('Jūzō alterna corrida, golpe e repouso como jogador e como ajudante', (t)
   assert.deepEqual(simulate(true), simulate(false));
 });
 
-test('corrida nas oito direções mantém o ciclo durante ataques comuns e cede a ataques forçados', t => {
+test('jogador corre nas oito direções durante todas as conjurações e exibe o golpe ao parar', t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({ path, width: 128, height: 128 }));
   const scene = new THREE.Scene();
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
@@ -300,14 +300,26 @@ test('corrida nas oito direções mantém o ciclo durante ataques comuns e cede 
   step(0, 0, false);
   assert.equal(motion.state(), 'attack');
   step(-1, 0, true, .9);
-  motion.attack(false, false, false, 'kick', false, false, .4, true);
-  step(-1, 0);
-  assert.equal(motion.state(), 'attack');
-  motion.attack(false, false, true);
-  step(-1, 0);
-  assert.equal(motion.state(), 'ultimate');
-  step(-1, 0, true, .6);
-  assert.equal(motion.state(), 'walk');
+  const casts = [
+    ['chute', false, 'kick', false, 'attack'],
+    ['preparação', false, undefined, true, 'attack'],
+    ['ultimate', true, undefined, true, 'ultimate'],
+  ];
+  for (const [name, special, pose, seal, attackState] of casts) {
+    motion.attack(false, true, special, pose, seal, true, .4);
+    step(-1, 1);
+    assert.equal(motion.state(), 'walk', name);
+    assert.equal(sprite.material.map.image.path, art.path, name);
+    assert.equal(motion.debug().flip, false, name);
+    step(0, 0, false);
+    assert.equal(motion.state(), attackState, name);
+    assert.equal(motion.debug().flip, true, name + ' mira original');
+    step(-1, 0);
+    assert.equal(motion.state(), 'walk', name + ' retomada');
+    step(-1, 0, true, .6);
+    step(0, 0, false);
+    assert.equal(motion.state(), 'idle', name + ' não é repetido depois de terminar');
+  }
   motion.dispose();
 });
 

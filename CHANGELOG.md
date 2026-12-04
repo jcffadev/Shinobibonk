@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 04/12/2026 · Corrida do jogador e selos de mão
+
+- A corrida direcional do jogador fica visível enquanto houver entrada de movimento no chão, inclusive durante chutes, preparações e Ultimates. Ao parar, o controlador mostra a pose de um golpe ainda em execução com a orientação do lançamento. O pulo e o dash mantêm suas poses.
+- Guardiões e Mega Elites começam a pose no início da preparação da técnica. A duração visual acompanha a velocidade de conjuração. Golpes comuns sem conjuração usam a pose de ataque.
+- A auditoria do elenco conferiu quadros de frente e de costas das 117 versões. Sete têm folhas dedicadas para selos. O registro em Cobertura de Vistas detalha a arte restante.
+- O usuário confirmou os efeitos do clima em partida. TypeScript, 448 testes com cobertura e build passaram sem navegador. Os testes detectaram a volta proposital das duas falhas. **PENDENTE DE VALIDAÇÃO E2E:** alternar corrida e ataque com Ultimate ativa, conferir as poses de Guardiões e Mega Elites e os selos em diferentes ângulos.
+
 ## 02/12/2026 · Sakura e Sasuke da Academia
 
 - Sakura e Sasuke da Academia entram ao lado do Naruto como iniciais. As versões Genin têm suas missões. O atalho global de testes fica desligado no jogo normal.

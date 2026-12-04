@@ -29,7 +29,7 @@ export function stableFacing(holder: { facing?: FacingMemory }, vertical: number
 }
 
 export type StrikePose = 'punch' | 'kick';
-type Strike = { forcePose: boolean; castSeconds?:number; weapon: boolean; left?: boolean; special: boolean; pose?: StrikePose; seal: boolean; back?: boolean };
+type Strike = { castSeconds?:number; weapon: boolean; left?: boolean; special: boolean; pose?: StrikePose; seal: boolean; back?: boolean };
 /** Fração do golpe a partir da qual um novo ataque pode encadear. Antes disso o pedido fica na fila (o mais recente vence)
  *  e começa assim que a soltura (3º quadro) terminou de aparecer; assim, com velocidade de ataque alta, o golpe nunca
  *  reinicia no quadro de preparação nem fica piscando. A Ultimate entra na hora. */
@@ -188,7 +188,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
   let cardinalSheet: ReturnType<typeof cardinalWalkArt>,sideSheet: ReturnType<typeof lateralWalkArt>;
   let cardinalMap: THREE.Texture|undefined,sideMap: THREE.Texture|undefined;
   let sealMap: THREE.Texture | undefined;
-  let handSign = false, forcePose = false;
+  let handSign = false, strikeLeft = false, strikeBack = false;
   let strike: StrikePose | undefined;
   const directionTextures = new Map<string, THREE.Texture>();
   const animatedMaps = new Set<THREE.Texture | null>([walk, diagonal, throwing, asuma]);
@@ -217,9 +217,8 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
     throwingWeapon = next.weapon;
     strike = next.pose;
     handSign = next.seal;
-    forcePose = next.forcePose;
-    if (next.back !== undefined) rear = next.back;
-    if (next.left !== undefined) mirror = next.left;
+    strikeBack = next.back ?? rear;
+    strikeLeft = next.left ?? mirror;
   };
   // Rastro do dash (só no jogador): duas cópias translúcidas do quadro atual nas posições anteriores.
   const trail = healthBar ? [0, 1].map(() => {
@@ -228,9 +227,9 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
   }) : null;
   const trailHistory: THREE.Vector3[] = [];
   return {
-    attack: (weapon = false, left?: boolean, special = false, pose?: StrikePose, seal = false, back?: boolean, castSeconds?:number, forcePose = false) => {
+    attack: (weapon = false, left?: boolean, special = false, pose?: StrikePose, seal = false, back?: boolean, castSeconds?:number) => {
       if (ultimate && attack > 0 && !special) return;
-      const next: Strike = { weapon, left, special, pose, seal, back, castSeconds, forcePose };
+      const next: Strike = { weapon, left, special, pose, seal, back, castSeconds };
       // Golpe em andamento e ainda antes do ponto de encadeamento: não reinicia, guarda o pedido.
       if (!special && attack > 0 && 1 - attack / attackDuration < CHAIN_AT) { queued = next; return; }
       begin(next);
@@ -271,8 +270,9 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       hurt = Math.max(0, hurt - dt);
       // Ataques automáticos continuam resolvendo enquanto a corrida ocupa a animação do jogador.
       const showAttack = attack > 0 && (actionSheet?.kind === 'full' || hurt === 0)
-        && (!prioritizeRun || !walkingInput || ultimate || forcePose);
+        && (!prioritizeRun || !walkingInput);
       if (sliding || (walkingInput && !showAttack)) { mirror = leftward; rear = backwardView; }
+      else if (showAttack) { mirror = strikeLeft; rear = strikeBack; }
       state = sliding ? 'dash' : jumpHeight > 0 ? 'jump' : showAttack ? (ultimate ? 'ultimate' : 'attack')
         : walkingInput ? 'walk' : hurt > 0 ? 'hurt' : 'idle';
       // Pernas no passo durante o golpe: fora a Ultimate (pose especial), o chute de Lee/Guy (a perna é o golpe)

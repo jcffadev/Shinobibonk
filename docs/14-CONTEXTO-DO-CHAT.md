@@ -3644,3 +3644,13 @@ O jogador pode acionar o dash durante o salto com o controle remapeável de Shif
 > Só essa ai não tem todos.
 
 A base do Claude já tinha os kits e o desbloqueio dos Genin. A arte, o controle, os ícones e os efeitos foram integrados e o trio está disponível no início. A conferência de partida continua pendente. [Elenco e folhas](21-ELASTAO-DE-HEROIS.md#trio-da-academia--02122026).
+
+
+## 04/12/2026 · Clima confirmado, selos de mão e prioridade da corrida
+
+> Efeitos do clima já estão funcionando.
+> Verifique os efeitos de mão de todos os personagens
+>
+> Outra coisa que quero é que a animação de corrida quando pressionado para andar, continua sendo principal, só quando o personagem para, as animações de a ataque fiquem saindo.
+
+Registrei a confirmação do clima. A corrida fica visível no chão enquanto houver entrada de movimento, inclusive durante chutes e Ultimates. A auditoria de selos passou pelas 117 versões. São sete com folha dedicada. O início da preparação dos Guardiões e Mega Elites passou a acionar a pose no mesmo quadro da conjuração. [Matriz](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).

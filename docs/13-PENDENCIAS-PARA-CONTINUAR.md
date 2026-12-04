@@ -1,4 +1,10 @@
-# Fila atual do ShinobiBonk · 30/11/2026
+# Fila atual do ShinobiBonk · 04/12/2026
+
+## Codex · Corrida e selos · 04/12/2026
+
+- **Clima confirmado pelo usuário em partida.** Saiu da fila de verificação ativa.
+- **Corrida integrada.** Durante a entrada de movimento no chão, ataques, preparações e Ultimates mantêm a corrida visível. **PENDENTE DE VALIDAÇÃO E2E:** conferir a troca ao parar e a pose dos Guardiões e Mega Elites durante a preparação.
+- **Selos auditados.** Sete versões têm folhas dedicadas e outras versões usam quadros de ação ou Taijutsu. A produção dos selos específicos que faltam continua registrada na [matriz](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 
 ## Codex · Água, Monte Hokage, horda e Hagoromo · 02/12/2026
 
@@ -9,7 +15,7 @@
 ## Codex · Corrida, ícones e Sapos Sábios · 02/12/2026
 
 - **Integrado e conferido offline.** Corrida com prioridade em oito direções, catálogo visual, aumento de escala dos Sapos Sábios e impactos das nove Bijū. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#corrida-ícones-e-bijū--02122026).
-- **Pendente em partida.** Conferir a escala e o E nos Sapos em vilas diferentes, a troca de pose entre corrida e ataque, a leitura dos novos ícones no HUD e os golpes e a entrada das Bijū com câmera girando e horda. Continuam na fila as quedas, os climas, o Exame, Hagoromo, a travessia e o desempenho das quatro vilas.
+- **Pendente em partida.** Conferir a escala e o E nos Sapos em vilas diferentes, a troca de pose entre corrida e ataque, a leitura dos novos ícones no HUD e os golpes e a entrada das Bijū com câmera girando e horda. Continuam na fila as quedas, o Exame, o Hagoromo, a travessia e o desempenho das quatro vilas.
 
 ## Codex · Dash aéreo e revisão dos jutsus · 02/12/2026
 
@@ -30,14 +36,14 @@
 
 - **Integrado e conferido offline.** Efeitos acionados em combate para as 34 ferramentas do Hagoromo, animação para as 24 fusões com receita e os seis corpos do Nagato com suas ações. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#arte-de-combate--01122026).
 - **02/12 · Caminho Animal.** As oito criaturas estão integradas com duas aparições por ultimate, alternadas entre os usos. Falta conferir a legibilidade e a direção com terreno, câmera e horda em partida. [Caminho Animal](24-AUDITORIA-DE-EFEITOS.md#caminho-animal--02122026).
-- **Pendente em partida.** Conferir legibilidade com horda, áreas de acerto, poses, H e encerramento dos efeitos nas transições de zona. A conferência de climas, Exame, Hagoromo, Bijū e quedas continua na fila.
+- **Pendente em partida.** Conferir legibilidade com horda, áreas de acerto, poses, H e encerramento dos efeitos nas transições de zona. A conferência do Exame, Hagoromo, Bijū e quedas continua na fila.
 
 ## Retomada de Codex e Claude · 30/11/2026
 
 - **Codex · Time 7 em pixel art 3D.** Naruto Academia, Sakura Genin e Sasuke Genin têm pranchas de volume e pranchas com o acabamento pixel art. As malhas de teste em repouso foram renderizadas numa composição offline de Konoha na escala do jogador. Faltam UVs contínuas nas laterais, rig e animação de queda no acabamento aprovado. [Receita de criação](../skills/criar-personagem-3d/SKILL.md#acabamento-pixel-art-do-time-7).
 
 - **Codex · arte dos consumíveis.** A base conferida (`77b8ec4`) tem 21 IDs no catálogo de pílulas. O estudo externo traz uma silhueta em PNG por efeito, com controle de leitura em 30 px. Os 21 PNGs foram conectados aos IDs do catálogo. Falta a revisão de leitura no HUD em partida.
-- **Codex · animação e cenário.** Jutsu Sexy tem nova arte, prévia e Encanto. Tajū Kage Bunshin mantém a sequência aprovada. Falta conferir em partida o Encanto, o áudio do Kage Bunshin e os círculos. O Jūbi tem arte para evento futuro. Refinamento de Teuchi e Shikamaru no Blender continua como estudo externo. A cabaça do Gaara e conferência visual das quedas, climas, Exame Chūnin, Hagoromo e Bijū continuam na fila.
+- **Codex · animação e cenário.** Jutsu Sexy tem nova arte, prévia e Encanto. Tajū Kage Bunshin mantém a sequência aprovada. Falta conferir em partida o Encanto, o áudio do Kage Bunshin e os círculos. O Jūbi tem arte para evento futuro. Refinamento de Teuchi e Shikamaru no Blender continua como estudo externo. A cabaça do Gaara e conferência visual das quedas, Exame Chūnin, Hagoromo e Bijū continuam na fila.
 - **Claude Code · gameplay.** Último lote publicado em `77b8ec4`. Ficaram implementados a temporada e seus desbloqueios, desvio de obstáculos, as 25 passivas de ferramentas, 10 clones na ultimate do Naruto Academia, a lista de banidos, o pool inicial de 9 a 12 técnicas, uma união por zona e a exibição de quem ensina, nível e escala. Os próximos passos registrados são revisão da curva de Guardião e Final Swarm e validação em partida de combate, progressão e desbloqueios. A prioridade aguarda a decisão do usuário.
 - **Elenco conferido.** Existem 115 IDs e 115 folhas de queda. A nota de 26/11 menciona 118 referências de arte. A temporada contém 45 IDs, com 70 versões restantes em “Em breve”. A auditoria de retomada executou 18 testes de elenco, arenas e arte offline.
 
@@ -63,7 +69,7 @@
 **Codex · Arte, animação e apresentação**
 
 1. Conferir em partida retrato, selo animado, contador e avisos de onda, chefe e saída no Hagoromo.
-2. Conferir em partida as folhas de derrota das 115 versões, o clima e as transições do Exame e do Hagoromo. O teste offline confere o cadastro do elenco, 16 rumos de câmera e a liberação do E. [Cobertura](development/COBERTURA-DE-VISTAS.md#derrota-antes-do-selamento--27112026).
+2. Conferir em partida as folhas de derrota e as transições do Exame e do Hagoromo. O teste offline confere o cadastro do elenco, 16 rumos de câmera e a liberação do E. [Cobertura](development/COBERTURA-DE-VISTAS.md#derrota-antes-do-selamento--27112026).
 3. Revisar os modelos externos de Teuchi e Shikamaru refeitos no Blender. A comparação com os sprites inclui repouso, interação, perfil e costas. Os arquivos editáveis ficam na pasta externa. [Skill de personagens 3D](../skills/criar-personagem-3d/SKILL.md).
 4. Conferir em partida os 13 jutsus da auditoria. Conferir a transição da área de acerto para os novos impactos e avaliar a entrada das nove Bijū. Continuar a revisão das transições do elenco e do material 3D dos mapas.
 5. Conferir desempenho visual com horda máxima, água, vegetação, sombras, efeitos e zoom. A validação gráfica em navegador segue a política vigente.
@@ -92,7 +98,7 @@ Os blocos abaixo registram o que foi entregue e preservam a fila das rodadas ant
 - **Codex (26/11) · URGENTE antes de publicar no main:** (27/11: o trabalho do `f49e469` entrou no main pelo ramo `codex/arenas-e-arte-27-11`, com as regras do main preservadas e a suíte passando; falta só encerrar a mesclagem parada na pasta antiga, com `git merge --abort`, se não houver nada nela que ainda não esteja no main) a pasta de trabalho do ramo `vilas-refinadas` está no meio de uma mesclagem com o main, com conflitos não resolvidos em `src/scene/GameCanvas.tsx` e `tests/minimo.json` (cerca de 46 arquivos alterados). O commit `f49e469` ("Prepara efeitos climáticos, arte dos drops e preços em Ryu") mexe em partes que o Claude Code mudou no mesmo dia; ao resolver, manter as regras novas do main: junção de drops e XP que some em 20 s (`drops.ts`), preço +20% por uso da roleta e das kunais (`roulette.ts`, `preparation.ts`), guizos (`guizos.ts`: Raio 20 s, sem acumular, modelo compartilhado), fila de explosões com teto (`enqueueDeathBurst`), barras de vida (`BossBars`), `minimoDeTestes` igual ao maior dos dois lados mais os testes novos. Depois: `tsc -b`, `node scripts/run-tests.mjs` (suíte completa) e build, e só então publicar.
 - **Codex (26/11 → 02/12):** o apoio do jogador segue o telhado de Konoha até o beiral. Validação visual em partida pendente (docs/01).
 - **Codex (26/11):** arte dos 6 guizos (referência do usuário: guizos prateados com cordão), prévia antes de aplicar (docs/01).
-- **Codex (26/11):** efeitos de tela de Haku (névoa/tempestade de gelo não apareceu), Gaara e Zabuza; mandar prévia ao usuário antes de aplicar (docs/01).
+- **Clima (26/11):** registro inicial em [docs/01](01-CAMERA-MAPAS-EVENTOS.md). Os efeitos já estão funcionando, conforme confirmado pelo usuário em 04/12.
 - **Codex (26/11):** arte e animação dos Seis Caminhos de Pain na ultimate do Nagato (Kuchiyose: Pein Rikudō) integradas em 01/12, com referências em docs/01. **PENDENTE DE VALIDAÇÃO E2E:** jogar com o Nagato e usar a ultimate.
 - **Codex (26/11):** escadaria de pedra da Vila da Folha sem sólido: jogador atravessa e monstros se escondem dentro dela (docs/01). **27/11 · monstros resolvidos pelo Claude Code** (degraus sólidos para a horda, sobem um degrau por vez); **02/12 · jogador testado offline** na subida, no dash e no contato lateral. Falta a conferência visual em partida.
 - **Bijū que não apareceu depois do portal da arena (26/11):** o usuário está investigando; o código do caminho portal → arena → Bijū foi conferido pelo Claude Code e não mostrou falha.
@@ -138,7 +144,7 @@ Os blocos abaixo registram o que foi entregue e preservam a fila das rodadas ant
 
 ## Selos de mão · 25/11/2026
 
-- O texto dos selos acima da cabeça foi retirado: o usuário quer a **animação** do corpo fazendo os selos. **Codex:** animar os selos de cada personagem usando a lógica pronta em `src/game/handSeals.ts` (sequências, 0,1 s por selo, intervalo de 2,5 s). Hoje só Naruto e Zabuza têm a pose de selo.
+- Os selos são animações do corpo. A [auditoria do elenco](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026) lista quem tem folhas dedicadas, os usos dos quadros de ação e as lacunas de arte.
 - Regra do usuário (25/11): o Claude Code não faz mais gráficos nem animações; a parte visual fica para o Codex.
 
 ## Fusões por receita · 25/11/2026

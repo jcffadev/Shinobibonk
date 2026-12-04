@@ -6,7 +6,8 @@ import type { Technique } from './heroes.ts';
  * 25/11/2026: o texto dos selos acima da cabeça foi retirado (usuário: "Os selos em cima do personagem é errado, eu queria a
  * animaçao dos selos, não eles aparecendo em cima da cabeça"). Este módulo fica como a lógica para a ANIMAÇÃO dos selos
  * (Codex): qual sequência cada técnica faz (`sealSequence`), o passo entre selos (`SEAL_RULES.step`) e o intervalo por
- * personagem (`sealDue`). Hoje o corpo faz a pose de selo que já existe (Naruto e Zabuza, `handSealArt`).
+ * personagem (`sealDue`). O controlador visual usa os quadros de `handSealArt` conforme a fase da preparação.
+ * A sequência de nomes ainda não seleciona os desenhos de cada selo.
  */
 export const HAND_SEALS = {
   rato: { kanji: '子', name: 'Rato' }, boi: { kanji: '丑', name: 'Boi' }, tigre: { kanji: '寅', name: 'Tigre' },

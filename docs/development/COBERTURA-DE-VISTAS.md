@@ -141,6 +141,19 @@ Linhas das folhas começam em zero. A suíte em `tests/movimento.test.mjs` inspe
 | hanabi-adulta | hanabi-adulta-roster-v1.png · 0/1 | walk-side-13.png · 3 | hanabi-adulta-directional-v2.png · 0/1 |
 
 
+## Selos de mão · 04/12/2026
+
+Inspeção offline dos recortes de ação de frente e de costas das 117 versões. O controlador escolhe a folha dedicada pela família e pela forma. Guardiões e Mega Elites iniciam a pose junto da preparação do golpe, com a duração visual ajustada à velocidade de conjuração.
+
+| Origem da pose | Versões | Cobertura |
+| --- | ---: | --- |
+| Atlas dedicado de selos | 7 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, Sasuke Academia e Sakura Academia. As células registradas de frente e de costas estão preenchidas. |
+| Atlas direcional de ação | 103 | Inclui preparos com mãos juntas em versões como Kakashi e Minato, gestos próprios como a palma do Gaara e poses de ataque em outras versões. Naruto Sétimo Hokage usa este grupo. |
+| Folhas de Taijutsu | 6 | Três versões de Lee e três de Guy. Usam soco e chute. |
+| Atlas próprio de ação do Asuma | 1 | Usa as células de preparo e golpe do atlas especial. |
+
+A lógica dos doze selos existe em `handSeals.ts`. Os nomes ainda não selecionam os desenhos de cada posição das mãos durante a partida. A fila de arte precisa consolidar as poses específicas dos conjuradores restantes, sem substituir preparos como a palma de Gaara ou os golpes de Taijutsu por um selo genérico.
+
 ## Derrota antes do selamento · 27/11/2026
 
 Há **115 de 115 versões** com oito poses próprias em folhas 4×2. A queda passa pelo impacto, mão no peito, apoio dos joelhos e espera do selamento. O plano se orienta pela câmera em torno do ponto de apoio. A última célula aparece a 1,42 s e libera o E. [Padrão de criação](../../skills/criar-arte-shinobibonk/SKILL.md#derrota-e-selamento).

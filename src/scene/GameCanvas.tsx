@@ -2198,7 +2198,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       const s=setupNumbers(t,g),current=activeSetups.find(a=>a.name===t.name);
       if(current&&!s.stack){current.remaining=s.duration;current.duration=s.duration;current.bonuses=s.bonuses;}
       else activeSetups.push({name:t.name,remaining:s.duration,duration:s.duration,bonuses:s.bonuses,sage:s.sage});
-      refreshStats();playerMotion.attack(false,undefined,false,undefined,true,undefined,undefined,true);addRing(player.position,t.color,1);addRing(player.position,t.color,.6);if(!hiddenEffects)particles.aura(t,player.position,true);playTechniqueSound(t,false,heroId);return true;
+      refreshStats();playerMotion.attack(false,undefined,false,undefined,true);addRing(player.position,t.color,1);addRing(player.position,t.color,.6);if(!hiddenEffects)particles.aura(t,player.position,true);playTechniqueSound(t,false,heroId);return true;
     }
     function disposeShadowClone(clone:(typeof shadowClones)[number]){
       clone.sprite.removeFromParent();clone.sprite.material.dispose();clone.motion?.dispose();clone.disguise?.dispose();
@@ -2347,7 +2347,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         const pose=t.school==='Taijutsu' ? kick?'kick':'punch' : undefined;
         const academyContact=casterId==='sakura-academia'&&(kick||t.shape==='Corpo a corpo');
         motion?.attack(!academyContact&&(t.school==='Taijutsu'||academyThrow),direction.dot(v2)<0,false,pose,!academyThrow&&!academyContact,direction.dot(v1)>.001,
-          t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)),kick);
+          t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)));
       }
       if(!ally)playTechniqueSound(t,false,casterId);return true;
     }
@@ -2536,7 +2536,9 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
           enemy.sprite.material.color.lerp(CHARM_TINT,.55);
           if(enemy.fixedArt)enemy.fixedArt.material.color.copy(enemy.sprite.material.color);
         }
-        const channeling=!hagoromoEvent&&enemy===weatherOpponent&&isChanneling(weatherEvent,enemy.heroId,elapsed);const stunned=channeling||enemy.arrivalGuard>0||(enemy.phaseStun??0)>0||!charmed&&!enemy.bijuu&&enemy.controlTime>0&&enemy.control!=='Lentidão';const casting=enemy.boss?bossCombat.update(enemy,dt,Boolean(enemy.guardian||enemy.megaElite&&!enemy.account)&&!charmed&&!stunned&&enemy.windup===undefined&&!defeated):false;if(defeated)break;
+        const channeling=!hagoromoEvent&&enemy===weatherOpponent&&isChanneling(weatherEvent,enemy.heroId,elapsed);const stunned=channeling||enemy.arrivalGuard>0||(enemy.phaseStun??0)>0||!charmed&&!enemy.bijuu&&enemy.controlTime>0&&enemy.control!=='Lentidão';
+        const previousCast=enemy.boss?.cast;
+        const casting=enemy.boss?bossCombat.update(enemy,dt,Boolean(enemy.guardian||enemy.megaElite&&!enemy.account)&&!charmed&&!stunned&&enemy.windup===undefined&&!defeated):false;if(defeated)break;
         const sprite=enemy.sprite,batched=enemyRenderer.isBatched(sprite),motion=enemy.motion;
         // Nenhum inimigo (Bijū inclusive) fica fora da área do jogador depois de empurrões e puxões.
         keepInPlayArea(sprite.position);
@@ -2568,9 +2570,14 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
             ? (enemy.jumping?ENEMY_FRAME.jump:ENEMY_FRAME.dash)+Math.min(3,Math.floor(progress*4))
             :movingEnemy?Math.floor(animClock*10+sprite.id%4)%4:1;
         }
-        if(motion&&((striking&&(enemy.windup??0)+dt>.2)||(casting&&enemy.boss?.cast&&enemy.boss.cast.windup<=.2&&enemy.boss.cast.windup+dt>.2))){
-          const cast=enemy.boss?.cast;
-          motion.attack(false,left,!!cast?.ultimate,['lee','guy'].includes(familyOf(enemy.heroId??''))?'kick':undefined,true,back,cast?.total);
+        const cast=enemy.boss?.cast;
+        if(motion&&cast&&cast!==previousCast){
+          const pose=['lee','guy'].includes(familyOf(enemy.heroId??''))?'kick':undefined;
+          const seal=cast.technique.school!=='Taijutsu'||cast.technique.name.includes('Bunshin');
+          motion.attack(false,left,cast.ultimate,pose,seal,back,cast.total/(enemy.bossAttackRate??1));
+        }else if(motion&&striking&&(enemy.windup??0)+dt>.2){
+          const pose=['lee','guy'].includes(familyOf(enemy.heroId??''))?'kick':undefined;
+          motion.attack(false,left,false,pose,false,back);
         }
         if(stunned||casting){
           // Rodada 63: selos da conjuração (quadros de selo da folha, ou a pose de conjuração enquanto a arte não existe).

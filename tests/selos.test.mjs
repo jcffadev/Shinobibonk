@@ -5,6 +5,10 @@ import fs from 'node:fs';
 import { HAND_SEALS, CROSS_SEAL, SEAL_RULES, sealSequence, sealDue, sealLabel } from '../src/game/handSeals.ts';
 import { HEROES } from '../src/game/heroes.ts';
 
+import { formAt } from '../src/game/evolution.ts';
+import { handSealArt } from '../src/game/directionalArt.ts';
+import { decodePng, cellShape } from '../scripts/audit-walk-sheets.mjs';
+
 const names = t => sealSequence(t).map(s => s.name);
 const nin = name => ({ name, school: 'Ninjutsu' });
 
@@ -57,4 +61,33 @@ test('sorteio espalha os 12 selos e não repete o mesmo seguido (25/11: o Madara
   assert.equal(Object.keys(count).length, 12);
   for (const [name, n] of Object.entries(count)) assert.ok(n / total < .15, `${name}: ${(n / total * 100).toFixed(1)}%`);
   assert.ok(!sealSequence({ name: 'Susanoo Perfeito', school: 'Ninjutsu', ultimate: true }).every(s => s.name === 'Dragão'));
+});
+
+test('selos dedicados do elenco têm preparação e conjuração de frente e de costas', () => {
+  const registered = [];
+  const images = new Map();
+  for (const hero of HEROES) {
+    const art = handSealArt(hero.family, formAt(hero.id).level);
+    if (!art) continue;
+    registered.push(hero.id);
+    if (!images.has(art.path)) images.set(art.path, decodePng('public' + art.path));
+    const png = images.get(art.path);
+    const w = png.width / 4, h = png.height / (art.rows ?? 4);
+    const rows = art.directional ? 2 : 1;
+    for (let row = art.row; row < art.row + rows; row++) for (let col = 0; col < 4; col++) {
+      assert.ok(!cellShape(png, col * w, row * h, w, h).empty, hero.id + ' selo ' + row + '/' + col);
+    }
+  }
+  assert.deepEqual(registered.sort(), [
+    'naruto', 'naruto-genin', 'naruto-kyuubi', 'naruto-shippuden',
+    'sakura-academia', 'sasuke-academia', 'zabuza',
+  ]);
+});
+
+test('Guardião e Mega Elite iniciam a pose quando abre a preparação da técnica', () => {
+  const canvas = fs.readFileSync(new URL('../src/scene/GameCanvas.tsx', import.meta.url), 'utf8');
+  assert.match(canvas, /const previousCast=enemy\.boss\?\.cast;\s*const casting=enemy\.boss\?bossCombat\.update/);
+  assert.match(canvas, /if\(motion&&cast&&cast!==previousCast\)\{/);
+  assert.match(canvas, /motion\.attack\(false,left,cast\.ultimate,pose,seal,back,cast\.total\/\(enemy\.bossAttackRate\?\?1\)\)/);
+  assert.doesNotMatch(canvas, /cast\.windup<=\.2/);
 });

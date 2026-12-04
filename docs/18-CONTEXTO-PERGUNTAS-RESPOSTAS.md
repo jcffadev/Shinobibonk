@@ -23,6 +23,8 @@ Survivor/roguelite de ninja (temática Naruto, identidade 100% original) para na
 
 ## 2. Direção atual
 
+**04/12/2026.** Enquanto houver entrada de movimento no chão, a corrida do jogador permanece visível em todos os ataques. Pulo e dash mantêm suas poses. O usuário confirmou o funcionamento dos efeitos climáticos. [Fila](13-PENDENCIAS-PARA-CONTINUAR.md).
+
 **02/12/2026.** Naruto, Sasuke e Sakura na Academia são os iniciais. As suas versões Genin são desbloqueadas por missões jogadas com a versão da Academia da mesma família. [Elenco e arte](21-ELASTAO-DE-HEROIS.md#trio-da-academia--02122026).
 
 O protótipo do Naruto Academia gerado no ComfyUI ganhou uma exploração em Konoha para revisão do jogador. O mapa usa a câmera e a locomoção da partida. A pose de repouso e a ausência de rig ficam explícitas no teste. [Mapa de teste](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
@@ -134,6 +136,12 @@ Decisões de longa duração. Mudança de qualquer item = nova entrada aqui com 
 O usuário exige vistas distintas para todas as versões. W e S usam costas e frente retas, A e D perfil, combos diagonais em três quartos. A ficha e a seleção compartilham o retrato em três quartos. A faixa infantil usa Gaara Genin como mínimo. Adultos mantêm a altura do grupo, com Zabuza acima dela. Câmera mantém o jogador central e visível sobre relevo e inimigos sobrepostos.
 
 ## 4. Registro cronológico de P/R (todas as rodadas)
+
+### Clima, selos e corrida · 04/12/2026
+
+**P.** Rever os selos de todo o elenco e mostrar a animação de ataque do jogador quando ele parar.
+
+**R.** Corrida tem prioridade sobre os ataques, preparações e Ultimates com direção ativa no chão. Os Guardiões e Mega Elites iniciam a pose junto da preparação. Sete versões têm atlas dedicados de selos. O clima foi confirmado em partida pelo usuário. [Cobertura de selos](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 
 ### Sakura e Sasuke da Academia · 02/12/2026
 
