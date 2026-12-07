@@ -431,11 +431,14 @@ test('Konoha ocupa aproximadamente 80% da área jogável com bairros conectados'
 
 
 const pngs=new Map();
-function useNpcPngs(t) {
+function useNpcPngs(t, deferred) {
   t.mock.method(THREE.TextureLoader.prototype,'load',function(path) {
     if(!path.includes('shinobi'))return new THREE.Texture();
     if(!pngs.has(path))pngs.set(path,decodePng(new URL('../public'+path,import.meta.url)));
-    return new THREE.Texture(pngs.get(path));
+    const image=pngs.get(path);
+    const texture=new THREE.Texture(path===deferred?.path ? null : image);
+    if (path===deferred?.path) Object.assign(deferred,{texture,image});
+    return texture;
   });
   let crop;
   t.mock.method(globalThis.document,'createElement',()=>({
@@ -579,7 +582,8 @@ test('NPC sempre virado para o jogador, mesmo girando a câmera (25/11/2026)',as
   actor.update(1,camera,false,player);
   assert.equal(visual.material.map.name,'/assets/shinobi-motion/walk-side-8.png','girando a câmera, o NPC continua olhando o jogador (perfil)');
   const canvas=readFileSync(new URL('../src/scene/GameCanvas.tsx',import.meta.url),'utf8');
-  assert.ok(canvas.includes('event.actor?.update(elapsed,camera,false,player.position);')&&canvas.includes('teuchiActor.update(elapsed,camera,false,player.position);'));
+  assert.ok(canvas.includes('event.actor?.update(renderTime,camera,false,player.position);')&&canvas.includes('teuchiActor.update(renderTime,camera,false,player.position);'));
+  assert.ok(canvas.includes('totem.fixedArt.update(renderTime,camera,totemCloneTimer<.24);'));
   actor.dispose();npcs.dispose();
 });
 
@@ -816,4 +820,26 @@ test('Konoha varia arquitetura e a água usa profundidade, luz e margem local',(
   assert.deepEqual(shader.uniforms.waterRipples.value[0].toArray(),[41.5,24,12,.8]);
   water.dispose();
   assert.equal(scene.children.length,0);
+});
+
+test('NPC aparece com o retrato animado enquanto a vista lateral é carregada', async t => {
+  const deferred={path:'/assets/shinobi-motion/walk-side-8.png'};
+  useNpcPngs(t,deferred);
+  const {createMissionNpcs}=await load('/src/scene/missionNpcs.ts');
+  const {portraitRegion}=await load('/src/game/evolution.ts');
+  const npcs=createMissionNpcs(),actor=npcs.create('shikamaru-estrategista');
+  const visual=actor.root.getObjectByName('arte-original');
+  const camera=new THREE.PerspectiveCamera(52,1,.1,40);
+  camera.position.set(6,1,0);
+  actor.update(.2,camera);
+  assert.ok(visual.visible);
+  assert.equal(visual.material.map.name,portraitRegion('shikamaru-estrategista').path);
+  const before=Array.from(visual.geometry.attributes.position.array);
+  actor.update(.8,camera);
+  assert.notDeepEqual(Array.from(visual.geometry.attributes.position.array),before);
+  deferred.texture.image=deferred.image;
+  actor.update(1.1,camera);
+  assert.equal(visual.material.map.name,deferred.path);
+  actor.dispose();
+  npcs.dispose();
 });

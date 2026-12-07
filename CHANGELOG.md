@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 06/12/2026 · Cliques nas cartas e poses em missão
+
+- Com o ponteiro preso, os eventos de ponteiro preservam os eventos de mouse usados pelo cursor virtual. O clique funciona entre o ícone e o texto da mesma opção. As cartas ficam no mesmo lugar ao passar o mouse.
+- Cartas de nível, Oficina dos Sapos, Mercador, prêmio da Tsunade e troca de ajudante aceitam o primeiro clique na oferta exibida. A proteção de 0,2 s é do teclado físico. Cliques repetidos e cartas de ofertas anteriores são descartados. O mapa rápido fecha ao abrir uma escolha ou outro diálogo da missão.
+- Os NPCs de evento, Teuchi e Naruto Totem animam o repouso com o relógio de renderização. Enquanto uma vista carrega, o NPC mantém uma imagem da mesma versão. Inimigos atordoados deixam de segurar a pose de ataque. O controlador libera a pose interrompida e dá início à preparação quando começa uma técnica nova.
+- TypeScript, 453 testes e build passaram sem navegador. Os testes detectaram as duas regressões reintroduzidas de propósito.
+- **PENDENTE DE VALIDAÇÃO E2E:** conferir o cursor com ponteiro preso nas cartas, a transição do mapa rápido e os NPCs e inimigos sob câmera em rotação.
+
 ## 04/12/2026 · Corrida do jogador e selos de mão
 
 - A corrida direcional do jogador fica visível enquanto houver entrada de movimento no chão, inclusive durante chutes, preparações e Ultimates. Ao parar, o controlador mostra a pose de um golpe ainda em execução com a orientação do lançamento. O pulo e o dash mantêm suas poses.

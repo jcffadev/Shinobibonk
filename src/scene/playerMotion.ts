@@ -234,6 +234,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       if (!special && attack > 0 && 1 - attack / attackDuration < CHAIN_AT) { queued = next; return; }
       begin(next);
     },
+    cancelAttack(){ attack = 0; queued = undefined; },
     state: () => state,
     /** Inspeção de testes: quadro (coluna) em uso, progresso do golpe e se as pernas estão no passo durante o ataque. */
     debug: () => ({ state, frame: frameShown, progress: attack > 0 ? +(1 - attack / attackDuration).toFixed(3) : 1, walkAttack, rear:!!sprite.material.map&&state==='walk'&&rear, uvY:sprite.material.map?.offset.y, stride: +strideShown.toFixed(4), queued: !!queued,

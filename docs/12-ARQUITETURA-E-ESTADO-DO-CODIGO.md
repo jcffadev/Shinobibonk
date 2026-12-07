@@ -229,7 +229,7 @@ Na arena final, `bijuuSpawnPoint` posiciona a entrada a partir do yaw da câmera
   - Técnicas elegíveis: desbloqueadas, não deixadas em casa nem banidas, abaixo do nível 9, e nova só se houver espaço (3, ou 4 com "Quarta técnica").
   - Itens só vêm de `rollMegaLoot` (kunai, shuriken, eventos, drop de item, recusa de selamento).
   - Sem opções elegíveis, aparece uma carta de "Powerlevel" com um ganho pequeno de atributo.
-- **Proteção contra escolha involuntária** (`CHOICE_GUARD.armSeconds = 0,5` em `GameCanvas.tsx`, `choiceArmed`): cada conjunto novo de cartas ignora clique, teclas 1–9, E, V, F, X e Z por 0,5 s. Evita que o clique/duplo clique dado na tela anterior (níveis em fila, troca, banimento) pegue a carta nova — era a origem das pílulas "pegas sozinhas". Testes `?test` dispensam a espera; `?test=1&guard=1` a liga.
+- **Proteção contra escolha involuntária.** O teclado físico tem 0,2 s de proteção ao abrir uma oferta. Cliques confirmam a carta exibida pela sua identidade no conjunto vigente. Um segundo clique no mesmo ponto de uma sequência de duplo clique não consome outra carta. O mapa rápido fecha ao abrir uma escolha. Em DEV, `?test` dispensa a espera do teclado e `?test=1&guard=1` a mantém.
 - **Atualizar / pular / banir**: F, X e Z (ou botões), com 3 usos base cada. Banir exige escolher a carta em seguida e remove aquela opção pelo resto da run.
 - **Sorteio de itens**: pesos 90 / 9,889 / 0,1 / 0,01 / 0,001 (comum → lendário), multiplicados por (1 + Sorte/100)^índice e divididos pela quantidade de itens da raridade. A Sorte é limitada a 500 no cálculo.
 - **Pickups no mapa**: 25 entre kunai, shuriken e bolsa de Ryu (+10).
@@ -264,7 +264,7 @@ Na arena final, `bijuuSpawnPoint` posiciona a entrada a partir do yaw da câmera
     - X (`rewardAction('skip')`) fecha sem gastar o evento nem os usos de pular. Atualizar e banir não se aplicam.
     - Sem itens copiáveis, só mostra um aviso.
     - Na UI: título "ARSENAL DA TENTEN", selo "CÓPIA" e grade de até 4 colunas com rolagem para muitas cartas.
-    - Clicar numa carta dispara o evento `shinobi-choose` com o índice (funciona além da 4ª carta). O teclado aceita 1–9.
+    - Clicar numa carta envia seu objeto no evento `shinobi-choose`. O controlador encontra sua posição na oferta vigente. O teclado aceita 1–9.
 - **Mega elites**:
   - O primeiro surge entre 30 e 55 s; os seguintes a cada 45–70 s, até 9 por run.
   - São um shinobi aleatório que ainda não é aliado, com HP alto (sprite maior).
@@ -437,7 +437,7 @@ Em Konoha, `villageLayout.ts` fornece as faixas de cobertura das ruas e praças.
 
 `landmarkRelief.ts` projeta a textura `leaf-statue-backs-v1.png` sobre o verso de Hashirama e Madara. `dropSprites.ts` mantém as âncoras das artes e a sombra reutilizada. `fallenShinobi.ts` dobra a malha pelos segmentos da perna e do tronco, e expõe o estado `ready` após o assentamento.
 
-`terrainGeometry.ts` subdivide e costura as células de margem. `water.ts` controla as ondulações e a opacidade de contato, e `terrainArt.ts` pinta o leito contínuo e a cobertura das ruas. `missionNpcs.ts` anima a pixel art dos NPCs e do Totem. Resolve família e forma pelo mesmo ID usado no retrato. O Plano do Shikamaru escolhe a versão Estrategista para todas as vistas. A instância da cena compartilha texturas, normaliza a silhueta de cada recorte e atualiza uma malha ancorada nos pés. O alvo de clique fica fixo no mundo. `public/assets/shinobis/*-perfil-costas-v1.png` fornece os ângulos adicionais para Ebisu, Teuchi e Sapos Sábios. As outras vistas de NPC vêm das folhas do elenco. `missionStructures.ts` cuida das construções de evento. Os bairros e fachadas regionais vêm de `villageDistricts.ts` e `villageArchitecture.ts`.
+`terrainGeometry.ts` subdivide e costura as células de margem. `water.ts` controla as ondulações e a opacidade de contato, e `terrainArt.ts` pinta o leito contínuo e a cobertura das ruas. `missionNpcs.ts` anima a pixel art dos NPCs e do Totem. Resolve família e forma pelo mesmo ID usado no retrato. O Plano do Shikamaru escolhe a versão Estrategista para todas as vistas. A instância da cena compartilha texturas e normaliza a silhueta de cada recorte. A malha ancorada nos pés usa tempo de renderização, também quando o cronômetro de missão está pausado. A imagem da versão que já está disponível serve de apoio enquanto o ângulo selecionado carrega. O alvo de clique fica fixo no mundo. `public/assets/shinobis/*-perfil-costas-v1.png` fornece os ângulos adicionais para Ebisu, Teuchi e Sapos Sábios. As outras vistas de NPC vêm das folhas do elenco. `missionStructures.ts` cuida das construções de evento. Os bairros e fachadas regionais vêm de `villageDistricts.ts` e `villageArchitecture.ts`.
 
 
 ## Clima, drops e captura · 26/11/2026

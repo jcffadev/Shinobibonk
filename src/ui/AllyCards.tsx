@@ -107,7 +107,7 @@ export function AllyCards({ synergies = [], allies, affinity = {}, slots, charge
  * Clicar no NOVO = dispensar (não ganha nada). Clicar num ajudante atual = ele sai e o novo entra (afinidade Nv. 1).
  */
 export function AllyReplaceChoice({ heroId, cards, allies, affinity, slots, allyBuff, onSheet }: { heroId: string; cards: LevelOffer[]; allies: string[]; affinity: Record<string, number>; slots: number; allyBuff: number; onSheet:()=>void }) {
-  const choose = (index: number) => window.dispatchEvent(new CustomEvent('shinobi-choose', { detail: index }));
+  const choose = (offer: LevelOffer, clickCount: number) => window.dispatchEvent(new CustomEvent('shinobi-choose', { detail: { offer, clickCount } }));
   const fresh = cards.find((c) => c.allyNew);
   const current = activeSynergies(heroId, allies);
   const card = (offer: LevelOffer, index: number) => {
@@ -115,7 +115,7 @@ export function AllyReplaceChoice({ heroId, cards, allies, affinity, slots, ally
     const points = isNew ? 0 : affinity[id] ?? maxAffinityPoints(), buff = ALLY_BUFFS[id];
     const after = isNew ? current : activeSynergies(heroId, [...allies.filter((a) => a !== id), fresh?.allyId ?? '']);
     const mine = isNew ? activeSynergies(heroId, [...allies, id]).filter((s) => s.members.includes(id)) : synergiesOf(id, current);
-    return <button key={offer.id} className={`replace-card ${isNew ? 'is-new' : ''}`} onClick={() => choose(index)} title={offer.description}>
+    return <button key={offer.id} className={`replace-card ${isNew ? 'is-new' : ''}`} onClick={event => choose(offer, event.detail)} title={offer.description}>
       <span className="replace-badge">{isNew ? 'NOVO · clique para dispensar' : 'clique para substituir'}</span>
       <span className="replace-portrait"><CardPortrait id={id} fullBody decorative/></span>
       <b>{hero?.name ?? id}</b>
@@ -135,6 +135,6 @@ export function AllyReplaceChoice({ heroId, cards, allies, affinity, slots, ally
       <div className="replace-current">{cards.map((c, i) => c.allyNew ? null : card(c, i))}</div>
       <div className="replace-new">{cards.map((c, i) => c.allyNew ? card(c, i) : null)}</div>
     </div>
-    <div className="reward-actions"><button onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'x' }))}>✕ Dispensar o novo <kbd>X</kbd></button><RunSheetButton onClick={onSheet}/></div>
+    <div className="reward-actions"><button onClick={event=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'x',repeat:event.detail>1}))}>✕ Dispensar o novo <kbd>X</kbd></button><RunSheetButton onClick={onSheet}/></div>
   </section></div>;
 }

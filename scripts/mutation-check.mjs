@@ -233,6 +233,8 @@ const MUTATIONS = [
   { regra: 'farol do pergaminho grátis é alto', arquivo: 'src/scene/rewardBeacon.ts', de: 'height: 30,', para: 'height: 4,' },
   { regra: 'luz do caído não estoura', arquivo: 'src/scene/fallenShinobi.ts', de: '(.52 + .2 * pulse) * grounded', para: '(1.2 + .2 * pulse) * grounded' },
   { regra: 'piso de fonte de 10px na HUD', arquivo: 'src/hud-dock.css', de: 'font-size:11.5px', para: 'font-size:7px' },
+  { regra: 'cursor preso preserva o clique físico de compatibilidade', arquivo: 'src/scene/virtualCursor.ts', de: "if (!event.type.startsWith('pointer')) event.preventDefault();", para: 'event.preventDefault();' },
+  { regra: 'NPC continua animando com o cronômetro de missão parado', arquivo: 'src/scene/GameCanvas.tsx', de: 'event.actor?.update(renderTime,camera,false,player.position);', para: 'event.actor?.update(elapsed,camera,false,player.position);' },
   { regra: 'cursor virtual não sai da tela', arquivo: 'src/scene/virtualCursor.ts', de: 'Math.min(Math.max(0, x), Math.max(0, width - 1))', para: 'x' },
   { regra: 'clique só no mesmo elemento', arquivo: 'src/scene/virtualCursor.ts', de: 'pressed && (pressed === target || pressed.contains(target) || target.contains(pressed))', para: 'pressed' },
   { regra: 'mouse continua preso nas telas da missão', arquivo: 'src/scene/GameCanvas.tsx', de: 'if(pointerLocked()&&!cameraCanMove()&&!ui)document.exitPointerLock();', para: 'if(pointerLocked()&&!cameraCanMove())document.exitPointerLock();' },

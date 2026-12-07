@@ -86,7 +86,7 @@ import { sizeReviewedJutsu } from './reviewedJutsuFx';
 import { animateTechniqueVisual, techniqueVisual, cachedTechniqueVisual, hasSignatureVisual, disposeObject } from './techniqueEffects';
 import { createParticleFx } from './particleFx';
 import { createTechniqueAreas, CONE_COS } from './techniqueAreas';
-import { createVirtualCursor } from './virtualCursor';
+import { createVirtualCursor, forwardLockedButton } from './virtualCursor';
 import { createSusanooFx } from './susanooFx';
 import { susanooStyleFor } from '../game/susanoo';
 import { spawnBudgetFor, zoneThreat, zoneCurse, calculateStats, incomingDamage, rollCritical, MISSION_TIER, normalHpFactor, SPAWN_RING, AMBUSH_RULES, ENEMY_SCALING, FINAL_SWARM, SWARM_STEP, swarmStep, swarmStepHp, swarmStepDamage, ZONE_DIFFICULTY, xpToLevelUp, effectiveLootLuck, type Difficulty, type Stats } from '../game/progression';
@@ -134,7 +134,7 @@ export const SPAWN_RULES = { perFrame: 40, swarmPerFrame: 120, refill: 2 };
  * Escolha involuntária (pedido do usuário, 06/11/2026: "ele está pegando pílula sozinho"): a única fonte de pílula é a carta
  * escolhida na subida de nível, mas um novo conjunto de cartas surge na hora (vários níveis seguidos, troca/banimento) sob o
  * cursor liberado pela trava do ponteiro. Um clique ou tecla 1–9 dado para a tela anterior caía na carta nova — muitas vezes
- * uma pílula. Cada conjunto novo de cartas fica `armSeconds` sem aceitar clique, número, E ou V.
+ * uma pílula. Por `armSeconds`, o teclado físico espera ao surgir um conjunto novo de cartas.
  */
 export const CHOICE_GUARD = { armSeconds: .2 }; // Rodada 48 — engasgada ao interagir (E) e ao escolher (1-2-3-4): 0,5 s de trava era perceptível; caiu para 0,2 s
 /**
@@ -1440,9 +1440,8 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       panelRef.current=next;
       onPanelRef.current(next);
     }
-    // CHOICE_GUARD: só aceita escolha depois que o mesmo conjunto de cartas ficou armSeconds na tela. Testes automáticos
-    // (?test sem &guard=1) dispensam a espera para não depender do FPS do navegador headless — vale também para
-    // ?test=1&pointer=real, onde o clique na carta tem de re-acionar o ponteiro sem depender do relógio do headless.
+    // CHOICE_GUARD: protege contra a tecla física que abriu a oferta, enquanto o clique direto usa a identidade da carta.
+    // A automação em DEV pode dispensar a espera do teclado com ?test sem &guard=1.
     let guardedChoice:LevelOffer[]|null=null,guardedSince=0;const guardOff=import.meta.env.DEV&&params.has('test')&&!params.has('guard');
     const choiceArmed=()=>{const now=performance.now();if(choiceData!==guardedChoice){guardedChoice=choiceData;guardedSince=now;return guardOff;}return guardOff||now-guardedSince>=CHOICE_GUARD.armSeconds*1000;};
     const recaptureAfterChoice=()=>{if(!testPointer&&!choiceData&&!roulette&&!sealing&&!pausedRef.current&&!defeated&&!victory)captureGamePointer();};
@@ -1480,7 +1479,7 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
         }
         if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' ','shift'].includes(key))return;
       }
-      if(!enabledRef.current||defeated||victory||debugOpenRef.current)return;movementInput.press(e.code||rawKey,key);if(document.querySelector('.game-panel-backdrop.over-choice')){if(key==='escape'||key==='p')onPanelRef.current(null);return;}if(key==='p'&&(sealing||choiceData||roulette)){if(sealing?.phase!=='sealing')onPanelRef.current('sheet');return;}if(roulette)return;/* Roleta aberta: TsunadeRoulette.tsx trata E/Esc/F/X. */if(sealing){if(key==='e'&&sealing.phase==='ready'&&sealing.account){sealing.phase='sealing';sealTimer=knownItems['Shuriken Selo da Tenten']?2.7:0;eventToast='O selo está prendendo o chakra do shinobi…';playSfx('ultimate');}else if(key==='g'&&sealing.phase==='ready'&&sealing.account){const lost=sealing.target;nextSeal();eventToast=lost+' escapou: não foi desbloqueado na conta.';}else if(key==='e'&&sealing.phase==='ready'){if(hasAllyFamily(sealing.heroId)){eventToast=sealing.target+' já está na equipe: G para receber um item.';return;}if(allyActors.length>=stats.supportSlots){openReplace(sealing);return;}sealing.phase='sealing';sealTimer=knownItems['Shuriken Selo da Tenten']?2.7:0;eventToast='O selo está prendendo o chakra do inimigo…';playSfx('ultimate');}else if(key==='g'&&sealing.phase==='ready'){spawnPickup('sealDrop',player.position.x,player.position.z);nextSeal();eventToast='Selamento recusado: siga a luz verde do pergaminho para escolher um item';}else if((key==='enter'||key==='e')&&sealing.phase==='complete'){nextSeal();if(!sealing&&!replaceCandidate)eventToast='Shinobi selado e adicionado à equipe desta missão';}recaptureAfterChoice();return;}if(choiceData){if(key==='escape'){if(choiceLevel===-8&&!document.querySelector('.game-panel-backdrop')){rewardAction('skip');recaptureAfterChoice();}else onPanelRef.current(null);return;}if(e.repeat||pausedRef.current&&document.querySelector('.game-panel-backdrop'))return;if(!choiceArmed())return;if(key==='v')sellLoot();else if(key==='e'&&choiceLevel===-9)chooseLevelOffer(0);else if(key==='f')rewardAction('reroll');else if(key==='x')rewardAction('skip');else if(key==='z')rewardAction('ban');else if(/^[1-9]$/.test(key))chooseLevelOffer(Number(key)-1);recaptureAfterChoice();return;}
+      if(!enabledRef.current||defeated||victory||debugOpenRef.current)return;movementInput.press(e.code||rawKey,key);if(document.querySelector('.game-panel-backdrop.over-choice')){if(key==='escape'||key==='p')onPanelRef.current(null);return;}if(key==='p'&&(sealing||choiceData||roulette)){if(sealing?.phase!=='sealing')onPanelRef.current('sheet');return;}if(roulette)return;/* Roleta aberta: TsunadeRoulette.tsx trata E/Esc/F/X. */if(sealing){if(key==='e'&&sealing.phase==='ready'&&sealing.account){sealing.phase='sealing';sealTimer=knownItems['Shuriken Selo da Tenten']?2.7:0;eventToast='O selo está prendendo o chakra do shinobi…';playSfx('ultimate');}else if(key==='g'&&sealing.phase==='ready'&&sealing.account){const lost=sealing.target;nextSeal();eventToast=lost+' escapou: não foi desbloqueado na conta.';}else if(key==='e'&&sealing.phase==='ready'){if(hasAllyFamily(sealing.heroId)){eventToast=sealing.target+' já está na equipe: G para receber um item.';return;}if(allyActors.length>=stats.supportSlots){openReplace(sealing);return;}sealing.phase='sealing';sealTimer=knownItems['Shuriken Selo da Tenten']?2.7:0;eventToast='O selo está prendendo o chakra do inimigo…';playSfx('ultimate');}else if(key==='g'&&sealing.phase==='ready'){spawnPickup('sealDrop',player.position.x,player.position.z);nextSeal();eventToast='Selamento recusado: siga a luz verde do pergaminho para escolher um item';}else if((key==='enter'||key==='e')&&sealing.phase==='complete'){nextSeal();if(!sealing&&!replaceCandidate)eventToast='Shinobi selado e adicionado à equipe desta missão';}recaptureAfterChoice();return;}if(choiceData){if(key==='escape'){if(choiceLevel===-8&&!document.querySelector('.game-panel-backdrop')){rewardAction('skip');recaptureAfterChoice();}else onPanelRef.current(null);return;}if(e.repeat||pausedRef.current&&document.querySelector('.game-panel-backdrop'))return;if(e.isTrusted&&!choiceArmed())return;if(key==='v')sellLoot();else if(key==='e'&&choiceLevel===-9)chooseLevelOffer(0);else if(key==='f')rewardAction('reroll');else if(key==='x')rewardAction('skip');else if(key==='z')rewardAction('ban');else if(/^[1-9]$/.test(key))chooseLevelOffer(Number(key)-1);recaptureAfterChoice();return;}
       if(key==='m'){showPanel(panelRef.current==='map'?null:'map');return;}
       if(key==='p'){showPanel(pausedRef.current?null:'sheet');return;}
       if(key==='escape'&&panelRef.current==='quickmap'){showPanel(null);return;}
@@ -1547,7 +1546,7 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
     document.addEventListener('mousedown',onQuickCursor,true);document.addEventListener('mouseup',onQuickCursor,true);
     runCleanups.push(()=>{document.removeEventListener('mousedown',onQuickCursor,true);document.removeEventListener('mouseup',onQuickCursor,true);});
     const overlayUi=()=>enabledRef.current&&((panelRef.current==='quickmap'&&quickCursor)||!cameraCanMove())&&!debugOpenRef.current&&!defeated&&!victory;
-    const forwardButton=(e:MouseEvent)=>{if(!e.isTrusted||!cursor.isActive())return;e.preventDefault();e.stopImmediatePropagation();if(e.type==='mousedown')cursor.down(e.button);else if(e.type==='mouseup')cursor.up(e.button);};
+    const forwardButton=(e:MouseEvent)=>forwardLockedButton(cursor,e);
     const forwardWheel=(e:WheelEvent)=>{if(!e.isTrusted||!cursor.isActive())return;e.stopImmediatePropagation();cursor.wheel(e.deltaY);};
     for(const type of ['mousedown','mouseup','click','contextmenu','pointerdown','pointerup','auxclick'])document.addEventListener(type,forwardButton as EventListener,true);
     document.addEventListener('wheel',forwardWheel,{capture:true,passive:true});
@@ -1603,7 +1602,15 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
     // Mapa: clique num ícone visto → rota (mesmo id de novo ou id null limpa).
     const onRoute=(event:Event)=>{const d=(event as CustomEvent<{id:string|null}>).detail;if(!enabledRef.current||defeated||victory)return;setRoute(d?.id??null);};window.addEventListener('shinobi-route',onRoute);
     // Clique numa carta (qualquer quantidade de cartas, ex.: cópia do Kakashi com muitos itens).
-    const onChoose=(event:Event)=>{const detail=(event as CustomEvent<number|{index:number;id:string}>).detail;const index=typeof detail==='number'?detail:detail?.index??-1;if(detail&&typeof detail==='object'&&choiceData?.[index]?.id!==detail.id)return;if(!enabledRef.current||defeated||victory||!choiceData||sealing||!Number.isInteger(index))return;if(document.querySelector('.game-panel-backdrop'))return;if(!choiceArmed())return;chooseLevelOffer(index);recaptureAfterChoice();};window.addEventListener('shinobi-choose',onChoose);
+    const onChoose=(event:Event)=>{
+      if(!enabledRef.current||defeated||victory||!choiceData||sealing||document.querySelector('.game-panel-backdrop'))return;
+      // A carta clicada pertence à oferta que está na tela. Um clique atrasado não pode escolher na oferta seguinte.
+      const choice=(event as CustomEvent<{offer:LevelOffer;clickCount:number}>).detail;
+      if(!choice||choice.clickCount>1)return;
+      const index=choiceData.indexOf(choice.offer);
+      if(index<0)return;
+      chooseLevelOffer(index);recaptureAfterChoice();
+    };window.addEventListener('shinobi-choose',onChoose);
     const onSagesTab=(event:Event)=>{const kind=(event as CustomEvent<string>).detail;if(choiceLevel===-6&&choiceData&&(kind==='fuse'||kind==='combine'))openSages(kind);};
     window.addEventListener('shinobi-sages-tab',onSagesTab);runCleanups.push(()=>window.removeEventListener('shinobi-sages-tab',onSagesTab));
     const onTrade=(event:Event)=>{if(!enabledRef.current||defeated||victory||!choiceData||sealing||document.querySelector('.game-panel-backdrop'))return;const action=(event as CustomEvent<string>).detail;if(action==='sell')sellLoot();else if(choiceLevel===-8&&action==='reroll')rerollMerchant();else if(choiceLevel===-8&&action==='exit')rewardAction('skip');recaptureAfterChoice();};
@@ -2448,7 +2455,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
           othersRippleIndex=(othersRippleIndex+SPLASH.othersMax)%Math.max(1,actors.length);}
         wasAirborne=airborne;chakraFeet.update(player.position.x,player.position.z,onWater&&!airborne,performance.now()/1000,dt);}
     }
-    const frame=(now:number)=>{choiceArmed();{const ui=!testingAppearance&&overlayUi();if(pointerLocked()&&!cameraCanMove()&&!ui)document.exitPointerLock();cursor.setActive(pointerLocked()&&ui);}if(debugOpenRef.current)keys.clear();const fpsCap=currentSettings().fpsLimit;if(fpsCap>0&&now-lastFrameAt<1000/fpsCap-1)return;lastFrameAt=now;const perfT0=performance.now();const dt=Math.max(0,Math.min((now-last)/1000,.05));last=now;
+    const frame=(now:number)=>{choiceArmed();if(panelRef.current==='quickmap'&&(choiceData||roulette||sealing))showPanel(null);{const ui=!testingAppearance&&overlayUi();if(pointerLocked()&&!cameraCanMove()&&!ui)document.exitPointerLock();cursor.setActive(pointerLocked()&&ui);}if(debugOpenRef.current)keys.clear();const fpsCap=currentSettings().fpsLimit;if(fpsCap>0&&now-lastFrameAt<1000/fpsCap-1)return;lastFrameAt=now;const perfT0=performance.now();const dt=Math.max(0,Math.min((now-last)/1000,.05));last=now;
       yaw=THREE.MathUtils.damp(yaw,targetYaw,24,dt);
       pitch=THREE.MathUtils.damp(pitch,targetPitch,24,dt);
       v1.set(-Math.sin(yaw),0,-Math.cos(yaw));v2.set(Math.cos(yaw),0,-Math.sin(yaw));
@@ -2528,6 +2535,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         if(enemy.poison){const duration=Math.min(dt,enemy.poison.remaining);enemy.poison.remaining-=duration;takeDamage(enemy,enemy.poison.dps*duration*poisonMultiplier(enemy.poisonStacks),'#b67bff');if(!enemyList.includes(enemy))continue;if(enemy.poison.remaining<=0){enemy.poison=undefined;enemy.poisonStacks=0;}}
         enemy.sprite.material.color.lerp(enemy.elite?ELITE_TINT:WHITE_TINT,dt*6);if(enemy.fixedArt)enemy.fixedArt.material.color.copy(enemy.sprite.material.color);if((enemy.burn??0)>0){enemy.burn=Math.max(0,(enemy.burn??0)-dt);takeDamage(enemy,stats.damage*.15*dt*(1+ex('statusDamage'))*elementMultiplier(stats.extra,'Fogo'),'#ff9b46');if(!enemyList.includes(enemy))continue;}if(enemy.totem)continue;enemy.controlTime=Math.max(0,(enemy.controlTime||0)-dt);/* 02/12: chefes se soltam de controle em cadeia */if((enemy.megaElite||enemy.guardian)&&!enemy.bijuu&&bossControlBreak(enemy.cc??={chain:0,immune:0},dt,(enemy.controlTime??0)>0&&enemy.control!=='Lentidão'))enemy.controlTime=0;enemy.slow=Math.max(0,(enemy.slow||0)-dt);tickStatus(enemy,dt);enemy.arrivalGuard=Math.max(0,(enemy.arrivalGuard??0)-dt);if(enemy.phaseStun)enemy.phaseStun=Math.max(0,enemy.phaseStun-dt);const charmed=isCharmed(enemy);
         if(charmed){
+          enemy.motion?.cancelAttack();
           if(enemy.boss?.cast)bossCombat.interrupt(enemy);
           if(enemy.windup!==undefined){
             enemy.windup=undefined;enemy.attackPoint=undefined;
@@ -2561,7 +2569,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         enemy.moveTime=mobilizes?Math.max(0,(enemy.moveTime??0)-dt):0;
         const movingSpecial=enemy.moveTime>0,progress=1-enemy.moveTime/actionDuration;
         const leap=movingSpecial&&enemy.jumping?Math.sin(progress*Math.PI)*.72:0;
-        const striking=enemy.windup!==undefined&&enemy.windup<=.2;
+        const striking=!stunned&&!casting&&enemy.windup!==undefined&&enemy.windup<=.2;
         if(batched){
           sprite.userData.flipped=left;
           sprite.userData.back=back;
@@ -2572,12 +2580,17 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         }
         const cast=enemy.boss?.cast;
         if(motion&&cast&&cast!==previousCast){
+          motion.cancelAttack();
           const pose=['lee','guy'].includes(familyOf(enemy.heroId??''))?'kick':undefined;
           const seal=cast.technique.school!=='Taijutsu'||cast.technique.name.includes('Bunshin');
           motion.attack(false,left,cast.ultimate,pose,seal,back,cast.total/(enemy.bossAttackRate??1));
-        }else if(motion&&striking&&(enemy.windup??0)+dt>.2){
+        }else if(motion&&striking&&!sprite.userData.striking){
           const pose=['lee','guy'].includes(familyOf(enemy.heroId??''))?'kick':undefined;
           motion.attack(false,left,false,pose,false,back);
+        }
+        if(motion){
+          sprite.userData.striking=striking;
+          if(stunned&&!channeling&&!cast)motion.cancelAttack();
         }
         if(stunned||casting){
           // Rodada 63: selos da conjuração (quadros de selo da folha, ou a pose de conjuração enquanto a arte não existe).
@@ -2867,13 +2880,13 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         enemyRenderer.sync(enemyList,enemyOpacity,dt);
       }const renderTime=performance.now()/1000;
       for(const event of events)if(event.obj.visible){
-        event.actor?.update(elapsed,camera,false,player.position);
+        event.actor?.update(renderTime,camera,false,player.position);
         event.chakra?.update(animClock+event.x*.25,event.active);
       }
-      if(teuchi.visible)teuchiActor.update(elapsed,camera,false,player.position);
+      if(teuchi.visible)teuchiActor.update(renderTime,camera,false,player.position);
       if(totem?.fixedArt){
         totem.fixedArt.root.visible=totem.sprite.visible;
-        if(totem.sprite.visible)totem.fixedArt.update(elapsed,camera,totemCloneTimer<.24);
+        if(totem.sprite.visible)totem.fixedArt.update(renderTime,camera,totemCloneTimer<.24);
       }
       water.update(renderTime);civicScene?.update(renderTime);splashes.update(dt);landscape.setFogged(!!scene.fog);updateVillageLight(player.position.x,player.position.z);
       dropFrustum.setFromProjectionMatrix(dropProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));

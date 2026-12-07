@@ -407,3 +407,26 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
     motion.dispose();
   }
 });
+
+test('interromper a animação do inimigo descarta golpes visuais antigos e permite retomar', t => {
+  t.mock.method(THREE.TextureLoader.prototype,'load',path=>new THREE.Texture({width:128,height:128,path}));
+  const sprite=new THREE.Sprite(new THREE.SpriteMaterial());
+  const motion=M.createPlayerMotion(new THREE.Scene(),sprite,'zabuza',false);
+  const step=(walk=false)=>motion.update(.06,0,1,1,walk,false,false,1,0,false,false,0,0);
+  motion.attack(false,false,false,undefined,true,false,.55);
+  step();
+  assert.equal(motion.state(),'attack');
+  motion.attack(false,true,false,'kick',false,true,.3);
+  motion.cancelAttack();
+  step();
+  assert.equal(motion.state(),'idle','sem repetir o golpe interrompido nem mostrar o que estava na fila');
+  step(true);
+  assert.equal(motion.state(),'walk');
+  motion.attack(false,false,false,'punch');
+  step();
+  assert.equal(motion.state(),'attack','o próximo golpe começa normalmente');
+  motion.dispose();
+  assert.match(canvas,/const striking=!stunned&&!casting&&enemy\.windup/);
+  assert.match(canvas,/if\(stunned&&!channeling&&!cast\)motion\.cancelAttack\(\);/);
+  assert.match(canvas,/if\(motion&&cast&&cast!==previousCast\)\{\s*motion\.cancelAttack\(\);/);
+});

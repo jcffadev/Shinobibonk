@@ -2,6 +2,8 @@
 
 O Monte Hokage tem cinco rostos em relevo e acesso jogável ao mirante. A água das quatro vilas usa cor local e marcas de contato. O C sorteia um desafio do Hagoromo e o X gasta três chaves para invocar dois chefes reforçados com saque de seis itens. [Cenário e eventos](docs/01-CAMERA-MAPAS-EVENTOS.md#água-monte-hokage-e-hagoromo--02122026).
 
+Nas escolhas em missão, clique na carta visível para confirmar. O teclado tem uma proteção breve ao abrir a oferta. Os NPCs mantêm a animação ambiente durante os diálogos.
+
 Durante as missões, a corrida do jogador ocupa a animação em oito direções enquanto houver entrada de movimento no chão. A pose de ataque aparece quando ele para, se a técnica ainda estiver em execução. A Oficina dos Sapos Sábios fica na escala das Bijū. A [auditoria de arte](docs/24-AUDITORIA-DE-EFEITOS.md#corrida-ícones-e-bijū--02122026) registra os ícones e os efeitos revisados.
 
 As quatro vilas podem ter os eventos de Zabuza, Haku, Gaara ou Rasa. Os efeitos duram até 60 segundos ou até o Mega do encontro cair. Os megas climáticos ficam fora do selamento. [Clima em missão](docs/01-CAMERA-MAPAS-EVENTOS.md#clima-nas-quatro-vilas--26112026). O Exame Chūnin tem acesso separado à [sala dos duelos](docs/01-CAMERA-MAPAS-EVENTOS.md#arenas-de-evento--27112026), e C abre o espaço próprio do Hagoromo. A referência para protótipos 3D chibi fica na [skill de personagens 3D](skills/criar-personagem-3d/SKILL.md).

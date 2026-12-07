@@ -21,12 +21,12 @@ export function SagesWorkshop({world,heroId,onSheet}:{world:WorldSnapshot;heroId
   <div className="sages-pairs" role="tabpanel">
    {world.sagesUsed?<p className="sages-empty">A oficina foi usada nesta zona. Outra união fica disponível na próxima zona.</p>:cards.length?cards.map((card,index)=>{
     const [a,b]=card.merge!.names;
-    return <button key={card.id} className="sages-pair" aria-label={(kind==='fuse'?'Fundir ':'Combinar ')+a+' com '+b} onClick={()=>window.dispatchEvent(new CustomEvent('shinobi-choose',{detail:{index,id:card.id}}))}>
+    return <button key={card.id} className="sages-pair" aria-label={(kind==='fuse'?'Fundir ':'Combinar ')+a+' com '+b} onClick={event=>window.dispatchEvent(new CustomEvent('shinobi-choose',{detail:{offer:card,clickCount:event.detail}}))}>
      <div className="sages-pair-art"><SkillIcon heroId={heroId} name={a}/><span>+</span><SkillIcon heroId={heroId} name={b}/></div>
      <div><h2>{kekkeiFusion(card.name)?.name??a}</h2><h3>{kekkeiFusion(card.name)?a+' + '+b:b}</h3><p>{kekkeiFusion(card.name)?card.description:kind==='fuse'?'Nova técnica · afixos somados · nível 1':'Duas técnicas · um espaço · ×1,5 de dano'}</p></div><kbd>{index+1}</kbd>
     </button>;
    }):<p className="sages-empty">{kind==='fuse'?'Nenhum par com receita no nível máximo. Veja as receitas na aba Fusões do planejamento ou use Combinar.':'Evolua duas técnicas de ataque até o nível máximo para usar a oficina.'}</p>}
   </div>
-  <footer><RunSheetButton onClick={onSheet}/><button className="button secondary-button" onClick={()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'x'}))}>Voltar à missão <kbd>X</kbd></button></footer>
+  <footer><RunSheetButton onClick={onSheet}/><button className="button secondary-button" onClick={event=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'x',repeat:event.detail>1}))}>Voltar à missão <kbd>X</kbd></button></footer>
  </section></div>;
 }

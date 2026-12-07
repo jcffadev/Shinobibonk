@@ -137,6 +137,12 @@ O usuário exige vistas distintas para todas as versões. W e S usam costas e fr
 
 ## 4. Registro cronológico de P/R (todas as rodadas)
 
+### Cliques e animações em missão · 06/12/2026
+
+**P.** Corrigir a dificuldade de clicar nas opções e as animações travadas de monstros e NPCs. Confirmar o uso das skills para a análise da documentação.
+
+**R.** O clique usa a identidade da oferta e funciona com o ponteiro preso. O relógio visual sustenta o repouso dos NPCs. Quando um ataque do inimigo é interrompido, o controlador libera a pose anterior e volta a animar o próximo golpe. A revisão seguiu as skills de contexto, movimentação, documentação e publicação.
+
 ### Clima, selos e corrida · 04/12/2026
 
 **P.** Rever os selos de todo o elenco e mostrar a animação de ataque do jogador quando ele parar.

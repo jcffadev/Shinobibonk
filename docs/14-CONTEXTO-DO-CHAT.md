@@ -3654,3 +3654,14 @@ A base do Claude já tinha os kits e o desbloqueio dos Genin. A arte, o controle
 > Outra coisa que quero é que a animação de corrida quando pressionado para andar, continua sendo principal, só quando o personagem para, as animações de a ataque fiquem saindo.
 
 Registrei a confirmação do clima. A corrida fica visível no chão enquanto houver entrada de movimento, inclusive durante chutes e Ultimates. A auditoria de selos passou pelas 117 versões. São sete com folha dedicada. O início da preparação dos Guardiões e Mega Elites passou a acionar a pose no mesmo quadro da conjuração. [Matriz](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+
+## 06/12/2026 · Cliques e animações travadas
+
+> Parece que ao clicar nas opções/habilidades para selecionar esta meio bloqueado
+> tem monstros/npc com animação "bugada" travada, corrigir
+>
+> Não se esqueça de usar sempre suas skills hein!
+> Você está usando para analisar os documentos/md arquivos e tomar as melhores decisoes?
+
+As skills de contexto e movimentação orientaram a revisão dos documentos e do controlador. As escolhas agora confirmam a carta clicada, e o cursor virtual preserva o clique físico. Os NPCs usam o relógio visual, e o controlador dos inimigos descarta as poses interrompidas. Os testes por código seguem a política do projeto. A checagem em partida continua na fila.

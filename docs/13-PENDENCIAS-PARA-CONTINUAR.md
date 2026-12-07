@@ -1,4 +1,9 @@
-# Fila atual do ShinobiBonk · 04/12/2026
+# Fila atual do ShinobiBonk · 06/12/2026
+
+## Codex · Cliques e animação · 06/12/2026
+
+- **Implementado.** As opções em missão aceitam clique imediato e preservam o clique com o cursor preso. NPCs animam com o relógio visual; a pose de inimigos é liberada em interrupções.
+- **PENDENTE DE VALIDAÇÃO E2E.** Conferir cartas com mouse preso, Tab quando abre escolha, NPCs durante diálogos e as transições de ataque de monstros sob controle.
 
 ## Codex · Corrida e selos · 04/12/2026
 

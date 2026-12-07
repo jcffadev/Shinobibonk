@@ -54,7 +54,7 @@
 .replace-current{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .replace-new{width:200px}
 .replace-card{position:relative;display:grid;gap:4px;justify-items:start;width:100%;padding:10px;border:2px solid #83634d;border-radius:14px;background:linear-gradient(180deg,#32251cf2,#3f2f24f2);color:#f4ede0;text-align:left;cursor:pointer;transition:transform .12s,border-color .12s}
-.replace-card:hover{transform:translateY(-3px);border-color:#ff8a5c}
+.replace-card:hover{border-color:#ff8a5c}
 .replace-card.is-new{border-color:#c48bff;box-shadow:0 0 18px #a46bff66}
 .replace-card.is-new:hover{border-color:#ff5c7a}
 .replace-badge{padding:1px 6px;border-radius:6px;background:#6e513d;color:#cfe0ff;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}

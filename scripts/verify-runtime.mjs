@@ -530,7 +530,7 @@ const merchantCheck=await fieldPage.evaluate(()=>{
  const initial=api.merchantState();
  window.dispatchEvent(new CustomEvent('shinobi-trade',{detail:'exit'}));
  api.setTime(125);api.merchant();const reopened=api.merchantState();
- const offer=api.inspect().choice[0];window.dispatchEvent(new CustomEvent('shinobi-choose',{detail:{index:0,id:offer.id}}));
+ const offer=api.inspect().choice[0];window.dispatchEvent(new CustomEvent('shinobi-choose',{detail:{offer,clickCount:1}}));
  const bought=api.merchantState();window.dispatchEvent(new CustomEvent('shinobi-trade',{detail:'reroll'}));
  const rerolled=api.merchantState();api.dismiss();api.setTime(0);
  return {initial,reopened,bought,rerolled};

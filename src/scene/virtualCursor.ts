@@ -40,6 +40,7 @@ export function scrollableAncestor(element: Element | null): Element | null {
 export function createVirtualCursor(dom: CursorDom) {
   let active = false, x = 0, y = 0;
   let hovered: Element | null = null, pressed: Element | null = null;
+  let lastClick: { x: number; y: number } | undefined;
   const init = (button = 0, buttons = 0, related: Element | null = null): MouseEventInit =>
     ({ bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, screenX: x, screenY: y, button, buttons, relatedTarget: related, view: typeof window === 'undefined' ? null : window });
   const fire = (target: Element | null, type: string, eventInit: MouseEventInit) => {
@@ -48,6 +49,7 @@ export function createVirtualCursor(dom: CursorDom) {
     const Ctor = pointer && typeof PointerEvent === 'function' ? PointerEvent : MouseEvent;
     return target.dispatchEvent(new Ctor(type, pointer ? { ...eventInit, pointerId: 1, pointerType: 'mouse', isPrimary: true } as PointerEventInit : eventInit));
   };
+  const controlAt = (target: Element | null) => target?.closest('button, a[href], [role=button]') ?? target;
   const hover = () => {
     const target = dom.elementFromPoint(x, y);
     if (target !== hovered) {
@@ -65,7 +67,7 @@ export function createVirtualCursor(dom: CursorDom) {
       if (on === active) return;
       active = on;
       if (on) { x = Math.round(dom.width() / 2); y = Math.round(dom.height() / 2); hovered = null; hover(); }
-      else { fire(hovered, 'mouseout', init()); hovered = null; pressed = null; }
+      else { fire(hovered, 'mouseout', init()); hovered = null; pressed = null; lastClick = undefined; }
       dom.draw(x, y, on);
     },
     move(dx: number, dy: number) {
@@ -76,18 +78,29 @@ export function createVirtualCursor(dom: CursorDom) {
     },
     down(button: number) {
       if (!active) return;
-      pressed = dom.elementFromPoint(x, y);
-      fire(pressed, 'pointerdown', init(button, 1 << button)); fire(pressed, 'mousedown', init(button, 1 << button));
-      if (button === 0 && pressed && typeof (pressed as HTMLElement).focus === 'function') (pressed as HTMLElement).focus({ preventScroll: true });
+      const target = dom.elementFromPoint(x, y);
+      const buttons = button === 1 ? 4 : button === 2 ? 2 : 1 << button;
+      fire(target, 'pointerdown', init(button, buttons)); fire(target, 'mousedown', init(button, buttons));
+      if (button === 0) {
+        pressed = controlAt(target);
+        if (pressed && typeof (pressed as HTMLElement).focus === 'function') (pressed as HTMLElement).focus({ preventScroll: true });
+      }
     },
-    up(button: number) {
+    up(button: number, clickCount = 0) {
       if (!active) return;
       const target = dom.elementFromPoint(x, y);
       fire(target, 'pointerup', init(button, 0)); fire(target, 'mouseup', init(button, 0));
-      // Clique só quando apertou e soltou no mesmo elemento (ou dentro dele), como no navegador.
-      if (button === 0 && target && pressed && (pressed === target || pressed.contains(target) || target.contains(pressed))) fire(target, 'click', init(0, 0));
+      if (button === 0) {
+        const released = controlAt(target);
+        const clicked = pressed;
+        pressed = null;
+        if (target && released && clicked && (clicked.contains(released) || released.contains(clicked))) {
+          const repeated = clickCount > 1 && lastClick && Math.hypot(x - lastClick.x, y - lastClick.y) <= 4;
+          lastClick = { x, y };
+          fire(target, 'click', { ...init(), detail: repeated ? clickCount : 1 });
+        }
+      }
       if (button === 2 && target) fire(target, 'contextmenu', init(2, 0));
-      pressed = null;
     },
     wheel(deltaY: number) {
       if (!active) return;
@@ -97,3 +110,14 @@ export function createVirtualCursor(dom: CursorDom) {
   };
 }
 export type VirtualCursor = ReturnType<typeof createVirtualCursor>;
+
+/** O Pointer Lock entrega mouse físico no elemento preso. Encaminha só uma vez para a interface virtual. */
+export function forwardLockedButton(cursor: VirtualCursor, event: MouseEvent) {
+  if (!event.isTrusted || !cursor.isActive()) return;
+  // Cancelar pointerdown suprime mousedown/mouseup no navegador. Esses eventos de mouse também cobrem
+  // o clique esquerdo enquanto o direito está pressionado no mapa rápido.
+  if (!event.type.startsWith('pointer')) event.preventDefault();
+  event.stopImmediatePropagation();
+  if (event.type === 'mousedown') cursor.down(event.button);
+  else if (event.type === 'mouseup') cursor.up(event.button, event.detail);
+}

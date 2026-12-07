@@ -174,16 +174,23 @@ export function createMissionNpcs() {
         const yaw = Math.atan2(viewFrom.x, viewFrom.z);
         visual.quaternion.setFromAxisAngle(up, yaw).premultiply(worldYaw);
         const sealCell = seals?.[(Math.abs(angle) > Math.PI / 2 ? 2 : 0) + Number(action)];
-        const cell = sealCell ?? ((view === 'back' ? back : view === 'side' ? side : undefined) ?? front);
-        const flip = !sealCell && cell === side && angle > 0;
+        let cell = sealCell ?? ((view === 'back' ? back : view === 'side' ? side : undefined) ?? front);
+        let flip = !sealCell && cell === side && angle > 0;
         if (cell !== lastCell || flip !== lastFlip) {
-          const map = textureFor(cell.path);
-          const next = frameFor(cell, map);
+          let map = textureFor(cell.path);
+          let next = frameFor(cell, map);
+          if (!next && !frame && cell !== front) {
+            // A vista lateral/traseira pode carregar depois do retrato.
+            cell = front;
+            flip = false;
+            map = textureFor(front.path);
+            next = frameFor(front, map);
+          }
           if (next) {
             frame = next;
             lastCell = cell;
             lastFlip = flip;
-            showingSeal = !!sealCell;
+            showingSeal = !!sealCell && cell === sealCell;
             material.map = map;
             visual.visible = true;
             for (let i = 0; i < uv.count; i++) {
