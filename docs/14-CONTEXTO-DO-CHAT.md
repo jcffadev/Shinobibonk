@@ -3665,3 +3665,9 @@ Registrei a confirmação do clima. A corrida fica visível no chão enquanto ho
 > Você está usando para analisar os documentos/md arquivos e tomar as melhores decisoes?
 
 As skills de contexto e movimentação orientaram a revisão dos documentos e do controlador. As escolhas agora confirmam a carta clicada, e o cursor virtual preserva o clique físico. Os NPCs usam o relógio visual, e o controlador dos inimigos descarta as poses interrompidas. Os testes por código seguem a política do projeto. A checagem em partida continua na fila.
+
+## 08/12/2026 · Fila do Codex
+
+> O que temos em sua fila?
+
+A próxima entrega de arte são as poses próprias de selos que faltam. A lista de validação em partida reúne cliques e movimentação, quedas, jutsus e Bijū, as arenas da Prova Chūnin e do Hagoromo e o acabamento e desempenho das quatro vilas. O clima já foi confirmado. O mapa de teste 3D continua pausado e o Jūbi aguarda o evento futuro. [Fila](13-PENDENCIAS-PARA-CONTINUAR.md#codex--resumo-da-fila).

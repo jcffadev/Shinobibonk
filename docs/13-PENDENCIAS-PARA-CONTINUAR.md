@@ -1,4 +1,13 @@
-# Fila atual do ShinobiBonk · 06/12/2026
+# Fila atual do ShinobiBonk · 08/12/2026
+
+## Codex · Resumo da fila
+
+1. **Arte pendente.** Criar poses próprias de selos para os conjuradores que ainda usam quadros de ação, respeitando as técnicas e os gestos de cada versão. Sete das 117 versões têm folhas dedicadas. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+2. **Elenco, cliques e animação em partida.** Conferir cartas com cursor preso e Tab, NPCs e monstros em rotação de câmera, corrida ao atacar, quedas até o selamento e as versões da Academia.
+3. **Combate e arenas em partida.** Conferir entrada e golpes das Bijū, efeitos de jutsus e fusões, Prova Chūnin e Hagoromo com C e X, incluindo a coleta e a saída. [Arenas](01-CAMERA-MAPAS-EVENTOS.md#arenas-de-evento--27112026) · [Efeitos](24-AUDITORIA-DE-EFEITOS.md).
+4. **Mapas e desempenho.** Vistoriar água e travessia nas quatro vilas, o mirante, escadas e telhados de Konoha e o FPS de GPU com a horda cheia.
+
+O mapa de teste 3D permanece pausado. A arte do Jūbi espera o evento próprio. O clima já foi confirmado em partida pelo usuário. As verificações com navegador seguem a política de testes.
 
 ## Codex · Cliques e animação · 06/12/2026
 

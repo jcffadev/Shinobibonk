@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 08/12/2026 · Consulta à fila do Codex
+
+- O resumo da fila identifica a próxima entrega de arte, os pontos para validar em partida e os estudos pausados.
+
 ## 06/12/2026 · Cliques nas cartas e poses em missão
 
 - Com o ponteiro preso, os eventos de ponteiro preservam os eventos de mouse usados pelo cursor virtual. O clique funciona entre o ícone e o texto da mesma opção. As cartas ficam no mesmo lugar ao passar o mouse.

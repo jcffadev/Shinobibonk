@@ -672,6 +672,12 @@ O jogador agora se apoia nas faces das coberturas, inclusive beirais. A escadari
 
 Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a recarga. A fila de arte avançou com efeitos animados para os 13 jutsus da auditoria. A conferência em partida e os refinamentos das Bijū seguem pendentes. [Auditoria](24-AUDITORIA-DE-EFEITOS.md#revisão-dos-13-jutsus--02122026).
 
+### 08/12/2026 · Fila do Codex
+
+**P:** Quais são as pendências do Codex?
+
+**R:** Os selos específicos dos conjuradores são a próxima entrega de arte. A fila reúne as verificações em partida das correções já integradas. O teste 3D está pausado e o clima já foi confirmado. [Estado da fila](13-PENDENCIAS-PARA-CONTINUAR.md#codex--resumo-da-fila).
+
 ## 5. Estado atual do projeto
 
 O protótipo **Mapa de teste 3D** está pausado. As missões usam o elenco com sprites. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
