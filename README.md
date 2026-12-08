@@ -10,9 +10,9 @@ Os NPCs de serviço têm silhuetas maiores em cena. Gamabunta usa a arte animada
 
 Sasuke e Sakura da Academia têm folhas de movimento e fotos próprias na seleção, no padrão do Naruto Academia. Os itens de arroz e pergaminho usam malhas menores no chão. [Revisão do elenco](docs/21-ELASTAO-DE-HEROIS.md#revisão-de-proporção--08122026).
 
-Só Naruto, Sasuke e Sakura da Academia começam jogáveis. Os seis Kages que aparecem em Naruto Clássico entram por missão e selamento. [Missões dos Kages](docs/21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
+Só Naruto, Sasuke e Sakura da Academia começam jogáveis. A primeira temporada cobre até o fim do Exame Chūnin. Hiruzen Sarutobi exige os 32 demais selamentos da temporada. [Elenco e missões](docs/21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
 
-Os seis Kages do Clássico e Sasuke Genin têm poses de conjuração em quatro quadros por vista. [Cobertura do elenco](docs/development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+Vinte e uma versões têm folhas de conjuração próprias. Haku alterna entre os gestos desenhados para Senbon de Gelo e Espelhos. [Cobertura do elenco](docs/development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 
 As recompensas de nível mostram efeitos, recarga e parceiros de fusão diretamente no card, com o nível atual da técnica parceira.
 

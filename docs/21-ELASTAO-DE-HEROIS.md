@@ -30,22 +30,26 @@ A grade e o detalhe da seleção usam os PNGs `public/assets/shinobis/*-academia
 
 ## Kages da primeira temporada · 08/12/2026
 
-Naruto, Sasuke e Sakura da Academia são os únicos iniciais. Entre os Kages podem ser desbloqueadas as versões presentes no Naruto Clássico. O critério inclui aparições no prólogo e em flashbacks. As seis versões são lendárias e exigem missão e selamento.
+Naruto, Sasuke e Sakura da Academia são os únicos iniciais. A primeira temporada usa as versões que aparecem do prólogo até o fim do Exame Chūnin, no episódio 67. Os Kages desbloqueáveis são Hiruzen, Minato Hokage e Rasa. Minato aparece no prólogo como Quarto Hokage. Rasa aparece antes da final do exame. [Guia oficial dos arcos](https://naruto-official.com/en/news/01_1282) · [Estreia de Minato](https://naruto.fandom.com/wiki/Enter%3A_Naruto_Uzumaki%21) · [Estreia de Rasa](https://naruto.fandom.com/wiki/Rasa).
 
 **Gestos de conjuração.** Os seis Kages têm oito quadros próprios cada. Hashirama aproxima e junta as mãos no Mokuton. Tobirama e Hiruzen têm preparo próprio para Suiton e a formação elemental. Minato junta as palmas no Selo do Ceifador. Tsunade estende a palma até o chão para Katsuyu. Rasa conduz o pó de ouro com as palmas abertas. Sasuke Genin usa uma folha própria inspirada no Katon. Os desenhos condensam os gestos em quatro quadros por vista. [Mokuton](https://naruto.fandom.com/wiki/Wood_Release_Secret_Technique%3A_Nativity_of_a_World_of_Trees) · [Selo do Ceifador](https://naruto.fandom.com/wiki/Dead_Demon_Consuming_Seal) · [Técnica de Invocação](https://naruto.fandom.com/wiki/Summoning_Technique) · [Rasa](https://naruto.fandom.com/wiki/Rasa) · [Sasuke aprende Katon com Fugaku](https://naruto-official.com/en/news/01_1856).
 
 | Kage | Mapa e dificuldade | Meta da missão | Requisito |
 | --- | --- | --- | --- |
-| Hashirama, Primeiro Hokage | Konoha · Kage | 7 min · 900 abates | Ter selado Tsunade Sannin |
-| Tobirama, Segundo Hokage | Kiri · Kage | 5 min · 750 abates | Ter selado Hashirama |
-| Hiruzen, Terceiro Hokage | Konoha · Kage | 6 min · 800 abates | Ter selado Orochimaru |
-| Minato, Quarto Hokage | Konoha · Kage | 6 min · 750 abates | Jogar com Minato Jōnin |
-| Tsunade, Quinta Hokage | Konoha · Kage | 5 min · 650 abates | Jogar com Tsunade Sannin |
+| Hiruzen, Terceiro Hokage | Konoha · Kage | 6 min · 800 abates | Ter os 32 outros selamentos da temporada |
+| Minato, Quarto Hokage | Konoha · Kage | 6 min · 750 abates | Ter selado Jiraiya e Kakashi |
 | Rasa, Quarto Kazekage | Suna · Kage | 5 min · 710 abates | Ter selado Gaara Genin |
 
-Ōnoki, Mei, Gengetsu e o Terceiro e o Quarto Raikage aparecem como **Em breve** na seleção. Podem continuar surgindo em encontros da missão, com a mesma chance de selamento como ajudantes. Registros de contas antigas são preservados. A temporada tem 44 versões disponíveis por início, missão ou evento.
+As 33 versões desbloqueáveis incluem:
 
-Referências da obra. [Primeiros Hokages, Hiruzen e Tsunade no Clássico](https://naruto-official.com/en/news/01_1287) · [Minato no prólogo do episódio 1](https://naruto.fandom.com/wiki/Enter%3A_Naruto_Uzumaki%21) · [Estreia de Rasa](https://naruto.fandom.com/wiki/Rasa) · [Estreia de Ōnoki no Shippūden](https://naruto.fandom.com/wiki/%C5%8Cnoki).
+- **Time 7.** Naruto Genin, Sasuke Genin, Sakura Genin e Kakashi Jōnin.
+- **Times 8, 10 e Guy.** Kiba, Hinata, Shino, Kurenai, Ino, Shikamaru, Chōji, Asuma, Lee, Neji, Tenten e Guy.
+- **Areia, Som e Névoa.** Gaara Genin, Temari, Kankurō, Rasa, Dosu, Zaku, Kin, Kabuto Clássico, Zabuza e Haku.
+- **Clã Hyūga, Academia, Hokages e Sannin.** Hanabi Clássico, Hiashi, Iruka, Minato Hokage, Hiruzen, Jiraiya e Orochimaru.
+
+Kabuto sai pela missão O Espião Médico, em Konoha Chūnin, após selar Orochimaru. Iruka conta para Hiruzen quando a Prova Chūnin concede o desbloqueio. Os três iniciais entram sem captura. O painel de missão mostra quantos selamentos faltam e lista os nomes. [Kabuto no episódio 23](https://naruto-official.com/en/anime/naruto1/list/01_247) · [Iruka no episódio 37](https://naruto-official.com/en/anime/naruto1/list/01_261).
+
+Hashirama e Tobirama estreiam no episódio 69, na invasão que segue a prova. Obito Genin e Minato Jōnin pertencem ao arco do Time Minato. Tsunade, Yamato, Itachi e Kisame ficam em **Em breve**, assim como Ōnoki e os Kages de arcos posteriores. Os encontros existentes e os históricos de conta são preservados. A rotação de Itachi e Kisame fica fora dos desbloqueios desta temporada. [Invasão de Konoha](https://naruto.fandom.com/wiki/Konoha_Crush_%28Arc%29) · [Time Minato](https://naruto.fandom.com/wiki/Team_Minato) · [Resumo oficial da invasão e da busca por Tsunade](https://naruto-official.com/en/news/01_1287).
 
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 

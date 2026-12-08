@@ -63,14 +63,16 @@ assert.equal(motionForms,HEROES.length);assert.equal(versionForms.size,HEROES.le
  const {familyVersions}=await import('../src/game/heroes.ts');
  for(const family of new Set(HEROES.map(h=>h.family))){const list=familyVersions(family);for(let i=1;i<list.length;i++){const a=calculateStats(list[i-1].id,1),b=calculateStats(list[i].id,1);assert.ok(b.maxHp>=a.maxHp&&b.damage>a.damage,list[i].id+' mais forte que '+list[i-1].id);}}}
 {// Cadeia de missões das versões: jogar com a anterior, dificuldade/abates crescentes, legado de saves pelo id base.
- const {UNLOCK_MISSIONS,missingRequirements}=await import('../src/game/unlockMissions.ts');const {HERO_BY_ID,familyVersions}=await import('../src/game/heroes.ts');const {STARTER_HEROES}=await import('../src/game/account.ts');
+ const {UNLOCK_MISSIONS,VERSION_MISSIONS,missingRequirements}=await import('../src/game/unlockMissions.ts');const {HERO_BY_ID,familyVersions}=await import('../src/game/heroes.ts');const {STARTER_HEROES}=await import('../src/game/account.ts');
  const rank={Genin:1,Chunin:2,Jonin:3,Kage:4};
  for(const h of HEROES){
   if(STARTER_HEROES.includes(h.id))continue;
   const m=UNLOCK_MISSIONS[h.id];assert.ok(m,'versão sem missão: '+h.id);
   const list=familyVersions(h.family),prev=list[list.findIndex(x=>x.id===h.id)-1];
   if(!prev)continue;
-  assert.equal(m.playWith,prev.id,h.id+' exige jogar com '+prev.id);
+  // O prólogo traz Minato Hokage antes de a forma Jōnin poder ser liberada na temporada.
+  const versionMission=h.id==='minato-hokage'?VERSION_MISSIONS[h.id]:m;
+  assert.equal(versionMission.playWith,prev.id,h.id+' exige jogar com '+prev.id+' na cadeia da família');
   const pm=UNLOCK_MISSIONS[prev.id];if(pm){assert.ok(rank[m.difficulty]>=rank[pm.difficulty]&&m.kills>pm.kills&&m.minute>=pm.minute,h.id+' mais difícil que a missão de '+prev.id);}
   assert.ok(m.kills>=300,h.id+' pede abates de versão');}
  assert.deepEqual(missingRequirements('naruto-genin',new Set(),()=>false),['naruto']);

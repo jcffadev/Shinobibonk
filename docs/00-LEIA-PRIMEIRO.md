@@ -8,7 +8,7 @@ Os NPCs de serviço e o Hagoromo do cenário estão 15% maiores. Os Sapos Sábio
 
 As folhas v2 de Sasuke e Sakura seguem a proporção chibi do Naruto Academia. A seleção usa retratos individuais dessa revisão. Bolinhos e morros de arroz têm 75% do tamanho anterior, e os pergaminhos têm 85%. [Arte e movimento](21-ELASTAO-DE-HEROIS.md#revisão-de-proporção--08122026).
 
-Os seis Kages do Clássico e Sasuke Genin têm desenhos próprios de conjuração em três quartos de frente e de costas. [Cobertura de selos e gestos](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+Vinte e uma versões têm desenhos próprios de conjuração em três quartos de frente e de costas. Haku, três versões de Gaara, dois Itachi e Kakashi Jōnin entraram no segundo lote. [Cobertura de selos e gestos](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 
 Nos cards de nível, a faixa de fusão mostra o parceiro e seu progresso para a Oficina. Os cards de pílula apresentam os ganhos e a prévia dos atributos da missão.
 
@@ -22,7 +22,7 @@ As 34 ferramentas do Hagoromo e as 24 fusões com receita têm efeitos animados.
 
 O **Mapa de teste 3D** foi retirado do menu inicial a pedido do usuário. O protótipo está pausado. [Registro](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 
-As quatro vilas receberam o mesmo sorteio de clima, com flocos de Haku, poeira de Gaara e areia dourada de Rasa. As 117 versões do elenco têm folhas próprias de derrota em oito poses. A temporada inclui 44 versões. Naruto, Sasuke e Sakura da Academia são os iniciais. Os demais dependem de progresso, inclusive os seis Kages do Clássico. As outras 73 ficam em “Em breve”. A Prova Chūnin tem uma floresta e uma sala de duelos. C leva ao espaço separado do Hagoromo. [Kages e missões](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026) · [Clima em missão](01-CAMERA-MAPAS-EVENTOS.md#clima-nas-quatro-vilas--26112026) · [Selamento](03-ALIADOS-E-SELAMENTO.md).
+As quatro vilas receberam o mesmo sorteio de clima, com flocos de Haku, poeira de Gaara e areia dourada de Rasa. As 117 versões do elenco têm folhas próprias de derrota. A primeira temporada inclui 36 versões até o episódio 67. Naruto, Sasuke e Sakura da Academia são os iniciais. Hiruzen Sarutobi exige os 32 demais selamentos. As 81 versões fora da temporada aparecem em “Em breve”. A Prova Chūnin tem uma floresta e uma sala de duelos. C leva ao espaço separado do Hagoromo. [Elenco e missões](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026) · [Clima em missão](01-CAMERA-MAPAS-EVENTOS.md#clima-nas-quatro-vilas--26112026) · [Selamento](03-ALIADOS-E-SELAMENTO.md).
 
 Este documento resume o que é decisão de produto e o que o código da base atual realmente executa. A referência técnica detalhada é [12-ARQUITETURA-E-ESTADO-DO-CODIGO.md](12-ARQUITETURA-E-ESTADO-DO-CODIGO.md).
 

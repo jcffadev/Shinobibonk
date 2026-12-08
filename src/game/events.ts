@@ -27,7 +27,7 @@ export type EventPrize = { id: string; label: string; lamens: number };
 /** Elenco da 1ª temporada: Academia e Genin (inclui o Trio do Som, que era genin na Prova Chūnin). */
 export const SEASON_ONE_ROSTER = [
   'naruto', 'naruto-genin', 'sasuke', 'sakura', 'ino', 'shikamaru', 'choji', 'kiba', 'hinata', 'shino',
-  'lee', 'neji', 'tenten', 'gaara', 'temari', 'kankuro', 'dosu', 'zaku', 'kin', 'obito',
+  'lee', 'neji', 'tenten', 'gaara', 'temari', 'kankuro', 'dosu', 'zaku', 'kin',
 ] as const;
 
 const FOREST = { map: 'folha' as MapId, difficulty: 'Genin' as Difficulty, minute: 2, kills: 150, phase: 'Floresta da Morte' };

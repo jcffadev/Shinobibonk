@@ -1,4 +1,5 @@
 import { academyFormArt } from './academyVersions.ts';
+import type { Technique } from './heroes.ts';
 import { ROSTER_EXPANSION, chibiMotionArt, expansionSheet } from './rosterExpansion.ts';
 import { KAKASHI_DMS_FORM } from './susanoo.ts';
 type DirectionalSheet = { path: string; rows: number; firstRow?: number; cast?: boolean };
@@ -101,7 +102,28 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'minato-15': true,
   'tsunade-15': true,
   'rasa-1': true,
+  'haku-1': true,
+  'gaara-1': true,
+  'gaara-15': true,
+  'gaara-30': true,
+  'itachi-1': false,
+  'itachi-15': false,
+  'kakashi-1': false,
 };
+export type HandGesture = boolean | 'one-hand';
+
+/** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */
+export function handGestureForTechnique(family: string, level: number, t: Pick<Technique, 'name' | 'school' | 'element'>): HandGesture {
+  if (family === 'haku' && level === 1) {
+    if (t.name === 'Senbon de Gelo') return 'one-hand';
+    return t.name === 'Espelhos Demoníacos de Gelo';
+  }
+  if (family === 'gaara') return t.element === 'Areia' && /Caixão|Sepultamento|Funeral|Garra de Areia/.test(t.name);
+  if (family === 'itachi') return t.school === 'Ninjutsu' && t.element === 'Fogo';
+  if (family === 'kakashi' && level === 1) return t.school === 'Ninjutsu' && (t.element === 'Água' || t.element === 'Terra');
+  return t.school !== 'Taijutsu' && !t.name.includes('Rasengan');
+}
+
 export function handSealArt(family: string, level: number) {
   const academy = academyFormArt(family, level);
   if (academy) return { path: academy.seals, row: 0, rows: 2, directional: true };
@@ -109,6 +131,7 @@ export function handSealArt(family: string, level: number) {
   const ultimate = CASTING_FORMS[form];
   if (ultimate !== undefined) return {
     path: `/assets/shinobi-motion/${form}-casting-v1.png`, row: 0, rows: 2, directional: true, ultimate,
+    oneHandPath: form === 'haku-1' ? '/assets/shinobi-motion/haku-1-one-hand-v1.png' : undefined,
   };
   const row = family === 'naruto' ? narutoSealForms.indexOf(level) : -1;
   if (row >= 0) return { path: NARUTO_HAND_SEALS, row };

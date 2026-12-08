@@ -6,7 +6,7 @@ import { HAND_SEALS, CROSS_SEAL, SEAL_RULES, sealSequence, sealDue, sealLabel } 
 import { HEROES } from '../src/game/heroes.ts';
 
 import { formAt } from '../src/game/evolution.ts';
-import { handSealArt } from '../src/game/directionalArt.ts';
+import { handGestureForTechnique, handSealArt } from '../src/game/directionalArt.ts';
 import { decodePng, cellShape } from '../scripts/audit-walk-sheets.mjs';
 
 const names = t => sealSequence(t).map(s => s.name);
@@ -77,9 +77,17 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     for (let row = art.row; row < art.row + rows; row++) for (let col = 0; col < 4; col++) {
       assert.ok(!cellShape(png, col * w, row * h, w, h).empty, hero.id + ' selo ' + row + '/' + col);
     }
+    if (art.oneHandPath) {
+      const single = decodePng('public' + art.oneHandPath);
+      assert.deepEqual([single.width, single.height], [416, 208]);
+      for (let row = 0; row < 2; row++) for (let col = 0; col < 4; col++) {
+        assert.ok(!cellShape(single, col * 104, row * 104, 104, 104).empty, 'selo de uma mão ' + row + '/' + col);
+      }
+    }
   }
   assert.deepEqual(registered.sort(), [
-    'hashirama', 'hiruzen', 'minato-hokage', 'naruto', 'naruto-genin',
+    'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hashirama', 'hiruzen', 'itachi', 'itachi-akatsuki', 'kakashi',
+    'minato-hokage', 'naruto', 'naruto-genin',
     'naruto-kyuubi', 'naruto-shippuden', 'rasa', 'sakura-academia',
     'sasuke', 'sasuke-academia', 'tobirama', 'tsunade-hokage', 'zabuza',
   ]);
@@ -92,6 +100,30 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     assert.equal(png.height, 208, art.path);
   }
   assert.equal(handSealArt('sasuke', formAt('sasuke').level).ultimate, false);
+});
+
+test('Haku, Gaara, Itachi e Kakashi escolhem o gesto pela técnica', () => {
+  const gesture = (id, name) => {
+    const hero = HEROES.find(h => h.id === id);
+    const technique = hero.techniques.find(t => t.name === name);
+    assert.ok(technique, name);
+    return handGestureForTechnique(hero.family, formAt(id).level, technique);
+  };
+  assert.equal(gesture('haku', 'Senbon de Gelo'), 'one-hand');
+  assert.equal(gesture('haku', 'Espelhos Demoníacos de Gelo'), true);
+  assert.equal(gesture('haku', 'Shuriken'), false);
+  for (const id of ['gaara', 'gaara-kazekage']) {
+    assert.equal(gesture(id, 'Caixão de Areia'), true);
+    assert.equal(gesture(id, 'Onda de Areia'), false);
+  }
+  assert.equal(gesture('gaara-alianca', 'Garra de Areia'), true);
+  for (const id of ['itachi', 'itachi-akatsuki']) {
+    assert.equal(gesture(id, 'Fênix de Fogo'), true);
+    assert.equal(gesture(id, 'Corvos Ilusórios'), false);
+  }
+  assert.equal(gesture('itachi-akatsuki', 'Tsukuyomi'), false);
+  assert.equal(gesture('kakashi', 'Dragão de Água'), true);
+  assert.equal(gesture('kakashi', 'Raikiri'), false, 'usa a pose própria do golpe');
 });
 
 test('Guardião e Mega Elite iniciam a pose quando abre a preparação da técnica', () => {

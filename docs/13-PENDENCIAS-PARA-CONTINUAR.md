@@ -1,13 +1,13 @@
 # Fila atual do ShinobiBonk · 08/12/2026
 
-## Primeira temporada · Kages do Clássico
+## Primeira temporada · Até o Exame Chūnin
 
-- **Implementado.** Só Naruto, Sasuke e Sakura da Academia começam jogáveis. Os seis Kages do Clássico dependem de missão e selamento. Ōnoki e os demais Kages do Shippūden ficam em “Em breve” na seleção e mantêm os encontros da missão. [Missões](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
-- **PENDENTE DE VALIDAÇÃO E2E.** Conferir os cards em conta nova e em conta com selamentos antigos e concluir uma missão de Kage com liberação da versão correta.
+- **Implementado.** O elenco elegível termina no episódio 67. Só Naruto, Sasuke e Sakura da Academia começam jogáveis. Hiruzen é o único Kage que exige todos os 32 outros selamentos. [Missões e elenco](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
+- **PENDENTE DE VALIDAÇÃO E2E.** Conferir as telas em contas novas e antigas, abrir a lista de capturas pendentes do Sarutobi, concluir a última captura e selar Hiruzen na missão.
 
 ## Codex · Resumo da fila
 
-1. **Arte em andamento.** Os seis Kages do Clássico e Sasuke Genin já têm folhas de conjuração. São 14 das 117 versões com folhas dedicadas. Seguir com os conjuradores que ainda usam quadros de ação, respeitando as técnicas e os gestos de cada forma. **PENDENTE DE VALIDAÇÃO E2E.** Conferir os sete novos gestos com rotação de câmera, Ultimate e transição da corrida. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+1. **Arte em andamento.** São 21 das 117 versões com folhas dedicadas de conjuração. O segundo lote inclui Haku, três versões de Gaara, dois Itachi e Kakashi Jōnin. Seguir com os conjuradores que usam quadros de ação, respeitando o gesto de cada técnica. **PENDENTE DE VALIDAÇÃO E2E.** Conferir a leitura dos gestos em partida, a direção e a transição da corrida. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 2. **Elenco, cliques e animação em partida.** Conferir cartas com cursor preso e Tab, NPCs e monstros em rotação de câmera, corrida ao atacar, quedas até o selamento e as versões da Academia.
 3. **Combate e arenas em partida.** Conferir entrada e golpes das Bijū, efeitos de jutsus e fusões, Prova Chūnin e Hagoromo com C e X, incluindo a coleta e a saída. [Arenas](01-CAMERA-MAPAS-EVENTOS.md#arenas-de-evento--27112026) · [Efeitos](24-AUDITORIA-DE-EFEITOS.md).
 4. **Mapas e desempenho.** Vistoriar água e travessia nas quatro vilas, o mirante, escadas e telhados de Konoha e o FPS de GPU com a horda cheia.

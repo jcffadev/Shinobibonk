@@ -515,6 +515,23 @@ test('conjuração mostra os quatro quadros em cada vista e preserva corrida e g
   }
 });
 
+test('Haku troca entre a folha de uma mão e a dos Espelhos conforme a conjuração', t => {
+  t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
+  const motion = M.createPlayerMotion(new THREE.Scene(), sprite, 'haku', false);
+  for (const [gesture, atlas] of [['one-hand', 'haku-1-one-hand-v1.png'], [true, 'haku-1-casting-v1.png']]) {
+    for (const rear of [false, true]) {
+      motion.cancelAttack();
+      motion.attack(false, false, false, undefined, gesture, rear, .4);
+      motion.update(.35, 0, 1, 1, false, rear, false, 1, 0, false, false, 0, 0);
+      assert.ok(motion.atlas().endsWith(atlas));
+      assert.equal(sprite.material.map.offset.y, rear ? 0 : .5);
+      assert.equal(motion.debug().frame, 3);
+    }
+  }
+  motion.dispose();
+});
+
 test('interromper a animação do inimigo descarta golpes visuais antigos e permite retomar', t => {
   t.mock.method(THREE.TextureLoader.prototype,'load',path=>new THREE.Texture({width:128,height:128,path}));
   const sprite=new THREE.Sprite(new THREE.SpriteMaterial());

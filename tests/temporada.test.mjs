@@ -4,29 +4,31 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-  SEASON_ROSTER, SEASON_STARTERS, SEASON_TEAMS, CAPTURE_CHANCE, SEAL_ATTEMPTS, ORGANIZATION_EVENT, afterFailedSeal, captureChance,
+  SEASON_ROSTER, SEASON_STARTERS, SEASON_TEAMS, HIRUZEN_REQUIRED_CAPTURES, CAPTURE_CHANCE, SEAL_ATTEMPTS, ORGANIZATION_EVENT, afterFailedSeal, captureChance, seasonOrganizationTargets,
   captureOdds, hasSeasonMission, inSeason, organizationReady, organizationStatus, sealSucceeds, seasonTeam, seasonVersion, teamOrder,
 } from '../src/game/season.ts';
 import { HEROES, HERO_BY_ID } from '../src/game/heroes.ts';
-import { UNLOCK_MISSIONS, activeMission } from '../src/game/unlockMissions.ts';
+import { UNLOCK_MISSIONS, activeMission, missingRequirements } from '../src/game/unlockMissions.ts';
 import { STARTER_HEROES, TEST_UNLOCK_ALL, isHeroPlayable, isMapUnlocked, isDifficultyUnlocked, comingSoon, sealForAccount, sealedHeroes, unlockedHeroes } from '../src/game/account.ts';
 import { CHUNIN_EXAM, eventUnlocks } from '../src/game/events.ts';
 import { memoryStorage } from './helpers/load.mjs';
 
 const ids = Object.keys(SEASON_ROSTER), byRank = r => ids.filter(id => SEASON_ROSTER[id] === r).sort();
 
-test('elenco: trio da Academia inicial, épicos, lendários e Akatsuki pedidos', () => {
+test('elenco até o fim do Exame Chūnin: trio da Academia inicial e versões da época', () => {
   for (const id of ids) assert.ok(HERO_BY_ID[id], id + ' existe');
   const starters = ['naruto', 'sasuke-academia', 'sakura-academia'];
   assert.deepEqual(SEASON_STARTERS, starters);
   assert.deepEqual(STARTER_HEROES, starters);
-  assert.deepEqual(byRank('epico'), ['jiraiya', 'orochimaru', 'tsunade']);
-  assert.deepEqual(byRank('lendario'), ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']);
-  assert.deepEqual(byRank('akatsuki'), ['itachi-akatsuki', 'kisame']);
+  assert.equal(ids.length, 36);
+  assert.deepEqual(byRank('epico'), ['jiraiya', 'orochimaru']);
+  assert.deepEqual(byRank('lendario'), ['hiruzen', 'minato-hokage', 'rasa']);
+  assert.deepEqual(byRank('akatsuki'), []);
   assert.deepEqual(byRank('chunin'), ['iruka'], 'Iruka é Chūnin na obra');
-  for (const id of ['kakashi', 'kurenai', 'guy', 'asuma', 'minato', 'yamato', 'hiashi', 'zabuza']) assert.equal(SEASON_ROSTER[id], 'jonin', id);
-  for (const id of ['dosu', 'zaku', 'kin', 'hanabi', 'haku', 'sasuke', 'sakura']) assert.equal(SEASON_ROSTER[id], 'genin', id);
-  for (const id of ['naruto-shippuden', 'kakashi-hokage', 'gaara-kazekage', 'naruto-hokage', 'itachi', 'madara', 'kidomaru', 'sai'])
+  for (const id of ['kakashi', 'kurenai', 'guy', 'asuma', 'hiashi', 'zabuza']) assert.equal(SEASON_ROSTER[id], 'jonin', id);
+  for (const id of ['dosu', 'zaku', 'kin', 'hanabi', 'haku', 'sasuke', 'sakura', 'kabuto']) assert.equal(SEASON_ROSTER[id], 'genin', id);
+  for (const id of ['naruto-shippuden', 'kakashi-hokage', 'gaara-kazekage', 'naruto-hokage', 'itachi', 'madara', 'kidomaru', 'sai',
+    'minato', 'obito', 'yamato', 'hashirama', 'tobirama', 'tsunade', 'tsunade-hokage', 'itachi-akatsuki', 'kisame'])
     assert.ok(!inSeason(id) && comingSoon(id), id + ' fica "Em breve"');
 });
 
@@ -40,12 +42,12 @@ test('conta nova joga com a Academia e precisa progredir para liberar os Genin',
   assert.equal(HEROES.filter(h => !inSeason(h.id)).length, HEROES.length - ids.length);
 });
 
-test('só Kages do Clássico liberam a conta, preservando encontros e registros antigos', () => {
+test('o corte de desbloqueios preserva encontros e registros de outras versões', () => {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   const storage = memoryStorage({ sb_unlocked_heroes_v1: '["onoki"]', sb_sealed_heroes_v1: '["onoki"]' });
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage });
   try {
-    for (const id of ['onoki', 'mei', 'gengetsu', 'raikage-terceiro', 'raikage-quarto']) {
+    for (const id of ['onoki', 'mei', 'gengetsu', 'raikage-terceiro', 'raikage-quarto', 'hashirama', 'tobirama', 'tsunade-hokage']) {
       assert.equal(isHeroPlayable(id), false, id);
       assert.ok(comingSoon(id), id);
       assert.equal(activeMission(id), undefined, id);
@@ -56,21 +58,57 @@ test('só Kages do Clássico liberam a conta, preservando encontros e registros 
     }
     assert.deepEqual([...sealedHeroes()], ['onoki']);
     assert.deepEqual([...unlockedHeroes()], [...STARTER_HEROES, 'onoki']);
-    for (const id of byRank('lendario')) {
+    for (const id of ['minato-hokage', 'rasa']) {
       assert.equal(isHeroPlayable(id), false, id);
       sealForAccount(id);
       assert.equal(isHeroPlayable(id), true, id + ' liberado pelo selamento');
     }
-    assert.equal(activeMission('minato-hokage').playWith, 'minato');
-    assert.equal(activeMission('tsunade-hokage').playWith, 'tsunade');
+    assert.equal(activeMission('minato-hokage').playWith, undefined);
+    assert.deepEqual(activeMission('minato-hokage').requires, ['jiraiya', 'kakashi']);
+    assert.deepEqual(activeMission('rasa').requires, ['gaara']);
     const main = fs.readFileSync('src/main.tsx', 'utf8');
     assert.match(main, /return saved && isHeroPlayable\(saved\.heroId\) \? saved : null/);
     const canvas = fs.readFileSync('src/scene/GameCanvas.tsx', 'utf8');
-    assert.match(canvas, /camp\?\.fallenMegas[\s\S]*?const account=!!entry\.account&&inSeason\(shinobi\.id\)/);
+    assert.match(canvas, /camp\?\.fallenMegas[\s\S]*?const account=!!entry\.account&&canSealForAccount\(shinobi\.id\)/);
   } finally {
     if (original) Object.defineProperty(globalThis, 'localStorage', original);
     else delete globalThis.localStorage;
   }
+});
+
+test('Hiruzen exige as 32 capturas alcançáveis e só é selado após a última', t => {
+  const restore = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: memoryStorage() });
+  t.after(() => {
+    if (restore) Object.defineProperty(globalThis, 'localStorage', restore);
+    else delete globalThis.localStorage;
+  });
+  const expected = ids.filter(id => !SEASON_STARTERS.includes(id) && id !== 'hiruzen');
+  assert.equal(expected.length, 32);
+  assert.deepEqual(HIRUZEN_REQUIRED_CAPTURES, expected);
+  assert.deepEqual(activeMission('hiruzen').requires, expected);
+  sealForAccount('hiruzen');
+  assert.equal(isHeroPlayable('hiruzen'), false);
+
+  const examComplete = Object.fromEntries(CHUNIN_EXAM.duels.map(d => [d.id, 'naruto']));
+  for (const id of eventUnlocks(examComplete)) sealForAccount(id);
+  let progress = true;
+  while (progress) {
+    progress = false;
+    for (const id of expected.filter(id => id !== 'kabuto')) {
+      if (!activeMission(id) || sealedHeroes().has(id) || missingRequirements(id, sealedHeroes()).length) continue;
+      sealForAccount(id);
+      progress = true;
+    }
+  }
+  assert.deepEqual(missingRequirements('hiruzen', sealedHeroes()), ['kabuto']);
+  assert.deepEqual(missingRequirements('kabuto', sealedHeroes()), []);
+  sealForAccount('hiruzen');
+  assert.equal(isHeroPlayable('hiruzen'), false);
+  sealForAccount('kabuto');
+  assert.deepEqual(missingRequirements('hiruzen', sealedHeroes()), []);
+  sealForAccount('hiruzen');
+  assert.equal(isHeroPlayable('hiruzen'), true);
 });
 
 test('missões: genin, jōnin, épicos e lendários por missão; Iruka e Akatsuki só por evento', () => {
@@ -101,7 +139,8 @@ test('captura: chance por rank, 3 tentativas e fuga', () => {
 test('evento "Uma nova Organização surge!": rotação, metas e chances baixas', () => {
   assert.equal(ORGANIZATION_EVENT.title, 'Uma nova Organização surge!');
   assert.deepEqual(ORGANIZATION_EVENT.targets.map(t => t.heroId), ['kisame', 'itachi-akatsuki']);
-  for (const t of ORGANIZATION_EVENT.targets) { assert.ok(t.appearChance <= .25 && t.kills >= 2500 && t.minute >= 10, t.heroId + ' difícil'); for (const r of t.requires) assert.ok(inSeason(r)); }
+  for (const t of ORGANIZATION_EVENT.targets) assert.ok(t.appearChance <= .25 && t.kills >= 2500 && t.minute >= 10, t.heroId + ' difícil');
+  assert.deepEqual(seasonOrganizationTargets, [], 'a rotação da Akatsuki não oferece capturas nesta temporada');
   const open = organizationStatus(Date.UTC(2026, 10, 27, 12));
   assert.equal(open.active, true); assert.equal(open.changesAt, Date.UTC(2026, 10, 30, 3));
   const closed = organizationStatus(Date.UTC(2026, 11, 1, 12));
@@ -128,7 +167,9 @@ test('lista por time: Time 7 primeiro (Naruto, Sasuke, Sakura, Kakashi) e "Em br
   assert.equal(SEASON_TEAMS[0].name, 'Time 7');
   const order = ['naruto', 'sasuke', 'sakura', 'kakashi'].map(teamOrder);
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
-  assert.ok(teamOrder('madara') > teamOrder('kisame')); assert.equal(seasonTeam('madara'), 'Em breve');
+  assert.ok(teamOrder('madara') > teamOrder('kabuto'));
+  assert.equal(seasonTeam('madara'), 'Em breve');
+  assert.equal(seasonTeam('kisame'), 'Em breve');
 });
 
 test('mapas e dificuldades pelo progresso', () => {
@@ -150,7 +191,7 @@ test('ligações na interface e na partida', () => {
   assert.ok(main.includes('className="seal-escape-banner" role="alert"') && main.includes('className="seal-odds"'), 'aviso de fuga e chance no card');
   assert.ok(canvas.includes('const org=organizationCandidate();') && canvas.includes('const m=activeMission(h.id);'));
   assert.ok(canvas.includes('!!seasonVersion(h.id,familyVersions(h.id).map(v=>v.id))'), 'Mega Elite: qualquer um da temporada (02/12/2026)');
-  assert.ok(main.includes('for(const id of eventUnlocks(done))if(!unlockedHeroes().has(id))sealForAccount(id);'));
+  assert.ok(main.includes('for(const id of eventUnlocks(done))if(!sealedHeroes().has(id))sealForAccount(id);'));
   assert.ok(select.includes("'🔒 Em breve · próxima temporada'") && select.includes('teamOrder(a.id) - teamOrder(b.id)') && select.includes('className="cs-team-heading"'));
   assert.ok(events.includes('<OrganizationEvent />'));
 });
@@ -187,9 +228,9 @@ test('liberação na conta só por missão; Mega Elite pode ser qualquer um; Sas
   // Usuário: "Os mega elites, podem aparecer TODOS, problema é os personagens que serão liberados para a conta, precisa das missões para ir liberando."
   const { ACADEMY_VERSIONS, ACADEMY_ART_READY } = await import('../src/game/academyVersions.ts');
   const { missingRequirements } = await import('../src/game/unlockMissions.ts');
-  assert.deepEqual(missingRequirements('hiruzen', new Set(), () => false), ['orochimaru'], 'Hiruzen só depois de selar o Orochimaru');
+  assert.deepEqual(missingRequirements('hiruzen', new Set(), () => false), HIRUZEN_REQUIRED_CAPTURES);
   const canvas = fs.readFileSync('src/scene/GameCanvas.tsx', 'utf8');
-  assert.ok(canvas.includes('const m=activeMission(h.id);return m&&') && canvas.includes('missingRequirements(h.id,sealedHeroes()).length===0&&!unlockedHeroes().has(h.id)'), 'Shinobi para selar só com a missão aberta');
+  assert.ok(canvas.includes('const m=activeMission(h.id);return m&&') && canvas.includes('missingRequirements(h.id,sealed).length===0&&!sealed.has(h.id)'), 'Shinobi para selar só com a missão aberta');
   assert.deepEqual(ACADEMY_VERSIONS.map(v => v.id), ['sasuke-academia', 'sakura-academia']);
   for (const id of ACADEMY_ART_READY) { assert.ok(HERO_BY_ID[id], id + ' entra no elenco com a arte pronta'); assert.ok(STARTER_HEROES.includes(id)); }
   const heroes = fs.readFileSync('src/game/heroes.ts', 'utf8'), missions = fs.readFileSync('src/game/unlockMissions.ts', 'utf8');

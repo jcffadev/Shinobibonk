@@ -9,7 +9,7 @@
 // Os três shinobis da Academia são iniciais, inclusive ao carregar contas existentes.
 export const STARTER_HEROES = [...SEASON_STARTERS];
 const UNLOCKED_KEY = 'sb_unlocked_heroes_v1';
-import { SEASON_STARTERS, inSeason } from './season.ts';
+import { HIRUZEN_REQUIRED_CAPTURES, SEASON_STARTERS, inSeason } from './season.ts';
 const SEALED_KEY = 'sb_sealed_heroes_v1';
 const RESEARCH_KEY = 'sb_research_v1';
 
@@ -43,11 +43,16 @@ export function isHeroPlayable(id: string) { if (testMode()) return true; if (!i
 export const comingSoon = (id: string) => !inSeason(id);
 export function sealedHeroes(): Set<string> { return new Set(read<string[]>(SEALED_KEY, [])); }
 
+export function canSealForAccount(id: string, sealed: ReadonlySet<string> = sealedHeroes()) {
+  return inSeason(id) && (id !== 'hiruzen' || HIRUZEN_REQUIRED_CAPTURES.every(required => sealed.has(required)));
+}
+
 /** Selamento de conta: libera o shinobi para jogar e libera as técnicas únicas dele para os outros. */
 export function sealForAccount(id: string) {
-  if (!inSeason(id)) return;
+  const sealed = sealedHeroes();
+  if (!canSealForAccount(id, sealed)) return;
   const unlocked = new Set(read<string[]>(UNLOCKED_KEY, [])); unlocked.add(id); write(UNLOCKED_KEY, [...unlocked]);
-  const sealed = sealedHeroes(); sealed.add(id); write(SEALED_KEY, [...sealed]);
+  sealed.add(id); write(SEALED_KEY, [...sealed]);
 }
 
 /** Eventos do anime (25/11/2026): duelos vencidos, `{ [duelo]: shinobi que venceu }` (src/game/events.ts). */

@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 08/12/2026 · Elenco até o Exame Chūnin e novos gestos
+
+- A temporada termina no episódio 67 do Clássico. Só o trio da Academia começa disponível. São 36 versões elegíveis, com a entrada de Kabuto Clássico por missão. A seleção e os eventos respeitam o recorte da temporada.
+- Rasa e Minato Hokage têm as próprias missões. Hiruzen Sarutobi exige o selamento dos 32 demais shinobis desbloqueáveis da temporada. O painel informa o progresso e lista os que faltam.
+- Oito folhas novas para sete versões. Haku tem gestos separados para Senbon de Gelo e Espelhos. As três versões de Gaara abrem a palma e fecham o punho, com a cabaça nas costas. Itachi ANBU e Akatsuki usam preparo de Katon, e Kakashi Jōnin usa os novos selos em Suiton e Doton.
+- TypeScript, 461 testes com cobertura e build passaram. A prova detectou um desbloqueio antecipado de Hiruzen. Também foram conferidos 64 quadros e a renderização do painel de capturas em Node.
+- **PENDENTE DE VALIDAÇÃO E2E.** Conferir os gestos com rotação de câmera e a missão do Sarutobi ao completar a última captura.
+
 ## 08/12/2026 · Informações nos cards de nível
 
 - As recompensas de nível usam cabeçalhos de raridade mais compactos. O corpo separa nível, elemento, escola, forma, efeitos, dano por acerto e recarga. Preparações exibem duração. As pílulas listam efeitos, técnicas afetadas e valores antes e depois.

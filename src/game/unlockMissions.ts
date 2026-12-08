@@ -3,7 +3,7 @@ import type { MapId } from './maps';
 import { unlockedHeroes } from './account.ts';
 import { ROSTER_EXPANSION } from './rosterExpansion.ts';
 import { KAKASHI_DMS } from './susanoo.ts';
-import { SEASON_ROSTER, hasSeasonMission, type SeasonRank } from './season.ts';
+import { HIRUZEN_REQUIRED_CAPTURES, SEASON_ROSTER, hasSeasonMission, type SeasonRank } from './season.ts';
 import { academyFor } from './academyVersions.ts';
 
 /**
@@ -101,7 +101,11 @@ const SEASON_NEW_MISSIONS: Record<string, UnlockMission> = {
   sakura: academyFor('sakura') ? V(academyFor('sakura')!, 'folha', 'Genin', 3, 300, 'A Bandana de Sakura', 'Jogando com Sakura Academia, forme-se no exame e entre no Time 7.') : { map: 'folha', difficulty: 'Genin', minute: 1, kills: 130, requires: ['sasuke'], title: 'Time 7', story: 'Sakura segue Sasuke até o campo de treino do Time 7.' },
   asuma: { map: 'folha', difficulty: 'Chunin', minute: 3, kills: 320, requires: ['shikamaru'], title: 'O Mestre do Time 10', story: 'Shikamaru leva você ao tabuleiro de shōgi do Asuma.' },
 };
-const SEASON_PATCH: Record<string, Partial<UnlockMission>> = { yamato: { requires: ['kakashi'] } };
+const SEASON_PATCH: Record<string, Partial<UnlockMission>> = {
+  yamato: { requires: ['kakashi'] },
+  'minato-hokage': { playWith: undefined, requires: ['jiraiya', 'kakashi'] },
+  hiruzen: { requires: [...HIRUZEN_REQUIRED_CAPTURES] },
+};
 const DIFF_ORDER = ['Genin', 'Chunin', 'Jonin', 'Kage'] as const;
 const atLeast = (d: Difficulty, min: Difficulty) => DIFF_ORDER.indexOf(d as typeof DIFF_ORDER[number]) >= DIFF_ORDER.indexOf(min as typeof DIFF_ORDER[number]) ? d : min;
 function seasonMission(id: string, m: UnlockMission, rank: SeasonRank | undefined): UnlockMission {

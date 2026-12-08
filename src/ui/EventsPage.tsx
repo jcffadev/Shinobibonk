@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { EVENTS, duelAvailable, eventPhases, eventProgress, type EventDuel } from '../game/events';
 import { eventDuelsDone, eventPrizesClaimed, isHeroPlayable, sealedHeroes, unlockedHeroes } from '../game/account';
-import { CAPTURE_CHANCE, ORGANIZATION_EVENT, SEAL_ATTEMPTS, captureOdds, organizationStatus } from '../game/season';
+import { CAPTURE_CHANCE, ORGANIZATION_EVENT, SEAL_ATTEMPTS, captureOdds, organizationStatus, seasonOrganizationTargets } from '../game/season';
 import { HERO_BY_ID, familyOf } from '../game/heroes';
 import { HeroPortrait } from './RunSheet';
 import '../events.css';
@@ -19,7 +19,7 @@ export function EventsPage({ heroId, onPlay, onBack }: { heroId: string; onPlay:
   // Joga com a versão escolhida quando ela é da mesma família do lado (ex.: Naruto Genin no lado do Naruto).
   const playAs = (side: string) => familyOf(heroId) === familyOf(side) && isHeroPlayable(heroId) ? heroId : side;
   return <div className="ev-page">
-    <header className="ms-top"><button type="button" className="ms-back" onClick={onBack}><kbd>Esc</kbd> Voltar</button><h1>Eventos</h1><span className="ev-season">Temporada 1 · Academia e Genin</span></header>
+    <header className="ms-top"><button type="button" className="ms-back" onClick={onBack}><kbd>Esc</kbd> Voltar</button><h1>Eventos</h1><span className="ev-season">Temporada 1 · Exame Chūnin</span></header>
     {EVENTS.map(event => {
       const progress = eventProgress(event, done);
       const phases = [...new Set(event.duels.map(d => d.phase))];
@@ -65,6 +65,7 @@ const when = (t: number) => new Date(t).toLocaleDateString('pt-BR', { day: '2-di
  * difíceis, chance baixa de aparecer e de selar (3 tentativas). As regras ficam em src/game/season.ts.
  */
 function OrganizationEvent() {
+  if (!seasonOrganizationTargets.length) return null;
   const status = organizationStatus(Date.now()), sealed = sealedHeroes(), unlocked = unlockedHeroes();
   const name = (id: string) => HERO_BY_ID[id]?.name ?? id;
   const odds = captureOdds(CAPTURE_CHANCE.akatsuki, SEAL_ATTEMPTS);
@@ -74,7 +75,7 @@ function OrganizationEvent() {
         <p className="ev-reward">{status.active ? `Aberto até ${when(status.changesAt)}.` : `Fechado · volta em ${when(status.changesAt)}.`} Cumpridas as metas, cada membro tem uma chance de aparecer por partida. Derrotado, vira Shinobi para selar: {pct(CAPTURE_CHANCE.akatsuki)} por tentativa, {SEAL_ATTEMPTS} tentativas ({pct(odds)} no total); depois ele escapa.</p></div>
     </div>
     <div className="ev-duels">
-      {ORGANIZATION_EVENT.targets.map(t => {
+      {seasonOrganizationTargets.map(t => {
         const got = unlocked.has(t.heroId), missing = t.requires.filter(r => !sealed.has(r));
         return <article key={t.heroId} className={'ev-duel' + (got ? ' done' : '') + (status.active ? '' : ' locked')}>
           <div className="ev-sides"><span className={got ? '' : 'ev-locked-side'}><HeroPortrait id={t.heroId}/><b>{name(t.heroId)}</b></span></div>

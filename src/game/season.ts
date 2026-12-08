@@ -11,7 +11,8 @@ import { ACADEMY_ART_READY } from './academyVersions.ts';
  * 'Uma nova Organização surge!' Faça quests difíceis de serem atingidas para liberar Itachi e Kisame... com chance de
  * aparecimento e chance de captura baixa, lembrando que todas as capturas devem apenas ser possível tentar 3x o selamento, se
  * não o personagem escapa · Aviso na tela quando eles escaparem".
- * O trio da Academia começa liberado. Os Kages que aparecem no Clássico são liberados por missão.
+ * Primeira temporada (08/12/2026): do prólogo até o fim do Exame Chūnin, episódio 67, a seleção usa a versão da época.
+ * O trio da Academia começa liberado. Hiruzen exige o selamento das outras versões desbloqueáveis.
  *
  * Iruka é Chūnin na obra (Narutopedia: classificação Chūnin, professor da Academia), então vem pelo evento: completar o Exame
  * Chūnin libera o Iruka. Chances, rotação e metas do evento são PROPOSTAS — ajustar depois de jogar.
@@ -25,23 +26,27 @@ export const SEASON_ROSTER: Readonly<Record<string, SeasonRank>> = {
   // Genin (missões), com o Trio do Som; Hanabi e Haku também saem por missão.
   'naruto-genin': 'genin', sasuke: 'genin', sakura: 'genin', ino: 'genin', shikamaru: 'genin', choji: 'genin', kiba: 'genin',
   hinata: 'genin', shino: 'genin', lee: 'genin', neji: 'genin', tenten: 'genin', gaara: 'genin', temari: 'genin',
-  kankuro: 'genin', obito: 'genin', dosu: 'genin', zaku: 'genin', kin: 'genin', hanabi: 'genin', haku: 'genin',
+  kankuro: 'genin', dosu: 'genin', zaku: 'genin', kin: 'genin', hanabi: 'genin', haku: 'genin', kabuto: 'genin',
   // Chūnin: pelo evento (Exame Chūnin completo).
   iruka: 'chunin',
   // Jōnins líderes de time e os outros mantidos (missões).
-  kakashi: 'jonin', kurenai: 'jonin', guy: 'jonin', asuma: 'jonin', minato: 'jonin', yamato: 'jonin', hiashi: 'jonin', zabuza: 'jonin',
+  kakashi: 'jonin', kurenai: 'jonin', guy: 'jonin', asuma: 'jonin', hiashi: 'jonin', zabuza: 'jonin',
   // Épicos.
-  tsunade: 'epico', jiraiya: 'epico', orochimaru: 'epico',
-  // 08/12/2026: incluem as aparições no prólogo e nos flashbacks do Clássico.
-  hashirama: 'lendario', tobirama: 'lendario', hiruzen: 'lendario',
-  'minato-hokage': 'lendario', 'tsunade-hokage': 'lendario', rasa: 'lendario',
-  // Akatsuki: só pelo evento "Uma nova Organização surge!".
+  jiraiya: 'epico', orochimaru: 'epico',
+  // Minato aparece como Quarto Hokage no prólogo. Rasa aparece durante o Exame.
+  hiruzen: 'lendario', 'minato-hokage': 'lendario', rasa: 'lendario',
+};
+/** Ranks usados em encontros, separados da elegibilidade para desbloqueio na conta. */
+const ENCOUNTER_ONLY_RANKS: Readonly<Partial<Record<string, SeasonRank>>> = {
+  onoki: 'lendario', mei: 'lendario', gengetsu: 'lendario', 'raikage-terceiro': 'lendario', 'raikage-quarto': 'lendario',
+  hashirama: 'lendario', tobirama: 'lendario', 'tsunade-hokage': 'lendario',
+  minato: 'jonin', yamato: 'jonin', tsunade: 'epico', obito: 'genin',
   'itachi-akatsuki': 'akatsuki', kisame: 'akatsuki',
 };
-/** Kages do Shippūden já usados como adversários e ajudantes da missão. O selamento deles não libera a conta nesta temporada. */
-const ENCOUNTER_ONLY_KAGES = new Set(['onoki', 'mei', 'gengetsu', 'raikage-terceiro', 'raikage-quarto']);
 /** Iniciais: os da Academia (Naruto e, com a arte pronta, Sasuke e Sakura — 02/12/2026). */
 export const SEASON_STARTERS: readonly string[] = ['naruto', ...ACADEMY_ART_READY];
+export const HIRUZEN_REQUIRED_CAPTURES: readonly string[] = Object.keys(SEASON_ROSTER)
+  .filter(id => id !== 'hiruzen' && !SEASON_STARTERS.includes(id));
 export const SEASON_RANK_LABEL: Readonly<Record<SeasonRank, string>> = {
   academia: 'Academia', genin: 'Genin', chunin: 'Chūnin', jonin: 'Jōnin', epico: 'Épico', lendario: 'Lendário', akatsuki: 'Akatsuki',
 };
@@ -61,7 +66,7 @@ export const CAPTURE_CHANCE: Readonly<Record<SeasonRank, number>> = {
   academia: .9, genin: .8, chunin: .7, jonin: .6, epico: .45, lendario: .3, akatsuki: .15,
 };
 /** Chance por tentativa de selar este shinobi, inclusive como ajudante da missão. */
-export const captureChance = (id: string) => CAPTURE_CHANCE[seasonRank(id) ?? (ENCOUNTER_ONLY_KAGES.has(id) ? 'lendario' : 'genin')];
+export const captureChance = (id: string) => CAPTURE_CHANCE[seasonRank(id) ?? ENCOUNTER_ONLY_RANKS[id] ?? 'genin'];
 /** Uma tentativa de selamento dá certo? */
 export const sealSucceeds = (id: string, roll: number) => roll < captureChance(id);
 /** Chance de selar em até `attempts` tentativas. */
@@ -69,7 +74,10 @@ export const captureOdds = (chance: number, attempts: number = SEAL_ATTEMPTS) =>
 /** Depois de uma falha: tenta de novo ou escapa. */
 export const afterFailedSeal = (attemptsUsed: number) => attemptsUsed >= SEAL_ATTEMPTS ? 'escape' as const : 'retry' as const;
 
-const canAppearInEncounter = (id: string) => ENCOUNTER_ONLY_KAGES.has(id) || (inSeason(id) && SEASON_ROSTER[id] !== 'akatsuki');
+const canAppearInEncounter = (id: string) => {
+  const rank = seasonRank(id) ?? ENCOUNTER_ONLY_RANKS[id];
+  return rank !== undefined && rank !== 'akatsuki';
+};
 
 /** Escolhe a versão da família para um encontro, independentemente do desbloqueio na conta. */
 export function seasonVersion(preferred: string, familyVersions: readonly string[]) {
@@ -96,6 +104,7 @@ export const ORGANIZATION_EVENT = {
       title: 'O Retorno do Corvo', story: 'Com o parceiro ao lado, o Uchiha volta à Folha. Um olhar basta para prender o inimigo num pesadelo.' },
   ] as readonly OrganizationTarget[],
 } as const;
+export const seasonOrganizationTargets = ORGANIZATION_EVENT.targets.filter(target => inSeason(target.heroId));
 const DAY = 86_400_000;
 /** O evento está aberto agora? E quando fecha (aberto) ou abre (fechado). */
 export function organizationStatus(now: number) {
@@ -116,18 +125,17 @@ export function organizationReady(t: OrganizationTarget, run: { map: string; dif
  * temporada vai para o fim ("Em breve").
  */
 export const SEASON_TEAMS: readonly { name: string; members: readonly string[] }[] = [
-  { name: 'Time 7', members: ['naruto', ...ACADEMY_ART_READY, 'naruto-genin', 'sasuke', 'sakura', 'kakashi', 'yamato'] },
+  { name: 'Time 7', members: ['naruto', ...ACADEMY_ART_READY, 'naruto-genin', 'sasuke', 'sakura', 'kakashi'] },
   { name: 'Time 8', members: ['kiba', 'hinata', 'shino', 'kurenai'] },
   { name: 'Time 10', members: ['ino', 'shikamaru', 'choji', 'asuma'] },
   { name: 'Time Guy', members: ['lee', 'neji', 'tenten', 'guy'] },
   { name: 'Irmãos da Areia', members: ['gaara', 'temari', 'kankuro', 'rasa'] },
   { name: 'Trio do Som', members: ['dosu', 'zaku', 'kin'] },
-  { name: 'Time Minato', members: ['minato', 'obito'] },
   { name: 'Clã Hyūga', members: ['hanabi', 'hiashi'] },
-  { name: 'Academia e Hokages', members: ['iruka', 'hiruzen', 'hashirama', 'tobirama', 'minato-hokage', 'tsunade-hokage'] },
-  { name: 'Sannin Lendários', members: ['jiraiya', 'tsunade', 'orochimaru'] },
+  { name: 'Academia e Hokages', members: ['iruka', 'hiruzen', 'minato-hokage'] },
+  { name: 'Sannin Lendários', members: ['jiraiya', 'orochimaru'] },
+  { name: 'Espiões do Som', members: ['kabuto'] },
   { name: 'Névoa', members: ['zabuza', 'haku'] },
-  { name: 'Akatsuki', members: ['itachi-akatsuki', 'kisame'] },
 ];
 const TEAM_INDEX: Record<string, { team: number; slot: number }> = Object.fromEntries(
   SEASON_TEAMS.flatMap((t, team) => t.members.map((id, slot) => [id, { team, slot }])));

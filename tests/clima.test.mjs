@@ -59,7 +59,7 @@ test('selos do Zabuza: a folha tem preparo e selo distintos de frente e de costa
   assert.ok(shapes.every(shape=>!shape.empty));
   assert.equal(new Set(shapes.map(shape=>shape.asym)).size,4);
   assert.ok(handSealArt('naruto',1));
-  assert.equal(handSealArt('haku',1),undefined);
+  assert.ok(handSealArt('haku',1).oneHandPath);
 });
 
 test('GameCanvas: Zabuza surge à vista, faz selos, névoa engrossa e só depois esconde', () => {

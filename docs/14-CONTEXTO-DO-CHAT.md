@@ -3723,3 +3723,14 @@ O primeiro lote acrescentou poses próprias de conjuração dos seis Kages do Cl
 > Deixar nosso hud organizado, informativo e clean
 
 As cartas de recompensa por nível agrupam raridade e condição da oferta, efeitos da técnica ou pílula, métricas e progressão para uma fusão válida. A técnica parceira mostra o nível atual sobre o máximo exigido. A renderização foi conferida em Node, e a validação visual em partida segue pendente.
+
+## 08/12/2026 · Continuação das conjurações e corte da primeira temporada
+
+> Pode seguir
+>
+> Me fale também, como estão os personagens que serão desbloqueados, não podemos errar hein, no começo só serão desbloqueados os personagens que aparecerem até o exame Chuunin.
+> E o único KAGE que terá que capturarmos TODOS os personagens, será o Sarutobi.
+
+A primeira temporada termina no episódio 67. Só o trio da Academia é inicial. Entre os Kages, Rasa e Minato Hokage têm requerimentos próprios, e a missão de Hiruzen pede os 32 outros selamentos elegíveis. Kabuto Clássico entra por missão e Iruka continua como recompensa da prova completa. A lista e as fontes estão no [elenco da temporada](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
+
+O segundo lote integrou oito folhas para sete versões. Haku tem duas folhas com gestos diferentes. Gaara Genin, Kazekage e Aliança, Itachi ANBU e Akatsuki e Kakashi Jōnin têm uma folha cada. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).

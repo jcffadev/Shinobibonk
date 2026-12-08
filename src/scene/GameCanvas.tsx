@@ -19,7 +19,7 @@ import { createMovementInput, createQuickMapInput } from '../game/movementInput'
 import { firstProjectileContact, projectileContact, projectileSpread, selectCombatTarget } from '../game/targetFocus';
 import { zetsuSeen, AKATSUKI_AMBUSH, AKATSUKI_MEMBERS, akatsukiAmbushHp, zetsuEmergence, type AmbushMemberSave } from '../game/akatsukiAmbush';
 import { playerHitDamage, type HitSource, stuckReach, type StuckTrack, ENEMY_TIERS, eliteSpawnChance, BASE_LOOT, ENEMY_XP_MULTIPLIER, commonEnemyProjectile, lootScale, xpDropValue, xpLoot, eliteHpRamp, capMegaEliteHp, megaEliteHp, rollMegaSchedule, type EnemyTier } from '../game/enemyTiers';
-import { completeEventDuel, sealedHeroes, sealForAccount, unlockedHeroes, addResearch, researchGain, RESEARCH_RULES } from '../game/account';
+import { canSealForAccount, completeEventDuel, sealedHeroes, sealForAccount, unlockedHeroes, addResearch, researchGain, RESEARCH_RULES } from '../game/account';
 import { createTotemBar } from './narutoTotem';
 import { NPC_ALLIES, NPC_RULES, TOTEM_RULES, dealBonuses, dealLabel, dealText, pctText, rollEbisuDeals, rollIrukaLegendary, rollIrukaLesson, type StatDeal } from '../game/npcs';
 import { alliesBonuses, allyAttackInterval, allyBuffText, affinityLevel, affinityFactor, maxAffinityPoints, AFFINITY_RULES, ALLY_BUFFS } from '../game/allies';
@@ -67,7 +67,7 @@ import { playBijuu } from '../audio/music';
 import { choiceCount, choiceUses, weaponPrice, jiraiyaRolls, prioritySlots, PRIORITY_WEIGHT } from '../game/preparation';
 import { merchantPrice, merchantRerollPrice, itemSalePrice } from '../game/itemTrade';
 import { ITEM_BY_NAME, currentItemName, rollItems, type Item, type Rarity, type StatKey } from '../game/catalog';
-import { ORGANIZATION_EVENT, SEAL_ATTEMPTS, afterFailedSeal, captureChance, inSeason, organizationReady, organizationStatus, sealSucceeds, seasonVersion, type OrganizationTarget } from '../game/season';
+import { SEAL_ATTEMPTS, afterFailedSeal, captureChance, organizationReady, organizationStatus, sealSucceeds, seasonOrganizationTargets, seasonVersion, type OrganizationTarget } from '../game/season';
 import { HEROES, HERO_BY_ID, familyOf, familyVersions, versionForEncounter, skillPool, heroAffinity, isProjectileUltimate, sandSynergy, ultimateBase, type Technique, type Control, type PoolTechnique } from '../game/heroes';
 import { activeSynergies, synergyBonuses, type ActiveSynergy } from '../game/synergy';
 import { ZONES as BASE_ZONES, GUARDIAN_RULES, guardianHpMultiplier, guardianVitality, guardianDefense, guardianAttackMultiplier } from '../game/missions';
@@ -80,7 +80,7 @@ import { YOUTH_FIGHTER_HP, YOUTH_GOALS, YOUTH_TEXT, YOUTH_STAT_BY_KEY, youthStat
 import { scaledPassive, toolLevelOf, toolLevelMult, levelUpTool, HAGOROMO, HAGOROMO_DOUBLE, HAGOROMO_WAVES, TOOL_BY_ID, rollHagoromoLoot, strengthenHagoromoBoss, chooseTool, createHagoromo, addHagoromoKills, hagoromoRecharges, nextHagoromoStage, rollHagoromoRarity, rollToolOffers, toolBonuses, waveSpots, type HagoromoEncounterHud, type HagoromoState, type SageTool, type ToolPassive } from '../game/hagoromoTraining';
 import { UNLOCK_MISSIONS, activeMission, missingRequirements } from '../game/unlockMissions';
 import { formAt, portraitRegion } from '../game/evolution';
-import { handSealArt } from '../game/directionalArt';
+import { handGestureForTechnique, handSealArt } from '../game/directionalArt';
 import { NO_GROWTH, rollGrowth, growthText, SENJUTSU, hasSenjutsu, techniqueHitDamage, techniquePassiveMultiplier, setupNumbers, attackCooldown, BURN_CHANCE, POISON_CHANCE, techniqueCritical, techniqueDetail, techniqueProc, TECHNIQUE_SCALE, elementMultiplier, thornsDamage, aimedCenter, MELEE_IMPACT, type SkillGrowth } from '../game/combat';
 import type { Bonuses } from '../game/catalog';
 import { sizeReviewedJutsu } from './reviewedJutsuFx';
@@ -1348,8 +1348,8 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
      * por partida (season.ts). Quem não aparece só volta a ser sorteado na próxima partida.
      */
     const organizationRolled=new Set<string>();
-    function organizationCandidate():OrganizationTarget|undefined{if(!organizationStatus(Date.now()).active)return;const sealed=sealedHeroes();for(const t of ORGANIZATION_EVENT.targets){if(organizationRolled.has(t.heroId)||unlockedHeroes().has(t.heroId)||t.heroId===heroId||!organizationReady(t,{map:mapId,difficulty:mission,elapsed,kills},sealed))continue;organizationRolled.add(t.heroId);if(Math.random()<t.appearChance)return t;eventToast='Uma nova Organização surge! Rastros de '+HERO_BY_ID[t.heroId].name+', mas ele não apareceu nesta partida.';}return undefined;}
-    function accountCandidates(){return HEROES.filter(h=>{const m=activeMission(h.id);return m&&!accountTried.has(h.id)&&m.map===mapId&&m.difficulty===mission&&elapsed>=m.minute*60&&kills>=m.kills&&(!m.playWith||m.playWith===heroId)&&missingRequirements(h.id,sealedHeroes()).length===0&&!unlockedHeroes().has(h.id)&&h.id!==heroId&&!allies.includes(h.id);});}const testRun=import.meta.env.DEV&&new URLSearchParams(location.search).has('test');
+    function organizationCandidate():OrganizationTarget|undefined{if(!organizationStatus(Date.now()).active)return;const sealed=sealedHeroes();for(const t of seasonOrganizationTargets){if(organizationRolled.has(t.heroId)||unlockedHeroes().has(t.heroId)||t.heroId===heroId||!organizationReady(t,{map:mapId,difficulty:mission,elapsed,kills},sealed))continue;organizationRolled.add(t.heroId);if(Math.random()<t.appearChance)return t;eventToast='Uma nova Organização surge! Rastros de '+HERO_BY_ID[t.heroId].name+', mas ele não apareceu nesta partida.';}return undefined;}
+    function accountCandidates(){const sealed=sealedHeroes();return HEROES.filter(h=>{const m=activeMission(h.id);return m&&!accountTried.has(h.id)&&m.map===mapId&&m.difficulty===mission&&elapsed>=m.minute*60&&kills>=m.kills&&(!m.playWith||m.playWith===heroId)&&missingRequirements(h.id,sealed).length===0&&!sealed.has(h.id)&&h.id!==heroId&&!allies.includes(h.id);});}const testRun=import.meta.env.DEV&&new URLSearchParams(location.search).has('test');
     /** Frustum da câmera no último quadro: o mapa só mostra o que está/esteve na tela. */
     const viewFrustum=new THREE.Frustum();const perfMonitor=createPerfMonitor();
     /** Pontos de inimigos para minimapa/mapa: só os visíveis, fundidos em células de MAP_DOT_CELL m e limitados a MAP_DOT_CAP
@@ -2351,7 +2351,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         const kick=/Furacão da Folha|Lótus Primária|Lótus Oculta|Chute Celestial|Chute Giratório|Chute Ascendente/.test(t.name);
         const pose=t.school==='Taijutsu' ? kick?'kick':'punch' : undefined;
         const academyContact=casterId==='sakura-academia'&&(kick||t.shape==='Corpo a corpo');
-        motion?.attack(!academyContact&&(t.school==='Taijutsu'||academyThrow),direction.dot(v2)<0,false,pose,!academyThrow&&!academyContact&&!t.name.includes('Rasengan'),direction.dot(v1)>.001,
+        motion?.attack(!academyContact&&(t.school==='Taijutsu'||academyThrow),direction.dot(v2)<0,false,pose,!academyThrow&&!academyContact&&handGestureForTechnique(familyOf(casterId),formAt(casterId).level,t),direction.dot(v1)>.001,
           t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)));
       }
       if(!ally)playTechniqueSound(t,false,casterId);return true;
@@ -2587,9 +2587,10 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         if(motion&&cast&&cast!==previousCast){
           motion.cancelAttack();
           const pose=['lee','guy'].includes(familyOf(enemy.heroId??''))?'kick':undefined;
-          const defaultSeal=(cast.technique.school!=='Taijutsu'&&!cast.technique.name.includes('Rasengan'))||cast.technique.name.includes('Bunshin');
           const version=enemy.heroId??'';
-          const ultimateGesture=cast.ultimate?handSealArt(familyOf(version),formAt(version).level)?.ultimate:undefined;
+          const family=familyOf(version), form=formAt(version).level;
+          const defaultSeal=cast.technique.name.includes('Bunshin')||handGestureForTechnique(family,form,cast.technique);
+          const ultimateGesture=cast.ultimate?handSealArt(family,form)?.ultimate:undefined;
           const seal=ultimateGesture??defaultSeal;
           motion.attack(false,left,cast.ultimate,pose,seal,back,cast.total/(enemy.bossAttackRate??1));
         }else if(motion&&striking&&!sprite.userData.striking){
@@ -2942,7 +2943,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       for(const entry of camp?.fallenMegas??[]){
         const shinobi=HERO_BY_ID[entry.heroId];
         if(!shinobi)continue;
-        const account=!!entry.account&&inSeason(shinobi.id);
+        const account=!!entry.account&&canSealForAccount(shinobi.id);
         fallenMegas.push({candidate:{heroId:shinobi.id,target:shinobi.name,phase:'ready',account},
           body:layFallenShinobi(shinobi.id,entry.x,entry.z,account,level,true)});
       }
