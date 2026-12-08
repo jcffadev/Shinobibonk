@@ -2349,9 +2349,12 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       const motion=ally?allyMotion:playerMotion;
       if(!t.ultimate){
         const kick=/Furacão da Folha|Lótus Primária|Lótus Oculta|Chute Celestial|Chute Giratório|Chute Ascendente/.test(t.name);
-        const pose=t.school==='Taijutsu' ? kick?'kick':'punch' : undefined;
         const academyContact=casterId==='sakura-academia'&&(kick||t.shape==='Corpo a corpo');
-        motion?.attack(!academyContact&&(t.school==='Taijutsu'||academyThrow),direction.dot(v2)<0,false,pose,!academyThrow&&!academyContact&&handGestureForTechnique(familyOf(casterId),formAt(casterId).level,t),direction.dot(v1)>.001,
+        const gesture=!academyThrow&&!academyContact&&handGestureForTechnique(familyOf(casterId),formAt(casterId).level,t);
+        // Agulhas de Karasu usam Taijutsu para o dano e os dedos do marionetista para a pose.
+        const physicalPose=t.school==='Taijutsu'&&!gesture;
+        const pose=physicalPose ? kick?'kick':'punch' : undefined;
+        motion?.attack(!academyContact&&(physicalPose||academyThrow),direction.dot(v2)<0,false,pose,gesture,direction.dot(v1)>.001,
           t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)));
       }
       if(!ally)playTechniqueSound(t,false,casterId);return true;

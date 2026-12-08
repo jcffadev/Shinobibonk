@@ -55,6 +55,10 @@ Hashirama e Tobirama estreiam no episódio 69, na invasão que segue a prova. Ob
 
 Jiraiya Sannin tem selos e mão no chão para Invocação do Sapo e Invocação de Gamabunta. Orochimaru Sannin leva a mão ao antebraço e se abaixa para invocar Manda. Kabuto Clássico conclui o Templo do Nirvana com o selo do Tigre. Shikamaru Genin prepara o selo do Rato nas técnicas de prender pela sombra. As folhas usam a aparência das versões atuais do jogo, inclusive o colete do Shikamaru, e representam a conjuração em quatro poses por vista. [Técnica de Invocação](https://naruto.fandom.com/wiki/Summoning_Technique) · [Templo do Nirvana](https://naruto.fandom.com/wiki/Temple_of_Nirvana_Technique) · [Imitação das Sombras](https://naruto.fandom.com/wiki/Shadow_Imitation_Technique).
 
+### Ino, Kurenai e irmãos da Areia
+
+Ino Genin aproxima as mãos e forma a abertura usada na Transferência de Mente. Kurenai Jōnin condensa os selos da Árvore da Morte em quatro quadros, terminando no Tigre. Temari Genin abre o leque com as três marcas roxas e o gira para lançar suas técnicas. Kankurō Genin prepara as mãos e move os dedos para comandar as marionetes. As quatro Ultimates também usam a folha da própria versão. [Transferência de Mente](https://naruto.fandom.com/wiki/Mind_Body_Switch_Technique) · [Árvore da Morte](https://naruto.fandom.com/wiki/Demonic_Illusion%3A_Tree_Binding_Death) · [Leque de Temari](https://naruto.fandom.com/wiki/Temari) · [Técnica de Marionetes](https://naruto.fandom.com/wiki/Puppet_Technique).
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.

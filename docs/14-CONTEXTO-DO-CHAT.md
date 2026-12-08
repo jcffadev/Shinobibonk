@@ -3742,3 +3742,11 @@ O segundo lote integrou oito folhas para sete versões. Haku tem duas folhas com
 > faça
 
 A primeira tarefa da fila integrou as folhas de Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico e Shikamaru Genin. Cada versão mantém o figurino dos sprites atuais e usa a nova pose nas técnicas a que ela corresponde. As outras versões e a conferência visual em partida continuam na fila. [Cobertura e referências](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+## 08/12/2026 · Quarto lote de conjuração
+
+> O que ainda temos?
+>
+> Bora
+
+O lote da primeira temporada integra quatro folhas. Ino usa o gesto de transferência, Kurenai usa o preparo da Árvore da Morte, Temari maneja o leque e Kankurō usa os dedos para comandar as marionetes. A figura de Temari mantém o pivô nos pés enquanto o leque abre. A validação visual em combate continua na fila. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).

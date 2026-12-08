@@ -60,6 +60,7 @@ Rodada 53: manter somente personagens da obra Naruto, com técnicas e efeitos ba
 - **08/12/2026 · HUD de nível.** Os cards separam efeitos e métricas. Quando há fusão compatível, a faixa inferior identifica a receita e o nível da técnica parceira.
 - **08/12/2026 · Corte da temporada.** As 36 versões elegíveis aparecem até o fim do Exame Chūnin. Hiruzen é o único Kage com requisito de completar os 32 selamentos. Esta decisão atualiza o recorte anterior de Naruto Clássico. [Elenco e missões](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
 - **08/12/2026 · Conjuração.** Jiraiya, Orochimaru, Kabuto Clássico e Shikamaru Genin entraram no terceiro lote. São 25 versões com folhas dedicadas. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+- **08/12/2026 · Conjuração.** O quarto lote chegou a 29 versões. Ino e Kurenai receberam selos, Temari recebeu a abertura e o ataque com leque e Kankurō recebeu o gesto de controle de marionetes. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 
 - **02/12/2026 · Hagoromo.** C sorteia o grau da arena e dá 1/1/2/3/4 itens conforme a raridade. X aparece com três chaves e as consome para abrir dois chefes com atributos ×1,3 e seis itens ao término.
 - **02/12/2026 · Banimento e Sorte.** Só técnicas e pílulas podem ser banidas na missão. A qualidade dessas cartas tem pesos próprios com reforço por Sorte.
@@ -721,6 +722,8 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 **08/12/2026.** A continuação da arte chegou a 21 versões com conjurações dedicadas. A primeira temporada agora tem 36 versões elegíveis até o fim do Exame Chūnin. O painel do Sarutobi acompanha as 32 capturas da conta, e os Kages Minato e Rasa mantêm os requisitos próprios. [Elenco e missões](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
 
 **08/12/2026.** As novas poses de invocação, Templo do Nirvana e sombra separam quatro versões que usavam quadros de ação genéricos. A prioridade da corrida permanece no controlador. A leitura em combate segue para validação visual. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+**08/12/2026.** O leque da Temari usa um pivô centrado no corpo para manter a posição dos pés enquanto a silhueta se alarga. O Kankurō usa manejo de marionetes para Agulhas de Karasu e Kuroari. As quatro novas folhas aguardam conferência visual durante a partida.
 
 O protótipo **Mapa de teste 3D** está pausado. As missões usam o elenco com sprites. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 

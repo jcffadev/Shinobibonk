@@ -188,6 +188,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
   let cardinalSheet: ReturnType<typeof cardinalWalkArt>,sideSheet: ReturnType<typeof lateralWalkArt>;
   let cardinalMap: THREE.Texture|undefined,sideMap: THREE.Texture|undefined;
   let sealMap: THREE.Texture | undefined, oneHandSealMap: THREE.Texture | undefined;
+  const idleCenterX = sprite.center.x;
   let handSign: HandGesture = false;
   let strikeLeft = false, strikeBack = false;
   let strike: StrikePose | undefined;
@@ -396,6 +397,9 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       posePath = useExact ? exactSheet!.path : useSeal ? sealPath! : useAsuma ? ASUMA_ATLAS : useAction ? (useStrike ? strikePath! : poseSheet!.path) : useDirection ? directionSheet!.path
         : casting ? '/assets/naruto-academia-throw-v1.png' : walking ? (walkAtlas === diagonal ? '/assets/naruto-academia-diagonal-v1.png' : '/assets/naruto-academia-walk-v1.png') : '';
       sprite.material.map = useExact ? exactMap! : useSeal ? activeSealMap! : useAsuma ? asuma : useAction ? poseMap! : useDirection ? directionMap! : casting ? throwing : walking ? walkAtlas : idleMap;
+      // O leque aberto ocupa espaço ao lado de Temari. O pivô acompanha o corpo no recorte espelhado.
+      const castCenterX = useSeal ? sealSheet?.centerX : undefined;
+      sprite.center.x = castCenterX === undefined ? idleCenterX : mirror ? 1 - castCenterX : castCenterX;
       sprite.material.alphaTest = usesSheet ? .55 : .18;
       // A passada do golpe em movimento usa a mesma frequência dos quadros de caminhada (10 quadros/s, ciclo de 4).
       const stride = state === 'walk' ? Math.sin(stepTime * 16) * .075 : walkAttack ? Math.sin(stepTime * Math.PI * 5) * (usesSheet ? .06 : .075)

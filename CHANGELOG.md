@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 08/12/2026 · Gestos de Ino, Kurenai, Temari e Kankurō
+
+- Ino Genin ganhou o gesto da Transferência de Mente, e Kurenai Jōnin ganhou o preparo da Árvore da Morte. Temari Genin abre e maneja o leque. Kankurō Genin move os dedos para conduzir Karasu e Kuroari.
+- As quatro folhas têm quatro quadros por vista. O leque de Temari amplia a silhueta, com a personagem ancorada no mesmo ponto durante o movimento e o espelhamento. Agulhas de Karasu preserva o cálculo de Taijutsu e usa os gestos de marionetista.
+- Os 32 quadros foram conferidos quanto a transparência, alinhamento dos pés e distinção das poses. TypeScript, 463 testes com cobertura e build passaram sem navegador.
+- **PENDENTE DE VALIDAÇÃO E2E.** Conferir o leque, os gestos e a transição entre corrida e técnica na escala da partida.
+
 ## 08/12/2026 · Conjuração de Jiraiya, Orochimaru, Kabuto e Shikamaru
 
 - Quatro folhas 4×2 acrescentam os gestos dos dois Sannin, o selo do Templo do Nirvana de Kabuto Clássico e o preparo de sombra de Shikamaru Genin. A integração cobre jogador, ajudantes e adversários.

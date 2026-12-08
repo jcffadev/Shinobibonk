@@ -7,7 +7,7 @@
 
 ## Codex · Resumo da fila
 
-1. **Arte em andamento.** São 25 das 117 versões com folhas dedicadas de conjuração. Jiraiya, Orochimaru, Kabuto Clássico e Shikamaru Genin entraram no terceiro lote. Continuar com os conjuradores que usam quadros de ação, priorizando as versões da primeira temporada. **PENDENTE DE VALIDAÇÃO E2E.** Conferir o gesto, a direção e a transição da corrida em partida. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+1. **Arte em andamento.** São 29 das 117 versões com folhas dedicadas de conjuração. O quarto lote inclui Ino, Kurenai, Temari e Kankurō. Continuar com os conjuradores que usam quadros de ação, priorizando as versões da primeira temporada. **PENDENTE DE VALIDAÇÃO E2E.** Conferir o gesto, a direção e a transição da corrida em partida. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 2. **Elenco, cliques e animação em partida.** Conferir cartas com cursor preso e Tab, NPCs e monstros em rotação de câmera, corrida ao atacar, quedas até o selamento e as versões da Academia.
 3. **Combate e arenas em partida.** Conferir entrada e golpes das Bijū, efeitos de jutsus e fusões, Prova Chūnin e Hagoromo com C e X, incluindo a coleta e a saída. [Arenas](01-CAMERA-MAPAS-EVENTOS.md#arenas-de-evento--27112026) · [Efeitos](24-AUDITORIA-DE-EFEITOS.md).
 4. **Mapas e desempenho.** Vistoriar água e travessia nas quatro vilas, o mirante, escadas e telhados de Konoha e o FPS de GPU com a horda cheia.

@@ -86,10 +86,10 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     }
   }
   assert.deepEqual(registered.sort(), [
-    'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hashirama', 'hiruzen', 'itachi', 'itachi-akatsuki', 'jiraiya',
-    'kabuto', 'kakashi', 'minato-hokage', 'naruto', 'naruto-genin',
+    'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hashirama', 'hiruzen', 'ino', 'itachi', 'itachi-akatsuki', 'jiraiya',
+    'kabuto', 'kakashi', 'kankuro', 'kurenai', 'minato-hokage', 'naruto', 'naruto-genin',
     'naruto-kyuubi', 'naruto-shippuden', 'orochimaru', 'rasa', 'sakura-academia',
-    'sasuke', 'sasuke-academia', 'shikamaru', 'tobirama', 'tsunade-hokage', 'zabuza',
+    'sasuke', 'sasuke-academia', 'shikamaru', 'temari', 'tobirama', 'tsunade-hokage', 'zabuza',
   ]);
   for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
     const hero = HEROES.find(hero => hero.id === id);
@@ -149,6 +149,32 @@ test('folhas de Jiraiya, Orochimaru, Kabuto e Shikamaru aparecem nos gestos corr
     const hero = HEROES.find(hero => hero.id === id);
     assert.equal(handSealArt(hero.family, formAt(id).level), undefined, id);
   }
+});
+
+test('selos, leque e marionetes usam a pose pelo gesto sem mudar a escola do golpe', () => {
+  const recipes = [
+    ['ino', ['Transferência de Mente'], ['Perturbação da Mente', 'Agulhas da Sombra']],
+    ['kurenai', ['Árvore da Morte Ilusória'], ['Pétalas da Ilusão', 'Prisão das Sombras']],
+    ['temari', ['Corte do Leque', 'Lâminas Cruzadas', 'Grande Vendaval', 'Tornado Cortante'], []],
+    ['kankuro', ['Agulhas de Karasu', 'Kuroari'], ['Parede de Terra', 'Kunai Tática']],
+  ];
+  for (const [id, wanted, others] of recipes) {
+    const hero = HEROES.find(hero => hero.id === id);
+    const form = formAt(id).level;
+    assert.equal(handSealArt(hero.family, form).ultimate, true, id);
+    for (const [names, expected] of [[wanted, true], [others, false]]) {
+      for (const name of names) {
+        const technique = hero.techniques.find(t => t.name === name);
+        assert.ok(technique, name);
+        assert.equal(handGestureForTechnique(hero.family, form, technique), expected, name);
+      }
+    }
+  }
+  const kankuro = HEROES.find(h => h.id === 'kankuro');
+  assert.equal(kankuro.techniques.find(t => t.name === 'Agulhas de Karasu').school, 'Taijutsu');
+  const canvas = fs.readFileSync(new URL('../src/scene/GameCanvas.tsx', import.meta.url), 'utf8');
+  assert.match(canvas, /const physicalPose=t\.school==='Taijutsu'&&!gesture;/);
+  assert.match(canvas, /motion\?\.attack\(!academyContact&&\(physicalPose\|\|academyThrow\),[^,]+,false,pose,gesture,/);
 });
 
 test('Guardião e Mega Elite iniciam a pose quando abre a preparação da técnica', () => {

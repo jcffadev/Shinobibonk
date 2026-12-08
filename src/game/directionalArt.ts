@@ -113,6 +113,10 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'orochimaru-1': true,
   'kabuto-1': false,
   'shikamaru-1': true,
+  'ino-1': true,
+  'kurenai-1': true,
+  'temari-1': true,
+  'kankuro-1': true,
 };
 export type HandGesture = boolean | 'one-hand';
 
@@ -121,6 +125,10 @@ const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> =
   'orochimaru-1': [], // Manda é a Ultimate. As serpentes de braço usam a ação de ataque.
   'kabuto-1': ['Templo do Nirvana'],
   'shikamaru-1': ['Possessão das Sombras', 'Prisão das Sombras'],
+  'ino-1': ['Transferência de Mente'],
+  'kurenai-1': ['Árvore da Morte Ilusória'],
+  'temari-1': ['Corte do Leque', 'Lâminas Cruzadas', 'Grande Vendaval', 'Tornado Cortante'],
+  'kankuro-1': ['Agulhas de Karasu', 'Kuroari'],
 };
 
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */
@@ -145,6 +153,7 @@ export function handSealArt(family: string, level: number) {
   if (ultimate !== undefined) return {
     path: `/assets/shinobi-motion/${form}-casting-v1.png`, row: 0, rows: 2, directional: true, ultimate,
     oneHandPath: form === 'haku-1' ? '/assets/shinobi-motion/haku-1-one-hand-v1.png' : undefined,
+    centerX: form === 'temari-1' ? 32 / 104 : undefined,
   };
   const row = family === 'naruto' ? narutoSealForms.indexOf(level) : -1;
   if (row >= 0) return { path: NARUTO_HAND_SEALS, row };
