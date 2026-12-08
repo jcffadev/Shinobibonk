@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 08/12/2026 · Arte da Academia e escala dos itens no chão
+
+- Sasuke e Sakura da Academia ganharam 13 novas folhas com a proporção do Naruto Academia. A primeira arte serve de referência na skill de pixel art chibi alternativo.
+- Bolinhos de cura e morros de arroz diminuíram 25%. Pergaminhos diminuíram 15%. As sombras de missão acompanham a escala.
+- O ícone do Hagoromo no HUD usa o retrato próprio. O ajuste de escala anterior incidiu no ator da arena.
+- Os 224 quadros foram conferidos quanto a margens e distinção dentro de cada fileira. TypeScript, 455 testes e build passaram sem navegador.
+- **PENDENTE DE VALIDAÇÃO E2E:** conferir as transições do trio em seleção, ficha e partida e a leitura dos novos tamanhos dos itens no chão.
+
 ## 08/12/2026 · Escala dos NPCs e Gamabunta
 
 - NPCs humanos e Hagoromo cresceram 15% em cena. Os Sapos Sábios cresceram 12%, com mais folga de colocação e alcance de interação.

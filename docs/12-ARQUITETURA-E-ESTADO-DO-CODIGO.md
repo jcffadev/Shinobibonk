@@ -446,6 +446,8 @@ Em Konoha, `villageLayout.ts` fornece as faixas de cobertura das ruas e praças.
 
 ## Clima, drops e captura · 26/11/2026
 
+A escala visual do arroz e dos pergaminhos fica em `GROUND_LOOT_SCALE` de `dropModels.ts`. O mesmo ajuste vale para as malhas individuais do mapa e os lotes de drops de monstros. O tamanho das sombras de missão usa os mesmos multiplicadores.
+
 `maps.ts` compartilha o sorteio de clima. `GameCanvas.tsx` restaura a marca de origem do Mega, exclui esse ator da captura e expõe cor de areia e segundos restantes a `WeatherOverlay.tsx`. As camadas de partículas de `hud-dock.css` usam pequenas texturas repetidas. `guizos.ts` define a regra de coleta e as cores. `dropModels.ts` monta malhas em cache para guizos, shurikens e onigiri. `RyuCost.tsx` usa os custos das transações. `fallenShinobi.ts` deforma a arte da forma com pivôs de canela, coxa, tronco e cabeça. A captura passa a aceitar E após o assentamento.
 
 A direção de arte para volumes reais de personagens fica em `skills/criar-personagem-3d/SKILL.md`. O estudo de imagem gerada e o teste de OpenGL são prévias externas.

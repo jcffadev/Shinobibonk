@@ -20,6 +20,12 @@ Sasuke tem gola alta azul-escura, símbolo Uchiha nas costas e testa descoberta.
 
 A caminhada e a corrida têm quatro quadros em cada uma das cinco vistas. Pulo e dash têm a mesma distribuição. Há duas vistas de arremesso, selo e ataque, além de oito quadros de queda até ajoelhar. A arte de repouso em três quartos é compartilhada entre seleção, ficha e ranking. [Matriz das vistas](development/COBERTURA-DE-VISTAS.md).
 
+### Revisão de proporção · 08/12/2026
+
+Os atlas v2 de Sasuke e Sakura usam cabeça larga, corpo curto, mãos e pés destacados e contorno escuro, seguindo o Naruto Academia do jogo. O ImageGen integrado usou as primeiras folhas como referência de identidade, postura e ordem das vistas. As imagens foram recortadas pelo alfa, reduzidas em escala uniforme por sequência com filtro de vizinho mais próximo e alinhadas pelo apoio no chão. As 13 folhas cobrem repouso/arremesso, caminhada, corrida, selos, pulo/dash e derrota para os dois, mais soco/chute para a Sakura. As primeiras poses e o processo foram guardados na [skill alternativa](../skills/criar-pixel-art-chibi-alternativo/SKILL.md).
+
+**Prompts de produção.** A folha-base pede o contorno espesso e as proporções do Naruto Academia, com quatro quadros de repouso e arremesso em três quartos de frente e de costas. Preserve gola azul e brasão dorsal de Sasuke, laço vermelho e cabelo rosa longo de Sakura e as sandálias dos dois. Use a folha-base nova para desenho e cor e a folha anterior de cada ação como guia de pose, vista e ordem. Na corrida, coloque os braços para trás nas cinco vistas. Em selos, mostre preparo, união das mãos, selo e soltura. Na derrota, preserve a escala da cabeça enquanto o personagem leva a mão ao peito, apoia os joelhos e baixa a cabeça. Exija células separadas por margens transparentes.
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.

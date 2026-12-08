@@ -449,6 +449,21 @@ test('pergaminhos no chão com vários desenhos da obra (rodada 92)', async () =
   drops.dispose();
 });
 
+test('bolinhos e pergaminhos menores conservam a base sobre o terreno', async () => {
+  const { createDropModels } = await load('/src/scene/dropModels.ts');
+  const models = createDropModels(new THREE.Scene(), 1);
+  try {
+    for (const [kind, maxWidth] of [['onigiri',.60], ['riceMound',.94], ['scroll',.89], ['freeScroll',.89], ['item',.89]]) {
+      const { geometry } = models.mesh(kind);
+      const { min, max } = geometry.boundingBox;
+      assert.equal(min.y, 0, kind);
+      assert.ok(max.x - min.x <= maxWidth && max.y > .1, kind);
+    }
+  } finally {
+    models.dispose();
+  }
+});
+
 test('drops de monstro em 3D agrupam as instâncias por tipo e omitem os que estão fora da câmera', async () => {
   const {createDropModels,monsterDropScale}=await load('/src/scene/dropModels.ts');
   const scene=new THREE.Scene(), models=createDropModels(scene,260);

@@ -13,7 +13,7 @@ import { createBijuuChakra } from './bijuuChakra';
 import { createBossCombat, type BossState } from './bossCombat';
 import { bossCharge } from '../game/bossCharge';
 import { createPickupShadows } from './dropSprites';
-import { createDropModels, monsterDropScale, pickupScrollVariant, restDrop, type MonsterDropKind, type ThrownWeapon } from './dropModels';
+import { createDropModels, GROUND_LOOT_SCALE, monsterDropScale, pickupScrollVariant, restDrop, type MonsterDropKind, type ThrownWeapon } from './dropModels';
 import { currentSettings, translateKey, pixelRatioFor, CAMERA_ZOOM, CAMERA_VIEW, perspectiveDistance } from '../game/settings';
 import { createMovementInput, createQuickMapInput } from '../game/movementInput';
 import { firstProjectileContact, projectileContact, projectileSpread, selectCombatTarget } from '../game/targetFocus';
@@ -1896,7 +1896,8 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       }else{
         const variant=kind==='ryu'||kind==='cursedShuriken'||kind==='sageLoot'?0:pickupScrollVariant(kind as 'kunai'|'shuriken'|'sealDrop',Math.random());
         const art=groundModels.mesh(kind==='ryu'?'riceMound':kind==='cursedShuriken'?'cursed':kind==='sealDrop'||kind==='sageLoot'?'freeScroll':'scroll',variant);
-        const shadow=pickupShadows.place(x,z,kind==='ryu'?1.6:1.45);
+        const shadow=pickupShadows.place(x,z,kind==='ryu'?1.6*GROUND_LOOT_SCALE.rice
+          :kind==='cursedShuriken'?1.45:1.45*GROUND_LOOT_SCALE.scroll);
         art.quaternion.copy(shadow.quaternion);
         art.rotateY(x*.71+z*1.07);
         art.position.y=.022;

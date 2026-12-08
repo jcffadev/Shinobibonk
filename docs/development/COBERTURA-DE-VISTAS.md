@@ -23,8 +23,8 @@ Linhas das folhas começam em zero. A suíte em `tests/movimento.test.mjs` inspe
 | Versão | S/W · frente/costas | A/D · perfil | Diagonais · frente/costas |
 | --- | --- | --- | --- |
 | naruto | naruto-academia-cardinal-v2.png · 0/1 | naruto-academia-cardinal-v2.png · 2 | naruto-academia-diagonal-v1.png · 0/1 |
-| sasuke-academia | sasuke-academia-walk-v1.png · 0/1 | sasuke-academia-walk-v1.png · 2 | sasuke-academia-walk-v1.png · 3/4 |
-| sakura-academia | sakura-academia-walk-v1.png · 0/1 | sakura-academia-walk-v1.png · 2 | sakura-academia-walk-v1.png · 3/4 |
+| sasuke-academia | sasuke-academia-walk-v2.png · 0/1 | sasuke-academia-walk-v2.png · 2 | sasuke-academia-walk-v2.png · 3/4 |
+| sakura-academia | sakura-academia-walk-v2.png · 0/1 | sakura-academia-walk-v2.png · 2 | sakura-academia-walk-v2.png · 3/4 |
 | gaara | walk-cardinal-1.png · 0/1 | walk-side-1.png · 0 | gaara-1-motion-v3.png · 0/1 |
 | madara | walk-cardinal-6.png · 0/1 | walk-side-4.png · 0 | madara-walk-v1.png · 0/1 |
 | hashirama | walk-cardinal-6.png · 6/7 | walk-side-4.png · 3 | hashirama-walk-v1.png · 0/1 |

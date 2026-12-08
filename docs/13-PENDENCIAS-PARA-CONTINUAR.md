@@ -20,6 +20,12 @@ O mapa de teste 3D permanece pausado. A arte do Jūbi espera o evento próprio. 
 - **Implementado.** NPCs humanos e Hagoromo +15%, Sapos Sábios +12% e Gamabunta ×2,05. A técnica do Naruto e a Ultimate do Jiraiya usam o mesmo atlas da invocação. [Cenário](01-CAMERA-MAPAS-EVENTOS.md#proporção-dos-npcs-e-gamabunta--08122026).
 - **PENDENTE DE VALIDAÇÃO E2E.** Conferir leitura dos NPCs perto de tendas e paredes, clique no Zetsu, E nos Sapos Sábios, enquadramento do Hagoromo e pés e boca do Gamabunta ao invocar em desníveis e com a câmera girando.
 
+## Codex · Academia e itens no chão · 08/12/2026
+
+- **Implementado.** Sasuke e Sakura da Academia usam 13 folhas chibi v2. As poses v1 são a referência da skill de pixel art alternativo.
+- **Implementado.** Bolinho e morro de arroz têm redução visual de 25%, pergaminhos de 15%. A sombra dos objetos de missão acompanha a redução.
+- **PENDENTE DE VALIDAÇÃO E2E.** Comparar o trio na seleção, ficha e partida. Conferir caminhada, corrida, pulo/dash, selos, arremesso, soco/chute e queda. Verificar leitura dos itens reduzidos com zoom, clima e horda.
+
 ## Codex · Cliques e animação · 06/12/2026
 
 - **Implementado.** As opções em missão aceitam clique imediato e preservam o clique com o cursor preso. NPCs animam com o relógio visual; a pose de inimigos é liberada em interrupções.

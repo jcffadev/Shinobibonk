@@ -10,6 +10,8 @@ type BatchedModel = MonsterDropKind | ThrownWeapon;
 type GroundModel = BatchedModel | 'scroll' | 'freeScroll' | GuizoPickupKind | 'riceMound' | 'cursed';
 const BATCHED_MODELS = [...MONSTER_DROPS,'kunai','shuriken','fuma'] as const;
 
+export const GROUND_LOOT_SCALE = { rice: .75, scroll: .85 } as const;
+
 function modelParts() {
   const parts: THREE.BufferGeometry[] = [];
   function add(g: THREE.BufferGeometry, color: string, x: number, y: number, z: number) {
@@ -185,7 +187,15 @@ function makeGeometry(kind:GroundModel,style:ScrollStyle) {
       add(new THREE.SphereGeometry(.16,8,4,0,Math.PI*2,0,Math.PI/2).rotateX(Math.PI/2),'#ffe9cd',0,.16,.168);
       break;
   }
-  return parts.finish();
+  const geometry=parts.finish();
+  if(kind==='riceMound'||kind==='onigiri'){
+    const size=GROUND_LOOT_SCALE.rice;
+    geometry.scale(size,size,size);
+  }else if(kind==='scroll'||kind==='freeScroll'||kind==='item'){
+    const size=GROUND_LOOT_SCALE.scroll;
+    geometry.scale(size,size,size);
+  }
+  return geometry;
 }
 
 export function createDropModels(scene:THREE.Scene, capacity:number) {

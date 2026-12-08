@@ -424,6 +424,7 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
       [DEFEAT_SHEETS[id], 2], ...(art.strike ? [[art.strike, 4]] : []),
     ]);
     for (const [path, rows] of paths) {
+      assert.match(path, /-v2\.png$/, 'a versão da Academia usa as folhas chibi novas em todos os estados');
       const img = decodePng('public' + path);
       const size = path.includes('/shinobi-defeat/') ? 116 : 104;
       assert.equal(img.width, size * 4, path);

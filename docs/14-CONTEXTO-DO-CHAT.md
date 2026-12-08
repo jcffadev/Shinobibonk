@@ -3679,3 +3679,17 @@ A próxima entrega de arte são as poses próprias de selos que faltam. A lista 
 > Precisamos aumentar um pouco a proporção dos NPCS, principalmente o Gamabunta... ele está bem melhor que o restante.
 
 Aumentei os NPCs humanos e o Hagoromo em 15%, os Sapos Sábios em 12% e Gamabunta para mais ou menos o dobro do tamanho anterior. Gamabunta usa o mesmo atlas na técnica do Naruto e na Ultimate do Jiraiya, com apoio calculado no piso. Na fila posterior continuam a cabaça do Gaara na vista frontal, as referências chibi do elenco, a vegetação com volume e os estudos 3D de NPCs. Curvas de chefes, regressões de drops e portais, ranking hospedado e instalador Windows ficam registrados na fila geral. [Pendências](13-PENDENCIAS-PARA-CONTINUAR.md#outros-trabalhos).
+
+## 08/12/2026 · Academia, itens no chão e ícone do Hagoromo
+
+> Sasuke e Sakura da academia não estão nos moldes do restante dos personagens!!
+>
+> Porém!!!
+>
+> Achei maneiro esse pixel art que você fez deles, faça uma skill para a forma que você fez desses 2 personagens,  mas depois refaça eles com a skill padrão do nosso projeto igual fez o naruto academia, entendeu?
+>
+> Diminuir o bolinho de arroz que fica no mapa e um pouco os pergaminhos
+>
+> Voce mexeu no ícone do Hagoromo? Ele parece diferente ali no HUD...
+
+As primeiras poses viraram referências da skill de pixel art alternativo. O elenco usa as 13 novas folhas, seguindo a proporção do Naruto Academia. O bolinho e o morro de arroz diminuíram 25%. Os pergaminhos diminuíram 15%. A alteração anterior do Hagoromo aumentou o ator da arena. O retrato do botão no HUD vem de outro arquivo, verificado no histórico. [Revisão do elenco](21-ELASTAO-DE-HEROIS.md#revisão-de-proporção--08122026).
