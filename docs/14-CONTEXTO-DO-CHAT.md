@@ -3701,3 +3701,11 @@ A skill se chama [criar-pixel-art-chibi-alternativo](../skills/criar-pixel-art-c
 > tem que atualizar a fotinha desses 2 personagens na seleção de personagem
 
 As molduras de Sasuke e Sakura na grade e no painel de detalhes usam PNGs individuais da nova pose de repouso em três quartos. A pasta `dist` da cópia usada para testar tinha arquivos de uma build anterior.
+
+## 08/12/2026 · Kages do Clássico e iniciais
+
+> O Oonoki ja ta vindo liberado?
+> Nesta primeira versão só é para liberar desbloquear os Kages que aparecem em  Naruto Clássico, por meio das conquistas/missões...
+> Mas, inicialmente serão liberados só os personagens da academia.
+
+Ōnoki estava disponível por missão de Iwa, sem fazer parte dos iniciais. Os Kages jogáveis desta temporada são Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage e Rasa. As seis missões pedem Kage. Naruto, Sasuke e Sakura da Academia são os únicos iniciais. Os Kages do Shippūden que já apareciam em encontros da missão continuam como adversários ou ajudantes da run. O acesso de conta respeita a temporada mesmo para selamentos registrados antes da mudança. [Missões dos Kages](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).

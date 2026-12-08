@@ -67,7 +67,7 @@ import { playBijuu } from '../audio/music';
 import { choiceCount, choiceUses, weaponPrice, jiraiyaRolls, prioritySlots, PRIORITY_WEIGHT } from '../game/preparation';
 import { merchantPrice, merchantRerollPrice, itemSalePrice } from '../game/itemTrade';
 import { ITEM_BY_NAME, currentItemName, rollItems, type Item, type Rarity, type StatKey } from '../game/catalog';
-import { ORGANIZATION_EVENT, SEAL_ATTEMPTS, afterFailedSeal, captureChance, organizationReady, organizationStatus, sealSucceeds, seasonVersion, type OrganizationTarget } from '../game/season';
+import { ORGANIZATION_EVENT, SEAL_ATTEMPTS, afterFailedSeal, captureChance, inSeason, organizationReady, organizationStatus, sealSucceeds, seasonVersion, type OrganizationTarget } from '../game/season';
 import { HEROES, HERO_BY_ID, familyOf, familyVersions, versionForEncounter, skillPool, heroAffinity, isProjectileUltimate, sandSynergy, ultimateBase, type Technique, type Control, type PoolTechnique } from '../game/heroes';
 import { activeSynergies, synergyBonuses, type ActiveSynergy } from '../game/synergy';
 import { ZONES as BASE_ZONES, GUARDIAN_RULES, guardianHpMultiplier, guardianVitality, guardianDefense, guardianAttackMultiplier } from '../game/missions';
@@ -2929,7 +2929,13 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         e.x=point.x;e.z=point.z;e.obj.position.set(e.x,standHeight(e.x,e.z)+e.groundOffset,e.z);
       }
       if(camp?.pickups){for(const p of pickups)scene.remove(p.mesh);pickups.length=0;for(const p of camp.pickups){spawnPickup(p.kind,p.x,p.z);pickups.at(-1)!.discovered=p.discovered||p.kind==='sealDrop';}}
-      for(const entry of camp?.fallenMegas??[]){const shinobi=HERO_BY_ID[entry.heroId];if(shinobi)fallenMegas.push({candidate:{heroId:shinobi.id,target:shinobi.name,phase:'ready',account:entry.account},body:layFallenShinobi(shinobi.id,entry.x,entry.z,!!entry.account,level,true)});}
+      for(const entry of camp?.fallenMegas??[]){
+        const shinobi=HERO_BY_ID[entry.heroId];
+        if(!shinobi)continue;
+        const account=!!entry.account&&inSeason(shinobi.id);
+        fallenMegas.push({candidate:{heroId:shinobi.id,target:shinobi.name,phase:'ready',account},
+          body:layFallenShinobi(shinobi.id,entry.x,entry.z,account,level,true)});
+      }
       if(camp?.portal)openPortal(camp.portal.kind,camp.portal.x,camp.portal.z,true);
       if(!arena&&camp?.akatsukiAmbush?.length){
         const restored=new Set<string>();

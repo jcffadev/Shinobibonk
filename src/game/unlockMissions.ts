@@ -92,8 +92,8 @@ const ALL_MISSIONS: Record<string, UnlockMission> = {
 };
 /**
  * Temporada (27/11/2026, src/game/season.ts): Sasuke, Sakura e Asuma deixam de ser iniciais e ganham missão; os pedidos que
- * apontavam para shinobis fora da temporada mudam (Yamato pedia Sai, Mei pedia Ao); Épicos pedem no mínimo Jōnin e os
- * Lendários (Kages de primeira versão) pedem Kage, retrato oculto e aparecem só no fim da partida.
+ * apontavam para shinobis fora da temporada mudam. Épicos pedem no mínimo Jōnin e os Lendários do Clássico
+ * pedem Kage, retrato oculto e aparecem só no fim da partida.
  */
 const SEASON_NEW_MISSIONS: Record<string, UnlockMission> = {
   // 02/12/2026: com a versão da Academia pronta, o Genin sai jogando com ela (como o Naruto Genin); sem ela, segue a missão antiga.
@@ -101,7 +101,7 @@ const SEASON_NEW_MISSIONS: Record<string, UnlockMission> = {
   sakura: academyFor('sakura') ? V(academyFor('sakura')!, 'folha', 'Genin', 3, 300, 'A Bandana de Sakura', 'Jogando com Sakura Academia, forme-se no exame e entre no Time 7.') : { map: 'folha', difficulty: 'Genin', minute: 1, kills: 130, requires: ['sasuke'], title: 'Time 7', story: 'Sakura segue Sasuke até o campo de treino do Time 7.' },
   asuma: { map: 'folha', difficulty: 'Chunin', minute: 3, kills: 320, requires: ['shikamaru'], title: 'O Mestre do Time 10', story: 'Shikamaru leva você ao tabuleiro de shōgi do Asuma.' },
 };
-const SEASON_PATCH: Record<string, Partial<UnlockMission>> = { yamato: { requires: ['kakashi'] }, mei: { requires: ['zabuza'] } };
+const SEASON_PATCH: Record<string, Partial<UnlockMission>> = { yamato: { requires: ['kakashi'] } };
 const DIFF_ORDER = ['Genin', 'Chunin', 'Jonin', 'Kage'] as const;
 const atLeast = (d: Difficulty, min: Difficulty) => DIFF_ORDER.indexOf(d as typeof DIFF_ORDER[number]) >= DIFF_ORDER.indexOf(min as typeof DIFF_ORDER[number]) ? d : min;
 function seasonMission(id: string, m: UnlockMission, rank: SeasonRank | undefined): UnlockMission {

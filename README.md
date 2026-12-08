@@ -10,6 +10,8 @@ Os NPCs de serviço têm silhuetas maiores em cena. Gamabunta usa a arte animada
 
 Sasuke e Sakura da Academia têm folhas de movimento e fotos próprias na seleção, no padrão do Naruto Academia. Os itens de arroz e pergaminho usam malhas menores no chão. [Revisão do elenco](docs/21-ELASTAO-DE-HEROIS.md#revisão-de-proporção--08122026).
 
+Só Naruto, Sasuke e Sakura da Academia começam jogáveis. Os seis Kages que aparecem em Naruto Clássico entram por missão e selamento. [Missões dos Kages](docs/21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
+
 As quatro vilas podem ter os eventos de Zabuza, Haku, Gaara ou Rasa. Os efeitos duram até 60 segundos ou até o Mega do encontro cair. Os megas climáticos ficam fora do selamento. [Clima em missão](docs/01-CAMERA-MAPAS-EVENTOS.md#clima-nas-quatro-vilas--26112026). O Exame Chūnin tem acesso separado à [sala dos duelos](docs/01-CAMERA-MAPAS-EVENTOS.md#arenas-de-evento--27112026), e C abre o espaço próprio do Hagoromo. A referência para protótipos 3D chibi fica na [skill de personagens 3D](skills/criar-personagem-3d/SKILL.md).
 
 Durante o salto, use **Shift** para dar dash na direção atual. O arco do pulo continua enquanto você se desloca no ar.

@@ -116,7 +116,13 @@ function App() {
   const [resumeRun, setResumeRun] = useState<SavedRun|null>(null);
   /** Duelo de evento da run atual (aba Eventos, src/game/events.ts); missão comum = undefined. */
   const [eventDuel, setEventDuel] = useState<string|undefined>(undefined);
-  const savedRun = (() => { try { const raw = localStorage.getItem(SAVED_RUN_KEY); return raw ? JSON.parse(raw) as SavedRun : null; } catch { return null; } })();
+  const savedRun = (() => {
+    try {
+      const raw = localStorage.getItem(SAVED_RUN_KEY);
+      const saved = raw ? JSON.parse(raw) as SavedRun : null;
+      return saved && isHeroPlayable(saved.heroId) ? saved : null;
+    } catch { return null; }
+  })();
   const clearSavedRun = () => { try { localStorage.removeItem(SAVED_RUN_KEY); } catch { /* sem armazenamento */ } };
   const [page, setPage] = useState<Page>('home');
   const [modal, setModal] = useState(false);

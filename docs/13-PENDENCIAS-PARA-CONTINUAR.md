@@ -1,5 +1,10 @@
 # Fila atual do ShinobiBonk · 08/12/2026
 
+## Primeira temporada · Kages do Clássico
+
+- **Implementado.** Só Naruto, Sasuke e Sakura da Academia começam jogáveis. Os seis Kages do Clássico dependem de missão e selamento. Ōnoki e os demais Kages do Shippūden ficam em “Em breve” na seleção e mantêm os encontros da missão. [Missões](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
+- **PENDENTE DE VALIDAÇÃO E2E.** Conferir os cards em conta nova e em conta com selamentos antigos e concluir uma missão de Kage com liberação da versão correta.
+
 ## Codex · Resumo da fila
 
 1. **Arte pendente.** Criar poses próprias de selos para os conjuradores que ainda usam quadros de ação, respeitando as técnicas e os gestos de cada versão. Sete das 117 versões têm folhas dedicadas. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).

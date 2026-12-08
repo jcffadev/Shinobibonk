@@ -194,6 +194,7 @@ const MUTATIONS = [
   { regra: "Incenso Repelente com +Ryu e +XP", arquivo: 'src/game/catalog.ts', de: "{enemyCount:-.08,move:.06,gold:.08,exp:.08,repelLowHp:1}", para: "{enemyCount:-.08,move:.06,repelLowHp:1}" },
   { regra: "incenso afasta com 30% de HP", arquivo: 'src/game/repelIncense.ts', de: "hp <= maxHp * REPEL_INCENSE.hpShare;", para: "hp <= maxHp * .1;" },
   { regra: 'só o trio da Academia começa jogável', arquivo: 'src/game/season.ts', de: "export const SEASON_STARTERS: readonly string[] = ['naruto', ...ACADEMY_ART_READY];", para: "export const SEASON_STARTERS: readonly string[] = ['naruto', ...ACADEMY_ART_READY, 'sasuke'];" },
+  { regra: 'Kages fora da temporada não são selados na conta', arquivo: 'src/game/account.ts', de: '  if (!inSeason(id)) return;', para: '' },
   { regra: "fora da temporada não é jogável", arquivo: 'src/game/account.ts', de: "if (!inSeason(id)) return false;", para: "" },
   { regra: "selamento escapa na 3ª falha", arquivo: 'src/game/season.ts', de: "attemptsUsed >= SEAL_ATTEMPTS ? 'escape' as const", para: "attemptsUsed > SEAL_ATTEMPTS ? 'escape' as const" },
   { regra: "Akatsuki com captura baixa", arquivo: 'src/game/season.ts', de: "lendario: .3, akatsuki: .15,", para: "lendario: .3, akatsuki: .6," },

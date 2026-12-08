@@ -45,6 +45,7 @@ export function sealedHeroes(): Set<string> { return new Set(read<string[]>(SEAL
 
 /** Selamento de conta: libera o shinobi para jogar e libera as técnicas únicas dele para os outros. */
 export function sealForAccount(id: string) {
+  if (!inSeason(id)) return;
   const unlocked = new Set(read<string[]>(UNLOCKED_KEY, [])); unlocked.add(id); write(UNLOCKED_KEY, [...unlocked]);
   const sealed = sealedHeroes(); sealed.add(id); write(SEALED_KEY, [...sealed]);
 }

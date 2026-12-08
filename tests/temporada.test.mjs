@@ -9,8 +9,9 @@ import {
 } from '../src/game/season.ts';
 import { HEROES, HERO_BY_ID } from '../src/game/heroes.ts';
 import { UNLOCK_MISSIONS, activeMission } from '../src/game/unlockMissions.ts';
-import { STARTER_HEROES, TEST_UNLOCK_ALL, isHeroPlayable, isMapUnlocked, isDifficultyUnlocked, comingSoon } from '../src/game/account.ts';
+import { STARTER_HEROES, TEST_UNLOCK_ALL, isHeroPlayable, isMapUnlocked, isDifficultyUnlocked, comingSoon, sealForAccount, sealedHeroes, unlockedHeroes } from '../src/game/account.ts';
 import { CHUNIN_EXAM, eventUnlocks } from '../src/game/events.ts';
+import { memoryStorage } from './helpers/load.mjs';
 
 const ids = Object.keys(SEASON_ROSTER), byRank = r => ids.filter(id => SEASON_ROSTER[id] === r).sort();
 
@@ -20,23 +21,56 @@ test('elenco: trio da Academia inicial, épicos, lendários e Akatsuki pedidos',
   assert.deepEqual(SEASON_STARTERS, starters);
   assert.deepEqual(STARTER_HEROES, starters);
   assert.deepEqual(byRank('epico'), ['jiraiya', 'orochimaru', 'tsunade']);
-  assert.deepEqual(byRank('lendario'), ['gengetsu', 'hashirama', 'hiruzen', 'mei', 'onoki', 'raikage-quarto', 'raikage-terceiro', 'rasa', 'tobirama']);
+  assert.deepEqual(byRank('lendario'), ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']);
   assert.deepEqual(byRank('akatsuki'), ['itachi-akatsuki', 'kisame']);
   assert.deepEqual(byRank('chunin'), ['iruka'], 'Iruka é Chūnin na obra');
   for (const id of ['kakashi', 'kurenai', 'guy', 'asuma', 'minato', 'yamato', 'hiashi', 'zabuza']) assert.equal(SEASON_ROSTER[id], 'jonin', id);
   for (const id of ['dosu', 'zaku', 'kin', 'hanabi', 'haku', 'sasuke', 'sakura']) assert.equal(SEASON_ROSTER[id], 'genin', id);
-  for (const id of ['naruto-shippuden', 'tsunade-hokage', 'kakashi-hokage', 'gaara-kazekage', 'minato-hokage', 'naruto-hokage', 'itachi', 'madara', 'kidomaru', 'sai'])
+  for (const id of ['naruto-shippuden', 'kakashi-hokage', 'gaara-kazekage', 'naruto-hokage', 'itachi', 'madara', 'kidomaru', 'sai'])
     assert.ok(!inSeason(id) && comingSoon(id), id + ' fica "Em breve"');
 });
 
 test('conta nova joga com a Academia e precisa progredir para liberar os Genin', () => {
   assert.equal(TEST_UNLOCK_ALL, false);
-  for (const id of STARTER_HEROES) assert.equal(isHeroPlayable(id), true, id);
+  assert.deepEqual(HEROES.filter(h => isHeroPlayable(h.id)).map(h => h.id).sort(), [...STARTER_HEROES].sort());
   for (const id of ['naruto-genin', 'sasuke', 'sakura', 'kakashi']) assert.equal(isHeroPlayable(id), false, id);
   assert.equal(activeMission('sasuke').playWith, 'sasuke-academia');
   assert.equal(activeMission('sakura').playWith, 'sakura-academia');
   for (const id of ['naruto-shippuden', 'madara', 'pain']) assert.equal(isHeroPlayable(id), false, id);
   assert.equal(HEROES.filter(h => !inSeason(h.id)).length, HEROES.length - ids.length);
+});
+
+test('só Kages do Clássico liberam a conta, preservando encontros e registros antigos', () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const storage = memoryStorage({ sb_unlocked_heroes_v1: '["onoki"]', sb_sealed_heroes_v1: '["onoki"]' });
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage });
+  try {
+    for (const id of ['onoki', 'mei', 'gengetsu', 'raikage-terceiro', 'raikage-quarto']) {
+      assert.equal(isHeroPlayable(id), false, id);
+      assert.ok(comingSoon(id), id);
+      assert.equal(activeMission(id), undefined, id);
+      assert.equal(seasonVersion(id, [id]), id, 'a aparição em missão é independente do desbloqueio');
+      assert.equal(captureChance(id), CAPTURE_CHANCE.lendario, id + ' mantém a chance como ajudante');
+      sealForAccount(id);
+      assert.equal(isHeroPlayable(id), false, id + ' após tentativa de liberar a conta');
+    }
+    assert.deepEqual([...sealedHeroes()], ['onoki']);
+    assert.deepEqual([...unlockedHeroes()], [...STARTER_HEROES, 'onoki']);
+    for (const id of byRank('lendario')) {
+      assert.equal(isHeroPlayable(id), false, id);
+      sealForAccount(id);
+      assert.equal(isHeroPlayable(id), true, id + ' liberado pelo selamento');
+    }
+    assert.equal(activeMission('minato-hokage').playWith, 'minato');
+    assert.equal(activeMission('tsunade-hokage').playWith, 'tsunade');
+    const main = fs.readFileSync('src/main.tsx', 'utf8');
+    assert.match(main, /return saved && isHeroPlayable\(saved\.heroId\) \? saved : null/);
+    const canvas = fs.readFileSync('src/scene/GameCanvas.tsx', 'utf8');
+    assert.match(canvas, /camp\?\.fallenMegas[\s\S]*?const account=!!entry\.account&&inSeason\(shinobi\.id\)/);
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else delete globalThis.localStorage;
+  }
 });
 
 test('missões: genin, jōnin, épicos e lendários por missão; Iruka e Akatsuki só por evento', () => {

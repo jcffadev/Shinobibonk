@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 08/12/2026 · Kages do Clássico na primeira temporada
+
+- Os únicos iniciais são Naruto, Sasuke e Sakura da Academia. A lista de Kages desbloqueáveis por missão e selamento passa a Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage e Rasa.
+- Ōnoki, Mei, Gengetsu e os dois Raikage do Shippūden ficam em “Em breve” na seleção. As versões seguem disponíveis em encontros. Selamentos e partidas salvos anteriormente ficam no armazenamento e obedecem à elegibilidade da temporada para jogar. Um oponente fora da temporada salvo antes do selamento volta como candidato a ajudante da run.
+- TypeScript, 456 testes com cobertura e build passaram sem navegador. O teste reprova quando o bloqueio de selamento de conta é removido.
+- **PENDENTE DE VALIDAÇÃO E2E:** conferir conta nova, a lista de missões e a conclusão do selamento em partida.
+
 ## 08/12/2026 · Fotos da Academia na seleção
 
 - A grade e o painel de detalhes usam retratos dedicados de Sasuke e Sakura da Academia, recortados da pose de repouso v2 em três quartos. A ficha e o ranking usam a mesma imagem.

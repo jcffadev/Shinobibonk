@@ -55,6 +55,8 @@ Rodada 53: manter somente personagens da obra Naruto, com técnicas e efeitos ba
 
 ## 3. Decisões permanentes do usuário
 
+- **08/12/2026 · Desbloqueios da primeira temporada.** Somente o trio da Academia começa jogável. Entre os Kages, só as formas que aparecem no Naruto Clássico podem ser liberadas na conta, por missão e selamento. Os Mega Elites são encontros da missão. [Lista e requisitos](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
+
 - **02/12/2026 · Hagoromo.** C sorteia o grau da arena e dá 1/1/2/3/4 itens conforme a raridade. X aparece com três chaves e as consome para abrir dois chefes com atributos ×1,3 e seis itens ao término.
 - **02/12/2026 · Banimento e Sorte.** Só técnicas e pílulas podem ser banidas na missão. A qualidade dessas cartas tem pesos próprios com reforço por Sorte.
 
@@ -695,6 +697,12 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 **P:** Atualizar as fotos de Sasuke e Sakura Academia na tela de seleção.
 
 **R:** A grade e o painel de detalhes usam os PNGs dedicados de repouso v2. A ficha e o ranking usam o mesmo recorte pela função de retrato dos menus.
+
+### 08/12/2026 · Kages do Clássico
+
+**P:** Ōnoki já vem liberado? Quais shinobis começam jogáveis?
+
+**R:** Ōnoki tinha missão de desbloqueio. Agora aparece como “Em breve”, e o progresso da temporada libera somente os seis Kages presentes no Clássico. Uma conta nova começa com o trio da Academia. [Missões](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
 
 ## 5. Estado atual do projeto
 

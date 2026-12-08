@@ -11,7 +11,7 @@ import { ACADEMY_ART_READY } from './academyVersions.ts';
  * 'Uma nova Organização surge!' Faça quests difíceis de serem atingidas para liberar Itachi e Kisame... com chance de
  * aparecimento e chance de captura baixa, lembrando que todas as capturas devem apenas ser possível tentar 3x o selamento, se
  * não o personagem escapa · Aviso na tela quando eles escaparem".
- * O trio da Academia começa liberado. Kages só de primeira versão; entre os Jōnins líderes também Minato e Yamato.
+ * O trio da Academia começa liberado. Os Kages que aparecem no Clássico são liberados por missão.
  *
  * Iruka é Chūnin na obra (Narutopedia: classificação Chūnin, professor da Academia), então vem pelo evento: completar o Exame
  * Chūnin libera o Iruka. Chances, rotação e metas do evento são PROPOSTAS — ajustar depois de jogar.
@@ -32,12 +32,14 @@ export const SEASON_ROSTER: Readonly<Record<string, SeasonRank>> = {
   kakashi: 'jonin', kurenai: 'jonin', guy: 'jonin', asuma: 'jonin', minato: 'jonin', yamato: 'jonin', hiashi: 'jonin', zabuza: 'jonin',
   // Épicos.
   tsunade: 'epico', jiraiya: 'epico', orochimaru: 'epico',
-  // Lendários: os Kages de primeira versão (27/11: o Terceiro Hokage também — usuário: "HIruzen é um Kage, ele deveria ser lendário").
-  hiruzen: 'lendario', hashirama: 'lendario', tobirama: 'lendario', rasa: 'lendario', 'raikage-terceiro': 'lendario', 'raikage-quarto': 'lendario',
-  onoki: 'lendario', mei: 'lendario', gengetsu: 'lendario',
+  // 08/12/2026: incluem as aparições no prólogo e nos flashbacks do Clássico.
+  hashirama: 'lendario', tobirama: 'lendario', hiruzen: 'lendario',
+  'minato-hokage': 'lendario', 'tsunade-hokage': 'lendario', rasa: 'lendario',
   // Akatsuki: só pelo evento "Uma nova Organização surge!".
   'itachi-akatsuki': 'akatsuki', kisame: 'akatsuki',
 };
+/** Kages do Shippūden já usados como adversários e ajudantes da missão. O selamento deles não libera a conta nesta temporada. */
+const ENCOUNTER_ONLY_KAGES = new Set(['onoki', 'mei', 'gengetsu', 'raikage-terceiro', 'raikage-quarto']);
 /** Iniciais: os da Academia (Naruto e, com a arte pronta, Sasuke e Sakura — 02/12/2026). */
 export const SEASON_STARTERS: readonly string[] = ['naruto', ...ACADEMY_ART_READY];
 export const SEASON_RANK_LABEL: Readonly<Record<SeasonRank, string>> = {
@@ -58,8 +60,8 @@ export const SEAL_ATTEMPTS = 3;
 export const CAPTURE_CHANCE: Readonly<Record<SeasonRank, number>> = {
   academia: .9, genin: .8, chunin: .7, jonin: .6, epico: .45, lendario: .3, akatsuki: .15,
 };
-/** Chance por tentativa de selar este shinobi (fora da temporada, como Genin). */
-export const captureChance = (id: string) => CAPTURE_CHANCE[seasonRank(id) ?? 'genin'];
+/** Chance por tentativa de selar este shinobi, inclusive como ajudante da missão. */
+export const captureChance = (id: string) => CAPTURE_CHANCE[seasonRank(id) ?? (ENCOUNTER_ONLY_KAGES.has(id) ? 'lendario' : 'genin')];
 /** Uma tentativa de selamento dá certo? */
 export const sealSucceeds = (id: string, roll: number) => roll < captureChance(id);
 /** Chance de selar em até `attempts` tentativas. */
@@ -67,10 +69,11 @@ export const captureOdds = (chance: number, attempts: number = SEAL_ATTEMPTS) =>
 /** Depois de uma falha: tenta de novo ou escapa. */
 export const afterFailedSeal = (attemptsUsed: number) => attemptsUsed >= SEAL_ATTEMPTS ? 'escape' as const : 'retry' as const;
 
-/** Escolhe a versão da família para um encontro: só versões da temporada (a de `preferred` se estiver nela). */
+const canAppearInEncounter = (id: string) => ENCOUNTER_ONLY_KAGES.has(id) || (inSeason(id) && SEASON_ROSTER[id] !== 'akatsuki');
+
+/** Escolhe a versão da família para um encontro, independentemente do desbloqueio na conta. */
 export function seasonVersion(preferred: string, familyVersions: readonly string[]) {
-  if (inSeason(preferred) && SEASON_ROSTER[preferred] !== 'akatsuki') return preferred;
-  return familyVersions.find(id => inSeason(id) && SEASON_ROSTER[id] !== 'akatsuki');
+  return canAppearInEncounter(preferred) ? preferred : familyVersions.find(canAppearInEncounter);
 }
 
 /**
@@ -121,10 +124,9 @@ export const SEASON_TEAMS: readonly { name: string; members: readonly string[] }
   { name: 'Trio do Som', members: ['dosu', 'zaku', 'kin'] },
   { name: 'Time Minato', members: ['minato', 'obito'] },
   { name: 'Clã Hyūga', members: ['hanabi', 'hiashi'] },
-  { name: 'Academia e Hokages', members: ['iruka', 'hiruzen', 'hashirama', 'tobirama'] },
+  { name: 'Academia e Hokages', members: ['iruka', 'hiruzen', 'hashirama', 'tobirama', 'minato-hokage', 'tsunade-hokage'] },
   { name: 'Sannin Lendários', members: ['jiraiya', 'tsunade', 'orochimaru'] },
-  { name: 'Névoa', members: ['zabuza', 'haku', 'mei', 'gengetsu'] },
-  { name: 'Kages', members: ['raikage-terceiro', 'raikage-quarto', 'onoki'] },
+  { name: 'Névoa', members: ['zabuza', 'haku'] },
   { name: 'Akatsuki', members: ['itachi-akatsuki', 'kisame'] },
 ];
 const TEAM_INDEX: Record<string, { team: number; slot: number }> = Object.fromEntries(

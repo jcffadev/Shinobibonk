@@ -28,6 +28,23 @@ Os atlas v2 de Sasuke e Sakura usam cabeça larga, corpo curto, mãos e pés des
 
 A grade e o detalhe da seleção usam os PNGs `public/assets/shinobis/*-academia-retrato-v2.png`, exportados da célula de repouso em três quartos. A ficha e o ranking compartilham essa imagem pelo `CardPortrait`. A posição inicial das animações em missão vem das folhas de ação.
 
+## Kages da primeira temporada · 08/12/2026
+
+Naruto, Sasuke e Sakura da Academia são os únicos iniciais. Entre os Kages podem ser desbloqueadas as versões presentes no Naruto Clássico. O critério inclui aparições no prólogo e em flashbacks. As seis versões são lendárias e exigem missão e selamento.
+
+| Kage | Mapa e dificuldade | Meta da missão | Requisito |
+| --- | --- | --- | --- |
+| Hashirama, Primeiro Hokage | Konoha · Kage | 7 min · 900 abates | Ter selado Tsunade Sannin |
+| Tobirama, Segundo Hokage | Kiri · Kage | 5 min · 750 abates | Ter selado Hashirama |
+| Hiruzen, Terceiro Hokage | Konoha · Kage | 6 min · 800 abates | Ter selado Orochimaru |
+| Minato, Quarto Hokage | Konoha · Kage | 6 min · 750 abates | Jogar com Minato Jōnin |
+| Tsunade, Quinta Hokage | Konoha · Kage | 5 min · 650 abates | Jogar com Tsunade Sannin |
+| Rasa, Quarto Kazekage | Suna · Kage | 5 min · 710 abates | Ter selado Gaara Genin |
+
+Ōnoki, Mei, Gengetsu e o Terceiro e o Quarto Raikage aparecem como **Em breve** na seleção. Podem continuar surgindo em encontros da missão, com a mesma chance de selamento como ajudantes. Registros de contas antigas são preservados. A temporada tem 44 versões disponíveis por início, missão ou evento.
+
+Referências da obra. [Primeiros Hokages, Hiruzen e Tsunade no Clássico](https://naruto-official.com/en/news/01_1287) · [Minato no prólogo do episódio 1](https://naruto.fandom.com/wiki/Enter%3A_Naruto_Uzumaki%21) · [Estreia de Rasa](https://naruto.fandom.com/wiki/Rasa) · [Estreia de Ōnoki no Shippūden](https://naruto.fandom.com/wiki/%C5%8Cnoki).
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.
