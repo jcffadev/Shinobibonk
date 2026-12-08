@@ -2,6 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import * as THREE from 'three';
 import { decodePng, cellShape } from '../scripts/audit-walk-sheets.mjs';
 import { installCanvasStub, load } from './helpers/load.mjs';
@@ -408,16 +410,29 @@ test('Gamabunta é maior que os Sapos Sábios mesmo descontando o alfa e segue o
 test('Academia tem folhas próprias completas e acrobacias nas oito direções', async t => {
   const { academyMotionArt } = await load('/src/game/academyVersions.ts');
   const { formAt } = await load('/src/game/evolution.ts');
+  const { CharacterSelect, CardPortrait } = await load('/src/ui/CharacterSelect.tsx');
   const { DEFEAT_SHEETS } = await load('/src/scene/fallenShinobi.ts');
   const { handSealArt, acrobaticsArt, cardinalWalkArt, lateralWalkArt } = await load('/src/game/directionalArt.ts');
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({ width: 416, height: path.includes('acrobatics') ? 1040 : 208, path }));
+  const roster = renderToStaticMarkup(createElement(CharacterSelect, { selectedId: 'sasuke-academia', onSelect: () => {} }));
   const views = { S: 0, W: 1, D: 2, A: 2, SD: 3, SA: 3, WD: 4, WA: 4 };
   for (const family of ['sasuke', 'sakura']) {
     const id = family + '-academia';
     const art = academyMotionArt(id);
     assert.equal(formAt(id, 99).level, 0, id);
     assert.equal(formAt(family).level, 1);
-    assert.deepEqual(menuPortraitRegion(id), portraitRegion(id));
+    const menu = menuPortraitRegion(id);
+    assert.deepEqual(menu, { path: '/assets/shinobis/'+id+'-retrato-v2.png', cols: 1, rows: 1, index: 0 });
+    assert.ok(roster.includes(`background-image:url(${menu.path})`), id + ' usa o novo retrato na grade');
+    const selected = renderToStaticMarkup(createElement(CardPortrait, { id, fullBody: true }));
+    assert.ok(selected.includes(`background-image:url(${menu.path})`), id + ' usa o mesmo retrato no detalhe');
+    const photo = decodePng('public' + menu.path);
+    const pose = decodePng('public' + art.action);
+    assert.deepEqual([photo.width, photo.height], [104, 104]);
+    for (let y = 0; y < photo.height; y++) for (let x = 0; x < photo.width; x++) {
+      assert.equal(photo.alpha(x,y), pose.alpha(x,y), id + ' retrato recortado do repouso v2');
+    }
+    assert.equal(portraitRegion(id).path, art.action);
     assert.notEqual(portraitRegion(id).path, portraitRegion(family).path);
     const paths = new Map([
       [art.walk, 5], [art.run, 5], [art.action, 2], [art.seals, 2], [art.acrobatics, 10],

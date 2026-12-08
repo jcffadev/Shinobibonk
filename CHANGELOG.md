@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 08/12/2026 · Fotos da Academia na seleção
+
+- A grade e o painel de detalhes usam retratos dedicados de Sasuke e Sakura da Academia, recortados da pose de repouso v2 em três quartos. A ficha e o ranking usam a mesma imagem.
+- A renderização da grade e dos detalhes foi conferida em Node. TypeScript, 455 testes e build passaram sem navegador.
+- **PENDENTE DE VALIDAÇÃO E2E:** conferir o enquadramento dos dois cards na tela aberta.
+
 ## 08/12/2026 · Arte da Academia e escala dos itens no chão
 
 - Sasuke e Sakura da Academia ganharam 13 novas folhas com a proporção do Naruto Academia. A primeira arte serve de referência na skill de pixel art chibi alternativo.

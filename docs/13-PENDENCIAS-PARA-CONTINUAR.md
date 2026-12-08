@@ -25,6 +25,7 @@ O mapa de teste 3D permanece pausado. A arte do Jūbi espera o evento próprio. 
 - **Implementado.** Sasuke e Sakura da Academia usam 13 folhas chibi v2. As poses v1 são a referência da skill de pixel art alternativo.
 - **Implementado.** Bolinho e morro de arroz têm redução visual de 25%, pergaminhos de 15%. A sombra dos objetos de missão acompanha a redução.
 - **PENDENTE DE VALIDAÇÃO E2E.** Comparar o trio na seleção, ficha e partida. Conferir caminhada, corrida, pulo/dash, selos, arremesso, soco/chute e queda. Verificar leitura dos itens reduzidos com zoom, clima e horda.
+- **Implementado.** Os cards de Sasuke e Sakura na seleção usam arquivos individuais exportados da pose de repouso v2. O teste renderiza a grade e o detalhe sem navegador. Falta conferir o enquadramento no jogo aberto.
 
 ## Codex · Cliques e animação · 06/12/2026
 

@@ -75,7 +75,9 @@ export function portraitRegion(versionId:string,level=1){
 
 export function menuPortraitRegion(id:string) {
  const family=familyOf(id), form=formAt(id).level;
- if(academyFormArt(family,form)||chibiMotionArt(id)||refinedChibiArt(family,form))return portraitRegion(id);
+ const academy=academyFormArt(family,form);
+ if(academy)return {path:academy.portrait,cols:1,rows:1,index:0};
+ if(chibiMotionArt(id)||refinedChibiArt(family,form))return portraitRegion(id);
  if(family==='naruto'&&form===1)return {path:'/assets/naruto-academia-diagonal-v1.png',cols:4,rows:2,index:0};
  if(id==='killer-b'){
    const running=runningArt(id);

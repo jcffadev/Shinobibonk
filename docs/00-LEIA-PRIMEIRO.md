@@ -6,7 +6,7 @@ As cartas já visíveis aceitam o primeiro clique, inclusive no cursor virtual. 
 
 Os NPCs de serviço e o Hagoromo do cenário estão 15% maiores. Os Sapos Sábios crescem 12%, com alcance e folga ajustados. Gamabunta passa à escala de invocação gigante e acompanha o piso. [Apresentação em cena](01-CAMERA-MAPAS-EVENTOS.md#proporção-dos-npcs-e-gamabunta--08122026).
 
-As folhas v2 de Sasuke e Sakura seguem a proporção chibi do Naruto Academia. Bolinhos e morros de arroz têm 75% do tamanho anterior, e os pergaminhos têm 85%. [Arte e movimento](21-ELASTAO-DE-HEROIS.md#revisão-de-proporção--08122026).
+As folhas v2 de Sasuke e Sakura seguem a proporção chibi do Naruto Academia. A seleção usa retratos individuais dessa revisão. Bolinhos e morros de arroz têm 75% do tamanho anterior, e os pergaminhos têm 85%. [Arte e movimento](21-ELASTAO-DE-HEROIS.md#revisão-de-proporção--08122026).
 
 O jogador continua na animação de corrida durante qualquer golpe enquanto houver entrada de movimento no chão. Pulo e dash exibem as suas próprias poses. Os Sapos Sábios têm escala de Bijū. Ícones de técnicas, itens e pílulas e os golpes das Bijū passaram pela [auditoria offline](24-AUDITORIA-DE-EFEITOS.md#corrida-ícones-e-bijū--02122026).
 

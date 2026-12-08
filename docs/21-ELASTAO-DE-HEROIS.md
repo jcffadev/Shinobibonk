@@ -26,6 +26,8 @@ Os atlas v2 de Sasuke e Sakura usam cabeça larga, corpo curto, mãos e pés des
 
 **Prompts de produção.** A folha-base pede o contorno espesso e as proporções do Naruto Academia, com quatro quadros de repouso e arremesso em três quartos de frente e de costas. Preserve gola azul e brasão dorsal de Sasuke, laço vermelho e cabelo rosa longo de Sakura e as sandálias dos dois. Use a folha-base nova para desenho e cor e a folha anterior de cada ação como guia de pose, vista e ordem. Na corrida, coloque os braços para trás nas cinco vistas. Em selos, mostre preparo, união das mãos, selo e soltura. Na derrota, preserve a escala da cabeça enquanto o personagem leva a mão ao peito, apoia os joelhos e baixa a cabeça. Exija células separadas por margens transparentes.
 
+A grade e o detalhe da seleção usam os PNGs `public/assets/shinobis/*-academia-retrato-v2.png`, exportados da célula de repouso em três quartos. A ficha e o ranking compartilham essa imagem pelo `CardPortrait`. A posição inicial das animações em missão vem das folhas de ação.
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.

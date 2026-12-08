@@ -3693,3 +3693,11 @@ Aumentei os NPCs humanos e o Hagoromo em 15%, os Sapos Sábios em 12% e Gamabunt
 > Voce mexeu no ícone do Hagoromo? Ele parece diferente ali no HUD...
 
 As primeiras poses viraram referências da skill de pixel art alternativo. O elenco usa as 13 novas folhas, seguindo a proporção do Naruto Academia. O bolinho e o morro de arroz diminuíram 25%. Os pergaminhos diminuíram 15%. A alteração anterior do Hagoromo aumentou o ator da arena. O retrato do botão no HUD vem de outro arquivo, verificado no histórico. [Revisão do elenco](21-ELASTAO-DE-HEROIS.md#revisão-de-proporção--08122026).
+
+> qual nome da nova skill?
+
+A skill se chama [criar-pixel-art-chibi-alternativo](../skills/criar-pixel-art-chibi-alternativo/SKILL.md).
+
+> tem que atualizar a fotinha desses 2 personagens na seleção de personagem
+
+As molduras de Sasuke e Sakura na grade e no painel de detalhes usam PNGs individuais da nova pose de repouso em três quartos. A pasta `dist` da cópia usada para testar tinha arquivos de uma build anterior.

@@ -444,6 +444,8 @@ Em Konoha, `villageLayout.ts` fornece as faixas de cobertura das ruas e praças.
 
 `missionNpcs.ts` define a altura dos NPCs por personagem, com multiplicador de vila para os humanos. A malha e o alvo de clique herdam a mesma escala a partir do apoio no solo. `GameCanvas.tsx` usa a altura visual na descoberta dos NPCs e a distância de interação no aviso e no E. `gamabunta.ts` mede o apoio pelo atlas, usa o piso sob a invocação e calcula o jato a partir da boca. A prévia usa o mesmo atlas em escala ajustada ao enquadramento.
 
+`menuPortraitRegion` entrega a imagem individual da forma Academia de Sasuke e Sakura ao `CardPortrait`. `portraitRegion` entrega a região do atlas de ação aos consumidores de sprites em missão.
+
 ## Clima, drops e captura · 26/11/2026
 
 A escala visual do arroz e dos pergaminhos fica em `GROUND_LOOT_SCALE` de `dropModels.ts`. O mesmo ajuste vale para as malhas individuais do mapa e os lotes de drops de monstros. O tamanho das sombras de missão usa os mesmos multiplicadores.

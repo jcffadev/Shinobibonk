@@ -690,6 +690,12 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** Nova skill com as referências anteriores, 13 folhas na proporção do Naruto Academia e escala de 75% no arroz e de 85% nos pergaminhos. O botão do Sábio usa o retrato próprio, enquanto o ajuste anterior foi no ator da arena. [Fila de validação](13-PENDENCIAS-PARA-CONTINUAR.md#codex--academia-e-itens-no-chão--08122026).
 
+### 08/12/2026 · Fotos na seleção
+
+**P:** Atualizar as fotos de Sasuke e Sakura Academia na tela de seleção.
+
+**R:** A grade e o painel de detalhes usam os PNGs dedicados de repouso v2. A ficha e o ranking usam o mesmo recorte pela função de retrato dos menus.
+
 ## 5. Estado atual do projeto
 
 **08/12/2026.** Sasuke e Sakura da Academia usam folhas próprias v2 no padrão do Naruto Academia. A arte anterior está documentada na [skill alternativa](../skills/criar-pixel-art-chibi-alternativo/SKILL.md). As malhas de arroz e pergaminho foram reduzidas em 25% e 15%. O ícone de Hagoromo no HUD continua usando o arquivo de retrato separado do cenário.

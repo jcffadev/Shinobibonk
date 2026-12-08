@@ -20,6 +20,7 @@ export function academyMotionArt(id: string) {
   if (!ACADEMY_VERSIONS.some(version => version.id === id)) return;
   const path = (sheet: string) => `/assets/shinobi-motion/${id}-${sheet}-v2.png`;
   return {
+    portrait: `/assets/shinobis/${id}-retrato-v2.png`,
     walk: path('walk'), run: path('run'), action: path('poses'),
     acrobatics: path('acrobatics'), seals: path('seals'),
     strike: id === 'sakura-academia' ? path('strike') : undefined,
