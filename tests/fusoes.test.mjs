@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { HEROES, ACADEMY, techniquePool, allowedElements, familyOf } from '../src/game/heroes.ts';
 import {
   KEKKEI_RECIPES, HERO_KEKKEI, FUSION_KEKKEI_BONUS, kekkeiRecipe, mergedTechnique, fusionBonus, combineBonus, combinedPart, isMergedName,
-  fusionCatalog, fusionRecipeText, sagesMergeCandidates,
+  fusionCatalog, fusionRecipeText, rewardFusionHint, sagesMergeCandidates,
 } from '../src/game/techniqueMerge.ts';
 
 test('Sapos exigem o teto atual das duas técnicas para fundir ou combinar', () => {
@@ -42,6 +42,28 @@ test('a oficina consulta os candidatos tanto ao montar a oferta quanto ao aplica
   assert.match(game, /function openSages[\s\S]*?const candidates=sagesCandidates\(\);/);
   assert.match(game, /function applyMerge[\s\S]*?mergedTechnique\(merge,sagesCandidates\(\),familyOf\(heroId\)\)/);
   assert.match(game, /if\(!merged\|\|merges\.has\(merged\.name\)\)return;\s+sagesUsedZone=zone;/);
+});
+
+test('card de nível mostra a receita válida e o nível real da técnica parceira', () => {
+  const fire = ninja('Fogo'), earth = ninja('Terra'), water = ninja('Água');
+  const setup = ninja('Terra', 'Preparação', { setup: {} });
+  const combined = ninja('Terra', 'Técnica + Outra técnica');
+  const pool = [fire, earth, water, setup, combined];
+  const levels = { [earth.name]: 4, [setup.name]: 9, [combined.name]: 9 };
+  const hint = rewardFusionHint(fire, pool, levels, [], 2);
+  assert.match(hint.name, /^Yōton/);
+  assert.equal(hint.type, 'Kekkei Genkai');
+  assert.equal(hint.partner, earth.name);
+  assert.equal(hint.level, 4);
+  assert.equal(hint.cap, 11);
+
+  const planned = rewardFusionHint(fire, pool, levels, [[water.name, fire.name]], 0);
+  assert.equal(planned.partner, water.name);
+  assert.equal(planned.level, 0);
+  assert.equal(planned.planned, true);
+  assert.equal(rewardFusionHint(fire, pool, { ...levels, ['Fusão · ' + hint.name]: 1 }, [], 0), undefined);
+  assert.equal(rewardFusionHint(fire, pool.filter(t => t !== water), {}, [[water.name, fire.name]], 0), undefined);
+  assert.equal(rewardFusionHint(setup, pool, levels, [], 0), undefined);
 });
 
 // Medido na Rodada 71: 21 versões com 2+ naturezas no pool e 7 receitas alcançáveis pelas naturezas do kit (a linhagem tem teste próprio).

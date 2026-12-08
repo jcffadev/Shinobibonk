@@ -79,9 +79,19 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     }
   }
   assert.deepEqual(registered.sort(), [
-    'naruto', 'naruto-genin', 'naruto-kyuubi', 'naruto-shippuden',
-    'sakura-academia', 'sasuke-academia', 'zabuza',
+    'hashirama', 'hiruzen', 'minato-hokage', 'naruto', 'naruto-genin',
+    'naruto-kyuubi', 'naruto-shippuden', 'rasa', 'sakura-academia',
+    'sasuke', 'sasuke-academia', 'tobirama', 'tsunade-hokage', 'zabuza',
   ]);
+  for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
+    const hero = HEROES.find(hero => hero.id === id);
+    const art = handSealArt(hero.family, formAt(id).level);
+    assert.equal(art.ultimate, true, id);
+    const png = images.get(art.path);
+    assert.equal(png.width, 416, art.path);
+    assert.equal(png.height, 208, art.path);
+  }
+  assert.equal(handSealArt('sasuke', formAt('sasuke').level).ultimate, false);
 });
 
 test('Guardião e Mega Elite iniciam a pose quando abre a preparação da técnica', () => {

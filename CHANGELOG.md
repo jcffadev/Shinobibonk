@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 08/12/2026 · Informações nos cards de nível
+
+- As recompensas de nível usam cabeçalhos de raridade mais compactos. O corpo separa nível, elemento, escola, forma, efeitos, dano por acerto e recarga. Preparações exibem duração. As pílulas listam efeitos, técnicas afetadas e valores antes e depois.
+- A faixa de fusão mostra uma receita válida, a técnica parceira e seu nível real em relação ao máximo. Entre os pares válidos, prioriza o planejado. A Oficina continua exigindo as duas técnicas no máximo.
+- A renderização em Node conferiu a faixa de fusão, o efeito de Queimadura e as comparações das pílulas. TypeScript, 458 testes com cobertura e build passaram sem navegador. **PENDENTE DE VALIDAÇÃO E2E.** Conferir a leitura e o clique nas cartas em tamanhos diferentes de tela.
+
+## 08/12/2026 · Gestos de conjuração dos Kages e do Sasuke Genin
+
+- Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage, Rasa e Sasuke Genin ganharam oito quadros próprios por versão, em três quartos de frente e de costas. A invocação de Katsuyu termina com a palma no chão. Rasa guia o pó de ouro com as palmas abertas.
+- A mesma escolha de arte atende o jogador, os ajudantes e os shinobis adversários. As Ultimates dos seis Kages usam as poses novas. O Selo Amaldiçoado de Sasuke usa a pose de ação, e Rasengan, arremessos e golpes físicos preservam seus gestos.
+- A inspeção conferiu 56 quadros distintos, margens, alinhamento dos pés e pixels soltos. O teste do controlador verificou os recortes em cada vista, a prioridade da corrida e as poses de golpe.
+- **PENDENTE DE VALIDAÇÃO E2E.** Conferir leitura dos gestos na escala da partida, troca de vista ao girar a câmera e retomada da corrida.
+
 ## 08/12/2026 · Kages do Clássico na primeira temporada
 
 - Os únicos iniciais são Naruto, Sasuke e Sakura da Academia. A lista de Kages desbloqueáveis por missão e selamento passa a Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage e Rasa.

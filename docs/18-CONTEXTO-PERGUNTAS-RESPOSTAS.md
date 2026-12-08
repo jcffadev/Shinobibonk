@@ -56,6 +56,8 @@ Rodada 53: manter somente personagens da obra Naruto, com técnicas e efeitos ba
 ## 3. Decisões permanentes do usuário
 
 - **08/12/2026 · Desbloqueios da primeira temporada.** Somente o trio da Academia começa jogável. Entre os Kages, só as formas que aparecem no Naruto Clássico podem ser liberadas na conta, por missão e selamento. Os Mega Elites são encontros da missão. [Lista e requisitos](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
+- **08/12/2026 · Conjuração.** Os seis Kages do Clássico e Sasuke Genin têm folhas próprias. A produção dos gestos dos demais conjuradores continua na fila. [Cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+- **08/12/2026 · HUD de nível.** Os cards separam efeitos e métricas. Quando há fusão compatível, a faixa inferior identifica a receita e o nível da técnica parceira.
 
 - **02/12/2026 · Hagoromo.** C sorteia o grau da arena e dá 1/1/2/3/4 itens conforme a raridade. X aparece com três chaves e as consome para abrir dois chefes com atributos ×1,3 e seis itens ao término.
 - **02/12/2026 · Banimento e Sorte.** Só técnicas e pílulas podem ser banidas na missão. A qualidade dessas cartas tem pesos próprios com reforço por Sorte.
@@ -709,6 +711,10 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 **08/12/2026.** Sasuke e Sakura da Academia usam folhas próprias v2 no padrão do Naruto Academia. A arte anterior está documentada na [skill alternativa](../skills/criar-pixel-art-chibi-alternativo/SKILL.md). As malhas de arroz e pergaminho foram reduzidas em 25% e 15%. O ícone de Hagoromo no HUD continua usando o arquivo de retrato separado do cenário.
 
 **08/12/2026.** A escala visual dos NPCs de campo e do Hagoromo aumentou 15%, a dos Sapos Sábios 12% e a de Gamabunta 105%. A arte de Gamabunta é compartilhada pela técnica do Naruto e pela Ultimate do Jiraiya. A [fila posterior](13-PENDENCIAS-PARA-CONTINUAR.md#outros-trabalhos) reúne arte, regressões e publicação. A conferência visual da escala em partida permanece pendente.
+
+**08/12/2026.** A continuação da fila acrescentou sete atlas de conjuração. O total chegou a 14 versões com gestos dedicados. As poses de Katsuyu e do pó de ouro usam a palma no chão e as palmas abertas, respectivamente. A validação em partida segue pendente. [Cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+**08/12/2026.** Os cards de nível passaram a mostrar raridade e estado da oferta no cabeçalho, efeitos em linhas próprias e progresso da fusão na base. O dano mostrado é por acerto e a comparação da pílula usa o bônus da raridade da carta. A Oficina segue exigindo nível máximo nos dois ingredientes.
 
 O protótipo **Mapa de teste 3D** está pausado. As missões usam o elenco com sprites. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 

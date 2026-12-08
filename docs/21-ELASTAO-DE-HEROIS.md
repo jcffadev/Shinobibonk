@@ -32,6 +32,8 @@ A grade e o detalhe da seleção usam os PNGs `public/assets/shinobis/*-academia
 
 Naruto, Sasuke e Sakura da Academia são os únicos iniciais. Entre os Kages podem ser desbloqueadas as versões presentes no Naruto Clássico. O critério inclui aparições no prólogo e em flashbacks. As seis versões são lendárias e exigem missão e selamento.
 
+**Gestos de conjuração.** Os seis Kages têm oito quadros próprios cada. Hashirama aproxima e junta as mãos no Mokuton. Tobirama e Hiruzen têm preparo próprio para Suiton e a formação elemental. Minato junta as palmas no Selo do Ceifador. Tsunade estende a palma até o chão para Katsuyu. Rasa conduz o pó de ouro com as palmas abertas. Sasuke Genin usa uma folha própria inspirada no Katon. Os desenhos condensam os gestos em quatro quadros por vista. [Mokuton](https://naruto.fandom.com/wiki/Wood_Release_Secret_Technique%3A_Nativity_of_a_World_of_Trees) · [Selo do Ceifador](https://naruto.fandom.com/wiki/Dead_Demon_Consuming_Seal) · [Técnica de Invocação](https://naruto.fandom.com/wiki/Summoning_Technique) · [Rasa](https://naruto.fandom.com/wiki/Rasa) · [Sasuke aprende Katon com Fugaku](https://naruto-official.com/en/news/01_1856).
+
 | Kage | Mapa e dificuldade | Meta da missão | Requisito |
 | --- | --- | --- | --- |
 | Hashirama, Primeiro Hokage | Konoha · Kage | 7 min · 900 abates | Ter selado Tsunade Sannin |

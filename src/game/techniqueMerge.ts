@@ -179,6 +179,22 @@ export const fusionRecipeText = (pair:readonly [string,string], name:string) => 
 export const FUSION_LEVEL_CAP = 7;
 export const techniqueLevelCap = (t: {name:string}, extra = 0) => t.name.startsWith('Fusão · ') ? FUSION_LEVEL_CAP : 9 + extra;
 
+export function rewardFusionHint(offer: Technique, pool: readonly Technique[], levels: Readonly<Record<string, number>>,
+  plannedPairs: readonly (readonly [string, string])[], extraCap: number) {
+  if (offer.setup || isMergedName(offer.name)) return;
+  const options = pool.flatMap(partner => {
+    if (partner === offer || partner.name === offer.name || partner.setup || isMergedName(partner.name)) return [];
+    const planned = plannedPairs.some(([a, b]) => a === offer.name && b === partner.name || b === offer.name && a === partner.name);
+    const level = levels[partner.name] ?? 0;
+    if (!level && !planned) return [];
+    const recipe = fusionRecipe(offer, partner);
+    if (!recipe || levels['Fusão · ' + recipe.name]) return [];
+    return [{ name: recipe.name, type: FUSION_KIND_LABEL[recipe.kind], partner: partner.name, level,
+      cap: techniqueLevelCap(partner, extraCap), planned }];
+  });
+  return options.sort((a, b) => Number(b.planned) - Number(a.planned) || b.level - a.level || a.partner.localeCompare(b.partner, 'pt-BR'))[0];
+}
+
 export function sagesMergeCandidates(pool: readonly Technique[], levels: Readonly<Record<string,number>>, extraCap = 0) {
   return pool.filter(t => !t.setup && !isMergedName(t.name) && (levels[t.name] ?? 0) >= techniqueLevelCap(t, extraCap));
 }

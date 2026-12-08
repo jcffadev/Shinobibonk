@@ -80,6 +80,7 @@ import { YOUTH_FIGHTER_HP, YOUTH_GOALS, YOUTH_TEXT, YOUTH_STAT_BY_KEY, youthStat
 import { scaledPassive, toolLevelOf, toolLevelMult, levelUpTool, HAGOROMO, HAGOROMO_DOUBLE, HAGOROMO_WAVES, TOOL_BY_ID, rollHagoromoLoot, strengthenHagoromoBoss, chooseTool, createHagoromo, addHagoromoKills, hagoromoRecharges, nextHagoromoStage, rollHagoromoRarity, rollToolOffers, toolBonuses, waveSpots, type HagoromoEncounterHud, type HagoromoState, type SageTool, type ToolPassive } from '../game/hagoromoTraining';
 import { UNLOCK_MISSIONS, activeMission, missingRequirements } from '../game/unlockMissions';
 import { formAt, portraitRegion } from '../game/evolution';
+import { handSealArt } from '../game/directionalArt';
 import { NO_GROWTH, rollGrowth, growthText, SENJUTSU, hasSenjutsu, techniqueHitDamage, techniquePassiveMultiplier, setupNumbers, attackCooldown, BURN_CHANCE, POISON_CHANCE, techniqueCritical, techniqueDetail, techniqueProc, TECHNIQUE_SCALE, elementMultiplier, thornsDamage, aimedCenter, MELEE_IMPACT, type SkillGrowth } from '../game/combat';
 import type { Bonuses } from '../game/catalog';
 import { sizeReviewedJutsu } from './reviewedJutsuFx';
@@ -2202,7 +2203,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       const s=setupNumbers(t,g),current=activeSetups.find(a=>a.name===t.name);
       if(current&&!s.stack){current.remaining=s.duration;current.duration=s.duration;current.bonuses=s.bonuses;}
       else activeSetups.push({name:t.name,remaining:s.duration,duration:s.duration,bonuses:s.bonuses,sage:s.sage});
-      refreshStats();playerMotion.attack(false,undefined,false,undefined,true);addRing(player.position,t.color,1);addRing(player.position,t.color,.6);if(!hiddenEffects)particles.aura(t,player.position,true);playTechniqueSound(t,false,heroId);return true;
+      refreshStats();playerMotion.attack(false,undefined,false,undefined,t.school!=='Taijutsu');addRing(player.position,t.color,1);addRing(player.position,t.color,.6);if(!hiddenEffects)particles.aura(t,player.position,true);playTechniqueSound(t,false,heroId);return true;
     }
     function disposeShadowClone(clone:(typeof shadowClones)[number]){
       clone.sprite.removeFromParent();clone.sprite.material.dispose();clone.motion?.dispose();clone.disguise?.dispose();
@@ -2350,7 +2351,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         const kick=/Furacão da Folha|Lótus Primária|Lótus Oculta|Chute Celestial|Chute Giratório|Chute Ascendente/.test(t.name);
         const pose=t.school==='Taijutsu' ? kick?'kick':'punch' : undefined;
         const academyContact=casterId==='sakura-academia'&&(kick||t.shape==='Corpo a corpo');
-        motion?.attack(!academyContact&&(t.school==='Taijutsu'||academyThrow),direction.dot(v2)<0,false,pose,!academyThrow&&!academyContact,direction.dot(v1)>.001,
+        motion?.attack(!academyContact&&(t.school==='Taijutsu'||academyThrow),direction.dot(v2)<0,false,pose,!academyThrow&&!academyContact&&!t.name.includes('Rasengan'),direction.dot(v1)>.001,
           t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)));
       }
       if(!ally)playTechniqueSound(t,false,casterId);return true;
@@ -2384,7 +2385,13 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       for(const shot of enemyShots)if(shot.life>0&&Math.hypot(shot.object.position.x-player.position.x,shot.object.position.z-player.position.z)<PEIN_RIKUDO.pretaRadius){shot.life=0;hp=Math.min(stats.maxHp,hp+stats.maxHp*PEIN_RIKUDO.pretaHeal);if(!hiddenEffects)peinFx.cast('preta',shot.object.position);}
       if(rikudo.t>=PEIN_RIKUDO.duration){rikudo=null;eventToast='Os Seis Caminhos de Pain se retiram.';}
     }
-    function castUltimate(){if(chakra<100||defeated||pausedRef.current||choiceData||sealing||roulette||rikudo)return;chakra=0;playerMotion.attack(false,undefined,true,familyOf(heroId)==='lee'?'kick':familyOf(heroId)==='guy'||heroId==='sakura-academia'?'punch':undefined,heroId==='sasuke-academia'||/Bunshin/.test(hero.ultimate));if(ex('ultReset')>0){for(const k of Object.keys(cooldowns))cooldowns[k]=0;ultBuffTimer=6;eventToast='Pergaminho do Hokage: técnicas recarregadas e +30% de velocidade de ataque';}playSfx('ultimate');if(hero.ultimate===PEIN_RIKUDO.name){rikudo={t:-1e-6};updateRikudo(0);eventToast='Kuchiyose: Pein Rikudō · os Seis Caminhos de Pain entram na luta por '+PEIN_RIKUDO.duration+' s';snapshotTimer=0;return;}const projectile=isProjectileUltimate(heroId),base=ultimateBase(hero),repulsion=hero.ultimate==='Shinra Tensei',t:Technique={...base,...(repulsion?{element:'Neutro' as const,burn:false,status:undefined,statusChance:0,gravity:'push' as const,color:'#e1eaff'}:heroId==='kakuzu'?{secondaryElement:'Fogo' as const,burn:true}:{}),name:hero.ultimate,power:6,range:Math.max(8,ultimateBase(hero).range),ultimate:true,shape:projectile?'Projétil':'Área',setup:undefined};playTechniqueSound(t,true,heroId);/* 27/11: Naruto Academia — Kage Bunshin com 10 clones em volta */if(heroId==='naruto'){castShadowClones(t);return;}const susanooStyle=susanooStyleFor(heroId,t.name);if(heroId==='sasuke-academia'){
+    function castUltimate(){if(chakra<100||defeated||pausedRef.current||choiceData||sealing||roulette||rikudo)return;
+      chakra=0;
+      const family=familyOf(heroId);
+      const pose=family==='lee'?'kick':family==='guy'||heroId==='sakura-academia'?'punch':undefined;
+      const gesture=handSealArt(family,formAt(heroId).level)?.ultimate??(heroId==='sasuke-academia'||/Bunshin/.test(hero.ultimate));
+      playerMotion.attack(false,undefined,true,pose,gesture);
+      if(ex('ultReset')>0){for(const k of Object.keys(cooldowns))cooldowns[k]=0;ultBuffTimer=6;eventToast='Pergaminho do Hokage: técnicas recarregadas e +30% de velocidade de ataque';}playSfx('ultimate');if(hero.ultimate===PEIN_RIKUDO.name){rikudo={t:-1e-6};updateRikudo(0);eventToast='Kuchiyose: Pein Rikudō · os Seis Caminhos de Pain entram na luta por '+PEIN_RIKUDO.duration+' s';snapshotTimer=0;return;}const projectile=isProjectileUltimate(heroId),base=ultimateBase(hero),repulsion=hero.ultimate==='Shinra Tensei',t:Technique={...base,...(repulsion?{element:'Neutro' as const,burn:false,status:undefined,statusChance:0,gravity:'push' as const,color:'#e1eaff'}:heroId==='kakuzu'?{secondaryElement:'Fogo' as const,burn:true}:{}),name:hero.ultimate,power:6,range:Math.max(8,ultimateBase(hero).range),ultimate:true,shape:projectile?'Projétil':'Área',setup:undefined};playTechniqueSound(t,true,heroId);/* 27/11: Naruto Academia — Kage Bunshin com 10 clones em volta */if(heroId==='naruto'){castShadowClones(t);return;}const susanooStyle=susanooStyleFor(heroId,t.name);if(heroId==='sasuke-academia'){
         pendingHits.push({time:.32,run:()=>castTechnique(t,player.position,NO_GROWTH,false,true)});return;
       }if(projectile||susanooStyle==='kakashi'){castTechnique(t,player.position,NO_GROWTH,false,projectile);return;}const ultRadius=4.2*Math.sqrt(stats.area);areas.mark(t,player.position,player.position,player.position,ultRadius,ultRadius,0,0,hiddenEffects);if(!hiddenEffects){const near=selectCombatTarget(enemyList,player.position,ultRadius,activeFocus()),aim=near?near.sprite.position.clone().sub(player.position).setY(0).normalize():new THREE.Vector3(0,0,1);
         particles.footprint(t,player.position,aim,player.position,ultRadius,ultRadius,0);
@@ -2580,7 +2587,10 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         if(motion&&cast&&cast!==previousCast){
           motion.cancelAttack();
           const pose=['lee','guy'].includes(familyOf(enemy.heroId??''))?'kick':undefined;
-          const seal=cast.technique.school!=='Taijutsu'||cast.technique.name.includes('Bunshin');
+          const defaultSeal=(cast.technique.school!=='Taijutsu'&&!cast.technique.name.includes('Rasengan'))||cast.technique.name.includes('Bunshin');
+          const version=enemy.heroId??'';
+          const ultimateGesture=cast.ultimate?handSealArt(familyOf(version),formAt(version).level)?.ultimate:undefined;
+          const seal=ultimateGesture??defaultSeal;
           motion.attack(false,left,cast.ultimate,pose,seal,back,cast.total/(enemy.bossAttackRate??1));
         }else if(motion&&striking&&!sprite.userData.striking){
           const pose=['lee','guy'].includes(familyOf(enemy.heroId??''))?'kick':undefined;

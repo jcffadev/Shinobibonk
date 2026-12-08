@@ -145,6 +145,56 @@ kbd{font-family:var(--fonte-texto)}
 .reward-actions button:nth-child(3){background:var(--bg-selo);border-color:var(--selo-borda);color:#fff3df}
 .reward-actions kbd{background:var(--papel);color:var(--tinta);border:2px solid var(--madeira-borda);border-bottom-width:3px}
 .choice-controls,.ban-instruction{border:2px solid var(--madeira3);border-radius:4px;background:rgba(29,20,16,.88);color:#f3dfb8}
+
+.level-up-choice{max-height:calc(100dvh - 24px);overflow:auto;padding:6px 6px 10px;scrollbar-width:thin}
+.level-up-choice .level-choice-title{margin-bottom:12px;padding:6px 30px 8px}
+.level-up-choice .level-choice-title h1{font-size:27px}
+.level-up-choice .level-choice-title p{font-size:12px}
+.level-up-choice .level-choice-card{min-height:0;border-radius:10px;box-shadow:0 0 0 1px var(--rarity-strong),0 8px 16px #0007}
+.level-up-choice .level-choice-card.planned-choice{box-shadow:0 0 0 3px var(--ouro),0 8px 16px #0007}
+.level-up-choice .level-choice-card:focus-visible,
+.level-up-choice .level-choice-card:hover{box-shadow:0 0 0 3px var(--ouro),0 8px 16px #0009}
+.level-up-choice .level-choice-card.ban-target:hover{box-shadow:0 0 0 3px #ff6969,0 8px 16px #0009}
+.level-up-choice .level-choice-card .choice-art{
+  height:clamp(75px,12vh,102px);
+  border-bottom:1px solid #38251770;
+  background:radial-gradient(ellipse at 50% 55%,#fff9,transparent 68%),var(--rarity);
+  box-shadow:none;
+}
+.level-up-choice .choice-art small,.level-up-choice .choice-art b{top:6px;padding:2px 6px;border:0;border-radius:4px;font:800 10px/1.4 var(--fonte-texto)}
+.level-up-choice .choice-art small{left:7px;background:#f6eddb;color:#261c14}
+.level-up-choice .choice-art b{right:7px}
+.level-up-choice .choice-art>.skill-art,.level-up-choice .choice-art>.catalog-icon{width:clamp(42px,7vh,61px);height:clamp(42px,7vh,61px)}
+.level-up-choice .planned-choice .choice-art>.skill-art,.level-up-choice .planned-choice .choice-art>.catalog-icon{margin-bottom:8px}
+.level-up-choice .choice-art em{bottom:4px;padding:1px 6px;border-width:1px;font-size:10px;white-space:nowrap}
+.level-up-choice .choice-art em strong{display:inline;color:inherit;margin:0 4px 0 0}
+.level-up-choice .choice-copy{padding:11px 12px 30px}
+.level-up-choice .choice-copy h2{margin:0 0 4px;font-size:18px;overflow-wrap:anywhere;text-wrap:initial}
+.level-up-choice .choice-copy kbd{border:1px solid #654726;border-radius:4px;background:#3a2a1c;right:7px;bottom:5px;padding:1px 6px;font:800 11px/1.4 var(--fonte-texto)}
+.reward-details{display:grid;gap:8px;font-size:12px;line-height:1.35}
+.reward-level-line{color:#674a30;font-size:11px;font-weight:800}
+.reward-tech-tags{display:flex;gap:4px;flex-wrap:wrap}
+.reward-tech-tags span{padding:2px 5px;border-radius:4px;background:#3f2f24;color:#f9edd6;font-size:10px;font-weight:750}
+.reward-tech-tags span:first-child{background:#d4b375;color:#342313}
+.level-up-choice .choice-copy .reward-effect,.level-up-choice .choice-copy .reward-gain{margin:0;font-size:12px;line-height:1.35}
+.reward-effects{display:grid;gap:4px;margin:2px 0;padding-left:15px;color:#4e3927;font-weight:700}
+.reward-effects li::marker{color:#836128}
+.reward-affected{padding:4px 6px;border-radius:4px;background:#e2dcb0;color:#3a512c;font-size:11px;font-weight:750}
+.reward-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+.reward-metrics div{padding:5px 7px;border-radius:5px;background:#533a2012}
+.reward-metrics dt{color:#634428;font-size:10px;font-weight:800}
+.reward-metrics dd{margin:1px 0 0;color:#225b2d;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+.reward-fusion{display:flex;align-items:center;gap:7px;padding:6px 7px;border:1px solid #b59158;border-radius:6px;background:#f4e3b6;color:#312014}
+.reward-fusion .skill-art{width:28px;height:28px;flex:none}
+.reward-fusion>div{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.reward-fusion span:not(.skill-art),.reward-fusion small{font-size:10px;color:#624223;font-weight:750}
+.reward-fusion strong{font-size:12px}
+.level-up-choice .pill-stat-preview{margin:0;padding:6px;background:#4c3826;color:#fff4de;font-size:11px}
+.level-up-choice .reward-actions{gap:8px;margin:12px auto 0}
+.level-up-choice .choice-sheet-row{margin-top:8px}
+@media (max-width:420px){
+  .level-up-choice .level-choice-cards{grid-template-columns:1fr!important}
+}
 .choice-sheet-button{border:2px solid var(--madeira-borda);border-radius:8px;background:var(--bg-placa);color:#f7e6c0;box-shadow:var(--sombra-placa)}
 .choice-sheet-button:hover,.choice-sheet-button:focus-visible{background:var(--madeira3)}
 /* Selamento, troca de ajudante e roleta herdam a moldura de madeira. */

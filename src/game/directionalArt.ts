@@ -92,9 +92,24 @@ const narutoSealForms = [1, 10, 25, 50];
  * fileira 0. Outros shinobis podem reutilizar o mesmo layout.
  */
 const EXTRA_SEAL_SHEETS: Record<string, string> = {zabuza:'/assets/shinobi-motion/zabuza-seal-v1.png'};
+// Quatro quadros por vista. A chave inclui a forma para respeitar o figurino de cada versão.
+const CASTING_FORMS: Readonly<Record<string, boolean>> = {
+  'sasuke-1': false,
+  'hashirama-1': true,
+  'tobirama-1': true,
+  'hiruzen-1': true,
+  'minato-15': true,
+  'tsunade-15': true,
+  'rasa-1': true,
+};
 export function handSealArt(family: string, level: number) {
   const academy = academyFormArt(family, level);
   if (academy) return { path: academy.seals, row: 0, rows: 2, directional: true };
+  const form = `${family}-${level}`;
+  const ultimate = CASTING_FORMS[form];
+  if (ultimate !== undefined) return {
+    path: `/assets/shinobi-motion/${form}-casting-v1.png`, row: 0, rows: 2, directional: true, ultimate,
+  };
   const row = family === 'naruto' ? narutoSealForms.indexOf(level) : -1;
   if (row >= 0) return { path: NARUTO_HAND_SEALS, row };
   const extra = EXTRA_SEAL_SHEETS[family];

@@ -484,6 +484,37 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
   }
 });
 
+test('conjuração mostra os quatro quadros em cada vista e preserva corrida e golpes', t => {
+  t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
+  for (const id of ['tsunade-hokage', 'rasa', 'sasuke']) {
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
+    const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false, 1, true);
+    const update = (dt, moving = false) => motion.update(dt, 0, 1, 1, moving, false, false, 1, 0, false, false, 0, 0);
+    for (const rear of [false, true]) {
+      motion.attack(false, rear, true, undefined, true, rear, .4);
+      for (let frame = 0; frame < 4; frame++) {
+        update(frame === 0 ? .05 : .1);
+        assert.match(motion.atlas(), /-casting-v1\.png$/, id);
+        assert.equal(motion.debug().row, Number(rear), id);
+        assert.equal(motion.debug().frame, frame, id);
+        assert.equal(sprite.material.map.offset.y, rear ? 0 : .5, id);
+        assert.equal(sprite.material.map.offset.x, (frame + Number(rear)) / 4, id);
+      }
+    }
+    motion.attack(false, false, true, undefined, true, false, .4);
+    update(.05, true);
+    assert.equal(motion.state(), 'walk', id);
+    update(.05);
+    assert.match(motion.atlas(), /-casting-v1\.png$/, id);
+    for (const [weapon, pose] of [[true, undefined], [false, 'punch'], [false, 'kick']]) {
+      motion.attack(weapon, false, true, pose, true);
+      update(.05);
+      assert.doesNotMatch(motion.atlas(), /-casting-v1\.png$/, id);
+    }
+    motion.dispose();
+  }
+});
+
 test('interromper a animação do inimigo descarta golpes visuais antigos e permite retomar', t => {
   t.mock.method(THREE.TextureLoader.prototype,'load',path=>new THREE.Texture({width:128,height:128,path}));
   const sprite=new THREE.Sprite(new THREE.SpriteMaterial());

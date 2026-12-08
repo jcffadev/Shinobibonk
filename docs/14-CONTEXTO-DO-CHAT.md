@@ -3709,3 +3709,17 @@ As molduras de Sasuke e Sakura na grade e no painel de detalhes usam PNGs indivi
 > Mas, inicialmente serão liberados só os personagens da academia.
 
 Ōnoki estava disponível por missão de Iwa, sem fazer parte dos iniciais. Os Kages jogáveis desta temporada são Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage e Rasa. As seis missões pedem Kage. Naruto, Sasuke e Sakura da Academia são os únicos iniciais. Os Kages do Shippūden que já apareciam em encontros da missão continuam como adversários ou ajudantes da run. O acesso de conta respeita a temporada mesmo para selamentos registrados antes da mudança. [Missões dos Kages](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
+
+## 08/12/2026 · Continuação da fila de arte
+
+> Siga com a sua fila
+
+O primeiro lote acrescentou poses próprias de conjuração dos seis Kages do Clássico e de Sasuke Genin. São quatro quadros em três quartos de frente e quatro de costas por versão. As novas poses do elenco atendem jogador, ajudantes, Guardiões e Mega Elites. A conferência continua em partida, e os demais conjuradores seguem na fila de arte. [Cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+## 08/12/2026 · Cards de recompensa no HUD
+
+> Nosso hud era para aparecer as informações tipo assim, ficaria bem clean.
+>
+> Deixar nosso hud organizado, informativo e clean
+
+As cartas de recompensa por nível agrupam raridade e condição da oferta, efeitos da técnica ou pílula, métricas e progressão para uma fusão válida. A técnica parceira mostra o nível atual sobre o máximo exigido. A renderização foi conferida em Node, e a validação visual em partida segue pendente.

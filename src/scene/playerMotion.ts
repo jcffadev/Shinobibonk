@@ -331,13 +331,14 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       // (pain-1-action-v3.png) já tem a pose (fileira 2 frente / fileira 3 costas, quadro 0); seguramos
       // esse quadro durante o cast todo (receita do Gaara) e somamos um arco de elevação (0 → pico → 0).
       const painUltimate = family === 'pain' && ultimate && state === 'ultimate';
-      const useSeal = attacking && handSign && !!sealMap?.image;
+      const useSeal = attacking && handSign && !throwingWeapon && !strike && !!sealMap?.image;
       if (useSeal && sealMap && sealSheet) {
         const directional = sealSheet.directional === true;
         const rows = sealSheet.rows ?? 4;
         const row = sealSheet.row + (directional ? Number(rear) : 0);
         const frame = directional ? Math.min(3, Math.floor(attackProgress * 4)) : (rear ? 2 : 0) + Number(attackProgress >= .22);
         frameShown = frame;
+        rowShown = Number(rear);
         sealMap.repeat.set(mirror ? -.25 : .25, 1 / rows);
         sealMap.offset.set((frame + Number(mirror)) / 4, (rows - 1 - row) / rows);
       }
@@ -352,7 +353,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       const acrobatics = poseSheet?.kind === 'acrobatics' && (state === 'jump' || state === 'dash');
       const fullAction = poseSheet?.kind === 'full' && (attacking || state === 'jump' || state === 'dash');
       const useAction = !useExact && !!poseMap?.image && (rearAcrobatics || directionalAcrobatics || fullAction || acrobatics || (attacking && (poseSheet?.kind !== 'taijutsu' || !!strike) && !(academy && poseSheet?.kind==='acrobatics')));
-      if (useAction && poseMap && poseSheet) {
+      if (useAction && poseMap && poseSheet && !useSeal) {
         const progress = attackProgress;
         const castFrame = painUltimate
           ? 0 : family === 'gaara' && (ultimate || handSign) && progress >= .35 && progress < .84

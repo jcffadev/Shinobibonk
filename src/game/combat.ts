@@ -75,7 +75,7 @@ const DAMAGE_ELEMENTS=Object.keys(ELEMENT_KEY) as Element[];
 /** Bônus da linha de um elemento (25/11/2026: queimadura, explosão da Katon e ajudantes também usam o bônus do elemento). */
 export const elementMultiplier=(extra:Partial<Record<string,number>>,element:Element)=>1+(extra[ELEMENT_KEY[element]]??0);
 const ELEMENT_BY_KEY=Object.fromEntries(Object.entries(ELEMENT_KEY).map(([e,k])=>[k,e])) as Record<string,Element>;
-const has=(item:Item,...keys:StatKey[])=>keys.some(k=>(item.bonuses[k]||0)!==0);
+const has=(item:Pick<Item,'bonuses'>,...keys:StatKey[])=>keys.some(k=>(item.bonuses[k]||0)!==0);
 /** Bônus que melhoram qualquer técnica do jogador. */
 const UNIVERSAL:StatKey[]=['sage','damage','crit','critDamage','attackSpeed','area','dot','eliteDamage','controlledDamage','statusStack','lowHpDamage','noHitDamage','killDamage','bigCrit','execute','burnChance','poisonChance','sleepChance','rootChance','chillChance','statusDamage','skillCap'];
 
@@ -83,7 +83,7 @@ function matchesDamageElement(t:Technique, element:Element, sageInfused:boolean)
  return t.ultimate||t.element===element||t.secondaryElement===element||element==='Sábio'&&sageInfused;
 }
 
-export function affectedTechniques(item:Item,techniques:Technique[],sageInfused=false):string[]{
+export function affectedTechniques(item:Pick<Item,'bonuses'>,techniques:Technique[],sageInfused=false):string[]{
  const b=item.bonuses;
  // Pergaminhos de elemento (Katon, Suiton…): listam só as técnicas do MESMO elemento. O pequeno +dano total que
  // eles também dão vale para tudo, mas não é listado por técnica (confundia: "Katon melhora técnica de Água").
