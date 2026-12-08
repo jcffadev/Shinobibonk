@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 08/12/2026 · Escala dos NPCs e Gamabunta
+
+- NPCs humanos e Hagoromo cresceram 15% em cena. Os Sapos Sábios cresceram 12%, com mais folga de colocação e alcance de interação.
+- Gamabunta usa a arte existente em escala ×2,05. Os pés seguem o terreno e o óleo parte da boca. A Ultimate do Jiraiya usa a sequência de aparição do mesmo atlas.
+- O resumo da fila inclui os trabalhos posteriores de arte, integração e publicação.
+- TypeScript, 454 testes com cobertura e build passaram sem navegador. A prova de regressão detectou a redução de escala de Gamabunta. A projeção da prévia foi conferida em cinco proporções.
+- **PENDENTE DE VALIDAÇÃO E2E:** conferir a proporção perto de construções e a invocação com câmera girando e em terreno inclinado.
+
 ## 08/12/2026 · Consulta à fila do Codex
 
 - O resumo da fila identifica a próxima entrega de arte, os pontos para validar em partida e os estudos pausados.

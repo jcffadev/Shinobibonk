@@ -9,6 +9,17 @@
 
 O mapa de teste 3D permanece pausado. A arte do Jūbi espera o evento próprio. O clima já foi confirmado em partida pelo usuário. As verificações com navegador seguem a política de testes.
 
+### Outros trabalhos
+
+- **Arte.** Revisar a cabaça na corrida frontal das versões de Gaara, completar as referências específicas da auditoria chibi e refinar a vegetação que ainda usa sprites. Os modelos de Teuchi e Shikamaru continuam como estudos externos.
+- **Gameplay e integração.** Medir a curva dos chefes no Final Swarm com builds fortes e no desafio tardio. Estressar persistência e coleta de drops e o fluxo Guardião → portal → Bijū → saída. A divisão entre Claude Code e Qwen está descrita abaixo.
+- **Publicação.** Validar a migração e o ranking hospedado com uma conta de teste, preparar verificação de partidas no servidor antes do ranking de equipes e fechar o instalador Windows. [Estado da publicação](development/RANKING-E-CLAS.md#publicação-online).
+
+## Codex · Proporção na cena · 08/12/2026
+
+- **Implementado.** NPCs humanos e Hagoromo +15%, Sapos Sábios +12% e Gamabunta ×2,05. A técnica do Naruto e a Ultimate do Jiraiya usam o mesmo atlas da invocação. [Cenário](01-CAMERA-MAPAS-EVENTOS.md#proporção-dos-npcs-e-gamabunta--08122026).
+- **PENDENTE DE VALIDAÇÃO E2E.** Conferir leitura dos NPCs perto de tendas e paredes, clique no Zetsu, E nos Sapos Sábios, enquadramento do Hagoromo e pés e boca do Gamabunta ao invocar em desníveis e com a câmera girando.
+
 ## Codex · Cliques e animação · 06/12/2026
 
 - **Implementado.** As opções em missão aceitam clique imediato e preservam o clique com o cursor preso. NPCs animam com o relógio visual; a pose de inimigos é liberada em interrupções.

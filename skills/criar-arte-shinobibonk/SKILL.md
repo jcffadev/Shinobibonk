@@ -24,6 +24,7 @@ Leia a direção de arte de `AGENTS.md`. Abra os atlases usados pelo módulo alv
 ## Técnicas e efeitos
 
 - Use o nome e a natureza do golpe para escolher sua silhueta, trajetória e impacto. Para cenas como Gamabunta, separe os quadros do ator do efeito em movimento para alinhar a origem com a boca ou as mãos.
+- Defina a escala de NPCs no ator. Compare professores, invocações gigantes e o jogador na mesma cena. Ancore a silhueta pelo alfa no ponto de apoio, ajuste o alvo de interação e verifique a trajetória dos efeitos quando alterar a altura.
 - Use o atlas de pixel art para a Substituição e a aura do Modo Sábio. A aura deve permanecer visível durante o buff. Reaproveite quadros e efeitos na prévia com alvos, inclusive a animação de corrida de clones.
 - Para os ícones de Modo Sábio, mantenha a identidade e as marcas oculares de cada shinobi conforme a referência da obra. Para aldeias, mostre o emblema e o nome original.
 

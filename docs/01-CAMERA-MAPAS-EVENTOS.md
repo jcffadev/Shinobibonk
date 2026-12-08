@@ -554,6 +554,12 @@ Os testes offline conferem cobertura nas quatro vilas, conjuração, ocultação
 
 As prévias de geometria foram renderizadas sem navegador. Percorrer as duas transições com o HUD e as condições reais de partida fica na fila de validação visual.
 
+## Proporção dos NPCs e Gamabunta · 08/12/2026
+
+- Os NPCs humanos de campo e o Hagoromo da arena crescem **15%**. O apoio, o alvo de clique e as vistas continuam no mesmo ator. NPCs comuns com interação usam alcance de 4 m. Zetsu conserva o alcance próprio de 3,6 m na emboscada.
+- Os Sapos Sábios passam de 5,5 m para **6,16 m** de altura. A interação vai a 6,9 m e a folga de colocação a 5,6 m. A descoberta no mapa considera o tamanho do ator.
+- Gamabunta usa o atlas em escala **×2,05**, com cerca de 6,3 m de silhueta na pose inicial. O ponto dos pés é fixado no piso sob a invocação e o óleo parte da boca. A Ultimate do Jiraiya usa a mesma arte com a sequência de aparição. O dano, o alcance do golpe e o tempo de aplicação seguem a técnica de cada personagem.
+
 ## Mapa de teste 3D · Naruto Academia
 
 **Pausado em 01/12/2026 a pedido do usuário.** O botão do menu inicial e a rota de exploração 3D foram removidos. O protótipo comparava o modelo e o sprite do Naruto Academia na vila, com os controles da missão.

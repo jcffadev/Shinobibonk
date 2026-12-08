@@ -81,6 +81,7 @@ function makeArena(kind:InstanceArena,x:number,z:number) {
 
   const beacon=new THREE.Group();
   beacon.position.set(0,5,-18);
+  beacon.scale.setScalar(1.15);
   root.add(beacon);
   const portrait=new THREE.TextureLoader().load('/assets/hagoromo-treino-v1.png');
   portrait.colorSpace=THREE.SRGBColorSpace;

@@ -678,7 +678,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** Os selos específicos dos conjuradores são a próxima entrega de arte. A fila reúne as verificações em partida das correções já integradas. O teste 3D está pausado e o clima já foi confirmado. [Estado da fila](13-PENDENCIAS-PARA-CONTINUAR.md#codex--resumo-da-fila).
 
+### 08/12/2026 · Backlog e proporção dos NPCs
+
+**P:** O que ainda está no backlog e como aumentar o destaque dos NPCs?
+
+**R:** O ajuste de escala entrou nas quatro vilas e no Espaço do Sábio. Gamabunta tem o maior aumento, reutilizando a arte existente. A fila posterior está consolidada em [docs/13](13-PENDENCIAS-PARA-CONTINUAR.md#outros-trabalhos).
+
 ## 5. Estado atual do projeto
+
+**08/12/2026.** A escala visual dos NPCs de campo e do Hagoromo aumentou 15%, a dos Sapos Sábios 12% e a de Gamabunta 105%. A arte de Gamabunta é compartilhada pela técnica do Naruto e pela Ultimate do Jiraiya. A [fila posterior](13-PENDENCIAS-PARA-CONTINUAR.md#outros-trabalhos) reúne arte, regressões e publicação. A conferência visual da escala em partida permanece pendente.
 
 O protótipo **Mapa de teste 3D** está pausado. As missões usam o elenco com sprites. [Controles](01-CAMERA-MAPAS-EVENTOS.md#mapa-de-teste-3d--naruto-academia).
 

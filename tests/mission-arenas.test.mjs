@@ -42,7 +42,8 @@ test('instâncias montam cenários separados e restauram o clima da missão ao s
     const training=scene.getObjectByName('hagoromo');
     assert.deepEqual(training.position.toArray(),[sage.x,INSTANCE_FLOOR,sage.z]);
     arenas.update(2,'wave',.15,false);
-    assert.ok(training.children.some(child=>child instanceof THREE.Group&&child.children.some(o=>o instanceof THREE.Sprite)));
+    const seatedSage=training.children.find(child=>child instanceof THREE.Group&&child.children.some(o=>o instanceof THREE.Sprite));
+    assert.deepEqual(seatedSage.scale.toArray(),[1.15,1.15,1.15]);
     arenas.set(undefined);
     assert.equal(training.visible,false);
     assert.equal(scene.background,background);

@@ -52,7 +52,7 @@ test('a partida liga o Might Guy: NPC, painel, desafio, falha ao ser acertado e 
   const main = fs.readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8');
   for (const wired of [
     "{id:'youth',name:'Treinamento da Juventude · Might Guy'",
-    'npcId=missionNpcForEvent(def.id),actor=npcId?missionNpcs.create(npcId):undefined',
+    'npcId=missionNpcForEvent(def.id),actor=npcId?missionNpcs.create(npcId,!!village):undefined',
     "if(event.id==='youth'){openYouth(event);return;}",
     'choiceLevel=-13;choiceData=[];',
     "window.addEventListener('shinobi-youth',onYouth);",

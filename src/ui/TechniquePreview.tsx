@@ -55,8 +55,11 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
     const particles=susanoo?createParticleFx(scene,()=>0):null;
     const guardian=particles?createSusanooFx(scene,particles,()=>0):null;
     const impact=techniqueImpact(technique);impact.position.copy(dummies[0].position);scene.add(impact);
-    const frog=familyOf(heroId)==='naruto'&&technique.name==='Invocação do Sapo'
-      ?createGamabunta(texture('/assets/gamabunta-oil-v1.png'),player.position,dummies[0].position,forward):null;
+    const frogUltimate=technique.name==='Invocação de Gamabunta';
+    const frog=frogUltimate||familyOf(heroId)==='naruto'&&technique.name==='Invocação do Sapo'
+      ?createGamabunta(texture('/assets/gamabunta-oil-v1.png'),
+        player.position.clone().lerp(dummies[0].position,.3).add(new THREE.Vector3(0,0,-1.2)),dummies[0].position,forward,
+        {groundHeight:()=>0,scale:.52,invocationOnly:frogUltimate}):null;
     const disguise=technique.name===SEXY_JUTSU.name?texture(SEXY_JUTSU.runSheet):null;
     const movingClone=!!disguise||['Bunshin no Jutsu','Kage Bunshin','Técnica de Substituição','Rendan Uzumaki'].includes(technique.name);
     const clone=movingClone?actor(disguise??character,-2.6,0):null;
@@ -70,7 +73,14 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
     const anchored=!!technique.setup||aimedCenter(technique)==='origin';
     const resize=()=>{
       const w=Math.max(1,box.clientWidth),h=Math.max(1,box.clientHeight),ratio=w/h;
-      camera.left=-3.05*ratio;camera.right=3.05*ratio;camera.updateProjectionMatrix();
+      const halfHeight=frog?Math.max(3.9,4.7/ratio):3;
+      const halfWidth=(frog?halfHeight:3.05)*ratio;
+      const centerY=frog ? .9 : 0;
+      camera.left=-halfWidth;
+      camera.right=halfWidth;
+      camera.top=centerY+halfHeight;
+      camera.bottom=centerY-halfHeight;
+      camera.updateProjectionMatrix();
       renderer.setSize(w,h,false);
     };
     const observer=new ResizeObserver(resize);
@@ -88,7 +98,7 @@ export function TechniquePreview({technique,heroId}:{technique:Technique;heroId:
       lastAge=age;
       playerMotion.update(dt,0,1,1,false,false,false,1,0,false,false,0,0);
       const p=Math.max(0,Math.min(1,(age-.33)/.54));
-      const hitAt=frog?GAMABUNTA_IGNITION+.23:puppet?KUROARI_STRIKE+.23:susanoo?.47:.88;
+      const hitAt=frogUltimate?.23:frog?GAMABUNTA_IGNITION+.23:puppet?KUROARI_STRIKE+.23:susanoo?.47:.88;
       const hit=!technique.setup&&age>=hitAt&&age<hitAt+.23;
       for(const [i,dummy] of dummies.entries()){
         const contacted=i===0||['Área','Cone','Onda','Órbita','Em V'].includes(technique.shape);

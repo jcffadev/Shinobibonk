@@ -50,6 +50,7 @@ const MUTATIONS = [
   { regra: 'NPC do Shikamaru usa a mesma versão nas três vistas', arquivo: 'src/scene/missionNpcs.ts', de: "shikamaru: 'shikamaru-estrategista',", para: "shikamaru: 'shikamaru'," },
   { regra: 'itens de Ninjutsu multiplicam o dano dos Ninjutsus', arquivo: 'src/game/combat.ts', de: "t.school==='Ninjutsu'?stats.ninjutsu:stats.genjutsu;", para: "t.school==='Ninjutsu'?1:stats.genjutsu;" },
   { regra: 'Sapos exigem duas técnicas no nível máximo vigente', arquivo: 'src/game/techniqueMerge.ts', de: '(levels[t.name] ?? 0) >= techniqueLevelCap(t, extraCap)', para: '(levels[t.name] ?? 0) > 0' },
+  { regra: 'Gamabunta conserva a escala de invocação gigante', arquivo: 'src/scene/gamabunta.ts', de: 'const GAMABUNTA_SCALE = 2.05;', para: 'const GAMABUNTA_SCALE = 1;' },
   { regra: 'fusão não ultrapassa o nível 7', arquivo: 'src/game/techniqueMerge.ts', de: 'FUSION_LEVEL_CAP = 7', para: 'FUSION_LEVEL_CAP = 12' },
   { regra: 'ranking usa a melhor missão por região', arquivo: 'src/game/league.ts', de: 'if (!previous || compareRun(run, previous) < 0) best.set(run.map, run);', para: 'if (!previous || compareRun(run, previous) > 0) best.set(run.map, run);' },
   { regra: 'portal conserva XP atraído', arquivo: 'src/game/drops.ts', de: '(magnet || distance < pickupRadius)', para: 'distance < pickupRadius' },

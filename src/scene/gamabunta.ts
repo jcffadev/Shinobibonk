@@ -2,43 +2,52 @@ import * as THREE from 'three';
 
 export const GAMABUNTA_TIME = 1.42;
 export const GAMABUNTA_IGNITION = .76;
+const GAMABUNTA_SCALE = 2.05;
+const ATLAS_FEET = .029;
 
 /** Fases do sprite e partículas contínuas, da boca ao ponto de ignição. */
-export function createGamabunta(map:THREE.Texture, origin:THREE.Vector3, target:THREE.Vector3, right:THREE.Vector3, preview=false){
+export function createGamabunta(
+  map:THREE.Texture, origin:THREE.Vector3, target:THREE.Vector3, right:THREE.Vector3,
+  {groundHeight, scale=1, invocationOnly=false}:{
+    groundHeight:(x:number,z:number)=>number;scale?:number;invocationOnly?:boolean;
+  },
+){
   const group=new THREE.Group();
   const sheet=map.clone();
   sheet.repeat.set(.25,.65);
   sheet.offset.y=.16;
   const frog=new THREE.Sprite(new THREE.SpriteMaterial({map:sheet,transparent:true,alphaTest:.18,depthWrite:false}));
-  frog.scale.set(4.25,3.5,1);
-  frog.position.copy(origin);
-  frog.position.y+=.58;
+  const size=GAMABUNTA_SCALE*scale;
+  const height=3.5*size;
+  frog.center.y=ATLAS_FEET;
+  frog.scale.set(4.25*size,height,1);
+  const forward=target.clone().sub(origin).setY(0).normalize();
+  frog.position.copy(origin).addScaledVector(forward,-1.65*size);
+  frog.position.y=groundHeight(frog.position.x,frog.position.z);
   group.add(frog);
 
-  const forward=target.clone().sub(origin).setY(0).normalize();
-  frog.position.addScaledVector(forward,-1.65);
   const flipped=forward.dot(right)<0;
-  const mouth=frog.position.clone().addScaledVector(right,flipped?-1.55:1.55);
-  mouth.addScaledVector(forward,.5);
-  mouth.y+=.42;
+  const mouth=frog.position.clone().addScaledVector(right,(flipped?-1.55:1.55)*size);
+  mouth.addScaledVector(forward,.5*size);
+  const mouthHeight=.5+.42/3.5-ATLAS_FEET;
   const impact=target.clone();
   impact.y-=.15;
   const spread=new THREE.Vector3(-forward.z,0,forward.x);
-  const motes=Array.from({length:28},(_,index)=>({
+  const motes=Array.from({length:invocationOnly?0:28},(_,index)=>({
     index, seed:Math.random()*Math.PI*2, offset:Math.random()*2-1,
     light:new THREE.MeshBasicMaterial({color:'#e8aa37',transparent:true,depthWrite:false,opacity:0})
   }));
-  const geometry=new THREE.IcosahedronGeometry(1,0);
+  const geometry=invocationOnly?undefined:new THREE.IcosahedronGeometry(1,0);
   const jet=motes.map(m=>{const flame=new THREE.Mesh(geometry,m.light);flame.visible=false;group.add(flame);return flame;});
 
   function tick(age:number){
-    const frame=age<.17?0:age<.35?1:age<1.03&&!preview?2:3;
+    const frame=age<.17?0:age<.35?1:age<1.03&&!invocationOnly?2:3;
     sheet.repeat.x=flipped?-.25:.25;
     sheet.offset.x=(frame+Number(flipped))/4;
     frog.material.opacity=Math.min(1,age*13,(GAMABUNTA_TIME-age)*6);
-    frog.scale.y=3.5*(1+.024*Math.sin(age*15));
-    group.userData.gamabuntaPhase=age<.35?'preparo':age<GAMABUNTA_IGNITION?'óleo':'fogo';
-    if(preview)return;
+    frog.scale.y=height*(1+.024*Math.sin(age*15));
+    group.userData.gamabuntaPhase=invocationOnly?'invocação':age<.35?'preparo':age<GAMABUNTA_IGNITION?'óleo':'fogo';
+    mouth.y=frog.position.y+mouthHeight*frog.scale.y;
     for(const [i,mote] of motes.entries()){
       const elapsed=age-.34-mote.index*.015;
       const progress=elapsed/.43;

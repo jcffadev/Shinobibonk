@@ -56,7 +56,7 @@ import { createVillageLayout, villageGroundBands, missionMapLayout, shuffledVill
 import { createVillageGround, villageWater } from './villageTerrain';
 import { createVillageScenery } from './villageScenery';
 import { createMissionStructures, type MissionStructure } from './missionStructures';
-import { createMissionNpcs, missionNpcForEvent, SAGE_TOADS_PRESENTATION, type MissionNpc } from './missionNpcs';
+import { createMissionNpcs, FIELD_NPC_PRESENTATION, missionNpcForEvent, SAGE_TOADS_PRESENTATION, type MissionNpc } from './missionNpcs';
 import { villageRandom } from './villageDistricts';
 import { createVillageTraversal, moveVillageActor } from './villageTraversal';
 import { MAP_SIZE, WORLD_LIMIT, ZONE_SECONDS, ACTOR_SCALE, ATTACK_SCALE, BIJUU_SIZE, PLAYER_SIZE, keepInPlayArea } from '../game/worldScale';
@@ -420,7 +420,7 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       const addedSize=village&&def.altarTier===undefined&&!gate?1.17:1;
       let obj:THREE.Group;
       let fadeMaterials:THREE.Material[];
-      const npcId=missionNpcForEvent(def.id),actor=npcId?missionNpcs.create(npcId):undefined;
+      const npcId=missionNpcForEvent(def.id),actor=npcId?missionNpcs.create(npcId,!!village):undefined;
       if(actor)runCleanups.push(actor.dispose);
       const chakra=def.altarTier===undefined?undefined:bijuuChakra.make(altarColors[def.altarTier],4.1*ACTOR_SCALE);
       if(chakra){
@@ -432,10 +432,7 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
         const h=(gate?5:structure==='ramen'?3.4:3.2)*ACTOR_SCALE*addedSize;
         obj.scale.set(w,h,w);
       }else{
-        const scale=ACTOR_SCALE*addedSize;
-        const h=def.id==='challenge'?2.05:1.85;
         obj=actor!.root;
-        if(npcId!=='sapos-sabios')obj.scale.setScalar(h*scale);
         fadeMaterials=[];
       }
       const groundOffset=structure?obj.scale.y*.45:0;
@@ -451,13 +448,15 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
     const ichiraku=events.find(event=>event.id==='ichiraku')!;
     const zetsuEvent=events.find(event=>event.id==='challenge')!;
     const sageToads=events.find(event=>event.id==='sapos-sabios')!;
-    const sageToadsBounds=new THREE.Sphere(new THREE.Vector3(),SAGE_TOADS_PRESENTATION.height);
+    const npcBounds=new THREE.Sphere();
     function nearestFieldEvent(){
       let nearest:(typeof events)[number]|undefined, nearestDistance=Infinity;
       for(const event of events){
         if(!event.active)continue;
         const distance=Math.hypot(event.x-player.position.x,event.z-player.position.z);
-        const reach=event===sageToads?SAGE_TOADS_PRESENTATION.approach:3.6;
+        const reach=event===sageToads?SAGE_TOADS_PRESENTATION.approach
+          :event===zetsuEvent?AKATSUKI_AMBUSH.interact
+          :event.actor||event===ichiraku?FIELD_NPC_PRESENTATION.approach:3.6;
         if(distance<reach&&distance<nearestDistance){nearest=event;nearestDistance=distance;}
       }
       return nearest;
@@ -472,10 +471,8 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       zetsuRise=Math.min(AKATSUKI_AMBUSH.riseTime,zetsuRise+dt);
       obj.position.y=standHeight(x,z)+obj.scale.y*(zetsuEmergence(zetsuRise)-1);
     }
-    const teuchiActor=missionNpcs.create('teuchi'),teuchi=teuchiActor.root;
+    const teuchiActor=missionNpcs.create('teuchi',!!village),teuchi=teuchiActor.root;
     runCleanups.push(teuchiActor.dispose);
-    const teuchiScale=ACTOR_SCALE*(village?1.17:1);
-    teuchi.scale.setScalar(1.76*teuchiScale);
     scene.add(teuchi);
     function placeTeuchi(){
       const x=ichiraku.x+1.1,z=ichiraku.z+1.45;
@@ -1824,7 +1821,6 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
       const sprite=makeHero('naruto-genin',10);
       const fixedArt=missionNpcs.create('naruto-genin');
       sprite.material.colorWrite=false;
-      fixedArt.root.scale.setScalar(2.25*ACTOR_SCALE*1.25);
       fixedArt.root.position.set(x,standHeight(x,z),z);
       scene.add(fixedArt.root);
       sprite.scale.multiplyScalar(1.5);sprite.position.set(x,terrainHeight(x,z)+1.7,z);scene.add(sprite);totemPos.set(x,0,z);
@@ -2211,7 +2207,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       clone.sprite.removeFromParent();clone.sprite.material.dispose();clone.motion?.dispose();clone.disguise?.dispose();
     }
     function showGamabunta(origin:THREE.Vector3,target:THREE.Vector3,preview=false){
-      const effect=createGamabunta(gamabuntaSheet,origin,target,v2,preview);
+      const effect=createGamabunta(gamabuntaSheet,origin,target,v2,{groundHeight:standHeight,invocationOnly:preview});
       scene.add(effect.group);effect.group.visible=!hiddenEffects;
       let age=0;
       visuals.push({object:effect.group,life:GAMABUNTA_TIME,tick:dt=>effect.tick(age+=dt)});
@@ -2392,6 +2388,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       }if(projectile||susanooStyle==='kakashi'){castTechnique(t,player.position,NO_GROWTH,false,projectile);return;}const ultRadius=4.2*Math.sqrt(stats.area);areas.mark(t,player.position,player.position,player.position,ultRadius,ultRadius,0,0,hiddenEffects);if(!hiddenEffects){const near=selectCombatTarget(enemyList,player.position,ultRadius,activeFocus()),aim=near?near.sprite.position.clone().sub(player.position).setY(0).normalize():new THREE.Vector3(0,0,1);
         particles.footprint(t,player.position,aim,player.position,ultRadius,ultRadius,0);
         if(susanooStyle)susanoo.trigger(susanooStyle,player.position,aim,near?.sprite.position??player.position,ultRadius,true);
+        else if(t.name==='Invocação de Gamabunta')showGamabunta(player.position,near?.sprite.position??player.position.clone().add(aim),true);
         else if(puppetArt(t.name))showPuppet(player.position,near?.sprite.position??player.position,puppetArt(t.name));
         else if(t.name==='Shinra Tensei'){const object=techniqueVisual(t);object.position.copy(player.position);object.position.y=terrainHeight(player.position.x,player.position.z)+.32;object.scale.set(ultRadius,2,ultRadius);scene.add(object);visuals.push({object,life:.66});}
         else if(heroId==='sakura-academia'){
@@ -2779,12 +2776,15 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       // Só registra o evento depois que ele entra no campo visível da câmera.
       const frustum=viewFrustum.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
       if(!activeInstance)updateZetsu(dt);
-      sageToadsBounds.center.copy(sageToads.obj.position);
-      sageToadsBounds.center.y+=SAGE_TOADS_PRESENTATION.height*.5;
       for(const event of events){
         if(activeInstance)break;
         if(event===zetsuEvent||event.discovered||event.obj.position.distanceToSquared(player.position)>=3600)continue;
-        const inView=event===sageToads?frustum.intersectsSphere(sageToadsBounds):frustum.containsPoint(event.obj.position);
+        if(event.actor){
+          npcBounds.center.copy(event.obj.position);
+          npcBounds.center.y+=event.obj.scale.y*.5;
+          npcBounds.radius=event.obj.scale.y;
+        }
+        const inView=event.actor?frustum.intersectsSphere(npcBounds):frustum.containsPoint(event.obj.position);
         if(inView){event.discovered=true;event.obj.visible=true;if(event===ichiraku)placeTeuchi();}
       }
       if(totem&&!totemDiscovered&&frustum.containsPoint(totem.sprite.position)&&totem.sprite.position.distanceTo(player.position)<60)totemDiscovered=true;

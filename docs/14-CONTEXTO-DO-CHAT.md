@@ -3671,3 +3671,11 @@ As skills de contexto e movimentação orientaram a revisão dos documentos e do
 > O que temos em sua fila?
 
 A próxima entrega de arte são as poses próprias de selos que faltam. A lista de validação em partida reúne cliques e movimentação, quedas, jutsus e Bijū, as arenas da Prova Chūnin e do Hagoromo e o acabamento e desempenho das quatro vilas. O clima já foi confirmado. O mapa de teste 3D continua pausado e o Jūbi aguarda o evento futuro. [Fila](13-PENDENCIAS-PARA-CONTINUAR.md#codex--resumo-da-fila).
+
+## 08/12/2026 · Backlog e proporção dos NPCs
+
+> O que mais temos?
+>
+> Precisamos aumentar um pouco a proporção dos NPCS, principalmente o Gamabunta... ele está bem melhor que o restante.
+
+Aumentei os NPCs humanos e o Hagoromo em 15%, os Sapos Sábios em 12% e Gamabunta para mais ou menos o dobro do tamanho anterior. Gamabunta usa o mesmo atlas na técnica do Naruto e na Ultimate do Jiraiya, com apoio calculado no piso. Na fila posterior continuam a cabaça do Gaara na vista frontal, as referências chibi do elenco, a vegetação com volume e os estudos 3D de NPCs. Curvas de chefes, regressões de drops e portais, ranking hospedado e instalador Windows ficam registrados na fila geral. [Pendências](13-PENDENCIAS-PARA-CONTINUAR.md#outros-trabalhos).

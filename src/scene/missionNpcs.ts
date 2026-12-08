@@ -2,9 +2,10 @@ import * as THREE from 'three';
 import { cardinalWalkArt, handSealArt, lateralWalkArt } from '../game/directionalArt';
 import { formAt, portraitRegion } from '../game/evolution';
 import { familyOf } from '../game/heroes';
-import { BIJUU_SIZE } from '../game/worldScale';
+import { ACTOR_SCALE, BIJUU_SIZE } from '../game/worldScale';
 
-export const SAGE_TOADS_PRESENTATION = { height: BIJUU_SIZE, approach: 6.2, clearance: 5 } as const;
+export const FIELD_NPC_PRESENTATION = { scale: 1.15, villageScale: 1.17, approach: 4 } as const;
+export const SAGE_TOADS_PRESENTATION = { height: BIJUU_SIZE * 1.12, approach: 6.9, clearance: 5.6 } as const;
 
 const eventNpcs = {
   shikamaru: 'shikamaru-estrategista',
@@ -106,10 +107,14 @@ export function createMissionNpcs() {
     return frame;
   }
 
-  function create(id: MissionNpcId) {
+  function create(id: MissionNpcId, inVillage = false) {
     const root = new THREE.Group();
     root.name = 'npc-pixel-' + id;
-    if (id === 'sapos-sabios') root.scale.setScalar(SAGE_TOADS_PRESENTATION.height);
+    const baseHeight = id === 'zetsu' ? 2.05 : id === 'teuchi' ? 1.76 : 1.85;
+    const villageScale = inVillage ? FIELD_NPC_PRESENTATION.villageScale : 1;
+    root.scale.setScalar(id === 'sapos-sabios' ? SAGE_TOADS_PRESENTATION.height
+      : id === 'naruto-genin' ? 2.25 * ACTOR_SCALE * 1.25
+      : baseHeight * ACTOR_SCALE * FIELD_NPC_PRESENTATION.scale * villageScale);
     const front = portraitRegion(id);
     const family = familyOf(id);
     const form = formAt(id).level;

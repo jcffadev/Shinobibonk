@@ -323,26 +323,86 @@ test('jogador corre nas oito direções durante todas as conjurações e exibe o
   motion.dispose();
 });
 
-test('Sapos Sábios ocupam a escala de uma bijū e conservam a base no chão', async t => {
-  const { createMissionNpcs, missionNpcForEvent, SAGE_TOADS_PRESENTATION } = await load('/src/scene/missionNpcs.ts');
-  const { BIJUU_SIZE } = await load('/src/game/worldScale.ts');
+test('NPCs de serviço crescem em cada mapa, com alcance e base dos Sapos Sábios ajustados', async t => {
+  const { createMissionNpcs, missionNpcForEvent, FIELD_NPC_PRESENTATION, SAGE_TOADS_PRESENTATION } = await load('/src/scene/missionNpcs.ts');
+  const { ACTOR_SCALE, BIJUU_SIZE } = await load('/src/game/worldScale.ts');
   t.mock.method(THREE.TextureLoader.prototype, 'load', () => new THREE.Texture());
   const actors = createMissionNpcs();
   const sages = actors.create(missionNpcForEvent('sapos-sabios'));
-  const iruka = actors.create('iruka');
-  assert.equal(sages.root.scale.y, BIJUU_SIZE);
-  assert.equal(iruka.root.scale.y, 1);
+  assert.equal(sages.root.scale.y, BIJUU_SIZE * 1.12);
+  for (const id of ['shikamaru','orochimaru','ebisu','iruka','tsunade','tenten','guy','zetsu','teuchi']) {
+    const baseHeight = id === 'zetsu' ? 2.05 : id === 'teuchi' ? 1.76 : 1.85;
+    for (const village of [false, true]) {
+      const actor = actors.create(id, village);
+      const height = baseHeight * ACTOR_SCALE * 1.15 * (village ? 1.17 : 1);
+      actor.root.updateMatrixWorld(true);
+      const bounds = new THREE.Box3().setFromObject(actor.root.getObjectByName('alvo-interacao'));
+      assert.deepEqual(actor.root.scale.toArray(), [height, height, height], id);
+      assert.deepEqual([bounds.min.y, bounds.max.y], [0, height], id);
+      actor.dispose();
+    }
+  }
+  const totem = actors.create('naruto-genin');
+  assert.equal(totem.root.scale.y, 2.25 * ACTOR_SCALE * 1.25);
   const hitbox = sages.root.getObjectByName('alvo-interacao');
   sages.root.updateMatrixWorld(true);
   const bounds = new THREE.Box3().setFromObject(hitbox);
-  assert.deepEqual([bounds.min.y, bounds.max.y], [0, BIJUU_SIZE]);
-  assert.ok(SAGE_TOADS_PRESENTATION.approach > bounds.max.x);
-  assert.ok(SAGE_TOADS_PRESENTATION.clearance > bounds.max.x);
-  assert.match(canvas, /frustum\.intersectsSphere\(sageToadsBounds\)/);
+  assert.deepEqual([bounds.min.y, bounds.max.y], [0, SAGE_TOADS_PRESENTATION.height]);
+  assert.ok(FIELD_NPC_PRESENTATION.approach > 3.6);
+  assert.ok(SAGE_TOADS_PRESENTATION.approach > 6.2);
+  assert.ok(SAGE_TOADS_PRESENTATION.clearance > 5);
+  assert.match(canvas, /frustum\.intersectsSphere\(npcBounds\)/);
   assert.equal((canvas.match(/=nearestFieldEvent\(\)/g) ?? []).length, 2);
   sages.dispose();
-  iruka.dispose();
+  totem.dispose();
   actors.dispose();
+});
+
+test('Gamabunta é maior que os Sapos Sábios mesmo descontando o alfa e segue o piso e a animação', async () => {
+  const { createGamabunta, GAMABUNTA_IGNITION } = await load('/src/scene/gamabunta.ts');
+  const { SAGE_TOADS_PRESENTATION } = await load('/src/scene/missionNpcs.ts');
+  const scene = new THREE.Scene();
+  const source = new THREE.Texture();
+  const origin = new THREE.Vector3(2, 5, 4);
+  const target = new THREE.Vector3(6, 3, 4);
+  const groundHeight = (x,z) => .5 * x + z;
+  const cameraRight = new THREE.Vector3(1,0,0);
+  const effect = createGamabunta(source, origin, target, cameraRight, { groundHeight });
+  scene.add(effect.group);
+  const [frog,...jet] = effect.group.children;
+  const png = decodePng('public/assets/gamabunta-oil-v1.png');
+  let top = png.height, bottom = 0;
+  for (let y = 0; y < png.height; y++) {
+    for (let x = 0; x < png.width / 4; x++) {
+      if (png.alpha(x,y) < 46) continue;
+      top = Math.min(top,y);
+      bottom = y;
+    }
+  }
+  const renderedHeight = (bottom - top + 1) / (png.height * frog.material.map.repeat.y) * frog.scale.y;
+  assert.ok(renderedHeight > SAGE_TOADS_PRESENTATION.height);
+  assert.equal(frog.center.y, .029);
+  assert.equal(frog.position.y, groundHeight(frog.position.x, frog.position.z));
+  effect.tick(.34);
+  assert.equal(frog.material.map.offset.x, .25);
+  assert.ok(jet[0].visible);
+  assert.ok(jet[0].position.y > frog.position.y + frog.scale.y * .5, 'o óleo começa na boca');
+  effect.tick(GAMABUNTA_IGNITION+.05);
+  assert.equal(effect.group.userData.gamabuntaPhase, 'fogo');
+  assert.equal(frog.material.map.offset.x, .5);
+  assert.equal(frog.position.y, groundHeight(frog.position.x, frog.position.z));
+  const { group, tick } = createGamabunta(source, origin, target, cameraRight, { groundHeight, invocationOnly: true });
+  scene.add(group);
+  tick(.4);
+  assert.equal(group.children.length, 1);
+  assert.equal(group.children[0].material.map.offset.x, .75);
+  assert.match(canvas,/t\.name==='Invocação de Gamabunta'\)showGamabunta/);
+  const textures = [frog,group.children[0]].map(sprite => sprite.material);
+  for (const node of jet) node.material.dispose();
+  jet[0].geometry.dispose();
+  for (const material of textures) material.dispose();
+  scene.remove(effect.group, group);
+  source.dispose();
 });
 
 test('Academia tem folhas próprias completas e acrobacias nas oito direções', async t => {
