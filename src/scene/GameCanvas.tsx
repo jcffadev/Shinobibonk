@@ -2203,7 +2203,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       const s=setupNumbers(t,g),current=activeSetups.find(a=>a.name===t.name);
       if(current&&!s.stack){current.remaining=s.duration;current.duration=s.duration;current.bonuses=s.bonuses;}
       else activeSetups.push({name:t.name,remaining:s.duration,duration:s.duration,bonuses:s.bonuses,sage:s.sage});
-      refreshStats();playerMotion.attack(false,undefined,false,undefined,t.school!=='Taijutsu');addRing(player.position,t.color,1);addRing(player.position,t.color,.6);if(!hiddenEffects)particles.aura(t,player.position,true);playTechniqueSound(t,false,heroId);return true;
+      refreshStats();playerMotion.attack(false,undefined,false,undefined,handGestureForTechnique(familyOf(heroId),formAt(heroId).level,t));addRing(player.position,t.color,1);addRing(player.position,t.color,.6);if(!hiddenEffects)particles.aura(t,player.position,true);playTechniqueSound(t,false,heroId);return true;
     }
     function disposeShadowClone(clone:(typeof shadowClones)[number]){
       clone.sprite.removeFromParent();clone.sprite.material.dispose();clone.motion?.dispose();clone.disguise?.dispose();

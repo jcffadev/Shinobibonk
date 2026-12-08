@@ -86,10 +86,10 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     }
   }
   assert.deepEqual(registered.sort(), [
-    'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hashirama', 'hiruzen', 'itachi', 'itachi-akatsuki', 'kakashi',
-    'minato-hokage', 'naruto', 'naruto-genin',
-    'naruto-kyuubi', 'naruto-shippuden', 'rasa', 'sakura-academia',
-    'sasuke', 'sasuke-academia', 'tobirama', 'tsunade-hokage', 'zabuza',
+    'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hashirama', 'hiruzen', 'itachi', 'itachi-akatsuki', 'jiraiya',
+    'kabuto', 'kakashi', 'minato-hokage', 'naruto', 'naruto-genin',
+    'naruto-kyuubi', 'naruto-shippuden', 'orochimaru', 'rasa', 'sakura-academia',
+    'sasuke', 'sasuke-academia', 'shikamaru', 'tobirama', 'tsunade-hokage', 'zabuza',
   ]);
   for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
     const hero = HEROES.find(hero => hero.id === id);
@@ -124,6 +124,31 @@ test('Haku, Gaara, Itachi e Kakashi escolhem o gesto pela técnica', () => {
   assert.equal(gesture('itachi-akatsuki', 'Tsukuyomi'), false);
   assert.equal(gesture('kakashi', 'Dragão de Água'), true);
   assert.equal(gesture('kakashi', 'Raikiri'), false, 'usa a pose própria do golpe');
+});
+
+test('folhas de Jiraiya, Orochimaru, Kabuto e Shikamaru aparecem nos gestos corretos', () => {
+  const recipes = [
+    ['jiraiya', ['Invocação do Sapo'], ['Rasengan', 'Óleo Flamejante'], true],
+    ['orochimaru', [], ['Espada Kusanagi', 'Serpentes Ocultas'], true],
+    ['kabuto', ['Templo do Nirvana'], ['Bisturi de Chakra', 'Shuriken'], false],
+    ['shikamaru', ['Possessão das Sombras', 'Prisão das Sombras'], ['Kunai Tática', 'Agulhas da Sombra'], true],
+  ];
+  for (const [id, withSheets, actions, ultimate] of recipes) {
+    const hero = HEROES.find(hero => hero.id === id);
+    const form = formAt(id).level;
+    assert.equal(handSealArt(hero.family, form).ultimate, ultimate);
+    for (const [names, expected] of [[withSheets, true], [actions, false]]) {
+      for (const name of names) {
+        const technique = hero.techniques.find(technique => technique.name === name);
+        assert.ok(technique, name);
+        assert.equal(handGestureForTechnique(hero.family, form, technique), expected, name);
+      }
+    }
+  }
+  for (const id of ['jiraiya-sabio', 'orochimaru-som', 'kabuto-sabio', 'shikamaru-estrategista']) {
+    const hero = HEROES.find(hero => hero.id === id);
+    assert.equal(handSealArt(hero.family, formAt(id).level), undefined, id);
+  }
 });
 
 test('Guardião e Mega Elite iniciam a pose quando abre a preparação da técnica', () => {

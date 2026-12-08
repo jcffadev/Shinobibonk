@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 08/12/2026 · Conjuração de Jiraiya, Orochimaru, Kabuto e Shikamaru
+
+- Quatro folhas 4×2 acrescentam os gestos dos dois Sannin, o selo do Templo do Nirvana de Kabuto Clássico e o preparo de sombra de Shikamaru Genin. A integração cobre jogador, ajudantes e adversários.
+- A pose de invocação funciona nas Ultimates de Gamabunta e Manda. A seleção da folha por técnica preserva a ação de Rasengan, Kusanagi, Bisturi de Chakra e arremessos. O controlador aplica o mesmo filtro nas técnicas de preparação.
+- A inspeção conferiu 32 quadros distintos com margens transparentes e apoio alinhado. TypeScript, 462 testes com cobertura e a build passaram sem navegador.
+- **PENDENTE DE VALIDAÇÃO E2E.** Conferir os gestos com a câmera girada, a transição da corrida e a leitura junto aos efeitos em combate.
+
 ## 08/12/2026 · Elenco até o Exame Chūnin e novos gestos
 
 - A temporada termina no episódio 67 do Clássico. Só o trio da Academia começa disponível. São 36 versões elegíveis, com a entrada de Kabuto Clássico por missão. A seleção e os eventos respeitam o recorte da temporada.

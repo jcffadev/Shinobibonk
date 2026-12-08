@@ -3734,3 +3734,11 @@ As cartas de recompensa por nível agrupam raridade e condição da oferta, efei
 A primeira temporada termina no episódio 67. Só o trio da Academia é inicial. Entre os Kages, Rasa e Minato Hokage têm requerimentos próprios, e a missão de Hiruzen pede os 32 outros selamentos elegíveis. Kabuto Clássico entra por missão e Iruka continua como recompensa da prova completa. A lista e as fontes estão no [elenco da temporada](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
 
 O segundo lote integrou oito folhas para sete versões. Haku tem duas folhas com gestos diferentes. Gaara Genin, Kazekage e Aliança, Itachi ANBU e Akatsuki e Kakashi Jōnin têm uma folha cada. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+## 08/12/2026 · Terceiro lote de conjuração
+
+> o que temos pra fazer?
+>
+> faça
+
+A primeira tarefa da fila integrou as folhas de Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico e Shikamaru Genin. Cada versão mantém o figurino dos sprites atuais e usa a nova pose nas técnicas a que ela corresponde. As outras versões e a conferência visual em partida continuam na fila. [Cobertura e referências](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).

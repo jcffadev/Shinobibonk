@@ -109,11 +109,24 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'itachi-1': false,
   'itachi-15': false,
   'kakashi-1': false,
+  'jiraiya-1': true,
+  'orochimaru-1': true,
+  'kabuto-1': false,
+  'shikamaru-1': true,
 };
 export type HandGesture = boolean | 'one-hand';
 
+const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> = {
+  'jiraiya-1': ['Invocação do Sapo'],
+  'orochimaru-1': [], // Manda é a Ultimate. As serpentes de braço usam a ação de ataque.
+  'kabuto-1': ['Templo do Nirvana'],
+  'shikamaru-1': ['Possessão das Sombras', 'Prisão das Sombras'],
+};
+
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */
 export function handGestureForTechnique(family: string, level: number, t: Pick<Technique, 'name' | 'school' | 'element'>): HandGesture {
+  const techniques = CASTING_TECHNIQUES[`${family}-${level}`];
+  if (techniques) return techniques.includes(t.name);
   if (family === 'haku' && level === 1) {
     if (t.name === 'Senbon de Gelo') return 'one-hand';
     return t.name === 'Espelhos Demoníacos de Gelo';

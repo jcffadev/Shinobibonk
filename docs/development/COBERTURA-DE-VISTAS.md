@@ -147,8 +147,8 @@ Inspeção offline dos recortes de ação de frente e de costas das 117 versões
 
 | Origem da pose | Versões | Cobertura |
 | --- | ---: | --- |
-| Atlas dedicado de conjuração | 21 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, Sasuke Academia e Genin, Sakura Academia, Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage, Rasa, Haku, as três versões de Gaara, os dois Itachi e Kakashi Jōnin. |
-| Atlas direcional de ação | 89 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
+| Atlas dedicado de conjuração | 25 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, Sasuke Academia e Genin, Sakura Academia, Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage, Rasa, Haku, as três versões de Gaara, os dois Itachi, Kakashi Jōnin, Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico e Shikamaru Genin. |
+| Atlas direcional de ação | 85 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
 | Folhas de Taijutsu | 6 | Três versões de Lee e três de Guy. Usam soco e chute. |
 | Atlas próprio de ação do Asuma | 1 | Usa as células de preparo e golpe do atlas especial. |
 
@@ -157,6 +157,8 @@ A lógica dos doze selos existe em `handSeals.ts`. Os nomes ainda não seleciona
 Em 08/12/2026 foram adicionadas sete folhas com células de 104 px em uma grade 4×2. A primeira fileira mostra a conjuração de frente em três quartos, e a segunda, de costas em três quartos. As folhas foram conferidas offline. A duração em cena acompanha o preparo já atribuído à técnica.
 
 O segundo lote mantém a grade 4×2 e acrescenta oito folhas. Haku usa uma mão nos Senbon de Gelo e as duas nos Espelhos. Gaara abre a palma e fecha o punho nas técnicas de aprisionamento e compressão da areia, mantendo a cabaça presa às costas por versão. Itachi prepara o Katon de acordo com o figurino ANBU ou Akatsuki. Kakashi Jōnin usa o preparo em Suiton e Doton. Os quadros condensam os gestos para a duração do preparo no jogo. [Selos de Haku e Suiton](https://naruto.fandom.com/wiki/Hand_Seal) · [Espelhos de Gelo](https://naruto.fandom.com/wiki/Demonic_Mirroring_Ice_Crystals) · [Gestos de Gaara](https://naruto.fandom.com/wiki/Gaara) · [Fênix de Fogo](https://naruto.fandom.com/wiki/Fire_Release%3A_Phoenix_Sage_Fire_Technique).
+
+O terceiro lote acrescenta 32 quadros nas folhas `jiraiya-1-casting-v1.png`, `orochimaru-1-casting-v1.png`, `kabuto-1-casting-v1.png` e `shikamaru-1-casting-v1.png`. Os novos gestos aparecem nas invocações, no Templo do Nirvana e nas técnicas de sombra previstas para cada forma. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#conjuração-de-quatro-shinobis-do-clássico).
 
 ## Derrota antes do selamento · 27/11/2026
 
