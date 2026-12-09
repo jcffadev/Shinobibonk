@@ -741,7 +741,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** Quatro formas receberam arte para o impacto, a liberação do selo ou a invocação. Sakura Byakugō troca de folha conforme a técnica. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#sakura-e-tsunade).
 
+### 09/12/2026 · Sasuke e Kakashi
+
+**P:** continue.
+
+**R:** Sasuke Shippuden, Sasuke Rinnegan, Kakashi Hokage e Kakashi Dois Mangekyō receberam gestos para raio, manejo de espada ou foco ocular. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#sasuke-e-kakashi).
+
 ## 5. Estado atual do projeto
+
+- **09/12/2026 · Cobertura atual de técnicas.** O décimo lote chegou a 51 versões com folhas próprias de conjuração ou execução. Seus 56 quadros foram conferidos offline. A conferência visual em partida segue pendente.
 
 - **09/12/2026 · Cobertura atual de técnicas.** São 47 formas com folhas próprias de conjuração ou execução. Os 40 quadros de Sakura e Tsunade foram conferidos offline. A conferência visual em partida segue pendente.
 

@@ -3788,3 +3788,9 @@ O oitavo lote acrescenta o soco de Sakura Genin e duas sequências para Asuma, l
 > Continue
 
 O nono lote acrescenta cinco folhas para quatro formas. Sakura Shippuden recebe o impacto no chão, Sakura Byakugō tem folhas distintas de impacto e selo, Tsunade Sannin invoca Katsuyu com a palma no chão e Tsunade Byakugō faz o gesto de regeneração. Shizune está fora do elenco atual. São 47 versões com folhas próprias de conjuração ou execução. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+## 09/12/2026 · Sasuke e Kakashi
+
+> continue
+
+O décimo lote acrescenta sete folhas para as formas avançadas de Sasuke e Kakashi. A espada, o foco ocular e o Raikiri do Kamui têm poses distintas. A revisão chegou a 51 versões com folhas próprias. A conferência visual durante a partida permanece na fila. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).

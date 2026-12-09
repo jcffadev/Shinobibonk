@@ -7,7 +7,7 @@
 
 ## Codex · Resumo da fila
 
-1. **Arte em andamento.** São 47 das 117 versões com folhas próprias de conjuração ou execução de técnica. O nono lote cobre Sakura Shippuden, Sakura Byakugō, Tsunade Sannin e Tsunade Byakugō. A primeira temporada já tem cobertura por versão, incluindo o Taijutsu de Lee e Guy. Continuar com as outras formas que usam o atlas de ação. **PENDENTE DE VALIDAÇÃO E2E.** Conferir o contato com o chão, o gesto do selo, a direção e a transição da corrida em partida. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+1. **Arte em andamento.** São 51 das 117 versões com folhas próprias de conjuração ou execução de técnica. O décimo lote cobre Sasuke Shippuden, Sasuke Rinnegan, Kakashi Hokage e Kakashi Dois Mangekyō. A primeira temporada já tem cobertura por versão, incluindo o Taijutsu de Lee e Guy. Continuar com as outras formas que usam o atlas de ação. **PENDENTE DE VALIDAÇÃO E2E.** Conferir o sincronismo das poses com raio, espada e Susanoo, a direção e a transição da corrida. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 2. **Elenco, cliques e animação em partida.** Conferir cartas com cursor preso e Tab, NPCs e monstros em rotação de câmera, corrida ao atacar, quedas até o selamento e as versões da Academia.
 3. **Combate e arenas em partida.** Conferir entrada e golpes das Bijū, efeitos de jutsus e fusões, Prova Chūnin e Hagoromo com C e X, incluindo a coleta e a saída. [Arenas](01-CAMERA-MAPAS-EVENTOS.md#arenas-de-evento--27112026) · [Efeitos](24-AUDITORIA-DE-EFEITOS.md).
 4. **Mapas e desempenho.** Vistoriar água e travessia nas quatro vilas, o mirante, escadas e telhados de Konoha e o FPS de GPU com a horda cheia.

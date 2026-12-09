@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 09/12/2026 · Sasuke e Kakashi das formas avançadas
+
+- Sasuke Shippuden levanta o braço para orientar Kirin e usa uma folha própria para Espada Chidori. Sasuke Rinnegan tem uma sequência para Chidori de Indra e outra para o foco de Amaterasu e Susanoo.
+- Kakashi Hokage tem uma sequência de emissão pela palma para Púrpura Elétrica e para o preparo da Fera Relâmpago. Kakashi Dois Mangekyō alterna entre a concentração de Kamui e do Susanoo e o avanço do Raikiri do Kamui.
+- As sete folhas somam 56 quadros em duas vistas. A inspeção offline conferiu alinhamento e recorte. TypeScript, a build e 469 testes com cobertura passaram. Falta verificar a combinação das poses com os efeitos e a corrida durante a partida.
+
 ## 09/12/2026 · Impacto, Byakugō e invocação de Katsuyu
 
 - Sakura Shippuden ganhou o soco descendente de Ōkashō. Sakura Byakugō tem uma folha para golpes de impacto e outra para o gesto de liberar o selo. Tsunade Sannin faz os selos e apoia a palma no chão na invocação de Katsuyu. Tsunade Byakugō usa o gesto de regeneração.

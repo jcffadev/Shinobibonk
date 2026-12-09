@@ -92,6 +92,13 @@ Ino Genin aproxima as mãos e forma a abertura usada na Transferência de Mente.
 - **Tsunade Sannin.** Junta as mãos e apoia uma palma no chão para invocar Katsuyu. A arte dessa forma acompanha a Ultimate Invocação de Katsuyu. [Técnica de Invocação](https://naruto.fandom.com/wiki/Summoning_Technique).
 - **Tsunade Byakugō.** Faz o selo de Tigre para Byakugou, Criação do Renascimento e a Ultimate Força dos Cem Sannin. [Criação do Renascimento](https://naruto.fandom.com/wiki/Creation_Rebirth).
 
+### Sasuke e Kakashi
+
+- **Sasuke Shippuden.** Ergue o braço e guia para frente a descarga de Kirin. Em Espada Chidori, saca e projeta o chokutō para conduzir a descarga pela lâmina. [Kirin](https://naruto.fandom.com/wiki/Kirin) · [Chidori Katana](https://naruto.fandom.com/wiki/Sword_of_Kusanagi%3A_Chidori_Katana).
+- **Sasuke Rinnegan.** Avança a mão aberta para a Ultimate Chidori de Indra do jogo. Amaterasu e a abertura do Susanoo usam uma pose alternativa de concentração pelo olhar. [Chidori](https://naruto.fandom.com/wiki/Chidori) · [Rinnegan](https://naruto.fandom.com/wiki/Rinnegan) · [Susanoo](https://naruto.fandom.com/wiki/Susanoo).
+- **Kakashi Hokage.** Estende a palma para Púrpura Elétrica e para o preparo da Ultimate Fera Relâmpago. A versão tem os olhos escuros e a capa do Hokage. O Raikiri ainda faz parte do kit atual. Na obra, Kakashi criou a Púrpura Elétrica depois de perder o Sharingan para substituir essa técnica. [Púrpura Elétrica](https://naruto.fandom.com/wiki/Lightning_Release%3A_Purple_Electricity).
+- **Kakashi Dois Mangekyō.** Usa foco pelo olhar em Kamui e no preparo do Susanoo e do Kamui Shuriken. Raikiri do Kamui usa a folha de avanço com a mão à frente. [Kamui](https://naruto.fandom.com/wiki/Kamui) · [Raikiri do Kamui contra Kaguya](https://naruto.fandom.com/wiki/I_Love_You_%28volume%29).
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.

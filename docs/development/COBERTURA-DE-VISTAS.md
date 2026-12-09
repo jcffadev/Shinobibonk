@@ -147,8 +147,8 @@ Inspeção offline dos recortes de ação de frente e de costas das 117 versões
 
 | Origem da pose | Versões | Cobertura |
 | --- | ---: | --- |
-| Atlas dedicado de conjuração ou execução | 47 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, Sasuke Academia e Genin, as quatro versões de Sakura, Hashirama, Tobirama, Hiruzen, Minato Hokage, as três versões de Tsunade, Rasa, Haku, as três versões de Gaara, os dois Itachi, Kakashi Jōnin, Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin, Kankurō Genin, Shino Genin, Dosu, Zaku, Kin, Tenten Genin, Chōji Genin, Kiba Genin, Iruka Chūnin, Neji Genin, Hinata Genin, Hanabi Clássico, Hiashi e Asuma. |
-| Atlas direcional de ação | 64 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
+| Atlas dedicado de conjuração ou execução | 51 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, as quatro versões de Sasuke, as quatro versões de Sakura, Hashirama, Tobirama, Hiruzen, Minato Hokage, as três versões de Tsunade, Rasa, Haku, as três versões de Gaara, os dois Itachi, as três versões de Kakashi, Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin, Kankurō Genin, Shino Genin, Dosu, Zaku, Kin, Tenten Genin, Chōji Genin, Kiba Genin, Iruka Chūnin, Neji Genin, Hinata Genin, Hanabi Clássico, Hiashi e Asuma. |
+| Atlas direcional de ação | 60 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
 | Folhas de Taijutsu | 6 | Três versões de Lee e três de Guy. Usam soco e chute. |
 
 A lógica dos doze selos existe em `handSeals.ts`. Os nomes ainda não selecionam os desenhos de cada posição das mãos durante a partida. A fila de arte precisa consolidar as poses específicas dos conjuradores restantes, sem substituir preparos como a palma de Gaara ou os golpes de Taijutsu por um selo genérico.
@@ -170,6 +170,10 @@ O sétimo lote acrescenta 32 quadros em `neji-1-casting-v1.png`, `hinata-1-casti
 O oitavo lote acrescenta 24 quadros em `sakura-1-casting-v1.png`, `asuma-1-casting-v1.png` e `asuma-1-ash-v1.png`. Sakura Genin ganha o soco e Asuma troca de folha entre lâminas e cinzas. As 36 formas da primeira temporada têm folha própria de técnica ou Taijutsu. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#sakura-genin-e-asuma).
 
 O nono lote acrescenta 40 quadros em `sakura-15-casting-v1.png`, `sakura-30-casting-v1.png`, `sakura-30-impact-v1.png`, `tsunade-1-casting-v1.png` e `tsunade-30-casting-v1.png`. O soco e a invocação seguem o eixo dos pés, inclusive quando a mão encosta no chão. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#sakura-e-tsunade).
+
+O décimo lote acrescenta 56 quadros em `sasuke-15-casting-v1.png`, `sasuke-15-sword-v1.png`, `sasuke-30-casting-v1.png`, `sasuke-30-eye-v1.png`, `kakashi-25-casting-v1.png`, `kakashi-30-casting-v1.png` e `kakashi-30-raikiri-v1.png`. As duas vistas mantêm o ponto de apoio na preparação ocular, no manejo da espada e no lançamento de raios. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#sasuke-e-kakashi).
+
+A câmera ainda espelha as duas vistas de conjuração para o lado oposto. Preservar a lateralidade do Rinnegan na vista espelhada depende de uma pose desenhada para esse lado.
 
 ## Derrota antes do selamento · 27/11/2026
 

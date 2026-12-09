@@ -487,7 +487,7 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
 test('conjuração mostra os quatro quadros em cada vista e preserva corrida e golpes', t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
   const centers = { temari: 32 / 104, kiba: 39 / 104 };
-  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin', 'tenten', 'choji', 'kiba', 'iruka', 'neji', 'hinata', 'hanabi', 'hiashi', 'sakura', 'asuma', 'sakura-shippuden', 'sakura-byakugou', 'tsunade', 'tsunade-byakugou']) {
+  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin', 'tenten', 'choji', 'kiba', 'iruka', 'neji', 'hinata', 'hanabi', 'hiashi', 'sakura', 'asuma', 'sakura-shippuden', 'sakura-byakugou', 'tsunade', 'tsunade-byakugou', 'sasuke-shippuden', 'sasuke-rinnegan', 'kakashi-hokage', 'kakashi-dms']) {
     const center = centers[id] ?? .5;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
     const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false, 1, true);
@@ -519,12 +519,15 @@ test('conjuração mostra os quatro quadros em cada vista e preserva corrida e g
   }
 });
 
-test('Haku, Asuma e Sakura selecionam a folha alternativa de acordo com o gesto', t => {
+test('o controlador seleciona a folha alternativa de acordo com o gesto da técnica', t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
   for (const [id, form, alternate, altAtlas] of [
     ['haku', 'haku-1', 'one-hand', 'haku-1-one-hand-v1.png'],
     ['asuma', 'asuma-1', 'ash', 'asuma-1-ash-v1.png'],
     ['sakura-byakugou', 'sakura-30', 'impact', 'sakura-30-impact-v1.png'],
+    ['sasuke-shippuden', 'sasuke-15', 'sword', 'sasuke-15-sword-v1.png'],
+    ['sasuke-rinnegan', 'sasuke-30', 'eye', 'sasuke-30-eye-v1.png'],
+    ['kakashi-dms', 'kakashi-30', 'raikiri', 'kakashi-30-raikiri-v1.png'],
   ]) {
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
     const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false);

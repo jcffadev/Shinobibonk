@@ -135,8 +135,12 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'sakura-30': true,
   'tsunade-1': true,
   'tsunade-30': true,
+  'sasuke-15': true,
+  'sasuke-30': true,
+  'kakashi-25': true,
+  [`kakashi-${KAKASHI_DMS_FORM}`]: true,
 };
-type AlternateGesture = 'one-hand' | 'ash' | 'impact';
+type AlternateGesture = 'one-hand' | 'ash' | 'impact' | 'sword' | 'eye' | 'raikiri';
 export type HandGesture = boolean | AlternateGesture;
 
 const CASTING_ALTERNATES: Readonly<Partial<Record<string, {
@@ -150,6 +154,13 @@ const CASTING_ALTERNATES: Readonly<Partial<Record<string, {
     techniques: ['Impacto de Sakura', 'Ruptura do Solo', 'Golpe dos Cem Selos'],
     gesture: 'impact',
     path: '/assets/shinobi-motion/sakura-30-impact-v1.png',
+  },
+  'sasuke-15': { techniques: ['Espada Chidori'], gesture: 'sword', path: '/assets/shinobi-motion/sasuke-15-sword-v1.png' },
+  'sasuke-30': { techniques: ['Amaterasu', 'Susanoo'], gesture: 'eye', path: '/assets/shinobi-motion/sasuke-30-eye-v1.png' },
+  [`kakashi-${KAKASHI_DMS_FORM}`]: {
+    techniques: ['Raikiri do Kamui'],
+    gesture: 'raikiri',
+    path: '/assets/shinobi-motion/kakashi-30-raikiri-v1.png',
   },
 };
 
@@ -187,6 +198,10 @@ const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> =
   'sakura-30': ['Byakugou'],
   'tsunade-1': [], // A mão no chão é a invocação de Katsuyu, na Ultimate.
   'tsunade-30': ['Byakugou', 'Criação do Renascimento'],
+  'sasuke-15': [], // O braço levantado orienta a descarga da Ultimate Kirin.
+  'sasuke-30': [], // O avanço com a mão aberta é a Ultimate Chidori de Indra.
+  'kakashi-25': ['Púrpura Elétrica'],
+  [`kakashi-${KAKASHI_DMS_FORM}`]: ['Kamui', 'Susanoo'],
 };
 
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */

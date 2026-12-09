@@ -88,9 +88,9 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
   }
   assert.deepEqual(registered.sort(), [
     'asuma', 'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hanabi', 'hashirama', 'hiashi', 'hinata', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya',
-    'kabuto', 'kakashi', 'kankuro', 'kiba', 'kin', 'kurenai', 'minato-hokage', 'naruto', 'naruto-genin',
+    'kabuto', 'kakashi', 'kakashi-dms', 'kakashi-hokage', 'kankuro', 'kiba', 'kin', 'kurenai', 'minato-hokage', 'naruto', 'naruto-genin',
     'naruto-kyuubi', 'naruto-shippuden', 'neji', 'orochimaru', 'rasa', 'sakura', 'sakura-academia', 'sakura-byakugou', 'sakura-shippuden',
-    'sasuke', 'sasuke-academia', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade', 'tsunade-byakugou', 'tsunade-hokage', 'zabuza', 'zaku',
+    'sasuke', 'sasuke-academia', 'sasuke-rinnegan', 'sasuke-shippuden', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade', 'tsunade-byakugou', 'tsunade-hokage', 'zabuza', 'zaku',
   ]);
   for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
     const hero = HEROES.find(hero => hero.id === id);
@@ -254,6 +254,23 @@ test('Sakura e Tsunade distinguem impacto, Byakugō e invocação por forma', ()
     assert.deepEqual(gestures, expected, id);
   }
   assert.equal(handSealArt('tsunade', 15).path, '/assets/shinobi-motion/tsunade-15-casting-v1.png');
+});
+
+test('Sasuke e Kakashi distinguem os gestos de espada, raio e foco ocular por forma', () => {
+  for (const [id, expected] of [
+    ['sasuke-shippuden', { 'Espada Chidori': 'sword' }],
+    ['sasuke-rinnegan', { Amaterasu: 'eye', Susanoo: 'eye' }],
+    ['kakashi-hokage', { 'Púrpura Elétrica': true }],
+    ['kakashi-dms', { 'Raikiri do Kamui': 'raikiri', Kamui: true, Susanoo: true }],
+  ]) {
+    const hero = HEROES.find(h => h.id === id);
+    const form = formAt(id).level;
+    assert.equal(handSealArt(hero.family, form).ultimate, true, id);
+    const gestures = Object.fromEntries(hero.techniques
+      .map(t => [t.name, handGestureForTechnique(hero.family, form, t)])
+      .filter(([, gesture]) => gesture));
+    assert.deepEqual(gestures, expected, id);
+  }
 });
 
 test('todas as formas da primeira temporada têm arte própria de técnica ou Taijutsu', () => {

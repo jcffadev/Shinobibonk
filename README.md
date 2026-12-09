@@ -12,7 +12,7 @@ Sasuke e Sakura da Academia têm folhas de movimento e fotos próprias na seleç
 
 Só Naruto, Sasuke e Sakura da Academia começam jogáveis. A primeira temporada cobre até o fim do Exame Chūnin. Hiruzen Sarutobi exige os 32 demais selamentos da temporada. [Elenco e missões](docs/21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
 
-As 36 versões da primeira temporada têm folhas próprias de técnica ou Taijutsu. O elenco completo tem 47 versões com folhas dedicadas de conjuração ou execução de técnica, incluindo as novas folhas das versões avançadas de Sakura e Tsunade. [Cobertura do elenco](docs/development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+As 36 versões da primeira temporada têm folhas próprias de técnica ou Taijutsu. O elenco completo tem 51 versões com folhas dedicadas de conjuração ou execução de técnica, incluindo as formas avançadas de Sasuke e Kakashi. [Cobertura do elenco](docs/development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 
 As recompensas de nível mostram efeitos, recarga e parceiros de fusão diretamente no card, com o nível atual da técnica parceira.
 
