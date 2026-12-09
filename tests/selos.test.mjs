@@ -86,10 +86,10 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     }
   }
   assert.deepEqual(registered.sort(), [
-    'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hashirama', 'hiruzen', 'ino', 'itachi', 'itachi-akatsuki', 'jiraiya',
-    'kabuto', 'kakashi', 'kankuro', 'kin', 'kurenai', 'minato-hokage', 'naruto', 'naruto-genin',
+    'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hashirama', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya',
+    'kabuto', 'kakashi', 'kankuro', 'kiba', 'kin', 'kurenai', 'minato-hokage', 'naruto', 'naruto-genin',
     'naruto-kyuubi', 'naruto-shippuden', 'orochimaru', 'rasa', 'sakura-academia',
-    'sasuke', 'sasuke-academia', 'shikamaru', 'shino', 'temari', 'tobirama', 'tsunade-hokage', 'zabuza', 'zaku',
+    'sasuke', 'sasuke-academia', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade-hokage', 'zabuza', 'zaku',
   ]);
   for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
     const hero = HEROES.find(hero => hero.id === id);
@@ -177,12 +177,16 @@ test('selos, leque e marionetes usam a pose pelo gesto sem mudar a escola do gol
   assert.match(canvas, /motion\?\.attack\(!academyContact&&\(physicalPose\|\|academyThrow\),[^,]+,false,pose,gesture,/);
 });
 
-test('Shino e o Trio do Som usam seus gestos nas técnicas correspondentes', () => {
+test('Shino, Trio do Som, Tenten, Chōji, Kiba e Iruka usam seus gestos nas técnicas correspondentes', () => {
   const recipes = [
     ['shino', ['Enxame de Kikaichū', 'Esfera de Insetos']],
     ['dosu', ['Furadeira Ressonante', 'Vibração do Amplificador']],
     ['zaku', ['Ondas Cortantes de Ar', 'Ondas Cortantes Extremas']],
     ['kin', ['Ilusão dos Sinos']],
+    ['tenten', []],
+    ['choji', ['Jutsu de Expansão']],
+    ['kiba', ['Presa sobre Presa']],
+    ['iruka', ['Formação de Selamento']],
   ];
   for (const [id, names] of recipes) {
     const hero = HEROES.find(h => h.id === id);

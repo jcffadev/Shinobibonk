@@ -147,8 +147,8 @@ Inspeção offline dos recortes de ação de frente e de costas das 117 versões
 
 | Origem da pose | Versões | Cobertura |
 | --- | ---: | --- |
-| Atlas dedicado de conjuração | 33 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, Sasuke Academia e Genin, Sakura Academia, Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage, Rasa, Haku, as três versões de Gaara, os dois Itachi, Kakashi Jōnin, Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin, Kankurō Genin, Shino Genin, Dosu, Zaku e Kin. |
-| Atlas direcional de ação | 77 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
+| Atlas dedicado de conjuração | 37 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, Sasuke Academia e Genin, Sakura Academia, Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage, Rasa, Haku, as três versões de Gaara, os dois Itachi, Kakashi Jōnin, Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin, Kankurō Genin, Shino Genin, Dosu, Zaku, Kin, Tenten Genin, Chōji Genin, Kiba Genin e Iruka Chūnin. |
+| Atlas direcional de ação | 73 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
 | Folhas de Taijutsu | 6 | Três versões de Lee e três de Guy. Usam soco e chute. |
 | Atlas próprio de ação do Asuma | 1 | Usa as células de preparo e golpe do atlas especial. |
 
@@ -163,6 +163,8 @@ O terceiro lote acrescenta 32 quadros nas folhas `jiraiya-1-casting-v1.png`, `or
 O quarto lote acrescenta 32 quadros em `ino-1-casting-v1.png`, `kurenai-1-casting-v1.png`, `temari-1-casting-v1.png` e `kankuro-1-casting-v1.png`. A base dos pés de Temari usa o pivô horizontal em 32 px numa célula de 104 px. O controlador espelha esse pivô junto com a folha. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#ino-kurenai-e-irmãos-da-areia).
 
 O quinto lote acrescenta 32 quadros em `shino-1-casting-v1.png`, `dosu-1-casting-v1.png`, `zaku-1-casting-v1.png` e `kin-1-casting-v1.png`. O centro dos pés fica a até 1 px do centro de cada célula, mesmo na extensão das mãos e do amplificador. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#shino-e-o-trio-do-som).
+
+O sexto lote acrescenta 32 quadros em `tenten-1-casting-v1.png`, `choji-1-casting-v1.png`, `kiba-1-casting-v1.png` e `iruka-1-casting-v1.png`. O pivô de Kiba fica no x = 39 px, com desvio de até 0,5 px entre as poses. O controlador espelha esse ponto com a arte e restaura o pivô de corrida ao sair da conjuração. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#tenten-chōji-kiba-e-iruka).
 
 ## Derrota antes do selamento · 27/11/2026
 

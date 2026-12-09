@@ -3760,3 +3760,9 @@ O lote da primeira temporada integra quatro folhas. Ino usa o gesto de transfer�
 > Pode seguir
 
 O quinto lote acrescenta as folhas de Shino, Dosu, Zaku e Kin. Foram conferidas as duas vistas e o apoio dos pés nos 32 quadros. O elenco chegou a 33 versões com animação dedicada de conjuração. A leitura em combate e a transição visual com a corrida seguem na fila. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+## 09/12/2026 · Gestos de Tenten, Chōji, Kiba e Iruka
+
+> Continue
+
+O sexto lote acrescenta os selos de Dragões Gêmeos e da Expansão, o preparo de Presa sobre Presa e o gesto da Formação de Selamento. Kiba conserva o porte na investida pelo ponto de apoio nos pés. São 37 versões com folha de conjuração dedicada. A validação visual em partida permanece na fila. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).

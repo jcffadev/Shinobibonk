@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 09/12/2026 · Gestos de Tenten, Chōji, Kiba e Iruka
+
+- Tenten faz o preparo de Dragões Gêmeos com os dois pergaminhos nas costas. Chōji usa o selo da Expansão e prepara o Tanque Humano Espinhoso. Kiba passa do selo à postura baixa da investida. Iruka prepara a Formação de Selamento com as mãos e a aciona voltando a palma para o chão.
+- As folhas têm quatro quadros por vista. O pivô de Kiba no ponto de apoio mantém o porte do Genin quando ele estende o braço e espelha a direção.
+- Foram conferidos os 32 quadros, as margens transparentes e o ponto de apoio. TypeScript, a build e 464 testes com cobertura passaram. A conferência visual em partida segue pendente.
+
 ## 09/12/2026 · Gestos de Shino e do Trio do Som
 
 - Shino abre a mão para liberar os kikaichū. Dosu ergue e projeta o amplificador no antebraço direito. Zaku aponta os dutos das palmas para lançar as ondas cortantes. Kin estica e movimenta o fio dos sinos para o genjutsu.

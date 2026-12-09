@@ -66,6 +66,13 @@ Ino Genin aproxima as mãos e forma a abertura usada na Transferência de Mente.
 - **Zaku.** Junta os braços para preparar e abre as palmas à frente para emitir a rajada. A folha compartilha a soltura pelas duas palmas entre as variantes e a Ultimate. [Ondas Cortantes](https://naruto.fandom.com/wiki/Decapitating_Airwaves) · [Ondas Cortantes Extremas](https://naruto.fandom.com/wiki/Extreme_Decapitating_Airwaves).
 - **Kin.** Tensiona o fio e move o pulso para tocar os sinos na ilusão e na Ultimate. O arremesso de senbon usa os quadros de ação. [Kin Tsuchi](https://naruto.fandom.com/wiki/Kin_Tsuchi).
 
+### Tenten, Chōji, Kiba e Iruka
+
+- **Tenten Genin.** Junta as mãos, cruza os braços e os abre para liberar Dragões Gêmeos. O gesto condensa a sequência do anime em quatro quadros. Os dois pergaminhos ficam presos às costas durante o preparo. Arremessos e Corrente de Armas mantêm suas poses. [Dragões Gêmeos](https://naruto.fandom.com/wiki/Twin_Rising_Dragons).
+- **Chōji Genin.** Usa o selo de Carneiro e o gesto do clã para preparar a Expansão e a Ultimate Tanque Humano Espinhoso. O tamanho na cena segue a Expansão que o jogo já aplica. [Expansão](https://naruto.fandom.com/wiki/Multi-Size_Technique) · [Tanque Humano](https://naruto.fandom.com/wiki/Human_Bullet_Tank).
+- **Kiba Genin.** Junta as mãos, baixa o tronco e estende o braço na preparação de Presa sobre Presa e na Ultimate em dupla. O sprite de Akamaru mantém seu ciclo separado. [Técnica das Quatro Patas](https://naruto.fandom.com/wiki/Four_Legs_Technique) · [Combinação da dupla no Exame](https://naruto.fandom.com/wiki/Akamaru_Unleashed%21_Who%27s_Top_Dog_Now%3F).
+- **Iruka Chūnin.** Faz um selo compacto e aponta a palma para o piso na Formação de Selamento e na Ultimate Disciplina da Academia. A animação adapta a ativação da barreira sob os pés. O capítulo de referência da barreira é posterior ao Exame. [Formação de Luz](https://naruto.fandom.com/wiki/String_Light_Formation).
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.

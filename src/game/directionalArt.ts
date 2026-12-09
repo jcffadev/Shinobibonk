@@ -121,8 +121,18 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'dosu-1': true,
   'zaku-1': true,
   'kin-1': true,
+  'tenten-1': true,
+  'choji-1': true,
+  'kiba-1': true,
+  'iruka-1': true,
 };
 export type HandGesture = boolean | 'one-hand';
+
+// Posição horizontal dos pés nas células em que os acessórios ou a pose alargam a figura.
+const CASTING_CENTER: Readonly<Partial<Record<string, number>>> = {
+  'temari-1': 32 / 104,
+  'kiba-1': 39 / 104,
+};
 
 const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> = {
   'jiraiya-1': ['Invocação do Sapo'],
@@ -137,6 +147,10 @@ const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> =
   'dosu-1': ['Furadeira Ressonante', 'Vibração do Amplificador'],
   'zaku-1': ['Ondas Cortantes de Ar', 'Ondas Cortantes Extremas'],
   'kin-1': ['Ilusão dos Sinos'],
+  'tenten-1': [], // Os selos dos pergaminhos são da Ultimate Dragões Gêmeos.
+  'choji-1': ['Jutsu de Expansão'],
+  'kiba-1': ['Presa sobre Presa'],
+  'iruka-1': ['Formação de Selamento'],
 };
 
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */
@@ -161,7 +175,7 @@ export function handSealArt(family: string, level: number) {
   if (ultimate !== undefined) return {
     path: `/assets/shinobi-motion/${form}-casting-v1.png`, row: 0, rows: 2, directional: true, ultimate,
     oneHandPath: form === 'haku-1' ? '/assets/shinobi-motion/haku-1-one-hand-v1.png' : undefined,
-    centerX: form === 'temari-1' ? 32 / 104 : undefined,
+    centerX: CASTING_CENTER[form],
   };
   const row = family === 'naruto' ? narutoSealForms.indexOf(level) : -1;
   if (row >= 0) return { path: NARUTO_HAND_SEALS, row };

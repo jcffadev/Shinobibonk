@@ -717,7 +717,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** O quinto lote integrou a liberação dos insetos de Shino, o amplificador de Dosu, as palmas de Zaku e o fio dos sinos de Kin. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#shino-e-o-trio-do-som).
 
+### 09/12/2026 · Sexto lote de conjuração
+
+**P:** Continue.
+
+**R:** Tenten, Chōji, Kiba e Iruka entraram com seus gestos. A inclinação de Kiba usa um ponto de apoio fixo nas duas vistas. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#tenten-chōji-kiba-e-iruka).
+
 ## 5. Estado atual do projeto
+
+- **09/12/2026 · Cobertura atual de conjuração.** O sexto lote chegou a 37 das 117 versões. A inspeção dos quatro atlases passou. A conferência em partida segue pendente.
 
 - **09/12/2026 · Folhas de conjuração.** Shino, Dosu, Zaku e Kin elevaram o total a 33 das 117 versões. A inspeção dos 32 quadros passou. A conferência em partida segue pendente. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#shino-e-o-trio-do-som).
 

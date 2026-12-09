@@ -486,7 +486,9 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
 
 test('conjuração mostra os quatro quadros em cada vista e preserva corrida e golpes', t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
-  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin']) {
+  const centers = { temari: 32 / 104, kiba: 39 / 104 };
+  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin', 'tenten', 'choji', 'kiba', 'iruka']) {
+    const center = centers[id] ?? .5;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
     const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false, 1, true);
     const update = (dt, moving = false) => motion.update(dt, 0, 1, 1, moving, false, false, 1, 0, false, false, 0, 0);
@@ -499,7 +501,7 @@ test('conjuração mostra os quatro quadros em cada vista e preserva corrida e g
         assert.equal(motion.debug().frame, frame, id);
         assert.equal(sprite.material.map.offset.y, rear ? 0 : .5, id);
         assert.equal(sprite.material.map.offset.x, (frame + Number(rear)) / 4, id);
-        if (id === 'temari') assert.equal(sprite.center.x, rear ? 1 - 32 / 104 : 32 / 104);
+        assert.equal(sprite.center.x, rear ? 1 - center : center, id);
       }
     }
     motion.attack(false, false, true, undefined, true, false, .4);
