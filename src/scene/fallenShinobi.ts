@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { SASUKE_WAR_ART, SASUKE_WAR_ID } from '../game/sasukeWarArt';
 
 /**
  * Rodada 55 — corpo caído do Mega Elite (contorno vermelho) e do Shinobi para selar (contorno ciano).
@@ -53,7 +54,7 @@ export const DEFEAT_SHEETS: Readonly<Partial<Record<string,string>>> = {
   'hinata': '/assets/shinobi-defeat/hinata-derrota-v1.png',
   'juzo': '/assets/shinobi-defeat/juzo-derrota-v1.png',
   'choji': '/assets/shinobi-defeat/choji-derrota-v1.png',
-  'sasuke-rinnegan': '/assets/shinobi-defeat/sasuke-rinnegan-derrota-v1.png',
+  [SASUKE_WAR_ID]: SASUKE_WAR_ART.defeat,
   'hashirama': '/assets/shinobi-defeat/hashirama-derrota-v1.png',
   'sakura-shippuden': '/assets/shinobi-defeat/sakura-shippuden-derrota-v1.png',
   'shikamaru': '/assets/shinobi-defeat/shikamaru-derrota-v1.png',

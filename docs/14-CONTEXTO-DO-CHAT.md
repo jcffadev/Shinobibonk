@@ -1,5 +1,17 @@
 # Contexto do chat do ShinobiBonk
 
+## 09/12/2026 · Sasuke Rinnegan da Quarta Guerra e continuidade da fila
+
+> Toda hora eu vou ter que ficar falando continue pra você?
+>
+> Esse sasuke o olho esta bem feio, refaça-o e outra... essa versão dele é de Boruto, não deveria termos algo assim agora... refaça.
+>
+> Agora ficou top!
+>
+> Continue
+
+O retrato aprovado orientou as folhas do Sasuke Rinnegan da Quarta Guerra. Corrida, golpes e conjuração preservam os dois olhos com vistas próprias. As três formas de Madara e Hashirama Sábio ganharam gestos de técnica. A conferência em partida segue na fila.
+
 ## 02/12/2026 · Água, Monte Hokage, contagem e desafios do Hagoromo
 
 > Faça melhoria na água do jogo, precisamos refazer também a montanha com o rosto dos Kages, não está mais nos moldes de qualidade do  nosso projeto

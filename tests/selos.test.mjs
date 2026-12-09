@@ -74,21 +74,21 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     if (!images.has(art.path)) images.set(art.path, decodePng('public' + art.path));
     const png = images.get(art.path);
     const w = png.width / 4, h = png.height / (art.rows ?? 4);
-    const rows = art.directional ? 2 : 1;
+    const rows = art.leftRow !== undefined ? 4 : art.directional ? 2 : 1;
     for (let row = art.row; row < art.row + rows; row++) for (let col = 0; col < 4; col++) {
       assert.ok(!cellShape(png, col * w, row * h, w, h).empty, hero.id + ' selo ' + row + '/' + col);
     }
     if (art.alternate) {
       const single = decodePng('public' + art.alternate.path);
-      assert.deepEqual([single.width, single.height], [416, 208]);
-      for (let row = 0; row < 2; row++) for (let col = 0; col < 4; col++) {
+      assert.deepEqual([single.width, single.height], [416, rows * 104]);
+      for (let row = 0; row < rows; row++) for (let col = 0; col < 4; col++) {
         assert.ok(!cellShape(single, col * 104, row * 104, 104, 104).empty, art.alternate.path + ' ' + row + '/' + col);
       }
     }
   }
   assert.deepEqual(registered.sort(), [
-    'asuma', 'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hanabi', 'hashirama', 'hiashi', 'hinata', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya',
-    'kabuto', 'kakashi', 'kakashi-dms', 'kakashi-hokage', 'kankuro', 'kiba', 'kin', 'kurenai', 'minato-hokage', 'naruto', 'naruto-genin',
+    'asuma', 'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hanabi', 'hashirama', 'hashirama-sabio', 'hiashi', 'hinata', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya',
+    'kabuto', 'kakashi', 'kakashi-dms', 'kakashi-hokage', 'kankuro', 'kiba', 'kin', 'kurenai', 'madara', 'madara-rinnegan', 'madara-seis-caminhos', 'minato-hokage', 'naruto', 'naruto-genin',
     'naruto-kyuubi', 'naruto-shippuden', 'neji', 'orochimaru', 'rasa', 'sakura', 'sakura-academia', 'sakura-byakugou', 'sakura-shippuden',
     'sasuke', 'sasuke-academia', 'sasuke-rinnegan', 'sasuke-shippuden', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade', 'tsunade-byakugou', 'tsunade-hokage', 'zabuza', 'zaku',
   ]);
@@ -101,6 +101,24 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     assert.equal(png.height, 208, art.path);
   }
   assert.equal(handSealArt('sasuke', formAt('sasuke').level).ultimate, false);
+});
+
+test('as formas de Madara e Hashirama Sábio usam as poses de cada técnica', () => {
+  const variants = [
+    ['madara', 'Susanoo Perfeito', ['Bola de Fogo', 'Chamas Majestosas']],
+    ['madara-rinnegan', 'Tengai Shinsei', []],
+    ['madara-seis-caminhos', 'Tsukuyomi Infinito', []],
+    ['hashirama-sabio', 'Mil Mãos de Madeira', ['Estacas Mokuton', 'Raízes', 'Modo Sábio', 'Floresta Profunda']],
+  ];
+  for (const [id, ultimate, casts] of variants) {
+    const hero = HEROES.find(hero => hero.id === id);
+    const level = formAt(id).level;
+    assert.equal(hero.ultimate, ultimate);
+    const art = handSealArt(hero.family, level);
+    assert.equal(art.path, `/assets/shinobi-motion/${hero.family}-${level}-casting-v1.png`);
+    assert.equal(art.ultimate, true);
+    assert.deepEqual(hero.techniques.filter(t => handGestureForTechnique(hero.family, level, t)).map(t => t.name).sort(), [...casts].sort());
+  }
 });
 
 test('Haku, Gaara, Itachi e Kakashi escolhem o gesto pela técnica', () => {

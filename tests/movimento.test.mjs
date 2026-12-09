@@ -15,6 +15,8 @@ const { runningArt } = await load('/src/game/runningArt.ts');
 const { HEROES } = await load('/scripts/motion-review-entry.ts');
 const { menuPortraitRegion, portraitRegion } = await load('/src/game/evolution.ts');
 const { actionArt } = await load('/src/game/directionalArt.ts');
+const { SASUKE_WAR_ART, SASUKE_WAR_ID } = await load('/src/game/sasukeWarArt.ts');
+const { DEFEAT_SHEETS } = await load('/src/scene/fallenShinobi.ts');
 
 const canvas = fs.readFileSync(new URL('../src/scene/GameCanvas.tsx', import.meta.url), 'utf8');
 
@@ -192,11 +194,12 @@ test('o elenco jogável completo e os dois companheiros selecionam quadros nas o
       for (let i = 0; i < 6; i++) {
         update(.08, true, 0, false, 0);
         const map = sprite.material.map;
-        assert.equal(map.repeat.x < 0, left, hero.id + ' caminhada ' + keys);
+        const drawnLeft = left ? runner?.leftRows?.[runView[keys]] : undefined;
+        assert.equal(map.repeat.x < 0, left && drawnLeft === undefined, hero.id + ' caminhada ' + keys);
         const step = inspect(map, hero.id + ' caminhada ' + keys);
         if (runner) {
           assert.equal(step.path, runner.path, hero.id + ' atlas de corrida ' + keys);
-          assert.equal(step.row, runner.firstRow + runView[keys], hero.id + ' vista de corrida ' + keys);
+          assert.equal(step.row, runner.firstRow + (drawnLeft ?? runView[keys]), hero.id + ' vista de corrida ' + keys);
         }
         walks[keys].push(step);
       }
@@ -225,7 +228,13 @@ test('o elenco jogável completo e os dois companheiros selecionam quadros nas o
       const cells=views.flatMap(view=>[...view]);
       assert.equal(new Set(cells).size,20,hero.id+' cinco vistas exclusivas e quatro quadros por vista');
       for (const [left,right] of [['A','D'],['SA','SD'],['WA','WD']]) {
-        assert.deepEqual(new Set(walks[left].map(sample=>sample.cell)),new Set(walks[right].map(sample=>sample.cell)),hero.id+' espelha '+left);
+        const leftCells = walks[left].map(sample=>sample.cell);
+        const rightCells = walks[right].map(sample=>sample.cell);
+        if (runner?.leftRows) {
+          assert.equal(new Set([...leftCells, ...rightCells]).size, 8, hero.id + ' vista própria ' + left);
+        } else {
+          assert.deepEqual(new Set(leftCells), new Set(rightCells), hero.id + ' espelha ' + left);
+        }
       }
     }
     for (const phases of [...Object.values(jumps), ...Object.values(dashes)]) {
@@ -487,7 +496,7 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
 test('conjuração mostra os quatro quadros em cada vista e preserva corrida e golpes', t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
   const centers = { temari: 32 / 104, kiba: 39 / 104 };
-  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin', 'tenten', 'choji', 'kiba', 'iruka', 'neji', 'hinata', 'hanabi', 'hiashi', 'sakura', 'asuma', 'sakura-shippuden', 'sakura-byakugou', 'tsunade', 'tsunade-byakugou', 'sasuke-shippuden', 'sasuke-rinnegan', 'kakashi-hokage', 'kakashi-dms']) {
+  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin', 'tenten', 'choji', 'kiba', 'iruka', 'neji', 'hinata', 'hanabi', 'hiashi', 'sakura', 'asuma', 'sakura-shippuden', 'sakura-byakugou', 'tsunade', 'tsunade-byakugou', 'sasuke-shippuden', 'kakashi-hokage', 'kakashi-dms']) {
     const center = centers[id] ?? .5;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
     const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false, 1, true);
@@ -526,7 +535,6 @@ test('o controlador seleciona a folha alternativa de acordo com o gesto da técn
     ['asuma', 'asuma-1', 'ash', 'asuma-1-ash-v1.png'],
     ['sakura-byakugou', 'sakura-30', 'impact', 'sakura-30-impact-v1.png'],
     ['sasuke-shippuden', 'sasuke-15', 'sword', 'sasuke-15-sword-v1.png'],
-    ['sasuke-rinnegan', 'sasuke-30', 'eye', 'sasuke-30-eye-v1.png'],
     ['kakashi-dms', 'kakashi-30', 'raikiri', 'kakashi-30-raikiri-v1.png'],
   ]) {
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
@@ -543,6 +551,32 @@ test('o controlador seleciona a folha alternativa de acordo com o gesto da técn
     }
     motion.dispose();
   }
+});
+
+test('Sasuke da Guerra mostra as vistas próprias dos dois lados e compartilha o retrato', t => {
+  t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 416, path}));
+  const portrait = portraitRegion(SASUKE_WAR_ID);
+  assert.deepEqual(portrait, {path:SASUKE_WAR_ART.portrait,cols:1,rows:1,index:0});
+  assert.deepEqual(menuPortraitRegion(SASUKE_WAR_ID), portrait);
+  assert.equal(DEFEAT_SHEETS[SASUKE_WAR_ID], SASUKE_WAR_ART.defeat);
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
+  const motion = M.createPlayerMotion(new THREE.Scene(), sprite, SASUKE_WAR_ID, false, 1, true);
+  for (const [gesture, path] of [[false, SASUKE_WAR_ART.action.path], [true, SASUKE_WAR_ART.chidori], ['eye', SASUKE_WAR_ART.eye]]) {
+    for (const left of [false, true]) for (const rear of [false, true]) {
+      motion.cancelAttack();
+      motion.attack(false, left, false, undefined, gesture, rear, .4);
+      motion.update(.35, 0, 1, 1, false, rear, left, 1, 0, false, 0, 0);
+      assert.equal(motion.atlas(), path);
+      assert.equal(sprite.material.map.repeat.x, .25);
+      assert.equal(sprite.material.map.offset.y, (3 - 2 * Number(left) - Number(rear)) / 4);
+      assert.equal(motion.debug().frame, 3);
+    }
+  }
+  motion.update(.03, 0, 1, 1, true, false, true, 1, 0, false, true, 0, 0);
+  assert.equal(motion.atlas(), SASUKE_WAR_ART.run.path);
+  assert.equal(sprite.material.map.repeat.x, .25);
+  assert.equal(sprite.material.map.offset.y, 1 / 8);
+  motion.dispose();
 });
 
 test('interromper a animação do inimigo descarta golpes visuais antigos e permite retomar', t => {

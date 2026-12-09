@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 09/12/2026 · Sasuke da Quarta Guerra, Madara e Hashirama Sábio
+
+- Sasuke Rinnegan usa camisa cinza, faixa roxa e dois braços, como no confronto final de Shippuden. Seleção, ficha, ranking e repouso usam a arte nova. Corrida, golpes, Chidori de Indra, foco ocular, pulo, dash e derrota também receberam novos quadros.
+- Corrida, golpes e conjurações têm vistas desenhadas dos dois lados para manter o Rinnegan no olho esquerdo e o Sharingan no direito. Pulo e dash ainda reutilizam as vistas espelhadas de frente e de costas, com os olhos semicerrados.
+- Madara Armadura tem preparo de Katon e do Susanoo Perfeito. Madara Rinnegan faz os selos de Tengai Shinsei. Madara Seis Caminhos volta a testa para o alto em Tsukuyomi Infinito. Hashirama Sábio junta as palmas para Mil Mãos de Madeira e para as técnicas de Mokuton do kit. Os gestos respeitam a duração de preparo cadastrada.
+- A inspeção offline conferiu 136 quadros com margem transparente e quatro etapas distintas por vista. Os 471 testes com cobertura passaram. **PENDENTE DE VALIDAÇÃO E2E.** Conferir as poses, os efeitos e a troca de vista durante a partida.
+
 ## 09/12/2026 · Sasuke e Kakashi das formas avançadas
 
 - Sasuke Shippuden levanta o braço para orientar Kirin e usa uma folha própria para Espada Chidori. Sasuke Rinnegan tem uma sequência para Chidori de Indra e outra para o foco de Amaterasu e Susanoo.

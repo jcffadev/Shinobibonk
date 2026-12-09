@@ -154,7 +154,8 @@ assert.ok(!skillPool('sakumo',new Set(['sasori'])).some(t=>/Mil Braços|Agulhas 
 assert.ok(heroOrganizations('hiruzen').some(group=>group.id==='hokage'));
 assert.ok(heroOrganizations('tobi-akatsuki').some(group=>group.id==='akatsuki'));
 assert.ok(!heroOrganizations('obito').some(group=>group.id==='akatsuki'));
-assert.equal(formAt('naruto',49).name,'Academia');assert.equal(formAt('naruto-shippuden',1).name,'Shippuden');assert.equal(formAt('naruto-kyuubi',1).name,'Manto da Kyuubi');assert.equal(portraitRegion('naruto-kyuubi').index,24);assert.equal(portraitRegion('sasuke-rinnegan').path,'/assets/shinobi-evolutions-v2.png');
+assert.equal(formAt('naruto',49).name,'Academia');assert.equal(formAt('naruto-shippuden',1).name,'Shippuden');assert.equal(formAt('naruto-kyuubi',1).name,'Manto da Kyuubi');assert.equal(portraitRegion('naruto-kyuubi').index,24);
+assert.deepEqual(portraitRegion('sasuke-rinnegan'),{path:'/assets/shinobis/sasuke-guerra-retrato-v1.png',cols:1,rows:1,index:0});
 for(const h of HEROES){const r=portraitRegion(h.id);assert.ok(r.index>=0&&r.index<r.cols*r.rows,h.id+' retrato fora do atlas');assert.ok(fs.existsSync('public'+r.path));}
 assert.equal(sandSynergy(['gaara','temari']),false);assert.equal(sandSynergy(['gaara','temari','kankuro']),true);
 {// Combos por aldeia/organização: só AJUDANTES contam (herói fora); faixas 2/3/4/5; nenhum combo dá dano % + projétil.

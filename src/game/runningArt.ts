@@ -1,6 +1,7 @@
 import { academyMotionArt } from './academyVersions.ts';
 import { chibiMotionArt } from './rosterExpansion.ts';
 import { KAKASHI_DMS } from './susanoo.ts';
+import { SASUKE_WAR_ART, SASUKE_WAR_ID } from './sasukeWarArt.ts';
 
 const RUNNERS_PER_ATLAS = 2;
 const VIEWS_PER_RUNNER = 5;
@@ -75,7 +76,8 @@ runners.forEach((pair, page) => {
   }));
 });
 
-export function runningArt(heroId: string) {
+export function runningArt(heroId: string): {path:string;rows:number;firstRow:number;leftRows?:readonly number[]} | undefined {
+  if (heroId === SASUKE_WAR_ID) return SASUKE_WAR_ART.run;
   if (heroId === KAKASHI_DMS) return {path:'/assets/shinobi-motion/kakashi-dms-run-v1.png',rows:VIEWS_PER_RUNNER,firstRow:0};
   const academy = academyMotionArt(heroId);
   if (academy) return {path:academy.run,rows:VIEWS_PER_RUNNER,firstRow:0};

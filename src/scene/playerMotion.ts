@@ -303,15 +303,19 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       const verticalWalk=state==='walk'&&!diagonalInput&&!lateralInput&&!!cardinalSheet;
       const runningMap = state === 'walk' && runningSheet ? sheetTexture(runningSheet.path) : undefined;
       const useRun = !!runningMap?.image && !!runningSheet;
+      const runView = runningRow(backwardView, diagonalInput, lateralInput);
+      const leftRunRow = leftward ? runningSheet?.leftRows?.[runView] : undefined;
+      const leftSideRow = leftward ? sideSheet?.leftRow : undefined;
       const exactMap = useRun ? runningMap : sideWalk ? sideMap : cardinalMap;
       const exactSheet = useRun ? runningSheet : sideWalk ? sideSheet : cardinalSheet;
-      const exactRow = useRun ? runningSheet.firstRow + runningRow(backwardView, diagonalInput, lateralInput)
-        : sideWalk ? sideSheet?.row : sideDash ? cardinalSheet?.dashSide :
+      const exactRow = useRun ? runningSheet.firstRow + (leftRunRow ?? runView)
+        : sideWalk ? leftSideRow ?? sideSheet?.row : sideDash ? cardinalSheet?.dashSide :
         verticalWalk?(backwardView?cardinalSheet?.back:cardinalSheet?.front):undefined;
       const useExact=!!exactMap?.image&&!!exactSheet&&exactRow!==undefined;
       if(useExact&&exactMap&&exactSheet&&exactRow!==undefined){
         const frame=sideDash?Math.min(3,Math.floor(slideProgress*4)):Math.floor(stepTime*10)%4;
-        const flip=(useRun||sideDash||sideWalk||verticalWalk)&&leftward;
+        const drawnLeft = useRun ? leftRunRow !== undefined : sideWalk ? leftSideRow !== undefined : verticalWalk && cardinalSheet?.keepSide;
+        const flip=(useRun||sideDash||sideWalk||verticalWalk)&&leftward&&!drawnLeft;
         frameShown=frame;rowShown=Number(backwardView);
         exactMap.repeat.set(flip?-.25:.25,1/exactSheet.rows);
         exactMap.offset.set((frame+Number(flip))/4,(exactSheet.rows-1-exactRow)/exactSheet.rows);
@@ -340,12 +344,14 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       if (useSeal && activeSealMap && sealSheet) {
         const directional = sealSheet.directional === true;
         const rows = sealSheet.rows ?? 4;
-        const row = sealSheet.row + (directional ? Number(rear) : 0);
+        const leftRow = mirror ? sealSheet.leftRow : undefined;
+        const flip = mirror && leftRow === undefined;
+        const row = (leftRow ?? sealSheet.row) + (directional ? Number(rear) : 0);
         const frame = directional ? Math.min(3, Math.floor(attackProgress * 4)) : (rear ? 2 : 0) + Number(attackProgress >= .22);
         frameShown = frame;
         rowShown = Number(rear);
-        activeSealMap.repeat.set(mirror ? -.25 : .25, 1 / rows);
-        activeSealMap.offset.set((frame + Number(mirror)) / 4, (rows - 1 - row) / rows);
+        activeSealMap.repeat.set(flip ? -.25 : .25, 1 / rows);
+        activeSealMap.offset.set((frame + Number(flip)) / 4, (rows - 1 - row) / rows);
       }
       const useAcrobatics = acrobatic && !!acrobaticsMap?.image && (acrobaticsSheet?.kind !== 'rear-acrobatics' || backwardView);
       const poseSheet = useAcrobatics ? acrobaticsSheet : actionSheet;
@@ -356,7 +362,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       const rearAcrobatics = poseSheet?.kind === 'rear-acrobatics';
       const directionalAcrobatics = poseSheet?.kind === 'directional-acrobatics';
       const acrobatics = poseSheet?.kind === 'acrobatics' && (state === 'jump' || state === 'dash');
-      const fullAction = poseSheet?.kind === 'full' && (attacking || state === 'jump' || state === 'dash');
+      const fullAction = poseSheet?.kind === 'full' && (attacking || (acrobatic && !('leftRow' in poseSheet)));
       const useAction = !useExact && !!poseMap?.image && (rearAcrobatics || directionalAcrobatics || fullAction || acrobatics || (attacking && (poseSheet?.kind !== 'taijutsu' || !!strike) && !(academy && poseSheet?.kind==='acrobatics')));
       if (useAction && poseMap && poseSheet && !useSeal) {
         const progress = attackProgress;
@@ -368,14 +374,16 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
           : state === 'dash' ? (separateAcrobatics ? Math.min(3,Math.floor(slideProgress*4)) : 2 + Number(slideProgress > .7)) : castFrame;
         frameShown = frame;
         const secondRow = (acrobatics && ('directional' in poseSheet ? backwardView : true)) || (poseSheet.kind === 'cast' && rear) || (poseSheet.kind === 'taijutsu' && strike === 'kick');
-        const flip = acrobatic ? leftward : mirror;
+        const leftRow = mirror && 'leftRow' in poseSheet && typeof poseSheet.leftRow === 'number'
+          ? poseSheet.leftRow : undefined;
+        const flip = acrobatic ? leftward : mirror && leftRow === undefined;
         const rows = useStrike ? 4 : poseSheet.rows ?? 2;
         const row = useStrike ? (strike === 'kick' ? 2 : 0) + Number(rear) : directionalAcrobatics
           ? ('fiveViews' in poseSheet
             ? (state === 'dash' ? 5 : 0) + runningRow(backwardView, diagonalInput, lateralInput)
             : (state === 'dash' ? 2 : 0) + Number(backwardView))
           : rearAcrobatics ? poseSheet.firstRow + Number(state === 'dash')
-          : fullAction ? (poseSheet.firstRow ?? 0) + (attacking ? (painUltimate ? 2 + Number(rear) : Number(rear)) : 2 + Number(separateAcrobatics ? state === 'dash' : backwardView))
+          : fullAction ? (leftRow ?? poseSheet.firstRow ?? 0) + (attacking ? (painUltimate ? 2 + Number(rear) : Number(rear)) : 2 + Number(separateAcrobatics ? state === 'dash' : backwardView))
           : (poseSheet.firstRow ?? 0) + Number(secondRow);
         poseMap.repeat.set(flip ? -.25 : .25, 1/rows);
         rowShown = (row - (poseSheet.firstRow ?? 0)) % 2;
@@ -387,8 +395,9 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         if (!useSeal && !useAction) frameShown = frame;
         // Rodada 55 — a diagonal para longe da câmera (W+A / W+D) também usa a fileira de COSTAS. Antes a diagonal
         // caía sempre na fileira de frente (o personagem 'andava de costas olhando para a câmera').
-        const row = directedCast ? 2 : (directionSheet.firstRow ?? 0) + Number(backwardView);
-        const flip = directedCast ? mirror : leftward;
+        const leftRow = leftward ? directionSheet.leftRow : undefined;
+        const row = directedCast ? 2 : (leftRow ?? directionSheet.firstRow ?? 0) + Number(backwardView);
+        const flip = directedCast ? mirror : leftward && leftRow === undefined;
         if (!useSeal && !useAction) rowShown = directedCast ? Number(rear) : row - (directionSheet.firstRow ?? 0);
         directionMap.repeat.set(flip ? -.25 : .25, 1 / directionSheet.rows);
         directionMap.offset.set((frame + Number(flip)) / 4, (directionSheet.rows - 1 - row) / directionSheet.rows);

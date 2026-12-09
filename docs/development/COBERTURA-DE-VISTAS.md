@@ -147,8 +147,8 @@ Inspeção offline dos recortes de ação de frente e de costas das 117 versões
 
 | Origem da pose | Versões | Cobertura |
 | --- | ---: | --- |
-| Atlas dedicado de conjuração ou execução | 51 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, as quatro versões de Sasuke, as quatro versões de Sakura, Hashirama, Tobirama, Hiruzen, Minato Hokage, as três versões de Tsunade, Rasa, Haku, as três versões de Gaara, os dois Itachi, as três versões de Kakashi, Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin, Kankurō Genin, Shino Genin, Dosu, Zaku, Kin, Tenten Genin, Chōji Genin, Kiba Genin, Iruka Chūnin, Neji Genin, Hinata Genin, Hanabi Clássico, Hiashi e Asuma. |
-| Atlas direcional de ação | 60 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
+| Atlas dedicado de conjuração ou execução | 55 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, as quatro versões de Sasuke, as quatro versões de Sakura, as duas versões de Hashirama, as três versões de Madara, Tobirama, Hiruzen, Minato Hokage, as três versões de Tsunade, Rasa, Haku, as três versões de Gaara, os dois Itachi, as três versões de Kakashi, Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin, Kankurō Genin, Shino Genin, Dosu, Zaku, Kin, Tenten Genin, Chōji Genin, Kiba Genin, Iruka Chūnin, Neji Genin, Hinata Genin, Hanabi Clássico, Hiashi e Asuma. |
+| Atlas direcional de ação | 56 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
 | Folhas de Taijutsu | 6 | Três versões de Lee e três de Guy. Usam soco e chute. |
 
 A lógica dos doze selos existe em `handSeals.ts`. Os nomes ainda não selecionam os desenhos de cada posição das mãos durante a partida. A fila de arte precisa consolidar as poses específicas dos conjuradores restantes, sem substituir preparos como a palma de Gaara ou os golpes de Taijutsu por um selo genérico.
@@ -173,7 +173,9 @@ O nono lote acrescenta 40 quadros em `sakura-15-casting-v1.png`, `sakura-30-cast
 
 O décimo lote acrescenta 56 quadros em `sasuke-15-casting-v1.png`, `sasuke-15-sword-v1.png`, `sasuke-30-casting-v1.png`, `sasuke-30-eye-v1.png`, `kakashi-25-casting-v1.png`, `kakashi-30-casting-v1.png` e `kakashi-30-raikiri-v1.png`. As duas vistas mantêm o ponto de apoio na preparação ocular, no manejo da espada e no lançamento de raios. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#sasuke-e-kakashi).
 
-A câmera ainda espelha as duas vistas de conjuração para o lado oposto. Preservar a lateralidade do Rinnegan na vista espelhada depende de uma pose desenhada para esse lado.
+O Sasuke da Quarta Guerra troca as folhas anteriores da forma Rinnegan pelo conjunto `sasuke-guerra-*`. O retrato é compartilhado entre seleção e ficha. A corrida usa 32 quadros em oito vistas, com perfil e diagonais próprios dos dois lados. Golpes, Chidori de Indra e foco ocular têm quatro etapas em cada uma das quatro vistas, preservando a posição dos olhos. A folha de pulo e dash tem 16 quadros de frente e costas, espelhados para o outro lado. A derrota tem oito quadros.
+
+As três formas de Madara e Hashirama Sábio receberam 32 quadros de conjuração nas folhas `madara-1-casting-v1.png`, `madara-15-casting-v1.png`, `madara-30-casting-v1.png` e `hashirama-20-casting-v1.png`. Cada folha tem quatro etapas de frente e quatro de costas. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#madara-e-hashirama-sábio).
 
 ## Derrota antes do selamento · 27/11/2026
 
@@ -257,7 +259,7 @@ Há **115 de 115 versões** com oito poses próprias em folhas 4×2. A queda pas
 | Naruto Shippuden | `naruto-shippuden-derrota-v1.png` |
 | Naruto Kyuubi | `naruto-kyuubi-derrota-v1.png` |
 | Sasuke Shippuden | `sasuke-shippuden-derrota-v1.png` |
-| Sasuke Rinnegan | `sasuke-rinnegan-derrota-v1.png` |
+| Sasuke Rinnegan | `sasuke-rinnegan-derrota-v2.png` |
 | Sakura Shippuden | `sakura-shippuden-derrota-v1.png` |
 | Sakura Byakugou | `sakura-byakugou-derrota-v1.png` |
 | Gaara Kazekage | `gaara-kazekage-derrota-v1.png` |

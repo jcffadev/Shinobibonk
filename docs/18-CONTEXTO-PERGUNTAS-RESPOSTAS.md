@@ -23,7 +23,7 @@ Survivor/roguelite de ninja (temática Naruto, identidade 100% original) para na
 
 ## 2. Direção atual
 
-- **09/12/2026 · Conjuração.** Continuar pelo elenco da primeira temporada. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+- **09/12/2026 · Conjuração.** A primeira temporada tem folhas próprias por versão. A revisão segue pelo restante do elenco. Para formas com marcas assimétricas, crie vistas próprias dos dois lados da corrida e da conjuração. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 
 **04/12/2026.** Enquanto houver entrada de movimento no chão, a corrida do jogador permanece visível em todos os ataques. Pulo e dash mantêm suas poses. O usuário confirmou o funcionamento dos efeitos climáticos. [Fila](13-PENDENCIAS-PARA-CONTINUAR.md).
 
@@ -747,7 +747,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** Sasuke Shippuden, Sasuke Rinnegan, Kakashi Hokage e Kakashi Dois Mangekyō receberam gestos para raio, manejo de espada ou foco ocular. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#sasuke-e-kakashi).
 
+### 09/12/2026 · Sasuke Rinnegan de Shippuden
+
+**P:** Refazer o olho e trocar o visual de Boruto. Continuar a fila após a aprovação do retrato.
+
+**R:** O Sasuke da Quarta Guerra compartilha a arte entre seleção, ficha e partida. As vistas de corrida e golpes preservam o Rinnegan à esquerda e o Sharingan à direita. O trabalho avançou para as três formas de Madara e Hashirama Sábio. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#madara-e-hashirama-sábio).
+
 ## 5. Estado atual do projeto
+
+- **09/12/2026 · Elenco.** São 55 versões com folhas de conjuração ou execução dedicadas. Falta a conferência visual em partida.
 
 - **09/12/2026 · Cobertura atual de técnicas.** O décimo lote chegou a 51 versões com folhas próprias de conjuração ou execução. Seus 56 quadros foram conferidos offline. A conferência visual em partida segue pendente.
 

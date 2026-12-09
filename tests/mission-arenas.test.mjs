@@ -71,7 +71,7 @@ test('folhas de derrota têm oito quadros e a última pose só entra ao liberar 
     readdirSync('public/assets/shinobi-defeat').filter(file=>file.endsWith('.png')).sort());
   for(const [id,file] of entries){
     assert.ok(HERO_BY_ID[id], 'a folha corresponde a uma versão do elenco');
-    const version=id==='sakura-academia'||id==='sasuke-academia'?2:1;
+    const version=['sakura-academia','sasuke-academia','sasuke-rinnegan'].includes(id)?2:1;
     assert.equal(file, '/assets/shinobi-defeat/'+id+'-derrota-v'+version+'.png');
     const png=decodePng('public'+file);
     assert.equal(png.width,464);

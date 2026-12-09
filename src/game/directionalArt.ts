@@ -2,10 +2,10 @@ import { academyFormArt } from './academyVersions.ts';
 import type { Technique } from './heroes.ts';
 import { ROSTER_EXPANSION, chibiMotionArt, expansionSheet } from './rosterExpansion.ts';
 import { KAKASHI_DMS_FORM } from './susanoo.ts';
-type DirectionalSheet = { path: string; rows: number; firstRow?: number; cast?: boolean };
+import { isSasukeWarForm, SASUKE_WAR_ART } from './sasukeWarArt.ts';
+type DirectionalSheet = { path: string; rows: number; firstRow?: number; leftRow?: number; cast?: boolean };
 const fullActionForms: Record<string, readonly number[]> = {
   sakura: [1, 15, 30],
-  sasuke: [30],
   itachi: [15],
   madara: [1, 15, 30],
 };
@@ -25,7 +25,7 @@ const fullAcrobatics = new Set([
   'jiraiya-20', 'kakashi-1', 'kakashi-25', `kakashi-${KAKASHI_DMS_FORM}`, 'kankuro-1', 'kankuro-15', 'kankuro-30', 'kushina-1',
   'lee-1', 'lee-15', 'lee-30', 'madara-1', 'madara-15', 'madara-30', 'minato-1',
   'minato-15', 'naruto-10', 'naruto-25', 'neji-1', 'neji-15', 'orochimaru-1', 'orochimaru-15',
-  'pain-1', 'sakura-1', 'sakura-15', 'sakura-30', 'sasuke-1', 'sasuke-15', 'sasuke-30',
+  'pain-1', 'sakura-1', 'sakura-15', 'sakura-30', 'sasuke-1', 'sasuke-15',
   'shikamaru-1', 'shikamaru-15', 'shikamaru-30', 'temari-1', 'temari-15', 'tenten-1', 'tenten-15',
   'tobirama-1', 'tsunade-1', 'tsunade-15', 'tsunade-30', 'jugo-1', 'obito-30',
 ]);
@@ -47,6 +47,9 @@ const revisedDirectionalPath = (family: string) => `/assets/shinobi-motion/${fam
 export function acrobaticsArt(family:string,form:number){
   const academy = academyFormArt(family, form);
   if (academy) return {path:academy.acrobatics,kind:'directional-acrobatics' as const,rows:10,firstRow:0,fiveViews:true};
+  if (isSasukeWarForm(family, form)) {
+    return {path:SASUKE_WAR_ART.acrobatics,kind:'directional-acrobatics' as const,rows:4,firstRow:0};
+  }
   const formId = `${family}-${form}`;
   const chibi=chibiMotionArt(revisedDirectionalId(family,form));
   if(chibi)return {path:chibi.acrobatics,kind:'directional-acrobatics' as const,rows:4,firstRow:0};
@@ -139,6 +142,10 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'sasuke-30': true,
   'kakashi-25': true,
   [`kakashi-${KAKASHI_DMS_FORM}`]: true,
+  'madara-1': true,
+  'madara-15': true,
+  'madara-30': true,
+  'hashirama-20': true,
 };
 type AlternateGesture = 'one-hand' | 'ash' | 'impact' | 'sword' | 'eye' | 'raikiri';
 export type HandGesture = boolean | AlternateGesture;
@@ -156,7 +163,7 @@ const CASTING_ALTERNATES: Readonly<Partial<Record<string, {
     path: '/assets/shinobi-motion/sakura-30-impact-v1.png',
   },
   'sasuke-15': { techniques: ['Espada Chidori'], gesture: 'sword', path: '/assets/shinobi-motion/sasuke-15-sword-v1.png' },
-  'sasuke-30': { techniques: ['Amaterasu', 'Susanoo'], gesture: 'eye', path: '/assets/shinobi-motion/sasuke-30-eye-v1.png' },
+  'sasuke-30': { techniques: ['Amaterasu', 'Susanoo'], gesture: 'eye', path: SASUKE_WAR_ART.eye },
   [`kakashi-${KAKASHI_DMS_FORM}`]: {
     techniques: ['Raikiri do Kamui'],
     gesture: 'raikiri',
@@ -202,6 +209,10 @@ const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> =
   'sasuke-30': [], // O avanço com a mão aberta é a Ultimate Chidori de Indra.
   'kakashi-25': ['Púrpura Elétrica'],
   [`kakashi-${KAKASHI_DMS_FORM}`]: ['Kamui', 'Susanoo'],
+  'madara-1': ['Bola de Fogo', 'Chamas Majestosas'],
+  'madara-15': [], // A folha de selos é da Ultimate Tengai Shinsei.
+  'madara-30': [], // O foco para o alto é da Ultimate Tsukuyomi Infinito.
+  'hashirama-20': ['Estacas Mokuton', 'Raízes', 'Modo Sábio', 'Floresta Profunda'],
 };
 
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */
@@ -222,6 +233,10 @@ export function handSealArt(family: string, level: number) {
   if (academy) return { path: academy.seals, row: 0, rows: 2, directional: true };
   const form = `${family}-${level}`;
   const ultimate = CASTING_FORMS[form];
+  if (isSasukeWarForm(family, level)) return {
+    path: SASUKE_WAR_ART.chidori, row: 0, rows: 4, leftRow: 2, directional: true,
+    ultimate, alternate: CASTING_ALTERNATES[form],
+  };
   if (ultimate !== undefined) return {
     path: `/assets/shinobi-motion/${form}-casting-v1.png`, row: 0, rows: 2, directional: true, ultimate,
     alternate: CASTING_ALTERNATES[form],
@@ -234,6 +249,7 @@ export function handSealArt(family: string, level: number) {
 }
 
 export function actionArt(hero: string, formLevel: number) {
+  if (isSasukeWarForm(hero, formLevel)) return { ...SASUKE_WAR_ART.action, kind: 'full' as const };
   const academy = academyFormArt(hero, formLevel);
   if (academy) return {path:academy.action,kind:'full' as const,rows:2,firstRow:0,separateAcrobatics:true,strikePath:academy.strike};
   const refined = refinedChibiArt(hero, formLevel);
@@ -255,7 +271,6 @@ const sheets: Record<string, DirectionalSheet> = {
   'naruto-50': { path: '/assets/naruto-kyuubi-motion-v1.png', rows: 3, cast: true },
   'sasuke-1': { path: '/assets/sasuke-classico-motion-v1.png', rows: 2 },
   'sasuke-15': { path: '/assets/sasuke-shippuden-motion-v1.png', rows: 2 },
-  'sasuke-30': { path: '/assets/sasuke-rinnegan-motion-v1.png', rows: 2 },
   'sakura-1': { path: '/assets/sakura-classico-motion-v1.png', rows: 2 },
   'sakura-15': { path: '/assets/sakura-shippuden-motion-v1.png', rows: 2 },
   'sakura-30': { path: '/assets/sakura-byakugou-motion-v1.png', rows: 2 },
@@ -295,6 +310,9 @@ const rosterForms: Record<string, readonly number[]> = {
 };
 
 export function directionalArt(hero: string, formLevel: number): DirectionalSheet | undefined {
+  if (isSasukeWarForm(hero, formLevel)) {
+    return {path:SASUKE_WAR_ART.run.path,rows:SASUKE_WAR_ART.run.rows,firstRow:3,leftRow:6};
+  }
   const academy = academyFormArt(hero, formLevel);
   if (academy) return {path:academy.walk,rows:5,firstRow:3};
   if (hero === 'kakashi' && formLevel === KAKASHI_DMS_FORM) return {path:'/assets/shinobi-motion/kakashi-dms-run-v1.png',rows:5};
@@ -332,9 +350,10 @@ cardinalPairs.forEach((ids,page)=>ids.forEach((key,index)=>{
   cardinalByForm.set(key,{path:`/assets/shinobi-motion/walk-cardinal-${page+2}.png`,rows:ids.length*2,front:index*2,back:index*2+1});
 }));
 
-type WalkRows = { path: string; rows: number; front: number; back?: number; side?: number; dashSide?: number };
+type WalkRows = { path: string; rows: number; front: number; back?: number; side?: number; dashSide?: number; keepSide?: boolean };
 /** Vistas independentes de caminhada. A ausência de vista específica mantém o recorte direcional existente. */
 export function cardinalWalkArt(family: string, form: number): WalkRows | undefined {
+  if (isSasukeWarForm(family, form)) return {path:SASUKE_WAR_ART.run.path,rows:8,front:0,back:1,side:2,keepSide:true};
   const academy = academyFormArt(family, form);
   if (academy) return {path:academy.walk,rows:5,front:0,back:1,side:2};
   const exact=cardinalByForm.get(`${family}-${form}`);
@@ -373,7 +392,8 @@ sideWalkRows.forEach((ids,page)=>ids.forEach((id,row)=>{
   sideWalkById.set(id,{path:`/assets/shinobi-motion/walk-side-${page+1}.png`,rows:ids.length,row});
 }));
 
-export function lateralWalkArt(family: string, form: number) {
+export function lateralWalkArt(family: string, form: number): {path:string;rows:number;row:number;leftRow?:number} | undefined {
+  if (isSasukeWarForm(family, form)) return {path:SASUKE_WAR_ART.run.path,rows:8,row:2,leftRow:5};
   const profile=sideWalkById.get(`${family}-${form}`);
   if(profile)return profile;
   const chibi=chibiMotionArt(revisedDirectionalId(family,form));

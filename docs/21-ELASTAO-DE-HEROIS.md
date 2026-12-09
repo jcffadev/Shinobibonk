@@ -95,9 +95,16 @@ Ino Genin aproxima as mãos e forma a abertura usada na Transferência de Mente.
 ### Sasuke e Kakashi
 
 - **Sasuke Shippuden.** Ergue o braço e guia para frente a descarga de Kirin. Em Espada Chidori, saca e projeta o chokutō para conduzir a descarga pela lâmina. [Kirin](https://naruto.fandom.com/wiki/Kirin) · [Chidori Katana](https://naruto.fandom.com/wiki/Sword_of_Kusanagi%3A_Chidori_Katana).
-- **Sasuke Rinnegan.** Avança a mão aberta para a Ultimate Chidori de Indra do jogo. Amaterasu e a abertura do Susanoo usam uma pose alternativa de concentração pelo olhar. [Chidori](https://naruto.fandom.com/wiki/Chidori) · [Rinnegan](https://naruto.fandom.com/wiki/Rinnegan) · [Susanoo](https://naruto.fandom.com/wiki/Susanoo).
+- **Sasuke Rinnegan.** Usa o visual da Quarta Guerra, antes do desfecho no Vale do Fim, com os dois braços, a camisa cinza de gola alta e a faixa roxa. O Rinnegan de seis tomoe está no olho esquerdo. O direito mantém o Sharingan vermelho. Seleção e ficha usam o retrato de três quartos. Avança a mão aberta para Chidori de Indra. Amaterasu e a abertura do Susanoo usam outra folha, com foco pelo olhar. Corrida, ataques e conjuração têm quadros desenhados para os lados direito e esquerdo. [Confronto final de Shippuden](https://naruto-official.com/en/anime/naruto2/list/01_919) · [Sasuke Uchiha](https://naruto.fandom.com/wiki/Sasuke_Uchiha) · [Rinnegan](https://naruto.fandom.com/wiki/Rinnegan).
 - **Kakashi Hokage.** Estende a palma para Púrpura Elétrica e para o preparo da Ultimate Fera Relâmpago. A versão tem os olhos escuros e a capa do Hokage. O Raikiri ainda faz parte do kit atual. Na obra, Kakashi criou a Púrpura Elétrica depois de perder o Sharingan para substituir essa técnica. [Púrpura Elétrica](https://naruto.fandom.com/wiki/Lightning_Release%3A_Purple_Electricity).
 - **Kakashi Dois Mangekyō.** Usa foco pelo olhar em Kamui e no preparo do Susanoo e do Kamui Shuriken. Raikiri do Kamui usa a folha de avanço com a mão à frente. [Kamui](https://naruto.fandom.com/wiki/Kamui) · [Raikiri do Kamui contra Kaguya](https://naruto.fandom.com/wiki/I_Love_You_%28volume%29).
+
+### Madara e Hashirama Sábio
+
+- **Madara Armadura.** Aproxima as mãos no preparo de Katon. A animação também inicia a Ultimate Susanoo Perfeito do jogo. [Chamas Majestosas](https://naruto.fandom.com/wiki/Fire_Release%3A_Great_Fire_Destruction).
+- **Madara Rinnegan.** Junta as mãos em Tengai Shinsei, com os olhos lavanda na vista frontal. [Tengai Shinsei](https://naruto.fandom.com/wiki/Tengai_Shinsei).
+- **Madara Seis Caminhos.** Eleva o rosto e expõe o olho da testa para preparar Tsukuyomi Infinito. O bastão permanece na mão. [Madara Uchiha](https://naruto.fandom.com/wiki/Madara_Uchiha).
+- **Hashirama Sábio.** Prepara a técnica com as palmas juntas, mantendo as marcas do Modo Sábio. O gesto é usado para Mil Mãos de Madeira e o Mokuton do kit. [Mil Mãos de Madeira](https://naruto.fandom.com/wiki/Sage_Art_Wood_Release%3A_True_Several_Thousand_Hands).
 
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
