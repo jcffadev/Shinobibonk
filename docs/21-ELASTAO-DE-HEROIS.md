@@ -59,6 +59,13 @@ Jiraiya Sannin tem selos e mão no chão para Invocação do Sapo e Invocação 
 
 Ino Genin aproxima as mãos e forma a abertura usada na Transferência de Mente. Kurenai Jōnin condensa os selos da Árvore da Morte em quatro quadros, terminando no Tigre. Temari Genin abre o leque com as três marcas roxas e o gira para lançar suas técnicas. Kankurō Genin prepara as mãos e move os dedos para comandar as marionetes. As quatro Ultimates também usam a folha da própria versão. [Transferência de Mente](https://naruto.fandom.com/wiki/Mind_Body_Switch_Technique) · [Árvore da Morte](https://naruto.fandom.com/wiki/Demonic_Illusion%3A_Tree_Binding_Death) · [Leque de Temari](https://naruto.fandom.com/wiki/Temari) · [Técnica de Marionetes](https://naruto.fandom.com/wiki/Puppet_Technique).
 
+### Shino e o Trio do Som
+
+- **Shino Genin.** Abre a mão junto à manga para liberar os kikaichū. A pose é compartilhada pelo enxame, pela esfera e pela Ultimate na adaptação do jogo. [Técnica de insetos do clã Aburame](https://naruto.fandom.com/wiki/Parasitic_Destruction_Insect_Technique) · [Duelo com Zaku no Exame](https://naruto.fandom.com/wiki/A_Dreadful_Visitor%21%21).
+- **Dosu.** Ergue, projeta e recolhe o amplificador perfurado do antebraço direito. A folha serve às técnicas de ressonância. [Dosu Kinuta](https://naruto.fandom.com/wiki/Dosu_Kinuta).
+- **Zaku.** Junta os braços para preparar e abre as palmas à frente para emitir a rajada. A folha compartilha a soltura pelas duas palmas entre as variantes e a Ultimate. [Ondas Cortantes](https://naruto.fandom.com/wiki/Decapitating_Airwaves) · [Ondas Cortantes Extremas](https://naruto.fandom.com/wiki/Extreme_Decapitating_Airwaves).
+- **Kin.** Tensiona o fio e move o pulso para tocar os sinos na ilusão e na Ultimate. O arremesso de senbon usa os quadros de ação. [Kin Tsuchi](https://naruto.fandom.com/wiki/Kin_Tsuchi).
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.

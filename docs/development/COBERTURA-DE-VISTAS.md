@@ -147,8 +147,8 @@ Inspeção offline dos recortes de ação de frente e de costas das 117 versões
 
 | Origem da pose | Versões | Cobertura |
 | --- | ---: | --- |
-| Atlas dedicado de conjuração | 29 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, Sasuke Academia e Genin, Sakura Academia, Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage, Rasa, Haku, as três versões de Gaara, os dois Itachi, Kakashi Jōnin, Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin e Kankurō Genin. |
-| Atlas direcional de ação | 81 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
+| Atlas dedicado de conjuração | 33 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, Sasuke Academia e Genin, Sakura Academia, Hashirama, Tobirama, Hiruzen, Minato Hokage, Tsunade Hokage, Rasa, Haku, as três versões de Gaara, os dois Itachi, Kakashi Jōnin, Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin, Kankurō Genin, Shino Genin, Dosu, Zaku e Kin. |
+| Atlas direcional de ação | 77 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
 | Folhas de Taijutsu | 6 | Três versões de Lee e três de Guy. Usam soco e chute. |
 | Atlas próprio de ação do Asuma | 1 | Usa as células de preparo e golpe do atlas especial. |
 
@@ -161,6 +161,8 @@ O segundo lote mantém a grade 4×2 e acrescenta oito folhas. Haku usa uma mão 
 O terceiro lote acrescenta 32 quadros nas folhas `jiraiya-1-casting-v1.png`, `orochimaru-1-casting-v1.png`, `kabuto-1-casting-v1.png` e `shikamaru-1-casting-v1.png`. Os novos gestos aparecem nas invocações, no Templo do Nirvana e nas técnicas de sombra previstas para cada forma. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#conjuração-de-quatro-shinobis-do-clássico).
 
 O quarto lote acrescenta 32 quadros em `ino-1-casting-v1.png`, `kurenai-1-casting-v1.png`, `temari-1-casting-v1.png` e `kankuro-1-casting-v1.png`. A base dos pés de Temari usa o pivô horizontal em 32 px numa célula de 104 px. O controlador espelha esse pivô junto com a folha. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#ino-kurenai-e-irmãos-da-areia).
+
+O quinto lote acrescenta 32 quadros em `shino-1-casting-v1.png`, `dosu-1-casting-v1.png`, `zaku-1-casting-v1.png` e `kin-1-casting-v1.png`. O centro dos pés fica a até 1 px do centro de cada célula, mesmo na extensão das mãos e do amplificador. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#shino-e-o-trio-do-som).
 
 ## Derrota antes do selamento · 27/11/2026
 

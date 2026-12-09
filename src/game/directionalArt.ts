@@ -117,6 +117,10 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'kurenai-1': true,
   'temari-1': true,
   'kankuro-1': true,
+  'shino-1': true,
+  'dosu-1': true,
+  'zaku-1': true,
+  'kin-1': true,
 };
 export type HandGesture = boolean | 'one-hand';
 
@@ -129,6 +133,10 @@ const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> =
   'kurenai-1': ['Árvore da Morte Ilusória'],
   'temari-1': ['Corte do Leque', 'Lâminas Cruzadas', 'Grande Vendaval', 'Tornado Cortante'],
   'kankuro-1': ['Agulhas de Karasu', 'Kuroari'],
+  'shino-1': ['Enxame de Kikaichū', 'Esfera de Insetos'],
+  'dosu-1': ['Furadeira Ressonante', 'Vibração do Amplificador'],
+  'zaku-1': ['Ondas Cortantes de Ar', 'Ondas Cortantes Extremas'],
+  'kin-1': ['Ilusão dos Sinos'],
 };
 
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */

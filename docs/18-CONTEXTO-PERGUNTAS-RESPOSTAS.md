@@ -23,6 +23,8 @@ Survivor/roguelite de ninja (temática Naruto, identidade 100% original) para na
 
 ## 2. Direção atual
 
+- **09/12/2026 · Conjuração.** Continuar pelo elenco da primeira temporada. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
 **04/12/2026.** Enquanto houver entrada de movimento no chão, a corrida do jogador permanece visível em todos os ataques. Pulo e dash mantêm suas poses. O usuário confirmou o funcionamento dos efeitos climáticos. [Fila](13-PENDENCIAS-PARA-CONTINUAR.md).
 
 **02/12/2026.** Naruto, Sasuke e Sakura na Academia são os iniciais. As suas versões Genin são desbloqueadas por missões jogadas com a versão da Academia da mesma família. [Elenco e arte](21-ELASTAO-DE-HEROIS.md#trio-da-academia--02122026).
@@ -709,7 +711,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** Ōnoki tinha missão de desbloqueio. Agora aparece como “Em breve”, e o progresso da temporada libera somente os seis Kages presentes no Clássico. Uma conta nova começa com o trio da Academia. [Missões](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).
 
+### 09/12/2026 · Continuação da fila de conjuração
+
+**P:** Como estamos? Seguir com o trabalho.
+
+**R:** O quinto lote integrou a liberação dos insetos de Shino, o amplificador de Dosu, as palmas de Zaku e o fio dos sinos de Kin. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#shino-e-o-trio-do-som).
+
 ## 5. Estado atual do projeto
+
+- **09/12/2026 · Folhas de conjuração.** Shino, Dosu, Zaku e Kin elevaram o total a 33 das 117 versões. A inspeção dos 32 quadros passou. A conferência em partida segue pendente. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#shino-e-o-trio-do-som).
 
 **08/12/2026.** Sasuke e Sakura da Academia usam folhas próprias v2 no padrão do Naruto Academia. A arte anterior está documentada na [skill alternativa](../skills/criar-pixel-art-chibi-alternativo/SKILL.md). As malhas de arroz e pergaminho foram reduzidas em 25% e 15%. O ícone de Hagoromo no HUD continua usando o arquivo de retrato separado do cenário.
 

@@ -3750,3 +3750,13 @@ A primeira tarefa da fila integrou as folhas de Jiraiya Sannin, Orochimaru Sanni
 > Bora
 
 O lote da primeira temporada integra quatro folhas. Ino usa o gesto de transferência, Kurenai usa o preparo da Árvore da Morte, Temari maneja o leque e Kankurō usa os dedos para comandar as marionetes. A figura de Temari mantém o pivô nos pés enquanto o leque abre. A validação visual em combate continua na fila. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+## 09/12/2026 · Gestos de Shino e do Trio do Som
+
+> como estamos?
+>
+> Pode seguir fazendo
+>
+> Pode seguir
+
+O quinto lote acrescenta as folhas de Shino, Dosu, Zaku e Kin. Foram conferidas as duas vistas e o apoio dos pés nos 32 quadros. O elenco chegou a 33 versões com animação dedicada de conjuração. A leitura em combate e a transição visual com a corrida seguem na fila. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).

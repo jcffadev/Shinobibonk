@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 09/12/2026 · Gestos de Shino e do Trio do Som
+
+- Shino abre a mão para liberar os kikaichū. Dosu ergue e projeta o amplificador no antebraço direito. Zaku aponta os dutos das palmas para lançar as ondas cortantes. Kin estica e movimenta o fio dos sinos para o genjutsu.
+- As quatro folhas têm preparação, execução e recuperação em três quartos de frente e de costas. O cadastro aplica a pose nas técnicas correspondentes e na Ultimate de cada versão.
+- A inspeção offline conferiu os 32 quadros, o apoio dos pés, as margens transparentes e a leitura dos acessórios. TypeScript, a build e 464 testes com cobertura passaram. A validação visual durante a partida segue pendente.
+
 ## 08/12/2026 · Gestos de Ino, Kurenai, Temari e Kankurō
 
 - Ino Genin ganhou o gesto da Transferência de Mente, e Kurenai Jōnin ganhou o preparo da Árvore da Morte. Temari Genin abre e maneja o leque. Kankurō Genin move os dedos para conduzir Karasu e Kuroari.
