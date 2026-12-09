@@ -86,9 +86,9 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     }
   }
   assert.deepEqual(registered.sort(), [
-    'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hashirama', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya',
+    'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hanabi', 'hashirama', 'hiashi', 'hinata', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya',
     'kabuto', 'kakashi', 'kankuro', 'kiba', 'kin', 'kurenai', 'minato-hokage', 'naruto', 'naruto-genin',
-    'naruto-kyuubi', 'naruto-shippuden', 'orochimaru', 'rasa', 'sakura-academia',
+    'naruto-kyuubi', 'naruto-shippuden', 'neji', 'orochimaru', 'rasa', 'sakura-academia',
     'sasuke', 'sasuke-academia', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade-hokage', 'zabuza', 'zaku',
   ]);
   for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
@@ -197,6 +197,26 @@ test('Shino, Trio do Som, Tenten, Chōji, Kiba e Iruka usam seus gestos nas téc
     assert.deepEqual([png.width, png.height], [416, 208], id);
     const gestures = hero.techniques.filter(t => handGestureForTechnique(hero.family, form, t));
     assert.deepEqual(gestures.map(t => t.name).sort(), [...names].sort(), id);
+  }
+});
+
+test('as folhas Hyūga distinguem palmas, guarda do Byakugan e preparo do Kaiten', () => {
+  const cases = [
+    ['neji', ['Punho Gentil', 'Sessenta e Quatro Palmas']],
+    ['hinata', ['Palmas Protetoras']],
+    ['hanabi', ['Palma dos Oito Trigramas']],
+    ['hiashi', ['Kaiten do Chefe Hyūga']],
+  ];
+  for (const [id, expected] of cases) {
+    const hero = HEROES.find(h => h.id === id);
+    const level = formAt(id).level;
+    assert.equal(handSealArt(hero.family, level).ultimate, true, id);
+    const gestures = hero.techniques.filter(t => handGestureForTechnique(hero.family, level, t));
+    assert.deepEqual(gestures.map(t => t.name).sort(), [...expected].sort(), id);
+    assert.ok(gestures.every(t => t.school === 'Taijutsu'), id);
+  }
+  for (const family of ['neji', 'hinata', 'hanabi']) {
+    assert.equal(handSealArt(family, 15), undefined, family);
   }
 });
 

@@ -125,6 +125,10 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'choji-1': true,
   'kiba-1': true,
   'iruka-1': true,
+  'neji-1': true,
+  'hinata-1': true,
+  'hanabi-1': true,
+  'hiashi-1': true,
 };
 export type HandGesture = boolean | 'one-hand';
 
@@ -151,6 +155,10 @@ const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> =
   'choji-1': ['Jutsu de Expansão'],
   'kiba-1': ['Presa sobre Presa'],
   'iruka-1': ['Formação de Selamento'],
+  'neji-1': ['Punho Gentil', 'Sessenta e Quatro Palmas'],
+  'hinata-1': ['Palmas Protetoras'],
+  'hanabi-1': ['Palma dos Oito Trigramas'],
+  'hiashi-1': ['Kaiten do Chefe Hyūga'],
 };
 
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */

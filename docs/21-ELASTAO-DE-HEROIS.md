@@ -73,6 +73,13 @@ Ino Genin aproxima as mãos e forma a abertura usada na Transferência de Mente.
 - **Kiba Genin.** Junta as mãos, baixa o tronco e estende o braço na preparação de Presa sobre Presa e na Ultimate em dupla. O sprite de Akamaru mantém seu ciclo separado. [Técnica das Quatro Patas](https://naruto.fandom.com/wiki/Four_Legs_Technique) · [Combinação da dupla no Exame](https://naruto.fandom.com/wiki/Akamaru_Unleashed%21_Who%27s_Top_Dog_Now%3F).
 - **Iruka Chūnin.** Faz um selo compacto e aponta a palma para o piso na Formação de Selamento e na Ultimate Disciplina da Academia. A animação adapta a ativação da barreira sob os pés. O capítulo de referência da barreira é posterior ao Exame. [Formação de Luz](https://naruto.fandom.com/wiki/String_Light_Formation).
 
+### Clã Hyūga
+
+- **Neji Genin.** Alterna as palmas a partir da base do Punho Gentil. A pose dedicada aparece no Punho Gentil, em Sessenta e Quatro Palmas e na Ultimate Oito Trigramas. [Sessenta e Quatro Palmas](https://naruto.fandom.com/wiki/Eight_Trigrams_Sixty-Four_Palms).
+- **Hinata Genin.** Aproxima as mãos para focar o Byakugan e abre as palmas para a guarda. A folha serve a Byakugan Desperto e às Palmas Protetoras do kit atual. O duelo do Exame orienta a pose do Byakugan. As Palmas Protetoras aparecem mais tarde no anime. [Duelo do Exame](https://naruto-official.com/en/anime/naruto1/list/01_270) · [Palmas Protetoras](https://naruto.fandom.com/wiki/Protecting_Eight_Trigrams_Sixty-Four_Palms).
+- **Hanabi Clássico.** Usa uma base curta e duas palmas abertas, com as proporções infantis da própria versão. A folha serve à Palma dos Oito Trigramas e à Ultimate. [Hanabi e o Punho Gentil](https://naruto.fandom.com/wiki/Hanabi_Hy%C5%ABga).
+- **Hiashi.** Flexiona os joelhos e abre os braços para preparar a rotação no Kaiten do Chefe Hyūga e na Ultimate Rotação Celestial. O efeito de área mantém a execução em combate. [Kaiten](https://naruto.fandom.com/wiki/Eight_Trigrams_Palms_Revolving_Heaven).
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.

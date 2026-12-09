@@ -487,7 +487,7 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
 test('conjuração mostra os quatro quadros em cada vista e preserva corrida e golpes', t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
   const centers = { temari: 32 / 104, kiba: 39 / 104 };
-  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin', 'tenten', 'choji', 'kiba', 'iruka']) {
+  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin', 'tenten', 'choji', 'kiba', 'iruka', 'neji', 'hinata', 'hanabi', 'hiashi']) {
     const center = centers[id] ?? .5;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
     const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false, 1, true);

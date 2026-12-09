@@ -3766,3 +3766,11 @@ O quinto lote acrescenta as folhas de Shino, Dosu, Zaku e Kin. Foram conferidas 
 > Continue
 
 O sexto lote acrescenta os selos de Dragões Gêmeos e da Expansão, o preparo de Presa sobre Presa e o gesto da Formação de Selamento. Kiba conserva o porte na investida pelo ponto de apoio nos pés. São 37 versões com folha de conjuração dedicada. A validação visual em partida permanece na fila. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+## 09/12/2026 · Gestos do clã Hyūga
+
+> Continue
+>
+> Continue
+
+O sétimo lote integrou as folhas de Neji Genin, Hinata Genin, Hanabi Clássico e Hiashi. As duas vistas mostram sequências próprias de palmas, guarda e preparação do Kaiten, de acordo com a técnica. São 41 versões com folhas próprias de conjuração ou de execução da técnica. A validação visual em partida permanece na fila. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#clã-hyūga).

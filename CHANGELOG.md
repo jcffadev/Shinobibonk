@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 09/12/2026 · Gestos de Neji, Hinata, Hanabi e Hiashi
+
+- Neji e Hanabi ganharam sequências de palmas abertas. Hinata aproxima as mãos para focar o Byakugan e abre a guarda das Palmas Protetoras. Hiashi abre os braços e inicia a rotação do Kaiten.
+- Cada versão tem quatro quadros em três quartos de frente e quatro de costas. O cadastro associa os gestos às técnicas e Ultimates das respectivas formas.
+- A inspeção offline conferiu as duas vistas, as margens transparentes e o apoio dos pés nos 32 quadros. TypeScript, a build e 465 testes com cobertura passaram. Falta verificar as poses durante a partida.
+
 ## 09/12/2026 · Gestos de Tenten, Chōji, Kiba e Iruka
 
 - Tenten faz o preparo de Dragões Gêmeos com os dois pergaminhos nas costas. Chōji usa o selo da Expansão e prepara o Tanque Humano Espinhoso. Kiba passa do selo à postura baixa da investida. Iruka prepara a Formação de Selamento com as mãos e a aciona voltando a palma para o chão.

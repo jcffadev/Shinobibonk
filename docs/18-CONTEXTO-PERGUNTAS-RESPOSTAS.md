@@ -723,7 +723,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** Tenten, Chōji, Kiba e Iruka entraram com seus gestos. A inclinação de Kiba usa um ponto de apoio fixo nas duas vistas. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#tenten-chōji-kiba-e-iruka).
 
+### 09/12/2026 · Gestos do clã Hyūga
+
+**P:** Continue.
+
+**R:** Neji, Hinata, Hanabi e Hiashi receberam gestos próprios conforme a técnica da primeira temporada. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#clã-hyūga).
+
 ## 5. Estado atual do projeto
+
+- **09/12/2026 · Cobertura atual de conjuração e execução.** O sétimo lote chegou a 41 das 117 versões. A inspeção dos quatro atlases passou. A validação visual em partida segue pendente.
 
 - **09/12/2026 · Cobertura atual de conjuração.** O sexto lote chegou a 37 das 117 versões. A inspeção dos quatro atlases passou. A conferência em partida segue pendente.
 
