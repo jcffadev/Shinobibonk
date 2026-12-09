@@ -131,17 +131,26 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'hiashi-1': true,
   'sakura-1': true,
   'asuma-1': true,
+  'sakura-15': true,
+  'sakura-30': true,
+  'tsunade-1': true,
+  'tsunade-30': true,
 };
-type AlternateGesture = 'one-hand' | 'ash';
+type AlternateGesture = 'one-hand' | 'ash' | 'impact';
 export type HandGesture = boolean | AlternateGesture;
 
 const CASTING_ALTERNATES: Readonly<Partial<Record<string, {
-  technique: string;
+  techniques: readonly string[];
   gesture: AlternateGesture;
   path: string;
 }>>> = {
-  'haku-1': { technique: 'Senbon de Gelo', gesture: 'one-hand', path: '/assets/shinobi-motion/haku-1-one-hand-v1.png' },
-  'asuma-1': { technique: 'Cinzas Ardentes', gesture: 'ash', path: '/assets/shinobi-motion/asuma-1-ash-v1.png' },
+  'haku-1': { techniques: ['Senbon de Gelo'], gesture: 'one-hand', path: '/assets/shinobi-motion/haku-1-one-hand-v1.png' },
+  'asuma-1': { techniques: ['Cinzas Ardentes'], gesture: 'ash', path: '/assets/shinobi-motion/asuma-1-ash-v1.png' },
+  'sakura-30': {
+    techniques: ['Impacto de Sakura', 'Ruptura do Solo', 'Golpe dos Cem Selos'],
+    gesture: 'impact',
+    path: '/assets/shinobi-motion/sakura-30-impact-v1.png',
+  },
 };
 
 // Posição horizontal dos pés nas células em que os acessórios ou a pose alargam a figura.
@@ -174,13 +183,17 @@ const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> =
   'hiashi-1': ['Kaiten do Chefe Hyūga'],
   'sakura-1': ['Punho da Folha', 'Shannaro!'],
   'asuma-1': ['Lâminas de Chakra'],
+  'sakura-15': ['Impacto de Sakura', 'Ruptura do Solo'],
+  'sakura-30': ['Byakugou'],
+  'tsunade-1': [], // A mão no chão é a invocação de Katsuyu, na Ultimate.
+  'tsunade-30': ['Byakugou', 'Criação do Renascimento'],
 };
 
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */
 export function handGestureForTechnique(family: string, level: number, t: Pick<Technique, 'name' | 'school' | 'element'>): HandGesture {
   const form = `${family}-${level}`;
   const alternate = CASTING_ALTERNATES[form];
-  if (alternate?.technique === t.name) return alternate.gesture;
+  if (alternate?.techniques.includes(t.name)) return alternate.gesture;
   const techniques = CASTING_TECHNIQUES[form];
   if (techniques) return techniques.includes(t.name);
   if (family === 'gaara') return t.element === 'Areia' && /Caixão|Sepultamento|Funeral|Garra de Areia/.test(t.name);

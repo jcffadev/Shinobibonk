@@ -85,6 +85,13 @@ Ino Genin aproxima as mãos e forma a abertura usada na Transferência de Mente.
 - **Sakura Genin.** Fecha os punhos, recua o ombro, dá um soco curto e volta à guarda no Punho da Folha, em Shannaro e na Ultimate. A adaptação ofensiva de Sakura Interior se inspira no duelo contra Ino e nas interpretações da técnica nos jogos. [Duelo do Exame](https://naruto-official.com/en/anime/naruto1/list/01_266) · [Sakura Interior](https://naruto.fandom.com/wiki/Inner_Sakura).
 - **Asuma.** Cruza as lâminas curtas, corta e volta à guarda em Lâminas de Chakra e na Ultimate Fúria do Rei Macaco do kit atual. Cinzas Ardentes usa outra folha, de mãos vazias, com selos e a exalação que inicia a técnica. A arte de cinzas adapta a demonstração posterior de Asuma na obra. [Lâminas de chakra](https://naruto.fandom.com/wiki/Chakra_Blade) · [Asuma e Cinzas Ardentes](https://naruto.fandom.com/wiki/Asuma_Sarutobi).
 
+### Sakura e Tsunade
+
+- **Sakura Shippuden.** Recua o punho, flexiona os joelhos e golpeia o chão em Ōkashō, Impacto de Sakura e Ruptura do Solo. [Ōkashō](https://naruto.fandom.com/wiki/Cherry_Blossom_Impact).
+- **Sakura Byakugō.** Faz o selo de Tigre na ativação de Byakugou e na Ultimate Força dos Cem. Impacto de Sakura, Ruptura do Solo e Golpe dos Cem Selos usam a sequência do soco no piso, com o figurino e as marcas da forma. [Força dos Cem](https://naruto.fandom.com/wiki/Ninja_Art_Creation_Rebirth_%E2%80%94_Strength_of_a_Hundred_Technique).
+- **Tsunade Sannin.** Junta as mãos e apoia uma palma no chão para invocar Katsuyu. A arte dessa forma acompanha a Ultimate Invocação de Katsuyu. [Técnica de Invocação](https://naruto.fandom.com/wiki/Summoning_Technique).
+- **Tsunade Byakugō.** Faz o selo de Tigre para Byakugou, Criação do Renascimento e a Ultimate Força dos Cem Sannin. [Criação do Renascimento](https://naruto.fandom.com/wiki/Creation_Rebirth).
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 09/12/2026 · Impacto, Byakugō e invocação de Katsuyu
+
+- Sakura Shippuden ganhou o soco descendente de Ōkashō. Sakura Byakugō tem uma folha para golpes de impacto e outra para o gesto de liberar o selo. Tsunade Sannin faz os selos e apoia a palma no chão na invocação de Katsuyu. Tsunade Byakugō usa o gesto de regeneração.
+- O seletor associa as três técnicas de impacto de Sakura Byakugō à mesma folha alternativa. Os golpes físicos, a invocação e a liberação de selo usam os tempos e efeitos já cadastrados.
+- Os 40 quadros passaram pela inspeção de transparência, recorte e apoio dos pés. TypeScript, a build e 468 testes com cobertura passaram. A conferência visual durante a partida segue pendente.
+
 ## 09/12/2026 · Sakura Genin, Asuma e cobertura da primeira temporada
 
 - Sakura Genin ganhou a sequência de soco do Punho da Folha, Shannaro e Sakura Interior. Asuma tem folhas diferentes para as lâminas de chakra e os selos e a soltura de Cinzas Ardentes.

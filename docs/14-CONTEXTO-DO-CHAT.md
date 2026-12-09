@@ -3782,3 +3782,9 @@ O sétimo lote integrou as folhas de Neji Genin, Hinata Genin, Hanabi Clássico 
 > Pode ir seguindo
 
 O oitavo lote acrescenta o soco de Sakura Genin e duas sequências para Asuma, lâminas e Cinzas Ardentes. A alternância das folhas também mantém a escolha do selo de uma mão de Haku. As 36 versões da primeira temporada têm arte própria de técnica ou Taijutsu. A validação visual em partida segue pendente. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+## 09/12/2026 · Sakura e Tsunade
+
+> Continue
+
+O nono lote acrescenta cinco folhas para quatro formas. Sakura Shippuden recebe o impacto no chão, Sakura Byakugō tem folhas distintas de impacto e selo, Tsunade Sannin invoca Katsuyu com a palma no chão e Tsunade Byakugō faz o gesto de regeneração. Shizune está fora do elenco atual. São 47 versões com folhas próprias de conjuração ou execução. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).

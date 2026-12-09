@@ -89,8 +89,8 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
   assert.deepEqual(registered.sort(), [
     'asuma', 'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hanabi', 'hashirama', 'hiashi', 'hinata', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya',
     'kabuto', 'kakashi', 'kankuro', 'kiba', 'kin', 'kurenai', 'minato-hokage', 'naruto', 'naruto-genin',
-    'naruto-kyuubi', 'naruto-shippuden', 'neji', 'orochimaru', 'rasa', 'sakura', 'sakura-academia',
-    'sasuke', 'sasuke-academia', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade-hokage', 'zabuza', 'zaku',
+    'naruto-kyuubi', 'naruto-shippuden', 'neji', 'orochimaru', 'rasa', 'sakura', 'sakura-academia', 'sakura-byakugou', 'sakura-shippuden',
+    'sasuke', 'sasuke-academia', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade', 'tsunade-byakugou', 'tsunade-hokage', 'zabuza', 'zaku',
   ]);
   for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
     const hero = HEROES.find(hero => hero.id === id);
@@ -235,7 +235,25 @@ test('Sakura Genin usa o soco e Asuma distingue as lâminas das cinzas', () => {
     assert.deepEqual(gestures, expected, id);
   }
   assert.notEqual(handSealArt('sakura', 0).path, handSealArt('sakura', 1).path);
-  assert.equal(handSealArt('sakura', 15), undefined);
+  assert.notEqual(handSealArt('sakura', 1).path, handSealArt('sakura', 15).path);
+});
+
+test('Sakura e Tsunade distinguem impacto, Byakugō e invocação por forma', () => {
+  for (const [id, expected] of [
+    ['sakura-shippuden', { 'Impacto de Sakura': true, 'Ruptura do Solo': true }],
+    ['sakura-byakugou', { 'Impacto de Sakura': 'impact', 'Ruptura do Solo': 'impact', Byakugou: true, 'Golpe dos Cem Selos': 'impact' }],
+    ['tsunade', {}],
+    ['tsunade-byakugou', { Byakugou: true, 'Criação do Renascimento': true }],
+  ]) {
+    const hero = HEROES.find(h => h.id === id);
+    const form = formAt(id).level;
+    assert.equal(handSealArt(hero.family, form).ultimate, true, id);
+    const gestures = Object.fromEntries(hero.techniques
+      .map(t => [t.name, handGestureForTechnique(hero.family, form, t)])
+      .filter(([, gesture]) => gesture));
+    assert.deepEqual(gestures, expected, id);
+  }
+  assert.equal(handSealArt('tsunade', 15).path, '/assets/shinobi-motion/tsunade-15-casting-v1.png');
 });
 
 test('todas as formas da primeira temporada têm arte própria de técnica ou Taijutsu', () => {

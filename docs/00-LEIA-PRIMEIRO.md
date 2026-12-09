@@ -8,7 +8,7 @@ Os NPCs de serviço e o Hagoromo do cenário estão 15% maiores. Os Sapos Sábio
 
 As folhas v2 de Sasuke e Sakura seguem a proporção chibi do Naruto Academia. A seleção usa retratos individuais dessa revisão. Bolinhos e morros de arroz têm 75% do tamanho anterior, e os pergaminhos têm 85%. [Arte e movimento](21-ELASTAO-DE-HEROIS.md#revisão-de-proporção--08122026).
 
-Quarenta e três versões têm desenhos próprios de conjuração ou de execução de técnica. As 36 versões da primeira temporada têm folha própria de técnica ou Taijutsu. [Cobertura de selos e gestos](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+Quarenta e sete versões têm desenhos próprios de conjuração ou de execução de técnica. As 36 versões da primeira temporada têm folha própria de técnica ou Taijutsu. [Cobertura de selos e gestos](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 
 Nos cards de nível, a faixa de fusão mostra o parceiro e seu progresso para a Oficina. Os cards de pílula apresentam os ganhos e a prévia dos atributos da missão.
 

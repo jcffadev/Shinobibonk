@@ -487,7 +487,7 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
 test('conjuração mostra os quatro quadros em cada vista e preserva corrida e golpes', t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
   const centers = { temari: 32 / 104, kiba: 39 / 104 };
-  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin', 'tenten', 'choji', 'kiba', 'iruka', 'neji', 'hinata', 'hanabi', 'hiashi', 'sakura', 'asuma']) {
+  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin', 'tenten', 'choji', 'kiba', 'iruka', 'neji', 'hinata', 'hanabi', 'hiashi', 'sakura', 'asuma', 'sakura-shippuden', 'sakura-byakugou', 'tsunade', 'tsunade-byakugou']) {
     const center = centers[id] ?? .5;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
     const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false, 1, true);
@@ -519,12 +519,16 @@ test('conjuração mostra os quatro quadros em cada vista e preserva corrida e g
   }
 });
 
-test('Haku e Asuma selecionam a folha alternativa de acordo com o gesto', t => {
+test('Haku, Asuma e Sakura selecionam a folha alternativa de acordo com o gesto', t => {
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
-  for (const [id, alternate, altAtlas] of [['haku', 'one-hand', 'haku-1-one-hand-v1.png'], ['asuma', 'ash', 'asuma-1-ash-v1.png']]) {
+  for (const [id, form, alternate, altAtlas] of [
+    ['haku', 'haku-1', 'one-hand', 'haku-1-one-hand-v1.png'],
+    ['asuma', 'asuma-1', 'ash', 'asuma-1-ash-v1.png'],
+    ['sakura-byakugou', 'sakura-30', 'impact', 'sakura-30-impact-v1.png'],
+  ]) {
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
     const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false);
-    for (const [gesture, atlas] of [[alternate, altAtlas], [true, `${id}-1-casting-v1.png`]]) {
+    for (const [gesture, atlas] of [[alternate, altAtlas], [true, `${form}-casting-v1.png`]]) {
       for (const rear of [false, true]) {
         motion.cancelAttack();
         motion.attack(false, false, false, undefined, gesture, rear, .4);

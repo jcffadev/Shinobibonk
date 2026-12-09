@@ -735,7 +735,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** Sakura Genin recebeu o soco de Sakura Interior. Asuma recebeu folhas distintas para as lâminas e Cinzas Ardentes. O teste da primeira temporada confere as folhas dos 36 integrantes. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#sakura-genin-e-asuma).
 
+### 09/12/2026 · Sakura e Tsunade
+
+**P:** Continue.
+
+**R:** Quatro formas receberam arte para o impacto, a liberação do selo ou a invocação. Sakura Byakugō troca de folha conforme a técnica. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#sakura-e-tsunade).
+
 ## 5. Estado atual do projeto
+
+- **09/12/2026 · Cobertura atual de técnicas.** São 47 formas com folhas próprias de conjuração ou execução. Os 40 quadros de Sakura e Tsunade foram conferidos offline. A conferência visual em partida segue pendente.
 
 - **09/12/2026 · Cobertura da primeira temporada.** As 36 versões têm folha própria de técnica ou Taijutsu. O elenco completo chegou a 43 versões com gestos específicos de conjuração ou execução. A conferência visual em partida segue pendente.
 
