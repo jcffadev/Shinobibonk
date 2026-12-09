@@ -3774,3 +3774,11 @@ O sexto lote acrescenta os selos de Dragões Gêmeos e da Expansão, o preparo d
 > Continue
 
 O sétimo lote integrou as folhas de Neji Genin, Hinata Genin, Hanabi Clássico e Hiashi. As duas vistas mostram sequências próprias de palmas, guarda e preparação do Kaiten, de acordo com a técnica. São 41 versões com folhas próprias de conjuração ou de execução da técnica. A validação visual em partida permanece na fila. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#clã-hyūga).
+
+## 09/12/2026 · Sakura Genin e Asuma
+
+> Continue
+>
+> Pode ir seguindo
+
+O oitavo lote acrescenta o soco de Sakura Genin e duas sequências para Asuma, lâminas e Cinzas Ardentes. A alternância das folhas também mantém a escolha do selo de uma mão de Haku. As 36 versões da primeira temporada têm arte própria de técnica ou Taijutsu. A validação visual em partida segue pendente. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).

@@ -129,8 +129,20 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'hinata-1': true,
   'hanabi-1': true,
   'hiashi-1': true,
+  'sakura-1': true,
+  'asuma-1': true,
 };
-export type HandGesture = boolean | 'one-hand';
+type AlternateGesture = 'one-hand' | 'ash';
+export type HandGesture = boolean | AlternateGesture;
+
+const CASTING_ALTERNATES: Readonly<Partial<Record<string, {
+  technique: string;
+  gesture: AlternateGesture;
+  path: string;
+}>>> = {
+  'haku-1': { technique: 'Senbon de Gelo', gesture: 'one-hand', path: '/assets/shinobi-motion/haku-1-one-hand-v1.png' },
+  'asuma-1': { technique: 'Cinzas Ardentes', gesture: 'ash', path: '/assets/shinobi-motion/asuma-1-ash-v1.png' },
+};
 
 // Posição horizontal dos pés nas células em que os acessórios ou a pose alargam a figura.
 const CASTING_CENTER: Readonly<Partial<Record<string, number>>> = {
@@ -139,6 +151,7 @@ const CASTING_CENTER: Readonly<Partial<Record<string, number>>> = {
 };
 
 const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> = {
+  'haku-1': ['Espelhos Demoníacos de Gelo'],
   'jiraiya-1': ['Invocação do Sapo'],
   'orochimaru-1': [], // Manda é a Ultimate. As serpentes de braço usam a ação de ataque.
   'kabuto-1': ['Templo do Nirvana'],
@@ -159,16 +172,17 @@ const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> =
   'hinata-1': ['Palmas Protetoras'],
   'hanabi-1': ['Palma dos Oito Trigramas'],
   'hiashi-1': ['Kaiten do Chefe Hyūga'],
+  'sakura-1': ['Punho da Folha', 'Shannaro!'],
+  'asuma-1': ['Lâminas de Chakra'],
 };
 
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */
 export function handGestureForTechnique(family: string, level: number, t: Pick<Technique, 'name' | 'school' | 'element'>): HandGesture {
-  const techniques = CASTING_TECHNIQUES[`${family}-${level}`];
+  const form = `${family}-${level}`;
+  const alternate = CASTING_ALTERNATES[form];
+  if (alternate?.technique === t.name) return alternate.gesture;
+  const techniques = CASTING_TECHNIQUES[form];
   if (techniques) return techniques.includes(t.name);
-  if (family === 'haku' && level === 1) {
-    if (t.name === 'Senbon de Gelo') return 'one-hand';
-    return t.name === 'Espelhos Demoníacos de Gelo';
-  }
   if (family === 'gaara') return t.element === 'Areia' && /Caixão|Sepultamento|Funeral|Garra de Areia/.test(t.name);
   if (family === 'itachi') return t.school === 'Ninjutsu' && t.element === 'Fogo';
   if (family === 'kakashi' && level === 1) return t.school === 'Ninjutsu' && (t.element === 'Água' || t.element === 'Terra');
@@ -182,7 +196,7 @@ export function handSealArt(family: string, level: number) {
   const ultimate = CASTING_FORMS[form];
   if (ultimate !== undefined) return {
     path: `/assets/shinobi-motion/${form}-casting-v1.png`, row: 0, rows: 2, directional: true, ultimate,
-    oneHandPath: form === 'haku-1' ? '/assets/shinobi-motion/haku-1-one-hand-v1.png' : undefined,
+    alternate: CASTING_ALTERNATES[form],
     centerX: CASTING_CENTER[form],
   };
   const row = family === 'naruto' ? narutoSealForms.indexOf(level) : -1;

@@ -187,7 +187,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
   let sealSheet: ReturnType<typeof handSealArt>;
   let cardinalSheet: ReturnType<typeof cardinalWalkArt>,sideSheet: ReturnType<typeof lateralWalkArt>;
   let cardinalMap: THREE.Texture|undefined,sideMap: THREE.Texture|undefined;
-  let sealMap: THREE.Texture | undefined, oneHandSealMap: THREE.Texture | undefined;
+  let sealMap: THREE.Texture | undefined, alternateSealMap: THREE.Texture | undefined;
   const idleCenterX = sprite.center.x;
   let handSign: HandGesture = false;
   let strikeLeft = false, strikeBack = false;
@@ -263,7 +263,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         cardinalMap=cardinalSheet&&sheetTexture(cardinalSheet.path);
         sideMap=sideSheet&&sheetTexture(sideSheet.path);
         sealMap = sealSheet && sheetTexture(sealSheet.path);
-        oneHandSealMap = sealSheet?.oneHandPath ? sheetTexture(sealSheet.oneHandPath) : undefined;
+        alternateSealMap = sealSheet?.alternate ? sheetTexture(sealSheet.alternate.path) : undefined;
       }
       attack = Math.max(0, attack - dt);
       rowShown = -1;
@@ -334,7 +334,8 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       // (pain-1-action-v3.png) já tem a pose (fileira 2 frente / fileira 3 costas, quadro 0); seguramos
       // esse quadro durante o cast todo (receita do Gaara) e somamos um arco de elevação (0 → pico → 0).
       const painUltimate = family === 'pain' && ultimate && state === 'ultimate';
-      const activeSealMap = handSign === 'one-hand' ? oneHandSealMap : sealMap;
+      const useAlternateGesture = sealSheet?.alternate?.gesture === handSign;
+      const activeSealMap = useAlternateGesture ? alternateSealMap : sealMap;
       const useSeal = attacking && handSign && !throwingWeapon && !strike && !!activeSealMap?.image;
       if (useSeal && activeSealMap && sealSheet) {
         const directional = sealSheet.directional === true;
@@ -393,7 +394,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         directionMap.offset.set((frame + Number(flip)) / 4, (directionSheet.rows - 1 - row) / directionSheet.rows);
       }
       const usesSheet = useExact || useSeal || useAsuma || useAction || useDirection || !!casting || !!walking;
-      const sealPath = handSign === 'one-hand' ? sealSheet?.oneHandPath : sealSheet?.path;
+      const sealPath = useAlternateGesture ? sealSheet?.alternate?.path : sealSheet?.path;
       posePath = useExact ? exactSheet!.path : useSeal ? sealPath! : useAsuma ? ASUMA_ATLAS : useAction ? (useStrike ? strikePath! : poseSheet!.path) : useDirection ? directionSheet!.path
         : casting ? '/assets/naruto-academia-throw-v1.png' : walking ? (walkAtlas === diagonal ? '/assets/naruto-academia-diagonal-v1.png' : '/assets/naruto-academia-walk-v1.png') : '';
       sprite.material.map = useExact ? exactMap! : useSeal ? activeSealMap! : useAsuma ? asuma : useAction ? poseMap! : useDirection ? directionMap! : casting ? throwing : walking ? walkAtlas : idleMap;

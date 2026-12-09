@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { HAND_SEALS, CROSS_SEAL, SEAL_RULES, sealSequence, sealDue, sealLabel } from '../src/game/handSeals.ts';
 import { HEROES } from '../src/game/heroes.ts';
+import { SEASON_ROSTER } from '../src/game/season.ts';
 
 import { formAt } from '../src/game/evolution.ts';
-import { handGestureForTechnique, handSealArt } from '../src/game/directionalArt.ts';
+import { actionArt, handGestureForTechnique, handSealArt } from '../src/game/directionalArt.ts';
 import { decodePng, cellShape } from '../scripts/audit-walk-sheets.mjs';
 
 const names = t => sealSequence(t).map(s => s.name);
@@ -77,18 +78,18 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     for (let row = art.row; row < art.row + rows; row++) for (let col = 0; col < 4; col++) {
       assert.ok(!cellShape(png, col * w, row * h, w, h).empty, hero.id + ' selo ' + row + '/' + col);
     }
-    if (art.oneHandPath) {
-      const single = decodePng('public' + art.oneHandPath);
+    if (art.alternate) {
+      const single = decodePng('public' + art.alternate.path);
       assert.deepEqual([single.width, single.height], [416, 208]);
       for (let row = 0; row < 2; row++) for (let col = 0; col < 4; col++) {
-        assert.ok(!cellShape(single, col * 104, row * 104, 104, 104).empty, 'selo de uma mão ' + row + '/' + col);
+        assert.ok(!cellShape(single, col * 104, row * 104, 104, 104).empty, art.alternate.path + ' ' + row + '/' + col);
       }
     }
   }
   assert.deepEqual(registered.sort(), [
-    'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hanabi', 'hashirama', 'hiashi', 'hinata', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya',
+    'asuma', 'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hanabi', 'hashirama', 'hiashi', 'hinata', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya',
     'kabuto', 'kakashi', 'kankuro', 'kiba', 'kin', 'kurenai', 'minato-hokage', 'naruto', 'naruto-genin',
-    'naruto-kyuubi', 'naruto-shippuden', 'neji', 'orochimaru', 'rasa', 'sakura-academia',
+    'naruto-kyuubi', 'naruto-shippuden', 'neji', 'orochimaru', 'rasa', 'sakura', 'sakura-academia',
     'sasuke', 'sasuke-academia', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade-hokage', 'zabuza', 'zaku',
   ]);
   for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
@@ -217,6 +218,37 @@ test('as folhas Hyūga distinguem palmas, guarda do Byakugan e preparo do Kaiten
   }
   for (const family of ['neji', 'hinata', 'hanabi']) {
     assert.equal(handSealArt(family, 15), undefined, family);
+  }
+});
+
+test('Sakura Genin usa o soco e Asuma distingue as lâminas das cinzas', () => {
+  for (const [id, expected] of [
+    ['sakura', { 'Punho da Folha': true, 'Shannaro!': true }],
+    ['asuma', { 'Lâminas de Chakra': true, 'Cinzas Ardentes': 'ash' }],
+  ]) {
+    const hero = HEROES.find(h => h.id === id);
+    const form = formAt(id).level;
+    assert.equal(handSealArt(hero.family, form).ultimate, true, id);
+    const gestures = Object.fromEntries(hero.techniques
+      .map(t => [t.name, handGestureForTechnique(hero.family, form, t)])
+      .filter(([, gesture]) => gesture));
+    assert.deepEqual(gestures, expected, id);
+  }
+  assert.notEqual(handSealArt('sakura', 0).path, handSealArt('sakura', 1).path);
+  assert.equal(handSealArt('sakura', 15), undefined);
+});
+
+test('todas as formas da primeira temporada têm arte própria de técnica ou Taijutsu', () => {
+  for (const id of Object.keys(SEASON_ROSTER)) {
+    const hero = HEROES.find(h => h.id === id);
+    assert.ok(hero, id);
+    const { family } = hero;
+    const { level } = formAt(id);
+    if (family === 'lee' || family === 'guy') {
+      assert.equal(actionArt(family, level).kind, 'taijutsu', id);
+    } else {
+      assert.ok(handSealArt(family, level), id);
+    }
   }
 });
 

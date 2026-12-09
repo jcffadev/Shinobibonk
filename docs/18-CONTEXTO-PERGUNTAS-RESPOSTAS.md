@@ -729,7 +729,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** Neji, Hinata, Hanabi e Hiashi receberam gestos próprios conforme a técnica da primeira temporada. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#clã-hyūga).
 
+### 09/12/2026 · Sakura Genin e Asuma
+
+**P:** Continuar a fila de animações.
+
+**R:** Sakura Genin recebeu o soco de Sakura Interior. Asuma recebeu folhas distintas para as lâminas e Cinzas Ardentes. O teste da primeira temporada confere as folhas dos 36 integrantes. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#sakura-genin-e-asuma).
+
 ## 5. Estado atual do projeto
+
+- **09/12/2026 · Cobertura da primeira temporada.** As 36 versões têm folha própria de técnica ou Taijutsu. O elenco completo chegou a 43 versões com gestos específicos de conjuração ou execução. A conferência visual em partida segue pendente.
 
 - **09/12/2026 · Cobertura atual de conjuração e execução.** O sétimo lote chegou a 41 das 117 versões. A inspeção dos quatro atlases passou. A validação visual em partida segue pendente.
 

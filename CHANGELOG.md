@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 09/12/2026 · Sakura Genin, Asuma e cobertura da primeira temporada
+
+- Sakura Genin ganhou a sequência de soco do Punho da Folha, Shannaro e Sakura Interior. Asuma tem folhas diferentes para as lâminas de chakra e os selos e a soltura de Cinzas Ardentes.
+- O seletor de gesto alternativo atende Asuma e a conjuração de uma mão de Haku. As folhas existentes de repouso, deslocamento e outras ações continuam em uso.
+- Foram conferidos os 24 quadros de frente e de costas. As 36 versões da primeira temporada têm folha própria de técnica ou Taijutsu. TypeScript, a build e 467 testes com cobertura passaram. A validação visual em partida segue pendente.
+
 ## 09/12/2026 · Gestos de Neji, Hinata, Hanabi e Hiashi
 
 - Neji e Hanabi ganharam sequências de palmas abertas. Hinata aproxima as mãos para focar o Byakugan e abre a guarda das Palmas Protetoras. Hiashi abre os braços e inicia a rotação do Kaiten.

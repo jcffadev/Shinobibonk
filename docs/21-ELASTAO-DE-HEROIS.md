@@ -80,6 +80,11 @@ Ino Genin aproxima as mãos e forma a abertura usada na Transferência de Mente.
 - **Hanabi Clássico.** Usa uma base curta e duas palmas abertas, com as proporções infantis da própria versão. A folha serve à Palma dos Oito Trigramas e à Ultimate. [Hanabi e o Punho Gentil](https://naruto.fandom.com/wiki/Hanabi_Hy%C5%ABga).
 - **Hiashi.** Flexiona os joelhos e abre os braços para preparar a rotação no Kaiten do Chefe Hyūga e na Ultimate Rotação Celestial. O efeito de área mantém a execução em combate. [Kaiten](https://naruto.fandom.com/wiki/Eight_Trigrams_Palms_Revolving_Heaven).
 
+### Sakura Genin e Asuma
+
+- **Sakura Genin.** Fecha os punhos, recua o ombro, dá um soco curto e volta à guarda no Punho da Folha, em Shannaro e na Ultimate. A adaptação ofensiva de Sakura Interior se inspira no duelo contra Ino e nas interpretações da técnica nos jogos. [Duelo do Exame](https://naruto-official.com/en/anime/naruto1/list/01_266) · [Sakura Interior](https://naruto.fandom.com/wiki/Inner_Sakura).
+- **Asuma.** Cruza as lâminas curtas, corta e volta à guarda em Lâminas de Chakra e na Ultimate Fúria do Rei Macaco do kit atual. Cinzas Ardentes usa outra folha, de mãos vazias, com selos e a exalação que inicia a técnica. A arte de cinzas adapta a demonstração posterior de Asuma na obra. [Lâminas de chakra](https://naruto.fandom.com/wiki/Chakra_Blade) · [Asuma e Cinzas Ardentes](https://naruto.fandom.com/wiki/Asuma_Sarutobi).
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.
