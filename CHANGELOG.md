@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 09/12/2026 · Hiraishin, Canto dos Sapos, Rashōmon e senjutsu de Kabuto
+
+- Minato Jōnin saca e solta a kunai de três pontas no Kunai Hiraishin e na abertura de Hiraishin em Cadeia.
+- Jiraiya Sábio firma a postura enquanto Fukasaku e Shima cantam. A ativação do Modo Sábio usa outra folha, com as mãos juntas.
+- Orochimaru do Som se agacha e pressiona as duas palmas contra o solo no Rashōmon Triplo. Kabuto Sábio do Dragão tem uma folha para a soltura de Hakugeki pela boca e outra para o selo do Boi em Muki Tensei.
+- As seis folhas têm 48 quadros inspecionados offline. Os tipos, a build e os 472 testes com cobertura passaram. **PENDENTE DE VALIDAÇÃO E2E.** Conferir a transição entre corrida e técnica e o sincronismo com os efeitos em missão.
+
 ## 09/12/2026 · Sasuke da Quarta Guerra, Madara e Hashirama Sábio
 
 - Sasuke Rinnegan usa camisa cinza, faixa roxa e dois braços, como no confronto final de Shippuden. Seleção, ficha, ranking e repouso usam a arte nova. Corrida, golpes, Chidori de Indra, foco ocular, pulo, dash e derrota também receberam novos quadros.

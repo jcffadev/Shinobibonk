@@ -753,7 +753,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** O Sasuke da Quarta Guerra compartilha a arte entre seleção, ficha e partida. As vistas de corrida e golpes preservam o Rinnegan à esquerda e o Sharingan à direita. O trabalho avançou para as três formas de Madara e Hashirama Sábio. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#madara-e-hashirama-sábio).
 
+### 09/12/2026 · Continuidade dos gestos do elenco
+
+**P:** Continuar a fila de animações.
+
+**R:** O lote trouxe Hiraishin de Minato Jōnin, Modo Sábio e Canto dos Sapos de Jiraiya, Rashōmon Triplo de Orochimaru do Som, e Hakugeki e Muki Tensei de Kabuto Sábio do Dragão. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#minato-jōnin-jiraiya-sábio-orochimaru-do-som-e-kabuto-sábio).
+
 ## 5. Estado atual do projeto
+
+- **09/12/2026 · Elenco.** São 59 versões com folhas de conjuração ou execução dedicadas. A conferência visual em missão segue pendente.
 
 - **09/12/2026 · Elenco.** São 55 versões com folhas de conjuração ou execução dedicadas. Falta a conferência visual em partida.
 

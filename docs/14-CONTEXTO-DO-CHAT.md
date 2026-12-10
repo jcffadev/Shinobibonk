@@ -1,5 +1,11 @@
 # Contexto do chat do ShinobiBonk
 
+## 09/12/2026 · Continuidade das animações do elenco
+
+> continue
+
+Minato Jōnin, Jiraiya Sábio, Orochimaru do Som e Kabuto Sábio do Dragão receberam folhas próprias de técnica. O registro do elenco indica as referências e a matriz de cobertura lista as versões que ainda usam a folha de ação. A conferência visual em missão continua pendente.
+
 ## 09/12/2026 · Sasuke Rinnegan da Quarta Guerra e continuidade da fila
 
 > Toda hora eu vou ter que ficar falando continue pra você?

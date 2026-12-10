@@ -106,6 +106,13 @@ Ino Genin aproxima as mãos e forma a abertura usada na Transferência de Mente.
 - **Madara Seis Caminhos.** Eleva o rosto e expõe o olho da testa para preparar Tsukuyomi Infinito. O bastão permanece na mão. [Madara Uchiha](https://naruto.fandom.com/wiki/Madara_Uchiha).
 - **Hashirama Sábio.** Prepara a técnica com as palmas juntas, mantendo as marcas do Modo Sábio. O gesto é usado para Mil Mãos de Madeira e o Mokuton do kit. [Mil Mãos de Madeira](https://naruto.fandom.com/wiki/Sage_Art_Wood_Release%3A_True_Several_Thousand_Hands).
 
+### Minato Jōnin, Jiraiya Sábio, Orochimaru do Som e Kabuto Sábio
+
+- **Minato Jōnin.** Usa uniforme e colete da Folha e saca a kunai marcada de três pontas. A sequência prepara o arremesso, solta a kunai e recolhe o braço. O jogo usa esse gesto também na abertura de Hiraishin em Cadeia. [Kunai Hiraishin](https://naruto.fandom.com/wiki/Flying_Thunder_God_Kunai) · [Hiraishin, segundo passo](https://naruto.fandom.com/wiki/Flying_Thunder_God_%E2%80%94_Second_Step).
+- **Jiraiya Sábio.** Junta as mãos para concentrar energia natural. No Canto dos Sapos, abre a guarda enquanto Fukasaku e Shima cantam dos ombros. [Modo Sábio de Jiraiya](https://naruto-official.com/en/news/01_1643) · [Canto dos Sapos](https://naruto.fandom.com/wiki/Demonic_Illusion%3A_Toad_Confrontation_Chant).
+- **Orochimaru do Som.** Preserva a túnica clara e a faixa roxa. Flexiona os joelhos e coloca as duas palmas no chão para invocar o Rashōmon Triplo. [Batalha na Ponte Tenchi](https://narutowiki.org/arcs/tenchi-bridge-reconnaissance-mission) · [Rashōmon Triplo](https://narutowiki.org/jutsu/summoning-triple-rashomon).
+- **Kabuto Sábio do Dragão.** Preserva os chifres, os óculos e a cauda. A folha de Hakugeki destaca a soltura pela boca. Muki Tensei usa a folha alternativa com o selo do Boi. [Hakugeki](https://naruto.fandom.com/wiki/Sage_Art%3A_White_Rage_Technique) · [Muki Tensei](https://narutowiki.org/jutsu/sage-art-inorganic-reincarnation).
+
 ## Kakashi dos Dois Mangekyō · 24/11/2026
 
 A versão `kakashi-dms` usa o colete da guerra, máscara escura, bandana acima dos dois olhos e Mangekyō vermelhos. O retrato de três quartos é o primeiro quadro da folha de repouso e ação. As folhas da versão têm 20 quadros de corrida, oito de repouso e ação (com selos) e 16 de pulo e dash. As cinco vistas da corrida e os quatro quadros de cada acrobacia passam pelo controlador comum.

@@ -147,8 +147,8 @@ Inspeção offline dos recortes de ação de frente e de costas das 117 versões
 
 | Origem da pose | Versões | Cobertura |
 | --- | ---: | --- |
-| Atlas dedicado de conjuração ou execução | 55 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, as quatro versões de Sasuke, as quatro versões de Sakura, as duas versões de Hashirama, as três versões de Madara, Tobirama, Hiruzen, Minato Hokage, as três versões de Tsunade, Rasa, Haku, as três versões de Gaara, os dois Itachi, as três versões de Kakashi, Jiraiya Sannin, Orochimaru Sannin, Kabuto Clássico, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin, Kankurō Genin, Shino Genin, Dosu, Zaku, Kin, Tenten Genin, Chōji Genin, Kiba Genin, Iruka Chūnin, Neji Genin, Hinata Genin, Hanabi Clássico, Hiashi e Asuma. |
-| Atlas direcional de ação | 56 | Inclui preparos com mãos juntas em versões como Minato Jōnin e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
+| Atlas dedicado de conjuração ou execução | 59 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, as quatro versões de Sasuke, as quatro versões de Sakura, as duas versões de Hashirama, as três versões de Madara, Tobirama, Hiruzen, Minato Jōnin e Hokage, as três versões de Tsunade, Rasa, Haku, as três versões de Gaara, os dois Itachi, as três versões de Kakashi, Jiraiya Sannin e Sábio, Orochimaru Sannin e do Som, Kabuto Clássico e Sábio, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin, Kankurō Genin, Shino Genin, Dosu, Zaku, Kin, Tenten Genin, Chōji Genin, Kiba Genin, Iruka Chūnin, Neji Genin, Hinata Genin, Hanabi Clássico, Hiashi e Asuma. |
+| Atlas direcional de ação | 52 | Inclui preparos com mãos juntas e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
 | Folhas de Taijutsu | 6 | Três versões de Lee e três de Guy. Usam soco e chute. |
 
 A lógica dos doze selos existe em `handSeals.ts`. Os nomes ainda não selecionam os desenhos de cada posição das mãos durante a partida. A fila de arte precisa consolidar as poses específicas dos conjuradores restantes, sem substituir preparos como a palma de Gaara ou os golpes de Taijutsu por um selo genérico.
@@ -176,6 +176,8 @@ O décimo lote acrescenta 56 quadros em `sasuke-15-casting-v1.png`, `sasuke-15-s
 O Sasuke da Quarta Guerra troca as folhas anteriores da forma Rinnegan pelo conjunto `sasuke-guerra-*`. O retrato é compartilhado entre seleção e ficha. A corrida usa 32 quadros em oito vistas, com perfil e diagonais próprios dos dois lados. Golpes, Chidori de Indra e foco ocular têm quatro etapas em cada uma das quatro vistas, preservando a posição dos olhos. A folha de pulo e dash tem 16 quadros de frente e costas, espelhados para o outro lado. A derrota tem oito quadros.
 
 As três formas de Madara e Hashirama Sábio receberam 32 quadros de conjuração nas folhas `madara-1-casting-v1.png`, `madara-15-casting-v1.png`, `madara-30-casting-v1.png` e `hashirama-20-casting-v1.png`. Cada folha tem quatro etapas de frente e quatro de costas. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#madara-e-hashirama-sábio).
+
+O lote seguinte acrescenta 48 quadros em `minato-1-casting-v1.png`, `jiraiya-20-casting-v1.png`, `jiraiya-20-sage-v1.png`, `orochimaru-15-casting-v1.png`, `kabuto-30-casting-v1.png` e `kabuto-30-ox-v1.png`. As quatro etapas por vista incluem a soltura da kunai, o canto dos sapos, a concentração de energia natural, o contato das duas palmas com o solo, a soltura de Hakugeki e o selo do Boi. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#minato-jōnin-jiraiya-sábio-orochimaru-do-som-e-kabuto-sábio).
 
 ## Derrota antes do selamento · 27/11/2026
 

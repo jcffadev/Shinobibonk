@@ -87,9 +87,9 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     }
   }
   assert.deepEqual(registered.sort(), [
-    'asuma', 'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hanabi', 'hashirama', 'hashirama-sabio', 'hiashi', 'hinata', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya',
-    'kabuto', 'kakashi', 'kakashi-dms', 'kakashi-hokage', 'kankuro', 'kiba', 'kin', 'kurenai', 'madara', 'madara-rinnegan', 'madara-seis-caminhos', 'minato-hokage', 'naruto', 'naruto-genin',
-    'naruto-kyuubi', 'naruto-shippuden', 'neji', 'orochimaru', 'rasa', 'sakura', 'sakura-academia', 'sakura-byakugou', 'sakura-shippuden',
+    'asuma', 'choji', 'dosu', 'gaara', 'gaara-alianca', 'gaara-kazekage', 'haku', 'hanabi', 'hashirama', 'hashirama-sabio', 'hiashi', 'hinata', 'hiruzen', 'ino', 'iruka', 'itachi', 'itachi-akatsuki', 'jiraiya', 'jiraiya-sabio',
+    'kabuto', 'kabuto-sabio', 'kakashi', 'kakashi-dms', 'kakashi-hokage', 'kankuro', 'kiba', 'kin', 'kurenai', 'madara', 'madara-rinnegan', 'madara-seis-caminhos', 'minato', 'minato-hokage', 'naruto', 'naruto-genin',
+    'naruto-kyuubi', 'naruto-shippuden', 'neji', 'orochimaru', 'orochimaru-som', 'rasa', 'sakura', 'sakura-academia', 'sakura-byakugou', 'sakura-shippuden',
     'sasuke', 'sasuke-academia', 'sasuke-rinnegan', 'sasuke-shippuden', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade', 'tsunade-byakugou', 'tsunade-hokage', 'zabuza', 'zaku',
   ]);
   for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
@@ -164,9 +164,25 @@ test('folhas de Jiraiya, Orochimaru, Kabuto e Shikamaru aparecem nos gestos corr
       }
     }
   }
-  for (const id of ['jiraiya-sabio', 'orochimaru-som', 'kabuto-sabio', 'shikamaru-estrategista']) {
+  assert.equal(handSealArt('shikamaru', formAt('shikamaru-estrategista').level), undefined);
+});
+
+test('Hiraishin, canto, Rashōmon e técnicas sábias selecionam o gesto da própria versão', () => {
+  const forms = [
+    ['minato', 'Hiraishin em Cadeia', [['Kunai Hiraishin', true]]],
+    ['jiraiya-sabio', 'Canto dos Sapos', [['Modo Sábio', 'sage-focus']]],
+    ['orochimaru-som', 'Rashōmon Triplo', []],
+    ['kabuto-sabio', 'Arte Sábia: Hakugeki', [['Muki Tensei', 'ox'], ['Hakugeki', true]]],
+  ];
+  for (const [id, ultimate, expected] of forms) {
     const hero = HEROES.find(hero => hero.id === id);
-    assert.equal(handSealArt(hero.family, formAt(id).level), undefined, id);
+    const form = formAt(id).level;
+    const art = handSealArt(hero.family, form);
+    assert.equal(hero.ultimate, ultimate);
+    assert.equal(art.ultimate, true);
+    assert.equal(art.path, `/assets/shinobi-motion/${hero.family}-${form}-casting-v1.png`);
+    const gestures = hero.techniques.map(technique => [technique.name, handGestureForTechnique(hero.family, form, technique)]);
+    assert.deepEqual(gestures.filter(([, gesture]) => gesture).sort(), [...expected].sort(), id);
   }
 });
 

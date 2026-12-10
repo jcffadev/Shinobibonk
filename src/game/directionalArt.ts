@@ -102,6 +102,7 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'hashirama-1': true,
   'tobirama-1': true,
   'hiruzen-1': true,
+  'minato-1': true,
   'minato-15': true,
   'tsunade-15': true,
   'rasa-1': true,
@@ -113,8 +114,11 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'itachi-15': false,
   'kakashi-1': false,
   'jiraiya-1': true,
+  'jiraiya-20': true,
   'orochimaru-1': true,
+  'orochimaru-15': true,
   'kabuto-1': false,
+  'kabuto-30': true,
   'shikamaru-1': true,
   'ino-1': true,
   'kurenai-1': true,
@@ -147,7 +151,7 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'madara-30': true,
   'hashirama-20': true,
 };
-type AlternateGesture = 'one-hand' | 'ash' | 'impact' | 'sword' | 'eye' | 'raikiri';
+type AlternateGesture = 'one-hand' | 'ash' | 'impact' | 'sword' | 'eye' | 'raikiri' | 'sage-focus' | 'ox';
 export type HandGesture = boolean | AlternateGesture;
 
 const CASTING_ALTERNATES: Readonly<Partial<Record<string, {
@@ -157,6 +161,8 @@ const CASTING_ALTERNATES: Readonly<Partial<Record<string, {
 }>>> = {
   'haku-1': { techniques: ['Senbon de Gelo'], gesture: 'one-hand', path: '/assets/shinobi-motion/haku-1-one-hand-v1.png' },
   'asuma-1': { techniques: ['Cinzas Ardentes'], gesture: 'ash', path: '/assets/shinobi-motion/asuma-1-ash-v1.png' },
+  'jiraiya-20': { techniques: ['Modo Sábio'], gesture: 'sage-focus', path: '/assets/shinobi-motion/jiraiya-20-sage-v1.png' },
+  'kabuto-30': { techniques: ['Muki Tensei'], gesture: 'ox', path: '/assets/shinobi-motion/kabuto-30-ox-v1.png' },
   'sakura-30': {
     techniques: ['Impacto de Sakura', 'Ruptura do Solo', 'Golpe dos Cem Selos'],
     gesture: 'impact',
@@ -179,9 +185,13 @@ const CASTING_CENTER: Readonly<Partial<Record<string, number>>> = {
 
 const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> = {
   'haku-1': ['Espelhos Demoníacos de Gelo'],
+  'minato-1': ['Kunai Hiraishin'],
   'jiraiya-1': ['Invocação do Sapo'],
+  'jiraiya-20': [], // A folha principal é o Canto dos Sapos.
   'orochimaru-1': [], // Manda é a Ultimate. As serpentes de braço usam a ação de ataque.
+  'orochimaru-15': [], // O toque das duas palmas no solo é do Rashōmon Triplo.
   'kabuto-1': ['Templo do Nirvana'],
+  'kabuto-30': ['Hakugeki'],
   'shikamaru-1': ['Possessão das Sombras', 'Prisão das Sombras'],
   'ino-1': ['Transferência de Mente'],
   'kurenai-1': ['Árvore da Morte Ilusória'],
