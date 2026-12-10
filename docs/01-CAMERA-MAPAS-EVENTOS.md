@@ -571,3 +571,6 @@ A malha veio da referência do usuário e foi revisada no Blender. A geometria d
 ### Jūbi · arte para evento futuro
 
 `public/assets/bijuu/juubi-motion-v1.png` tem oito células quadradas em duas vistas, frente na primeira linha e costas na segunda. Em cada linha, as colunas são repouso, passo, preparo e rugido. `JUUBI_EVENT_ART` declara as vistas e a ordem. Para o evento futuro, a pose de preparo antecede a janela de acerto e o rugido acompanha a resolução. A chegada e o impacto devem seguir as convenções de `bossCombat.ts`. Jūbi aguarda a regra do evento e fica fora dos círculos e dos sorteios de chefe.
+## Árvores com volume nas vilas novas
+
+As árvores de copa larga e os pinheiros são desenhados em malhas fixas e mantêm a posição ao girar a câmera. A textura reutiliza as cores do atlas de cenário. A posição, o raio do tronco e a altura de subida usam a mesma distribuição de antes. A prévia offline mostra as malhas de três ângulos. A fluidez em missão com a horda cheia segue pendente.

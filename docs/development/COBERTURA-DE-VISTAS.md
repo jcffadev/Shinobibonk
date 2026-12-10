@@ -147,8 +147,8 @@ Inspeção offline dos recortes de ação de frente e de costas das 117 versões
 
 | Origem da pose | Versões | Cobertura |
 | --- | ---: | --- |
-| Atlas dedicado de conjuração ou execução | 59 | Naruto Academia, Genin, Shippuden e Kyuubi, Zabuza, as quatro versões de Sasuke, as quatro versões de Sakura, as duas versões de Hashirama, as três versões de Madara, Tobirama, Hiruzen, Minato Jōnin e Hokage, as três versões de Tsunade, Rasa, Haku, as três versões de Gaara, os dois Itachi, as três versões de Kakashi, Jiraiya Sannin e Sábio, Orochimaru Sannin e do Som, Kabuto Clássico e Sábio, Shikamaru Genin, Ino Genin, Kurenai Jōnin, Temari Genin, Kankurō Genin, Shino Genin, Dosu, Zaku, Kin, Tenten Genin, Chōji Genin, Kiba Genin, Iruka Chūnin, Neji Genin, Hinata Genin, Hanabi Clássico, Hiashi e Asuma. |
-| Atlas direcional de ação | 52 | Inclui preparos com mãos juntas e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
+| Atlas dedicado de conjuração ou execução | 77 | Inclui quatro Naruto, quatro Sasuke, quatro Sakura, os dois Hashirama, três Madara, três Gaara, três Kakashi, dois Minato, dois Jiraiya, dois Orochimaru, dois Kabuto, as versões avançadas de Neji, Hinata, Hanabi, Shikamaru, Ino, Kankurō, Kiba, Shino, Chōji, Temari e Tenten, além de Sai, Kushina, Shisui e Yamato. |
+| Atlas direcional de ação | 34 | Inclui preparos com mãos juntas e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
 | Folhas de Taijutsu | 6 | Três versões de Lee e três de Guy. Usam soco e chute. |
 
 A lógica dos doze selos existe em `handSeals.ts`. Os nomes ainda não selecionam os desenhos de cada posição das mãos durante a partida. A fila de arte precisa consolidar as poses específicas dos conjuradores restantes, sem substituir preparos como a palma de Gaara ou os golpes de Taijutsu por um selo genérico.
@@ -178,6 +178,8 @@ O Sasuke da Quarta Guerra troca as folhas anteriores da forma Rinnegan pelo conj
 As três formas de Madara e Hashirama Sábio receberam 32 quadros de conjuração nas folhas `madara-1-casting-v1.png`, `madara-15-casting-v1.png`, `madara-30-casting-v1.png` e `hashirama-20-casting-v1.png`. Cada folha tem quatro etapas de frente e quatro de costas. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#madara-e-hashirama-sábio).
 
 O lote seguinte acrescenta 48 quadros em `minato-1-casting-v1.png`, `jiraiya-20-casting-v1.png`, `jiraiya-20-sage-v1.png`, `orochimaru-15-casting-v1.png`, `kabuto-30-casting-v1.png` e `kabuto-30-ox-v1.png`. As quatro etapas por vista incluem a soltura da kunai, o canto dos sapos, a concentração de energia natural, o contato das duas palmas com o solo, a soltura de Hakugeki e o selo do Boi. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#minato-jōnin-jiraiya-sábio-orochimaru-do-som-e-kabuto-sábio).
+
+O lote das evoluções da Folha e da Areia acrescenta 160 quadros. A folha de Temari tem o último quadro ancorado pelos pés mesmo com a borda do leque abaixo da sola. Neji Jōnin e Shikamaru Estrategista têm dois atlas, com as alternativas `neji-15-palm-v1.png` e `shikamaru-15-bird-v1.png`. A inspeção offline dos três atlas de corrida de Gaara confirma a cabaça nos oito quadros de frente e de costas por versão. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#evoluções-dos-times-da-folha-e-da-areia).
 
 ## Derrota antes do selamento · 27/11/2026
 

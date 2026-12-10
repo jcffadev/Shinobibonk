@@ -538,6 +538,8 @@ test('o controlador seleciona a folha alternativa de acordo com o gesto da técn
     ['kakashi-dms', 'kakashi-30', 'raikiri', 'kakashi-30-raikiri-v1.png'],
     ['jiraiya-sabio', 'jiraiya-20', 'sage-focus', 'jiraiya-20-sage-v1.png'],
     ['kabuto-sabio', 'kabuto-30', 'ox', 'kabuto-30-ox-v1.png'],
+    ['neji-jonin', 'neji-15', 'palm', 'neji-15-palm-v1.png'],
+    ['shikamaru-estrategista', 'shikamaru-15', 'stitch', 'shikamaru-15-bird-v1.png'],
   ]) {
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
     const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false);

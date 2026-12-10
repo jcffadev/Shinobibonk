@@ -11,6 +11,7 @@ import { HOKAGE_MOUNTAIN_ROUTE, makeLandmarkRelief } from './landmarkRelief';
 import { createHokageMountain } from './hokageMountain';
 import { createVillageArchitecture } from './villageArchitecture';
 import { bridgeHeight, villageSurface, type VillageLayout } from './villageLayout';
+import { createVillageTrees, type VillageTree } from './villageTrees';
 import { waterDistance, type WaterBody } from './water';
 
 type Solids = ReturnType<typeof import('./collision').createSolids>;
@@ -42,9 +43,9 @@ export function createVillageScenery(
   };
   const built=createVillageArchitecture(architecture,layout,ground,solids);
   built.textures.forEach((texture,index)=>textures.set('architecture-'+index,texture));
-  const canopy=built.academy?pixelTexture('/assets/environment-v2.png'):null;
-  if(canopy)textures.set('academy-tree-canopy',canopy);
-  const swing=built.academy&&canopy?createAcademySwing(built.academy,ground,solids,built.atlas,canopy):null;
+  const environmentAtlas = pixelTexture('/assets/environment-v2.png');
+  textures.set('village-environment', environmentAtlas);
+  const swing=built.academy?createAcademySwing(built.academy,ground,solids,built.atlas,environmentAtlas):null;
   if(swing)architecture.add(swing.root);
   const memorial=map.id==='folha'?createMemorialStone(ground,solids,built.atlas):null;
   if(memorial)architecture.add(memorial);
@@ -57,11 +58,17 @@ export function createVillageScenery(
   const random=villageRandom(terrainSeed^(layout.seed??0));
   const weights=map.scenery.weights,total=weights.reduce((sum,n)=>sum+n,0);
   const foliage=new Map<Solid,THREE.Sprite>();
+  const trees = new Map<Solid, VillageTree>();
   function plant(kind:number,x:number,z:number,scale:number) {
     const w=(kind===3?2.4:3.2)*scale,h=(kind===3?1.8:4.2)*scale;
+    const elevation = ground(x, z);
+    const solid = solids.add(x,z,COLLISION_RULES.scenery[kind]*scale,false,elevation+h*(kind===3?.65:.87));
+    if (kind === 0 || kind === 1) {
+      trees.set(solid, { kind, x, y: elevation, z, scale });
+      return;
+    }
     const sprite=addSprite(environmentSprite(kind,w,h),x,z);
     sprite.material.color.set(map.scenery.tint);
-    const solid=solids.add(x,z,COLLISION_RULES.scenery[kind]*scale,false,ground(x,z)+h*(kind===3?.65:.87));
     foliage.set(solid,sprite);
   }
   if(map.id==='folha') {
@@ -291,6 +298,7 @@ export function createVillageScenery(
   }
 
   solids.prune(COLLISION_RULES.sceneryClearance,solid=>{
+    trees.delete(solid);
     const sprite=foliage.get(solid);
     if (!sprite) return;
     sprite.removeFromParent();
@@ -298,6 +306,7 @@ export function createVillageScenery(
     sprites.splice(sprites.indexOf(sprite),1);
     foliage.delete(solid);
   });
+  if (trees.size) createVillageTrees(architecture, [...trees.values()], environmentAtlas, map.scenery.tint);
 
   return {
     sprites, landmarks, root:architecture,
@@ -309,6 +318,7 @@ export function createVillageScenery(
       const materials=new Set<THREE.Material>();
       const geometries=new Set<THREE.BufferGeometry>();
       architecture.traverse(object=>{
+        if (object instanceof THREE.InstancedMesh) object.dispose();
         if (object instanceof THREE.Mesh || object instanceof THREE.LineSegments) {
           geometries.add(object.geometry);
           materials.add(object.material);

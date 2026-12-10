@@ -759,7 +759,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** O lote trouxe Hiraishin de Minato Jōnin, Modo Sábio e Canto dos Sapos de Jiraiya, Rashōmon Triplo de Orochimaru do Som, e Hakugeki e Muki Tensei de Kabuto Sábio do Dragão. [Elenco e referências](21-ELASTAO-DE-HEROIS.md#minato-jōnin-jiraiya-sábio-orochimaru-do-som-e-kabuto-sábio).
 
+### Continuidade da fila completa
+
+**P:** Continuar toda a fila.
+
+**R:** Foram integradas folhas próprias para mais versões do elenco e árvores de copa larga e pinheiros com malhas fixas. A revisão por código cobre o cenário, o elenco e os fluxos de missão. [Fila](13-PENDENCIAS-PARA-CONTINUAR.md).
+
 ## 5. Estado atual do projeto
+
+- O elenco completo tem 77 versões com folhas dedicadas. A cabaça de Gaara aparece na revisão offline de frente e costas. O teste de GPU e a conferência visual em missão continuam pendentes.
 
 - **09/12/2026 · Elenco.** São 59 versões com folhas de conjuração ou execução dedicadas. A conferência visual em missão segue pendente.
 

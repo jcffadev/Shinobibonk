@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Evoluções dos times da Folha e árvores das vilas
+
+- Dezoito versões ganharam gestos de técnica e Ultimate. Neji Jōnin distingue o Kaiten dos golpes de palma. Shikamaru Estrategista alterna o gesto de possessão com o selo da Costura das Sombras.
+- Hinata, Hanabi, Sai, Yamato, Shisui, Kushina, Temari, Tenten, Kankurō, Chōji, Kiba, Shino e Ino usam as poses de suas respectivas versões. As vinte folhas somam 160 quadros.
+- Árvores de copa larga e pinheiros das vilas novas usam malhas instanciadas, texturizadas com a paleta do cenário e agrupadas por áreas de 28 metros. Os pontos no terreno, as colisões e a distribuição por semente são preservados. A prévia offline foi gerada a partir das malhas em três ângulos.
+- Os tipos, a build e os 474 testes com cobertura passaram. **PENDENTE DE VALIDAÇÃO E2E.** Conferir sincronismo de poses e efeitos, leitura da vegetação em cena e FPS com a horda.
+
 ## 09/12/2026 · Hiraishin, Canto dos Sapos, Rashōmon e senjutsu de Kabuto
 
 - Minato Jōnin saca e solta a kunai de três pontas no Kunai Hiraishin e na abertura de Hiraishin em Cadeia.

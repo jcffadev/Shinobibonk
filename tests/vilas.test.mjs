@@ -11,6 +11,7 @@ const { VILLAGES, createVillageLayout, shuffledVillageSites, insideVillage, miss
 const { createVillageGround, villageWater }=await load('/src/scene/villageTerrain.ts');
 const { VILLAGE_LOTS }=await load('/src/scene/villageDistricts.ts');
 const { createVillageScenery }=await load('/src/scene/villageScenery.ts');
+const { createVillageTrees }=await load('/src/scene/villageTrees.ts');
 const { createVillageTraversal, moveVillageActor }=await load('/src/scene/villageTraversal.ts');
 const { createSolids, COLLISION_RULES }=await load('/src/scene/collision.ts');
 const { foundationDistance }=await load('/src/scene/villageCollision.ts');
@@ -18,6 +19,48 @@ const { WATER, WATER_BODIES, createWater, waterSurfaceAt }=await load('/src/scen
 const { MAP_BY_ID }=await load('/src/game/maps.ts');
 const { WORLD_LIMIT }=await load('/src/game/worldScale.ts');
 const sceneFixture=new Map();
+
+test('árvores instanciadas têm volume, apoio no solo e lotes fixos em relação à câmera', () => {
+  const group = new THREE.Group();
+  const atlas = new THREE.Texture();
+  createVillageTrees(group, [
+    { kind: 0, x: 2, y: 1, z: 4, scale: 1.12 },
+    { kind: 0, x: 5, y: 0, z: 7, scale: .9 },
+    { kind: 0, x: 35, y: 0, z: 7, scale: 1.1 },
+    { kind: 1, x: 2, y: 0, z: 7, scale: 1 },
+  ], atlas, '#ffffff');
+  assert.deepEqual(group.children.map(node => node.count), [2, 1, 1]);
+  assert.equal(group.children[0].geometry, group.children[1].geometry);
+  const bounds = new THREE.Box3();
+  for (const node of group.children) {
+    assert.ok(node instanceof THREE.InstancedMesh);
+    assert.equal(node.material.map, atlas);
+    node.geometry.computeBoundingBox();
+    bounds.copy(node.geometry.boundingBox);
+    assert.ok(bounds.min.y < 0 && bounds.min.y > -.3, node.name);
+    assert.ok(bounds.max.y > 4 && bounds.max.y < 4.5, node.name);
+    assert.ok(bounds.max.z - bounds.min.z > 2, node.name);
+    assert.ok(node.geometry.getAttribute('position').count < 3000, node.name);
+  }
+  const tree = group.children[0];
+  const instance = new THREE.Matrix4();
+  tree.getMatrixAt(0, instance);
+  const position = new THREE.Vector3().setFromMatrixPosition(instance);
+  assert.ok(position.distanceTo(new THREE.Vector3(2, .96, 4)) < .0001);
+  const camera = new THREE.PerspectiveCamera(45, 1, .1, 50);
+  for (const angle of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
+    camera.position.set(2 + Math.sin(angle) * 8, 5, 4 + Math.cos(angle) * 8);
+    camera.lookAt(2, 3, 4);
+    camera.updateMatrixWorld();
+    group.updateMatrixWorld(true);
+    const current = new THREE.Matrix4();
+    tree.getMatrixAt(0, current);
+    assert.ok(current.equals(instance));
+  }
+  const konoha = sceneFor('folha');
+  assert.ok(konoha.scenery.root.getObjectByName('arvores-de-copa-larga'));
+  assert.ok(konoha.scenery.root.getObjectByName('pinheiros'));
+});
 
 function sceneFor(map,seed=0) {
   const key=map+':'+seed;

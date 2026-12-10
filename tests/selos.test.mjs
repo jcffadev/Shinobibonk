@@ -12,6 +12,26 @@ import { decodePng, cellShape } from '../scripts/audit-walk-sheets.mjs';
 
 const names = t => sealSequence(t).map(s => s.name);
 const nin = name => ({ name, school: 'Ninjutsu' });
+const expandedGestureForms = [
+  ['choji-guerra', []],
+  ['hanabi-adulta', ['Palma Veloz da Herdeira', 'Kaiten da Herdeira']],
+  ['hinata-shippuden', []],
+  ['hinata-leoes', ['Punhos dos Leões Gêmeos']],
+  ['ino-guerra', ['Transmissão da Aliança', 'Transferência de Mente em Dupla']],
+  ['kankuro-shippuden', ['Agulhas de Karasu', 'Mil Braços do Escorpião']],
+  ['kankuro-alianca', ['Kuroari', 'Mil Braços do Escorpião']],
+  ['kiba-shippuden', []],
+  ['kushina', ['Correntes de Selamento']],
+  ['neji-jonin', ['Kaiten'], ['Punho Gentil', 'Palma de Ar', 'Cento e Vinte e Oito Palmas'], 'palm'],
+  ['sai', ['Chōjū Giga: Leões de Tinta', 'Chōjū Giga: Ave de Tinta']],
+  ['shikamaru-estrategista', ['Possessão das Sombras', 'Prisão das Sombras'], ['Costura das Sombras'], 'stitch'],
+  ['shikamaru-conselheiro', ['Costura das Sombras', 'Prisão das Sombras', 'Possessão em Massa']],
+  ['shino-shippuden', ['Nuvem de Kikaichū', 'Prisão de Insetos']],
+  ['shisui', ['Kotoamatsukami']],
+  ['temari-shippuden', ['Corte do Leque', 'Grande Vendaval', 'Lâminas Cruzadas', 'Dança da Foice']],
+  ['tenten-shippuden', []],
+  ['yamato', ['Mokuton: Pilares de Contenção', 'Raízes', 'Mokuton: Prisão dos Quatro Pilares']],
+];
 
 test('os 12 selos com o kanji do animal', () => {
   assert.equal(Object.keys(HAND_SEALS).length, 12);
@@ -91,7 +111,8 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     'kabuto', 'kabuto-sabio', 'kakashi', 'kakashi-dms', 'kakashi-hokage', 'kankuro', 'kiba', 'kin', 'kurenai', 'madara', 'madara-rinnegan', 'madara-seis-caminhos', 'minato', 'minato-hokage', 'naruto', 'naruto-genin',
     'naruto-kyuubi', 'naruto-shippuden', 'neji', 'orochimaru', 'orochimaru-som', 'rasa', 'sakura', 'sakura-academia', 'sakura-byakugou', 'sakura-shippuden',
     'sasuke', 'sasuke-academia', 'sasuke-rinnegan', 'sasuke-shippuden', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade', 'tsunade-byakugou', 'tsunade-hokage', 'zabuza', 'zaku',
-  ]);
+    ...expandedGestureForms.map(([id]) => id),
+  ].sort());
   for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
     const hero = HEROES.find(hero => hero.id === id);
     const art = handSealArt(hero.family, formAt(id).level);
@@ -164,7 +185,20 @@ test('folhas de Jiraiya, Orochimaru, Kabuto e Shikamaru aparecem nos gestos corr
       }
     }
   }
-  assert.equal(handSealArt('shikamaru', formAt('shikamaru-estrategista').level), undefined);
+});
+
+test('as novas evoluções usam gestos exclusivos para golpes, preparo de armas e controle', () => {
+  for (const [id, primary, secondary = [], alternate] of expandedGestureForms) {
+    const hero = HEROES.find(h => h.id === id);
+    const form = formAt(id).level;
+    const art = handSealArt(hero.family, form);
+    assert.equal(art.ultimate, true, id);
+    assert.equal(art.path, `/assets/shinobi-motion/${hero.family}-${form}-casting-v1.png`);
+    assert.equal(art.alternate?.gesture, alternate, id);
+    const gestures = hero.techniques.map(t => [t.name, handGestureForTechnique(hero.family, form, t)]);
+    assert.deepEqual(gestures.filter(([, gesture]) => gesture === true).map(([name]) => name).sort(), [...primary].sort(), id);
+    assert.deepEqual(gestures.filter(([, gesture]) => typeof gesture === 'string').map(([name]) => name).sort(), [...secondary].sort(), id);
+  }
 });
 
 test('Hiraishin, canto, Rashōmon e técnicas sábias selecionam o gesto da própria versão', () => {
@@ -249,9 +283,6 @@ test('as folhas Hyūga distinguem palmas, guarda do Byakugan e preparo do Kaiten
     const gestures = hero.techniques.filter(t => handGestureForTechnique(hero.family, level, t));
     assert.deepEqual(gestures.map(t => t.name).sort(), [...expected].sort(), id);
     assert.ok(gestures.every(t => t.school === 'Taijutsu'), id);
-  }
-  for (const family of ['neji', 'hinata', 'hanabi']) {
-    assert.equal(handSealArt(family, 15), undefined, family);
   }
 });
 

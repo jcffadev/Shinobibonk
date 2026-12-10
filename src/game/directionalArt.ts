@@ -150,8 +150,26 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'madara-15': true,
   'madara-30': true,
   'hashirama-20': true,
+  'choji-15': true,
+  'hanabi-15': true,
+  'hinata-15': true,
+  'hinata-30': true,
+  'ino-15': true,
+  'kankuro-15': true,
+  'kankuro-30': true,
+  'kiba-15': true,
+  'kushina-1': true,
+  'neji-15': true,
+  'sai-1': true,
+  'shikamaru-15': true,
+  'shikamaru-30': true,
+  'shino-15': true,
+  'shisui-1': true,
+  'temari-15': true,
+  'tenten-15': true,
+  'yamato-1': true,
 };
-type AlternateGesture = 'one-hand' | 'ash' | 'impact' | 'sword' | 'eye' | 'raikiri' | 'sage-focus' | 'ox';
+type AlternateGesture = 'one-hand' | 'ash' | 'impact' | 'sword' | 'eye' | 'raikiri' | 'sage-focus' | 'ox' | 'palm' | 'stitch';
 export type HandGesture = boolean | AlternateGesture;
 
 const CASTING_ALTERNATES: Readonly<Partial<Record<string, {
@@ -163,6 +181,12 @@ const CASTING_ALTERNATES: Readonly<Partial<Record<string, {
   'asuma-1': { techniques: ['Cinzas Ardentes'], gesture: 'ash', path: '/assets/shinobi-motion/asuma-1-ash-v1.png' },
   'jiraiya-20': { techniques: ['Modo Sábio'], gesture: 'sage-focus', path: '/assets/shinobi-motion/jiraiya-20-sage-v1.png' },
   'kabuto-30': { techniques: ['Muki Tensei'], gesture: 'ox', path: '/assets/shinobi-motion/kabuto-30-ox-v1.png' },
+  'neji-15': {
+    techniques: ['Punho Gentil', 'Palma de Ar', 'Cento e Vinte e Oito Palmas'],
+    gesture: 'palm',
+    path: '/assets/shinobi-motion/neji-15-palm-v1.png',
+  },
+  'shikamaru-15': { techniques: ['Costura das Sombras'], gesture: 'stitch', path: '/assets/shinobi-motion/shikamaru-15-bird-v1.png' },
   'sakura-30': {
     techniques: ['Impacto de Sakura', 'Ruptura do Solo', 'Golpe dos Cem Selos'],
     gesture: 'impact',
@@ -223,6 +247,24 @@ const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> =
   'madara-15': [], // A folha de selos é da Ultimate Tengai Shinsei.
   'madara-30': [], // O foco para o alto é da Ultimate Tsukuyomi Infinito.
   'hashirama-20': ['Estacas Mokuton', 'Raízes', 'Modo Sábio', 'Floresta Profunda'],
+  'choji-15': [], // A folha de impacto é da Ultimate Bombardeio da Borboleta.
+  'hanabi-15': ['Palma Veloz da Herdeira', 'Kaiten da Herdeira'],
+  'hinata-15': [],
+  'hinata-30': ['Punhos dos Leões Gêmeos'],
+  'ino-15': ['Transmissão da Aliança', 'Transferência de Mente em Dupla'],
+  'kankuro-15': ['Agulhas de Karasu', 'Mil Braços do Escorpião'],
+  'kankuro-30': ['Kuroari', 'Mil Braços do Escorpião'],
+  'kiba-15': [], // O selo cruzado prepara a Ultimate Lobo de Três Cabeças.
+  'kushina-1': ['Correntes de Selamento'],
+  'neji-15': ['Kaiten'],
+  'sai-1': ['Chōjū Giga: Leões de Tinta', 'Chōjū Giga: Ave de Tinta'],
+  'shikamaru-15': ['Possessão das Sombras', 'Prisão das Sombras'],
+  'shikamaru-30': ['Costura das Sombras', 'Prisão das Sombras', 'Possessão em Massa'],
+  'shino-15': ['Nuvem de Kikaichū', 'Prisão de Insetos'],
+  'shisui-1': ['Kotoamatsukami'],
+  'temari-15': ['Corte do Leque', 'Grande Vendaval', 'Lâminas Cruzadas', 'Dança da Foice'],
+  'tenten-15': [], // Dragões Gêmeos Ascendentes usa o preparo dos pergaminhos.
+  'yamato-1': ['Mokuton: Pilares de Contenção', 'Raízes', 'Mokuton: Prisão dos Quatro Pilares'],
 };
 
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */

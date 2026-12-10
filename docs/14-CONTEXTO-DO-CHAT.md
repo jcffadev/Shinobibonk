@@ -1,5 +1,13 @@
 # Contexto do chat do ShinobiBonk
 
+## Continuidade da fila completa
+
+> continue
+>
+> Continue toda sua fila
+
+O trabalho avançou pela arte do elenco e pela vegetação das vilas. Os testes offline cobrem a seleção das poses, a geometria do cenário e as verificações de missão. As conferências que dependem de jogar e medir a GPU continuam registradas na fila.
+
 ## 09/12/2026 · Continuidade das animações do elenco
 
 > continue

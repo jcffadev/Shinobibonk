@@ -7,7 +7,7 @@
 
 ## Codex · Resumo da fila
 
-1. **Arte em andamento.** São 59 das 117 versões com folhas próprias de conjuração ou execução de técnica. A primeira temporada já tem cobertura por versão, incluindo o Taijutsu de Lee e Guy. Continuar pelas 52 versões que usam o atlas de ação. **PENDENTE DE VALIDAÇÃO E2E.** Conferir em missão as vistas do Sasuke da Quarta Guerra e o sincronismo dos gestos de Madara, Hashirama, Minato, Jiraiya, Orochimaru e Kabuto com os efeitos das técnicas. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+1. **Arte em andamento.** São 77 das 117 versões com folhas próprias de conjuração ou execução de técnica. A primeira temporada já tem cobertura por versão, incluindo o Taijutsu de Lee e Guy. Continuar pelas 34 versões que usam o atlas de ação. **PENDENTE DE VALIDAÇÃO E2E.** Conferir em missão as vistas do Sasuke da Quarta Guerra e o sincronismo dos gestos dos lotes novos com os efeitos das técnicas. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
 2. **Elenco, cliques e animação em partida.** Conferir cartas com cursor preso e Tab, NPCs e monstros em rotação de câmera, corrida ao atacar, quedas até o selamento e as versões da Academia.
 3. **Combate e arenas em partida.** Conferir entrada e golpes das Bijū, efeitos de jutsus e fusões, Prova Chūnin e Hagoromo com C e X, incluindo a coleta e a saída. [Arenas](01-CAMERA-MAPAS-EVENTOS.md#arenas-de-evento--27112026) · [Efeitos](24-AUDITORIA-DE-EFEITOS.md).
 4. **Mapas e desempenho.** Vistoriar água e travessia nas quatro vilas, o mirante, escadas e telhados de Konoha e o FPS de GPU com a horda cheia.
@@ -18,7 +18,7 @@ O mapa de teste 3D permanece pausado. A arte do Jūbi espera o evento próprio. 
 
 ### Outros trabalhos
 
-- **Arte.** Revisar a cabaça na corrida frontal das versões de Gaara, completar as referências específicas da auditoria chibi e refinar a vegetação que ainda usa sprites. Os modelos de Teuchi e Shikamaru continuam como estudos externos.
+- **Arte.** Os quadros de corrida frontal e traseira dos três Gaaras já foram inspecionados e mostram a cabaça. Conferir com a câmera rodando em partida. Árvores de copa larga e pinheiros das vilas novas ganharam volume. Bambus e rochas continuam na fila gráfica. Completar as referências específicas da auditoria chibi. Os modelos de Teuchi e Shikamaru continuam como estudos externos.
 - **Gameplay e integração.** Medir a curva dos chefes no Final Swarm com builds fortes e no desafio tardio. Estressar persistência e coleta de drops e o fluxo Guardião → portal → Bijū → saída. A divisão entre Claude Code e Qwen está descrita abaixo.
 - **Publicação.** Validar a migração e o ranking hospedado com uma conta de teste, preparar verificação de partidas no servidor antes do ranking de equipes e fechar o instalador Windows. [Estado da publicação](development/RANKING-E-CLAS.md#publicação-online).
 
