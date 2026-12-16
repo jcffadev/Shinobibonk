@@ -81,6 +81,7 @@ import { scaledPassive, toolLevelOf, toolLevelMult, levelUpTool, HAGOROMO, HAGOR
 import { UNLOCK_MISSIONS, activeMission, missingRequirements } from '../game/unlockMissions';
 import { formAt, portraitRegion } from '../game/evolution';
 import { handGestureForTechnique, handSealArt, playerUltimateGesture } from '../game/directionalArt';
+import { castStyle, ultimateArt } from '../game/castMotion';
 import { NO_GROWTH, rollGrowth, growthText, SENJUTSU, hasSenjutsu, techniqueHitDamage, techniquePassiveMultiplier, setupNumbers, attackCooldown, BURN_CHANCE, POISON_CHANCE, techniqueCritical, techniqueDetail, techniqueProc, TECHNIQUE_SCALE, elementMultiplier, thornsDamage, aimedCenter, MELEE_IMPACT, type SkillGrowth } from '../game/combat';
 import type { Bonuses } from '../game/catalog';
 import { sizeReviewedJutsu } from './reviewedJutsuFx';
@@ -2203,7 +2204,12 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       const s=setupNumbers(t,g),current=activeSetups.find(a=>a.name===t.name);
       if(current&&!s.stack){current.remaining=s.duration;current.duration=s.duration;current.bonuses=s.bonuses;}
       else activeSetups.push({name:t.name,remaining:s.duration,duration:s.duration,bonuses:s.bonuses,sage:s.sage});
-      refreshStats();playerMotion.attack(false,undefined,false,undefined,handGestureForTechnique(familyOf(heroId),formAt(heroId).level,t));addRing(player.position,t.color,1);addRing(player.position,t.color,.6);if(!hiddenEffects)particles.aura(t,player.position,true);playTechniqueSound(t,false,heroId);return true;
+      refreshStats();
+      const gesture=handGestureForTechnique(familyOf(heroId),formAt(heroId).level,t);
+      const style=gesture?undefined:castStyle(t.name);
+      if(style&&!hiddenEffects)particles.gesture(style,t,player.position,v1,0);
+      playerMotion.attack(false,undefined,false,undefined,gesture,undefined,undefined,style);
+      addRing(player.position,t.color,1);addRing(player.position,t.color,.6);if(!hiddenEffects)particles.aura(t,player.position,true);playTechniqueSound(t,false,heroId);return true;
     }
     function disposeShadowClone(clone:(typeof shadowClones)[number]){
       clone.sprite.removeFromParent();clone.sprite.material.dispose();clone.motion?.dispose();clone.disguise?.dispose();
@@ -2354,8 +2360,15 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
         // Agulhas de Karasu usam Taijutsu para o dano e os dedos do marionetista para a pose.
         const physicalPose=t.school==='Taijutsu'&&!gesture;
         const pose=physicalPose ? kick?'kick':'punch' : undefined;
+        const family=familyOf(casterId);
+        const style=gesture||academyContact||family==='lee'||family==='guy'?undefined:castStyle(t.name);
+        if(style&&!hiddenEffects){
+          const release=instant ? 0 : academyThrow ? .12 : projectile ? 0 :
+            (t.school==='Taijutsu'?IMPACT_DELAY.Taijutsu:IMPACT_DELAY.other)/Math.max(.3,stats.projectileSpeed);
+          particles.gesture(style,t,origin,direction,release);
+        }
         motion?.attack(!academyContact&&(physicalPose||academyThrow),direction.dot(v2)<0,false,pose,gesture,direction.dot(v1)>.001,
-          t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)));
+          t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)),style);
       }
       if(!ally)playTechniqueSound(t,false,casterId);return true;
     }
@@ -2594,8 +2607,9 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
           const family=familyOf(version), form=formAt(version).level;
           const defaultSeal=cast.technique.name.includes('Bunshin')||handGestureForTechnique(family,form,cast.technique);
           const ultimateGesture=cast.ultimate?handSealArt(family,form)?.ultimate:undefined;
-          const seal=ultimateGesture??defaultSeal;
-          motion.attack(false,left,cast.ultimate,pose,seal,back,cast.total/(enemy.bossAttackRate??1));
+          const seal=cast.ultimate && ultimateArt(family,form) ? false : ultimateGesture??defaultSeal;
+          motion.attack(false,left,cast.ultimate,pose,seal,back,cast.total/(enemy.bossAttackRate??1),
+            !cast.ultimate && !seal && !pose ? castStyle(cast.technique.name) : undefined);
         }else if(motion&&striking&&!sprite.userData.striking){
           const pose=['lee','guy'].includes(familyOf(enemy.heroId??''))?'kick':undefined;
           motion.attack(false,left,false,pose,false,back);

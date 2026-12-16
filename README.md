@@ -1,5 +1,7 @@
 # ShinobiBonk
 
+As nove Ultimates que ainda recorriam ao ataque comum receberam folhas próprias. A [revisão por técnica](docs/development/COBERTURA-DE-VISTAS.md#revisão-por-técnica) identifica os gestos e as 275 ações que compartilham desenhos por versão.
+
 O Monte Hokage tem cinco rostos em relevo e acesso jogável ao mirante. A água das quatro vilas usa cor local e marcas de contato. O C sorteia um desafio do Hagoromo e o X gasta três chaves para invocar dois chefes reforçados com saque de seis itens. [Cenário e eventos](docs/01-CAMERA-MAPAS-EVENTOS.md#água-monte-hokage-e-hagoromo--02122026).
 
 Nas escolhas em missão, clique na carta visível para confirmar. O teclado tem uma proteção breve ao abrir a oferta. Os NPCs mantêm a animação ambiente durante os diálogos.

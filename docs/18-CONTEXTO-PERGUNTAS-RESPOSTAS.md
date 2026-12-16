@@ -771,7 +771,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** A cobertura inicial chegou a todas as 117 versões. As árvores, os pinheiros, os bambus e as rochas das vilas novas usam malhas fixas. A revisão por código cobre o cenário, o elenco e os fluxos de missão. [Fila](13-PENDENCIAS-PARA-CONTINUAR.md).
 
+### 16/12/2026 · Ultimates e revisão das ações
+
+**P:** Avançar pelas nove Ultimates e, em seguida, pelas 275 ações compartilhadas.
+
+**R:** As nove usam folhas próprias e as 275 combinam os quadros da versão com quinze grupos de movimento e partículas. [Cobertura](development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
+
 ## 5. Estado atual do projeto
+
+- **16/12/2026.** A revisão das 117 Ultimates inclui nove novos atlas. As 275 ações revisadas reutilizam a arte de ataque da versão.
 
 - As 117 versões do elenco têm folha própria para pelo menos uma técnica ou para Taijutsu. A cabaça de Gaara aparece na revisão offline de frente e costas. O teste de GPU e a conferência visual em missão continuam pendentes.
 

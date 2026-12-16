@@ -1,5 +1,13 @@
 # Contexto do chat do ShinobiBonk
 
+## 16/12/2026 · Execução das Ultimates e dos golpes compartilhados
+
+> Pode seguir com toda a fila, começando pelas 9 ultimates e depois revisando as 275 habilidades que ainda estão com animações genéricas.
+>
+> Continue o trabalho
+
+As nove folhas têm 72 quadros. Na conferência foram ajustados o rosto de Sasuke, o recorte da esfera do Kyūbi e os pivôs de quatro versões. Os 275 espaços de kit cobrem 101 nomes. Os desenhos existentes foram mantidos e a execução foi separada em 15 grupos de ritmo e efeitos. A prévia local apresenta as folhas e a relação de técnicas por grupo. Permanecem na fila as verificações visuais e de GPU em partida.
+
 ## 16/12/2026 · Retomada da arte e do cenário
 
 > Olhe seus arquivos e veja o que estavamos fazendo, o que temos em fila

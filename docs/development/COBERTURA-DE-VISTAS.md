@@ -186,10 +186,26 @@ As folhas das últimas 34 versões somam 272 quadros. O cadastro `CASTING_FORMS`
 
 Em 16/12/2026, `node scripts/audit-cast-poses.mjs` consultou os quatro espaços do kit e a Ultimate de cada uma das 117 versões. A opção `--json` emite uma entrada por versão e golpe. Técnicas compartilhadas contam uma vez por versão. A tabela descreve a escolha da pose do jogador parado. Efeitos de impacto, técnicas aprendidas fora do kit e transições em partida exigem conferência separada.
 
-| Grupo | Gesto principal | Gesto alternativo | Golpe de Taijutsu em folha própria | Ação da versão | Total |
-|---|---:|---:|---:|---:|---:|
-| Técnicas do kit | 152 | 15 | 26 | 275 | 468 |
-| Ultimates | 101 | 0 | 7 | 9 | 117 |
+| Grupo | Gesto principal | Gesto alternativo | Taijutsu | Ação da versão | Folha de Ultimate | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Técnicas do kit | 152 | 15 | 26 | 275 | 0 | 468 |
+| Ultimates | 101 | 0 | 7 | 0 | 9 | 117 |
+
+Os arquivos `{família}-{nível}-ultimate-v1.png` em `public/assets/shinobi-motion` têm quatro colunas e duas linhas. O controlador usa o arquivo da versão na Ultimate e mantém as folhas anteriores nos golpes comuns. A primeira linha mostra o ator em três quartos de frente e a segunda de costas.
+
+| Versão | Ação |
+|---|---|
+| Sasuke Genin | Leva a mão ao pescoço e se abaixa com a marca do selo |
+| Kakashi Jōnin | Ergue a bandana para o Kamui |
+| Itachi ANBU | Aponta e concentra o olhar |
+| Itachi Akatsuki | Conduz a lâmina de Totsuka |
+| Zabuza | Abaixa a guarda e avança na névoa |
+| Kabuto | Ajusta os óculos e corta com a mão revestida de chakra |
+| Naruto Genin | Assume a postura da raposa |
+| Naruto Shippuden | Eleva e lança o Rasenshuriken |
+| Naruto Kyūbi | Forma a esfera escura com pás douradas e a lança |
+
+Os 275 espaços compartilham 101 nomes. `castMotion.ts` controla a duração relativa de cada desenho por grupo. Os acentos de lançamento em `particleFx.ts` respeitam a qualidade e a tecla H. A arte de ataque da forma permanece compartilhada. A auditoria em JSON expõe o campo `style` para cada um desses espaços.
 
 A ação da versão inclui os arremessos de Kunai Tática e Shuriken. A categoria Taijutsu inclui os dois golpes de contato e a Ultimate de Sakura Academia, além das seis versões de Lee e Guy. O Kage Bunshin do Genin usa o selo de sua fileira e a versão de quem lançou para os clones.
 

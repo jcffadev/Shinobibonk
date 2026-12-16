@@ -1,6 +1,7 @@
 // Mapeamento do kit base. Não mede o efeito em cena nem as técnicas herdadas.
 import { HEROES } from '../src/game/heroes.ts';
 import { formAt } from '../src/game/evolution.ts';
+import { castStyle, ultimateArt } from '../src/game/castMotion.ts';
 import { actionArt, handGestureForTechnique, handSealArt, playerUltimateGesture } from '../src/game/directionalArt.ts';
 
 const entries = [];
@@ -10,12 +11,14 @@ for (const { id, family, techniques, ultimate } of HEROES) {
   const art = handSealArt(family, level);
   const record = (name, special, gesture) => {
     const academyStrike = action?.strikePath && (special || ['Chute Ascendente', 'Shannaro!'].includes(name));
-    const pose = academyStrike || action?.kind === 'taijutsu' ? 'taijutsu'
+    const specialSheet = special && ultimateArt(family, level);
+    const pose = specialSheet ? 'ultimate' : academyStrike || action?.kind === 'taijutsu' ? 'taijutsu'
       : !gesture || !art ? 'acao'
       : gesture === true ? 'principal' : 'alternativa';
-    const path = academyStrike ? action.strikePath : pose === 'alternativa' ? art.alternate.path
-      : pose === 'principal' ? art.path : pose === 'taijutsu' ? action.path : undefined;
-    entries.push({ id, name, special, pose, path });
+    const path = specialSheet || (academyStrike ? action.strikePath : pose === 'alternativa' ? art.alternate.path
+      : pose === 'principal' ? art.path : pose === 'taijutsu' ? action.path : undefined);
+    const style = pose === 'acao' ? castStyle(name) : undefined;
+    entries.push({ id, name, special, pose, path, style });
   };
   for (const technique of techniques) {
     record(technique.name, false, handGestureForTechnique(family, level, technique));
@@ -35,7 +38,7 @@ if (process.argv.includes('--json')) {
   const review = new Map();
   for (const { id, name, special, pose } of entries) {
     if (pose !== 'acao') continue;
-    const key = special ? name + ' (Ultimate)' : name;
+    const key = special ? name + ' (Ultimate)' : name + ' [' + (castStyle(name) ?? 'revisar') + ']';
     if (!review.has(key)) review.set(key, []);
     review.get(key).push(id);
   }

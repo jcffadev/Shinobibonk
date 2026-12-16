@@ -6,6 +6,7 @@ import { runningArt, runningRow } from '../game/runningArt';
 import { ACTOR_SCALE } from '../game/worldScale';
 import { familyOf } from '../game/heroes';
 import { HURT_BLINK, hurtColor } from '../game/damageFeedback';
+import { castFrameAt, ultimateArt, ultimateCenter, type CastStyle } from '../game/castMotion';
 
 export function movementFacing(vertical:number,horizontal:number){
   return { back: vertical > .001, left: horizontal < -.001, diagonal: Math.abs(vertical) > .32 && Math.abs(horizontal) > .32 };
@@ -29,7 +30,7 @@ export function stableFacing(holder: { facing?: FacingMemory }, vertical: number
 }
 
 export type StrikePose = 'punch' | 'kick';
-type Strike = { castSeconds?:number; weapon: boolean; left?: boolean; special: boolean; pose?: StrikePose; seal: HandGesture; back?: boolean };
+type Strike = { castSeconds?:number; weapon: boolean; left?: boolean; special: boolean; pose?: StrikePose; seal: HandGesture; back?: boolean; style?: CastStyle };
 /** Fração do golpe a partir da qual um novo ataque pode encadear. Antes disso o pedido fica na fila (o mais recente vence)
  *  e começa assim que a soltura (3º quadro) terminou de aparecer; assim, com velocidade de ataque alta, o golpe nunca
  *  reinicia no quadro de preparação nem fica piscando. A Ultimate entra na hora. */
@@ -185,6 +186,10 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
   let acrobaticsSheet:ReturnType<typeof acrobaticsArt>;
   let acrobaticsMap:THREE.Texture|undefined;
   let sealSheet: ReturnType<typeof handSealArt>;
+  let specialPath: string | undefined;
+  let specialMap: THREE.Texture | undefined;
+  let specialCenter = .5;
+  let style: CastStyle | undefined;
   let cardinalSheet: ReturnType<typeof cardinalWalkArt>,sideSheet: ReturnType<typeof lateralWalkArt>;
   let cardinalMap: THREE.Texture|undefined,sideMap: THREE.Texture|undefined;
   let sealMap: THREE.Texture | undefined, alternateSealMap: THREE.Texture | undefined;
@@ -219,6 +224,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
     throwingWeapon = next.weapon;
     strike = next.pose;
     handSign = next.seal;
+    style = next.style;
     strikeBack = next.back ?? rear;
     strikeLeft = next.left ?? mirror;
   };
@@ -229,9 +235,9 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
   }) : null;
   const trailHistory: THREE.Vector3[] = [];
   return {
-    attack: (weapon = false, left?: boolean, special = false, pose?: StrikePose, seal: HandGesture = false, back?: boolean, castSeconds?:number) => {
+    attack: (weapon = false, left?: boolean, special = false, pose?: StrikePose, seal: HandGesture = false, back?: boolean, castSeconds?:number, style?: CastStyle) => {
       if (ultimate && attack > 0 && !special) return;
-      const next: Strike = { weapon, left, special, pose, seal, back, castSeconds };
+      const next: Strike = { weapon, left, special, pose, seal, back, castSeconds, style };
       // Golpe em andamento e ainda antes do ponto de encadeamento: não reinicia, guarda o pedido.
       if (!special && attack > 0 && 1 - attack / attackDuration < CHAIN_AT) { queued = next; return; }
       begin(next);
@@ -258,6 +264,9 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         acrobaticsSheet=acrobaticsArt(family,form);
         acrobaticsMap=acrobaticsSheet&&sheetTexture(acrobaticsSheet.path);
         sealSheet = handSealArt(family, form);
+        specialPath = ultimateArt(family, form);
+        specialCenter = ultimateCenter(family, form);
+        specialMap = specialPath ? sheetTexture(specialPath) : undefined;
         cardinalSheet=cardinalWalkArt(family,form);
         sideSheet=lateralWalkArt(family,form);
         cardinalMap=cardinalSheet&&sheetTexture(cardinalSheet.path);
@@ -287,7 +296,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       const walkAtlas = diagonalInput && diagonal?.image ? diagonal : walk;
       const walking = academy && state === 'walk' && walkAtlas?.image;
       if (casting && throwing) {
-        const frame = throwingWeapon ? Math.min(3, Math.floor((.25 - attack) / .06)) : attack > .08 ? 2 : 3;
+        const frame = style ? castFrameAt(attackProgress, style) : throwingWeapon ? Math.min(3, Math.floor((.25 - attack) / .06)) : attack > .08 ? 2 : 3;
         frameShown = frame;
         throwing.repeat.x = mirror ? -.25 : .25;
         throwing.offset.x = (frame + Number(mirror)) / 4;
@@ -325,7 +334,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       if (useAsuma && asuma) {
         const frame = state === 'walk' ? (rear ? 4 : 0) + Math.floor(stepTime * 11) % 4
           : state === 'jump' ? 8 : state === 'dash' ? 9 : state === 'hurt' ? 10
-          : state === 'ultimate' ? 15 : throwingWeapon ? Math.min(14, 12 + Math.floor((.25 - attack) / .08)) : 11;
+          : state === 'ultimate' ? 15 : throwingWeapon ? 12 + Math.min(2,castFrameAt(attackProgress,style)) : 11;
         frameShown = frame % 4;
         if (state === 'walk') rowShown = Number(rear);
         asuma.repeat.set(mirror ? -.25 : .25, .25);
@@ -338,15 +347,16 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       // (pain-1-action-v3.png) já tem a pose (fileira 2 frente / fileira 3 costas, quadro 0); seguramos
       // esse quadro durante o cast todo (receita do Gaara) e somamos um arco de elevação (0 → pico → 0).
       const painUltimate = family === 'pain' && ultimate && state === 'ultimate';
+      const customUltimate = state === 'ultimate' && !handSign && !!specialMap?.image;
       const useAlternateGesture = sealSheet?.alternate?.gesture === handSign;
-      const activeSealMap = useAlternateGesture ? alternateSealMap : sealMap;
-      const useSeal = attacking && handSign && !throwingWeapon && !strike && !!activeSealMap?.image;
+      const activeSealMap = customUltimate ? specialMap : useAlternateGesture ? alternateSealMap : sealMap;
+      const useSeal = attacking && (customUltimate || handSign) && !throwingWeapon && !strike && !!activeSealMap?.image;
       if (useSeal && activeSealMap && sealSheet) {
-        const directional = sealSheet.directional === true;
-        const rows = sealSheet.rows ?? 4;
-        const leftRow = mirror ? sealSheet.leftRow : undefined;
+        const directional = customUltimate || sealSheet.directional === true;
+        const rows = customUltimate ? 2 : sealSheet.rows ?? 4;
+        const leftRow = !customUltimate && mirror ? sealSheet.leftRow : undefined;
         const flip = mirror && leftRow === undefined;
-        const row = (leftRow ?? sealSheet.row) + (directional ? Number(rear) : 0);
+        const row = (customUltimate ? 0 : leftRow ?? sealSheet.row) + (directional ? Number(rear) : 0);
         const frame = directional ? Math.min(3, Math.floor(attackProgress * 4)) : (rear ? 2 : 0) + Number(attackProgress >= .22);
         frameShown = frame;
         rowShown = Number(rear);
@@ -368,7 +378,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         const progress = attackProgress;
         const castFrame = painUltimate
           ? 0 : family === 'gaara' && (ultimate || handSign) && progress >= .35 && progress < .84
-          ? 2 : Math.min(3, Math.floor(progress * 4));
+          ? 2 : castFrameAt(progress, style);
         const separateAcrobatics = rearAcrobatics || directionalAcrobatics || 'separateAcrobatics' in poseSheet;
         const frame = state === 'jump' ? (separateAcrobatics ? Math.min(3,Math.floor(jumpProgress*4)) : Number(jumpProgress > .22 && jumpProgress < .77))
           : state === 'dash' ? (separateAcrobatics ? Math.min(3,Math.floor(slideProgress*4)) : 2 + Number(slideProgress > .7)) : castFrame;
@@ -390,7 +400,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         poseMap.offset.set((frame + Number(flip)) / 4, (rows-1-row)/rows);
       }
       if (useDirection && directionMap && directionSheet && (!useAction || directionMap!==poseMap)) {
-        const frame = directedCast ? Math.min(3, Math.floor(attackProgress * 4))
+        const frame = directedCast ? castFrameAt(attackProgress, style)
           : state==='jump' ? (jumpProgress<.24||jumpProgress>.76?0:2) : state==='dash' ? (slideProgress<.72?2:1) : Math.floor(stepTime * 10) % 4;
         if (!useSeal && !useAction) frameShown = frame;
         // Rodada 55 — a diagonal para longe da câmera (W+A / W+D) também usa a fileira de COSTAS. Antes a diagonal
@@ -403,12 +413,12 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         directionMap.offset.set((frame + Number(flip)) / 4, (directionSheet.rows - 1 - row) / directionSheet.rows);
       }
       const usesSheet = useExact || useSeal || useAsuma || useAction || useDirection || !!casting || !!walking;
-      const sealPath = useAlternateGesture ? sealSheet?.alternate?.path : sealSheet?.path;
+      const sealPath = customUltimate ? specialPath : useAlternateGesture ? sealSheet?.alternate?.path : sealSheet?.path;
       posePath = useExact ? exactSheet!.path : useSeal ? sealPath! : useAsuma ? ASUMA_ATLAS : useAction ? (useStrike ? strikePath! : poseSheet!.path) : useDirection ? directionSheet!.path
         : casting ? '/assets/naruto-academia-throw-v1.png' : walking ? (walkAtlas === diagonal ? '/assets/naruto-academia-diagonal-v1.png' : '/assets/naruto-academia-walk-v1.png') : '';
       sprite.material.map = useExact ? exactMap! : useSeal ? activeSealMap! : useAsuma ? asuma : useAction ? poseMap! : useDirection ? directionMap! : casting ? throwing : walking ? walkAtlas : idleMap;
       // O leque aberto ocupa espaço ao lado de Temari. O pivô acompanha o corpo no recorte espelhado.
-      const castCenterX = useSeal ? sealSheet?.centerX : undefined;
+      const castCenterX = customUltimate && useSeal ? specialCenter : useSeal ? sealSheet?.centerX : undefined;
       sprite.center.x = castCenterX === undefined ? idleCenterX : mirror ? 1 - castCenterX : castCenterX;
       sprite.material.alphaTest = usesSheet ? .55 : .18;
       // A passada do golpe em movimento usa a mesma frequência dos quadros de caminhada (10 quadros/s, ciclo de 4).

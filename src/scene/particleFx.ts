@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { CastStyle } from '../game/castMotion';
 import type { Element, Technique } from '../game/heroes';
 /** Gelo usa por enquanto o visual de Água (a arte própria de gelo fica com o Codex). */
 const look = (e: Element): Element => e === 'Gelo' ? 'Água' : e;
@@ -620,6 +621,54 @@ export function createParticleFx(scene: THREE.Scene, ground: (x: number, z: numb
     }
   }
 
+  // Acento curto junto ao lançador. O alcance e o impacto continuam na simulação.
+  function gesture(style: CastStyle, t: Technique, origin: THREE.Vector3, dir: THREE.Vector3, delay: number) {
+    if (hidden) return;
+    const p = paletteOf(t), dx = dir.x, dz = dir.z;
+    const x = origin.x, z = origin.z, y = origin.y;
+    const low = style === 'ground' || style === 'slam';
+    const eye = style === 'gaze';
+    const height = low ? gy(x,z) + .045 : y + (eye ? .23 : style === 'breath' ? .14 : 0);
+    if (low || eye || style === 'palm') {
+      const r = low ? 0 : eye ? .15 : .46;
+      emit(true,x+dx*r,height,z+dz*r,0,0,0,.19,.09,low?1.35:eye?.38:.64,p.core,.87,p.mid,0,RING,low?GROUND:BILL,delay);
+      if(eye) return;
+    }
+    const count = N(style === 'throw' ? 2 : style === 'fan' ? 3 : 6);
+    for (let k=0;k<count;k++) {
+      const f=(k+.5)/count, a=f*Math.PI*2;
+      let side=0, forward=.24, up=0, vs=0, vf=0, vy=0, lag=0;
+      switch (style) {
+        case 'slash': case 'kick': case 'wave': {
+          const angle=(f-.5)*(style==='kick'?3.7:2.5);
+          side=Math.sin(angle)*.52; forward=Math.cos(angle)*.52;
+          up=style==='slash'?(.5-f)*.56:style==='kick'?-.12:0;
+          vf=style==='wave'?3:1; vs=side*2; lag=f*.068; break;
+        }
+        case 'ground': case 'slam':
+          side=Math.sin(a)*.32; forward=Math.cos(a)*.32;
+          vy=style==='ground'?2.5:1; vs=side*5; vf=forward*5; break;
+        case 'aura': case 'spiral': case 'gravity': {
+          const radius=style==='aura'?.42:style==='gravity'?.55:.19;
+          side=Math.cos(a)*radius; up=Math.sin(a)*radius;
+          if(style==='aura'){forward=up;up=-.28;vy=3.6;}
+          else if(style==='gravity'){vs=-side*6;vy=-up*6;}
+          else {vs=-up*9;vy=side*9;vf=1.5;}
+          break;
+        }
+        case 'bind': side=(f-.5)*.68; vs=-side*5; vf=3; break;
+        case 'breath': side=(f-.5)*.12; vs=side*18; vy=Math.sin(a); vf=3; break;
+        case 'fan': case 'throw': case 'thrust': case 'palm':
+          side=(f-.5)*(style==='fan'?.45:.15); vs=style==='fan'?side*6:0;
+          vf=style==='thrust'?5:3; up=Math.sin(a)*.07; break;
+      }
+      emit(true,x+dx*forward-dz*side,height+up,z+dz*forward+dx*side,
+        dx*vf-dz*vs,vy,dz*vf+dx*vs,.16,.095,.018,p.core,.9,p.mid,0,
+        style==='breath'?FLAME:style==='slash'?BLADE:SPARK,BILL,delay+lag);
+      if(style==='slash') rot(-f*1.8);
+    }
+  }
+
   const trailAcc = new WeakMap<object, number>();
   /** Rastro contínuo dos projéteis (chamado por quadro, sem alocação além do acumulador por tiro). */
   function trail(t: Technique, key: object, pos: THREE.Vector3, dir: THREE.Vector3, radius: number, dt: number, head: boolean) {
@@ -701,6 +750,6 @@ export function createParticleFx(scene: THREE.Scene, ground: (x: number, z: numb
   function dispose() { scene.remove(add.mesh, norm.mesh); add.dispose(); norm.dispose(); }
   const stats = () => ({ additive: add.count, normal: norm.count, capacity: add.cap + norm.cap, emitted, recentImpacts, density });
 
-  return { cast, footprint, windup, trail, impact, aura, explosion, update, setHidden, clear, dispose, stats, emitRaw: emit,
+  return { cast, footprint, windup, gesture, trail, impact, aura, explosion, update, setHidden, clear, dispose, stats, emitRaw: emit,
     lastAxis: (x: number, y: number, z: number) => axis(x, y, z), lastStretch: stretch, isHidden: () => hidden };
 }

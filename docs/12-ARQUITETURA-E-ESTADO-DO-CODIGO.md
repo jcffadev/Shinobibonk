@@ -1,5 +1,7 @@
 # Arquitetura e estado do código
 
+`src/game/castMotion.ts` associa a forma ao atlas de Ultimate e a técnica ao ritmo de execução. `playerMotion.ts` mantém o ritmo do golpe na fila e restaura o pivô ao sair da pose. `particleFx.ts` usa o conjunto de partículas já alocado. [Auditoria](development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
+
 Em 02/12/2026, `hokageMountain.ts` passou a montar a malha fechada do monumento com relevo, textura e base ajustada ao terreno. `water.ts` fornece uma paleta e o shader da água, e `terrainArt.ts` mistura leito e margem. O HUD usa `countEnemiesInView` para o enquadramento e o comprimento de `enemyList` para o total. `hagoromoTraining.ts` concentra o saque e o reforço do desafio duplo. `combat.ts` dá pesos próprios à qualidade das cartas de técnica e pílula.
 
 Em 02/12/2026, `playerMotion.ts` recebeu prioridade de corrida para o jogador em `GameCanvas.tsx`. `techniqueEffects.ts` conserva animadores de quadros ao usar o cache e usa a arte de invocação apenas nas técnicas correspondentes. `bijuuImpact.ts` reaproveita as medidas de cone, V e anel dos avisos de chefe. `missionNpcs.ts` obtém a altura da Oficina dos Sapos de `worldScale.ts`.

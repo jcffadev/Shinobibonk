@@ -44,6 +44,8 @@ Leia `AGENTS.md`, `src/scene/GameCanvas.tsx`, `src/scene/playerMotion.ts` e `src
 
 ## Validação
 
+- Para uma Ultimate com pose diferente do kit, registre a versão em `ultimateArt`, confira o pivô em `ultimateCenter` e teste as duas orientações de cada vista. Para técnicas com quadros de ação compartilhados, confirme o grupo em `castMotion.ts`, o efeito com H ligado e desligado e o instante do impacto. Conte desenhos dedicados e ritmos compartilhados separadamente.
+
 - Rode `node scripts/audit-cast-poses.mjs` ao alterar gestos ou kits. Use `--json` para conferir cada versão. Valide os pés e o pivô espelhado em `tests/selos.test.mjs` e `tests/movimento.test.mjs`. Quando um acessório ultrapassar o chão, ancore na sola e reserve margem para o acessório. Confira o gesto da técnica mesmo se a escola de dano for Taijutsu.
 
 - Cubra as oito direções em caminhada, pulo e dash. Para novas folhas e na revisão do elenco, iguale a cobertura e a quantidade de quadros por ação ao padrão acordado. Preserve as poses próprias de Lee, Guy e Gaara. A pose de dash para cima precisa mostrar as costas. Espelhar uma pose resolve esquerda/direita quando a arte é compatível. Registre separadamente toda vista ou fase que ainda depende de arte.

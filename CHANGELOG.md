@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 16/12/2026 · Nove Ultimates e revisão das 275 ações compartilhadas
+
+- Passaram os 478 testes em 68 arquivos, TypeScript, regras e build. O ensaio isolado de 1.600 chamadas simultâneas de lançamento liberou todas as partículas após 60 passos de 1/60 s. Com H ativo, outras 1.600 chamadas não emitiram partículas. O ensaio não mede FPS.
+
+- Sasuke Genin, Kakashi Jōnin, Itachi ANBU e Akatsuki, Zabuza, Kabuto e Naruto Genin, Shippuden e Kyūbi receberam 72 quadros de Ultimate. Os recortes têm duas vistas, com espelhamento e ajuste do pivô.
+- A auditoria identifica 101 nomes em 275 espaços do kit. Quinze grupos definem a cadência dos quadros de ação e os efeitos de lançamento do jogador e dos ajudantes. A preparação dos chefes usa a cadência durante o tempo de aviso. Dano, chance, alcance e recarga permanecem iguais.
+- O teste offline lê os novos arquivos, verifica a vista acionada e a prioridade da corrida, percorre os 275 casos e testa o limite de partículas e o modo oculto. **PENDENTE DE VALIDAÇÃO E2E.** Conferir o sincronismo em partida e medir a GPU com a horda cheia.
+
 ## 16/12/2026 · Técnicas do elenco e cenário natural das vilas
 
 - Pain, Nagato e outras oito versões da Akatsuki receberam folhas de execução própria. Os quadros cobrem a abertura do Shinra Tensei, a concentração do Kamui, a manipulação de argila, papel e marionetes, entre outros gestos.

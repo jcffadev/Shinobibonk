@@ -424,6 +424,6 @@ test('Guardião e Mega Elite iniciam a pose quando abre a preparação da técni
   const canvas = fs.readFileSync(new URL('../src/scene/GameCanvas.tsx', import.meta.url), 'utf8');
   assert.match(canvas, /const previousCast=enemy\.boss\?\.cast;\s*const casting=enemy\.boss\?bossCombat\.update/);
   assert.match(canvas, /if\(motion&&cast&&cast!==previousCast\)\{/);
-  assert.match(canvas, /motion\.attack\(false,left,cast\.ultimate,pose,seal,back,cast\.total\/\(enemy\.bossAttackRate\?\?1\)\)/);
+  assert.match(canvas, /motion\.attack\(false,left,cast\.ultimate,pose,seal,back,cast\.total\/\(enemy\.bossAttackRate\?\?1\),/);
   assert.doesNotMatch(canvas, /cast\.windup<=\.2/);
 });
