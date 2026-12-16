@@ -765,9 +765,15 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** Foram integradas folhas próprias para mais versões do elenco e árvores de copa larga e pinheiros com malhas fixas. A revisão por código cobre o cenário, o elenco e os fluxos de missão. [Fila](13-PENDENCIAS-PARA-CONTINUAR.md).
 
+### 16/12/2026 · Retomada do lote de 34 versões
+
+**P:** Rever o estado das duas cópias e seguir com a fila.
+
+**R:** A cobertura inicial chegou a todas as 117 versões. As árvores, os pinheiros, os bambus e as rochas das vilas novas usam malhas fixas. A revisão por código cobre o cenário, o elenco e os fluxos de missão. [Fila](13-PENDENCIAS-PARA-CONTINUAR.md).
+
 ## 5. Estado atual do projeto
 
-- O elenco completo tem 77 versões com folhas dedicadas. A cabaça de Gaara aparece na revisão offline de frente e costas. O teste de GPU e a conferência visual em missão continuam pendentes.
+- As 117 versões do elenco têm folha própria para pelo menos uma técnica ou para Taijutsu. A cabaça de Gaara aparece na revisão offline de frente e costas. O teste de GPU e a conferência visual em missão continuam pendentes.
 
 - **09/12/2026 · Elenco.** São 59 versões com folhas de conjuração ou execução dedicadas. A conferência visual em missão segue pendente.
 

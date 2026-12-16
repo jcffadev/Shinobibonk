@@ -493,24 +493,29 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
   }
 });
 
-test('conjuração mostra os quatro quadros em cada vista e preserva corrida e golpes', t => {
+test('conjuração mostra os quatro quadros em cada vista e preserva corrida e golpes', async t => {
+  const { handSealArt } = await load('/src/game/directionalArt.ts');
+  const { formAt } = await load('/src/game/evolution.ts');
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
-  const centers = { temari: 32 / 104, kiba: 39 / 104 };
-  for (const id of ['tsunade-hokage', 'rasa', 'sasuke', 'jiraiya', 'orochimaru', 'kabuto', 'shikamaru', 'ino', 'kurenai', 'temari', 'kankuro', 'shino', 'dosu', 'zaku', 'kin', 'tenten', 'choji', 'kiba', 'iruka', 'neji', 'hinata', 'hanabi', 'hiashi', 'sakura', 'asuma', 'sakura-shippuden', 'sakura-byakugou', 'tsunade', 'tsunade-byakugou', 'sasuke-shippuden', 'kakashi-hokage', 'kakashi-dms']) {
+  const centers = { temari: 32 / 104, kiba: 39 / 104, juzo: 36 / 104, suigetsu: 29 / 104,
+    'raikage-quarto': 46 / 104, 'raikage-terceiro': 46 / 104 };
+  for (const {id, family} of HEROES) {
+    const art = handSealArt(family, formAt(id).level);
+    if (!art?.path.endsWith('-casting-v1.png') || art.rows !== 2) continue;
     const center = centers[id] ?? .5;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
     const motion = M.createPlayerMotion(new THREE.Scene(), sprite, id, false, 1, true);
     const update = (dt, moving = false) => motion.update(dt, 0, 1, 1, moving, false, false, 1, 0, false, false, 0, 0);
-    for (const rear of [false, true]) {
-      motion.attack(false, rear, true, undefined, true, rear, .4);
+    for (const rear of [false, true]) for (const left of [false, true]) {
+      motion.attack(false, left, true, undefined, true, rear, .4);
       for (let frame = 0; frame < 4; frame++) {
         update(frame === 0 ? .05 : .1);
-        assert.match(motion.atlas(), /-casting-v1\.png$/, id);
+        assert.equal(motion.atlas(), art.path, id);
         assert.equal(motion.debug().row, Number(rear), id);
         assert.equal(motion.debug().frame, frame, id);
         assert.equal(sprite.material.map.offset.y, rear ? 0 : .5, id);
-        assert.equal(sprite.material.map.offset.x, (frame + Number(rear)) / 4, id);
-        assert.equal(sprite.center.x, rear ? 1 - center : center, id);
+        assert.equal(sprite.material.map.offset.x, (frame + Number(left)) / 4, id);
+        assert.equal(sprite.center.x, left ? 1 - center : center, id);
       }
     }
     motion.attack(false, false, true, undefined, true, false, .4);
@@ -526,6 +531,32 @@ test('conjuração mostra os quatro quadros em cada vista e preserva corrida e g
     }
     motion.dispose();
   }
+});
+
+test('Kage Bunshin do Genin usa selo em cruz e mantém a versão do lançador nos clones', async t => {
+  const { handGestureForTechnique, handSealArt } = await load('/src/game/directionalArt.ts');
+  const { formAt } = await load('/src/game/evolution.ts');
+  const hero = HEROES.find(h => h.id === 'naruto-genin');
+  const form = formAt(hero.id).level;
+  const clone = hero.techniques.find(tech => tech.name === 'Kage Bunshin');
+  assert.equal(clone.school, 'Taijutsu');
+  const gesture = handGestureForTechnique(hero.family, form, clone);
+  assert.equal(gesture, true);
+  assert.match(canvas, /const cloneId=t\.name==='Rendan Uzumaki'\?'naruto':casterId;/);
+  t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 1280, height: 1280, path}));
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
+  const motion = M.createPlayerMotion(new THREE.Scene(), sprite, hero.id, false);
+  const art = handSealArt(hero.family, form);
+  assert.notEqual(art.row, handSealArt('naruto', 1).row);
+  for (const back of [false, true]) {
+    motion.cancelAttack();
+    motion.attack(false, false, false, undefined, gesture, back, .22);
+    motion.update(.12, 0, 1, 1, false, back, false, 1, 0, false, false, 0, 0);
+    assert.equal(motion.atlas(), art.path);
+    assert.equal(sprite.material.map.offset.y, (3 - art.row) / 4);
+    assert.equal(sprite.material.map.offset.x, back ? .75 : .25);
+  }
+  motion.dispose();
 });
 
 test('o controlador seleciona a folha alternativa de acordo com o gesto da técnica', t => {

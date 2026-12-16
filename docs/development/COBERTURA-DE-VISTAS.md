@@ -147,8 +147,7 @@ Inspeção offline dos recortes de ação de frente e de costas das 117 versões
 
 | Origem da pose | Versões | Cobertura |
 | --- | ---: | --- |
-| Atlas dedicado de conjuração ou execução | 77 | Inclui quatro Naruto, quatro Sasuke, quatro Sakura, os dois Hashirama, três Madara, três Gaara, três Kakashi, dois Minato, dois Jiraiya, dois Orochimaru, dois Kabuto, as versões avançadas de Neji, Hinata, Hanabi, Shikamaru, Ino, Kankurō, Kiba, Shino, Chōji, Temari e Tenten, além de Sai, Kushina, Shisui e Yamato. |
-| Atlas direcional de ação | 34 | Inclui preparos com mãos juntas e poses de ataque em outras formas. Naruto Sétimo Hokage usa este grupo. |
+| Atlas dedicado de conjuração ou execução | 111 | Todas as formas fora do grupo de Taijutsu abaixo. Cada forma tem folha própria para pelo menos uma técnica. |
 | Folhas de Taijutsu | 6 | Três versões de Lee e três de Guy. Usam soco e chute. |
 
 A lógica dos doze selos existe em `handSeals.ts`. Os nomes ainda não selecionam os desenhos de cada posição das mãos durante a partida. A fila de arte precisa consolidar as poses específicas dos conjuradores restantes, sem substituir preparos como a palma de Gaara ou os golpes de Taijutsu por um selo genérico.
@@ -180,6 +179,21 @@ As três formas de Madara e Hashirama Sábio receberam 32 quadros de conjuraçã
 O lote seguinte acrescenta 48 quadros em `minato-1-casting-v1.png`, `jiraiya-20-casting-v1.png`, `jiraiya-20-sage-v1.png`, `orochimaru-15-casting-v1.png`, `kabuto-30-casting-v1.png` e `kabuto-30-ox-v1.png`. As quatro etapas por vista incluem a soltura da kunai, o canto dos sapos, a concentração de energia natural, o contato das duas palmas com o solo, a soltura de Hakugeki e o selo do Boi. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#minato-jōnin-jiraiya-sábio-orochimaru-do-som-e-kabuto-sábio).
 
 O lote das evoluções da Folha e da Areia acrescenta 160 quadros. A folha de Temari tem o último quadro ancorado pelos pés mesmo com a borda do leque abaixo da sola. Neji Jōnin e Shikamaru Estrategista têm dois atlas, com as alternativas `neji-15-palm-v1.png` e `shikamaru-15-bird-v1.png`. A inspeção offline dos três atlas de corrida de Gaara confirma a cabaça nos oito quadros de frente e de costas por versão. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#evoluções-dos-times-da-folha-e-da-areia).
+
+As folhas das últimas 34 versões somam 272 quadros. O cadastro `CASTING_FORMS` indica a disponibilidade para a Ultimate e `CASTING_TECHNIQUES` associa cada folha às técnicas com o gesto correspondente. Na primeira revisão, cada forma fica coberta por pelo menos uma técnica. A animação das demais ainda pode usar os quadros do atlas de ação. [Elenco e referências](../21-ELASTAO-DE-HEROIS.md#akatsuki-kages-e-demais-shinobis).
+
+### Revisão por técnica
+
+Em 16/12/2026, `node scripts/audit-cast-poses.mjs` consultou os quatro espaços do kit e a Ultimate de cada uma das 117 versões. A opção `--json` emite uma entrada por versão e golpe. Técnicas compartilhadas contam uma vez por versão. A tabela descreve a escolha da pose do jogador parado. Efeitos de impacto, técnicas aprendidas fora do kit e transições em partida exigem conferência separada.
+
+| Grupo | Gesto principal | Gesto alternativo | Golpe de Taijutsu em folha própria | Ação da versão | Total |
+|---|---:|---:|---:|---:|---:|
+| Técnicas do kit | 152 | 15 | 26 | 275 | 468 |
+| Ultimates | 101 | 0 | 7 | 9 | 117 |
+
+A ação da versão inclui os arremessos de Kunai Tática e Shuriken. A categoria Taijutsu inclui os dois golpes de contato e a Ultimate de Sakura Academia, além das seis versões de Lee e Guy. O Kage Bunshin do Genin usa o selo de sua fileira e a versão de quem lançou para os clones.
+
+Na célula de 104 px, os pivôs horizontais de Jūzō, Suigetsu e dos Raikages ficam em 36, 29 e 46 px, respectivamente. O espelho inverte também o pivô. Os pés ficam na linha de 92 px, mesmo quando o acessório passa abaixo da sola.
 
 ## Derrota antes do selamento · 27/11/2026
 

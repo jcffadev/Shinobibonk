@@ -1,4 +1,4 @@
-# Fila atual do ShinobiBonk · 09/12/2026
+# Fila atual do ShinobiBonk · 16/12/2026
 
 ## Primeira temporada · Até o Exame Chūnin
 
@@ -7,18 +7,21 @@
 
 ## Codex · Resumo da fila
 
-1. **Arte em andamento.** São 77 das 117 versões com folhas próprias de conjuração ou execução de técnica. A primeira temporada já tem cobertura por versão, incluindo o Taijutsu de Lee e Guy. Continuar pelas 34 versões que usam o atlas de ação. **PENDENTE DE VALIDAÇÃO E2E.** Conferir em missão as vistas do Sasuke da Quarta Guerra e o sincronismo dos gestos dos lotes novos com os efeitos das técnicas. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+1. **Cobertura inicial do elenco concluída.** As 117 versões têm folha própria para pelo menos uma técnica ou seus golpes de Taijutsu. Continuar a revisão por técnica, refinando os gestos que ainda usam o atlas de ação. **PENDENTE DE VALIDAÇÃO E2E.** Conferir em missão as vistas do Sasuke da Quarta Guerra e o sincronismo dos gestos dos lotes novos com os efeitos. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+   - A [revisão por técnica](development/COBERTURA-DE-VISTAS.md#revisão-por-técnica) identificou nove Ultimates com a ação da versão. Priorizar a leitura de Kamui, Genjutsu Sharingan e as duas variações de Rasenshuriken em relação aos efeitos. Conferir o selo do Kage Bunshin do Genin e o traje dos clones.
 2. **Elenco, cliques e animação em partida.** Conferir cartas com cursor preso e Tab, NPCs e monstros em rotação de câmera, corrida ao atacar, quedas até o selamento e as versões da Academia.
 3. **Combate e arenas em partida.** Conferir entrada e golpes das Bijū, efeitos de jutsus e fusões, Prova Chūnin e Hagoromo com C e X, incluindo a coleta e a saída. [Arenas](01-CAMERA-MAPAS-EVENTOS.md#arenas-de-evento--27112026) · [Efeitos](24-AUDITORIA-DE-EFEITOS.md).
 4. **Mapas e desempenho.** Vistoriar água e travessia nas quatro vilas, o mirante, escadas e telhados de Konoha e o FPS de GPU com a horda cheia.
 
 O mapa de teste 3D permanece pausado. A arte do Jūbi espera o evento próprio. O clima já foi confirmado em partida pelo usuário. As verificações com navegador seguem a política de testes.
 
+A revisão offline executou 95 cenários focados de vilas, travessia, controles, elenco da Academia, temporada, quedas, Bijū, fusões, Exame Chūnin, Hagoromo, contagem da horda e ranking com provedor simulado. Todos passaram. A qualidade de renderização e o FPS de GPU ainda exigem a revisão em partida. A validação do ranking hospedado exige ambiente de teste configurado.
+
 **PENDENTE DE VALIDAÇÃO E2E.** Conferir os cards de nível com técnica nova, melhoria, pílula e fusão no plano. Exercitar o clique, as teclas numéricas e o foco em telas largas e estreitas.
 
 ### Outros trabalhos
 
-- **Arte.** Os quadros de corrida frontal e traseira dos três Gaaras já foram inspecionados e mostram a cabaça. Conferir com a câmera rodando em partida. Árvores de copa larga e pinheiros das vilas novas ganharam volume. Bambus e rochas continuam na fila gráfica. Completar as referências específicas da auditoria chibi. Os modelos de Teuchi e Shikamaru continuam como estudos externos.
+- **Arte.** A cabaça aparece na corrida frontal e traseira dos três Gaaras na inspeção offline. Conferir com a câmera rodando em partida. Árvores, pinheiros, bambus e rochas das vilas novas ganharam volume. Completar as referências específicas da auditoria chibi. Os modelos de Teuchi e Shikamaru continuam como estudos externos.
 - **Gameplay e integração.** Medir a curva dos chefes no Final Swarm com builds fortes e no desafio tardio. Estressar persistência e coleta de drops e o fluxo Guardião → portal → Bijū → saída. A divisão entre Claude Code e Qwen está descrita abaixo.
 - **Publicação.** Validar a migração e o ranking hospedado com uma conta de teste, preparar verificação de partidas no servidor antes do ranking de equipes e fechar o instalador Windows. [Estado da publicação](development/RANKING-E-CLAS.md#publicação-online).
 

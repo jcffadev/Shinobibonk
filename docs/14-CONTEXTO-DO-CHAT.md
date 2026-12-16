@@ -1,5 +1,15 @@
 # Contexto do chat do ShinobiBonk
 
+## 16/12/2026 · Retomada da arte e do cenário
+
+> Olhe seus arquivos e veja o que estavamos fazendo, o que temos em fila
+
+O ponto publicado era ec70c62, com 77 versões com gestos e seis com Taijutsu. A integração das outras 34, bambus e rochas estava em outra cópia de trabalho. Faltavam empacotar 24 folhas, corrigir o fundo de Mangetsu e conferir a integração antes da publicação.
+
+> Siga
+
+As 34 folhas foram integradas. Os pés de Jūzō, Suigetsu e dos dois Raikages foram conferidos em ambas as vistas. O selo de Kage Bunshin do Genin e a versão dos clones foram corrigidos. A prévia local permite examinar as oito poses de cada folha. A [auditoria por técnica](development/COBERTURA-DE-VISTAS.md#revisão-por-técnica) separa as ações que ainda exigem revisão. A cenografia nova inclui bambus e rochas em volume. A avaliação visual em partida e o desempenho de GPU seguem pendentes.
+
 ## Continuidade da fila completa
 
 > continue

@@ -27,6 +27,7 @@ Leia `AGENTS.md`, `src/scene/GameCanvas.tsx`, `src/scene/playerMotion.ts` e `src
 - Use o selo cruzado do Naruto em conjuração onde a técnica pede selo. A folha tem quatro colunas: preparação e selo vistos de frente, preparação e selo vistos de costas. Arremessos reais e Taijutsu usam a pose do golpe. Gaara tem pose de palma aberta para o Caixão de Areia e a Ultimate.
 - Para folhas dedicadas novas, use quatro etapas em três quartos de frente na primeira fileira e as quatro de costas na segunda. Vincule a folha à forma e escolha o gesto pela técnica. Haku tem uma folha para o selo de uma mão e outra para os Espelhos. No Gaara, mantenha a cabaça ancorada às costas enquanto a palma abre e se fecha. Preserve as poses próprias de dōjutsu, armas e Taijutsu.
 - Em técnicas conduzidas por um leque ou por marionetes, desenhe o gesto de manejo conforme a técnica. A escolha da pose é independente da escola usada no cálculo de dano. Alinhe o corpo entre quadros quando o leque ampliar a silhueta.
+- Quando o leque, a lâmina, o manto ou outro acessório passar abaixo das solas, use a posição dos pés ou do joelho como apoio. Confira a linha de chão nas duas vistas e mantenha espaço transparente para o acessório na célula.
 - Para técnicas executadas com equipamento, desenhe a preparação, o acionamento e a recuperação seguindo o mecanismo da obra. Confira o ponto de apoio pelos pés em cada quadro quando braços ou acessórios se estendem. Mantenha os efeitos de insetos, rajadas e som na camada de efeitos da técnica.
 - No Punho Gentil, desenhe os dedos juntos e as palmas abertas, alternando as mãos de acordo com o golpe. Reserve o gesto de ativação do Byakugan para o preparo correspondente. No Kaiten, mostre a postura do início da rotação e mantenha o efeito circular na camada da técnica.
 - Cadastre uma folha alternativa quando a forma executar técnicas com gestos distintos, como os selos de Cinzas Ardentes de Asuma e o selo de uma mão de Haku. Confira a troca nas duas vistas e preserve a folha principal para as técnicas que a usam.
@@ -42,6 +43,8 @@ Leia `AGENTS.md`, `src/scene/GameCanvas.tsx`, `src/scene/playerMotion.ts` e `src
 - A barra de HP deve acompanhar a posição abaixo dos pés, sem depender de qual quadro está em uso.
 
 ## Validação
+
+- Rode `node scripts/audit-cast-poses.mjs` ao alterar gestos ou kits. Use `--json` para conferir cada versão. Valide os pés e o pivô espelhado em `tests/selos.test.mjs` e `tests/movimento.test.mjs`. Quando um acessório ultrapassar o chão, ancore na sola e reserve margem para o acessório. Confira o gesto da técnica mesmo se a escola de dano for Taijutsu.
 
 - Cubra as oito direções em caminhada, pulo e dash. Para novas folhas e na revisão do elenco, iguale a cobertura e a quantidade de quadros por ação ao padrão acordado. Preserve as poses próprias de Lee, Guy e Gaara. A pose de dash para cima precisa mostrar as costas. Espelhar uma pose resolve esquerda/direita quando a arte é compatível. Registre separadamente toda vista ou fase que ainda depende de arte.
 - Caminhada, pulo e dash dos jogáveis usam quatro quadros por vista. Nas folhas suplementares `*-directional-v2.png`, as fileiras são caminhada frente/costas, pulo de costas e dash de costas. Em `*-acrobatics-v3.png`, são pulo frente/costas e dash frente/costas.

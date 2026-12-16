@@ -7,7 +7,7 @@ import { HEROES } from '../src/game/heroes.ts';
 import { SEASON_ROSTER } from '../src/game/season.ts';
 
 import { formAt } from '../src/game/evolution.ts';
-import { actionArt, handGestureForTechnique, handSealArt } from '../src/game/directionalArt.ts';
+import { actionArt, handGestureForTechnique, handSealArt, playerUltimateGesture } from '../src/game/directionalArt.ts';
 import { decodePng, cellShape } from '../scripts/audit-walk-sheets.mjs';
 
 const names = t => sealSequence(t).map(s => s.name);
@@ -31,6 +31,40 @@ const expandedGestureForms = [
   ['temari-shippuden', ['Corte do Leque', 'Grande Vendaval', 'Lâminas Cruzadas', 'Dança da Foice']],
   ['tenten-shippuden', []],
   ['yamato', ['Mokuton: Pilares de Contenção', 'Raízes', 'Mokuton: Prisão dos Quatro Pilares']],
+  ['pain', []],
+  ['nagato', []],
+  ['tobi-akatsuki', ['Kamui: Passagem', 'Vórtice da Máscara Laranja']],
+  ['kisame', ['Suiton: Tubarão Aquático']],
+  ['sasori', []],
+  ['deidara', ['C1: Ave de Argila', 'C2: Dragão de Argila']],
+  ['hidan', ['Ritual de Jashin']],
+  ['kakuzu', ['Fūton: Pressão']],
+  ['konan', ['Shuriken de Papel', 'Dança do Shikigami']],
+  ['zetsu', ['Técnica dos Esporos', 'Técnica Parasita']],
+  ['raikage-terceiro', ['Dedo Único do Inferno']],
+  ['raikage-quarto', []],
+  ['killer-b', []],
+  ['onoki', ['Jinton: Desprendimento do Mundo Primitivo']],
+  ['ao', ['Byakugan: Rastreamento de Chakra', 'Byakugan: Campo Sensorial']],
+  ['hanzo', ['Ibuse: Névoa Tóxica']],
+  ['mei', ['Yōton: Torrente de Lava', 'Futton: Névoa Corrosiva']],
+  ['gengetsu', []],
+  ['sakumo', ['Corte da Lâmina Branca', 'Investida do Canino Branco']],
+  ['chiriku', ['Assassinato de Mil Braços']],
+  ['obito', ['Katon: Grande Bola de Fogo', 'Bola de Fogo', 'Fênix de Fogo']],
+  ['suigetsu', ['Hidratação: Corte da Espada Decapitadora']],
+  ['mangetsu', ['Estilo das Sete Espadas da Névoa']],
+  ['karin', ['Correntes de Karin', 'Prisão Adamantina']],
+  ['jugo', ['Canhão de Chakra de Jūgo']],
+  ['kimimaro', []],
+  ['jirobo', ['Doton: Prisão da Cúpula de Terra']],
+  ['kidomaru', ['Arco de Guerra da Aranha']],
+  ['tayuya', ['Correntes da Flauta Demoníaca']],
+  ['sakon-ukon', []],
+  ['juzo', ['Kubikiribōchō: Corte de Jūzō', 'Kubikiribōchō: Corte Ascendente']],
+  ['naruto-hokage', ['Rasenshuriken do Sétimo']],
+  ['orochimaru-akatsuki', ['Mãos de Serpentes Ocultas']],
+  ['obito-guerra', ['Katon: Dança da Onda Explosiva', 'Kamui: Correntes da Guerra']],
 ];
 
 test('os 12 selos com o kanji do animal', () => {
@@ -91,6 +125,10 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     const art = handSealArt(hero.family, formAt(hero.id).level);
     if (!art) continue;
     registered.push(hero.id);
+    const level = formAt(hero.id).level;
+    const hasGesture = playerUltimateGesture(hero.family, level, hero.ultimate)
+      || hero.techniques.some(t => handGestureForTechnique(hero.family, level, t));
+    assert.ok(hasGesture || actionArt(hero.family, level)?.strikePath, hero.id + ' sem gesto no kit inicial');
     if (!images.has(art.path)) images.set(art.path, decodePng('public' + art.path));
     const png = images.get(art.path);
     const w = png.width / 4, h = png.height / (art.rows ?? 4);
@@ -113,6 +151,12 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     'sasuke', 'sasuke-academia', 'sasuke-rinnegan', 'sasuke-shippuden', 'shikamaru', 'shino', 'temari', 'tenten', 'tobirama', 'tsunade', 'tsunade-byakugou', 'tsunade-hokage', 'zabuza', 'zaku',
     ...expandedGestureForms.map(([id]) => id),
   ].sort());
+  assert.equal(registered.length, 111);
+  const unregistered = HEROES.filter(hero => !registered.includes(hero.id));
+  assert.equal(unregistered.length, 6);
+  for (const hero of unregistered) {
+    assert.equal(actionArt(hero.family, formAt(hero.id).level)?.kind, 'taijutsu', hero.id);
+  }
   for (const id of ['hashirama', 'hiruzen', 'minato-hokage', 'rasa', 'tobirama', 'tsunade-hokage']) {
     const hero = HEROES.find(hero => hero.id === id);
     const art = handSealArt(hero.family, formAt(id).level);
@@ -122,6 +166,30 @@ test('selos dedicados do elenco têm preparação e conjuração de frente e de 
     assert.equal(png.height, 208, art.path);
   }
   assert.equal(handSealArt('sasuke', formAt('sasuke').level).ultimate, false);
+});
+
+test('os pés ficam no pivô mesmo quando a lâmina passa da sola ou o chute se estende', () => {
+  for (const family of ['suigetsu', 'juzo', 'raikage-terceiro', 'raikage-quarto']) {
+    const art = handSealArt(family, 1);
+    const img = decodePng('public' + art.path);
+    assert.deepEqual([img.width, img.height], [416, 208]);
+    const pivot = Math.round(104 * art.centerX);
+    for (let row = 0; row < 2; row++) for (let col = 0; col < 4; col++) {
+      const frame = family + ' ' + row + '/' + col;
+      const opaque = (x, y) => img.alpha(col * 104 + x, row * 104 + y) > 128;
+      const sole = [];
+      let top = 104;
+      for (let y = 0; y < 104; y++) for (let x = 0; x < 104; x++) {
+        if (!opaque(x, y)) continue;
+        assert.ok(x > 0 && x < 103 && y > 0 && y < 103, frame + ' cortado');
+        top = Math.min(top, y);
+        if (y >= 89 && y <= 91 && Math.abs(x - pivot) <= 27) sole.push(x);
+      }
+      assert.ok(92 - top >= 64, frame + ' encolheu');
+      assert.ok(sole.length > 0, frame + ' sem apoio');
+      assert.ok(Math.abs((Math.min(...sole) + Math.max(...sole)) / 2 - pivot) <= 4, frame + ' desalinhado');
+    }
+  }
 });
 
 test('as formas de Madara e Hashirama Sábio usam as poses de cada técnica', () => {

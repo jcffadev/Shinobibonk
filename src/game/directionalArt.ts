@@ -168,6 +168,40 @@ const CASTING_FORMS: Readonly<Record<string, boolean>> = {
   'temari-15': true,
   'tenten-15': true,
   'yamato-1': true,
+  'pain-1': true,
+  'nagato-1': true,
+  'obito-15': true,
+  'kisame-1': true,
+  'sasori-1': true,
+  'deidara-1': true,
+  'hidan-1': true,
+  'kakuzu-1': true,
+  'konan-1': true,
+  'zetsu-1': true,
+  'raikage-terceiro-1': true,
+  'raikage-quarto-1': true,
+  'killer-b-1': true,
+  'onoki-1': true,
+  'ao-1': true,
+  'hanzo-1': true,
+  'mei-1': true,
+  'gengetsu-1': true,
+  'sakumo-1': true,
+  'chiriku-1': true,
+  'obito-1': true,
+  'suigetsu-1': true,
+  'mangetsu-1': true,
+  'karin-1': true,
+  'jugo-1': true,
+  'kimimaro-1': true,
+  'jirobo-1': true,
+  'kidomaru-1': true,
+  'tayuya-1': true,
+  'sakon-ukon-1': true,
+  'juzo-1': true,
+  'naruto-70': true,
+  'orochimaru-30': true,
+  'obito-30': true,
 };
 type AlternateGesture = 'one-hand' | 'ash' | 'impact' | 'sword' | 'eye' | 'raikiri' | 'sage-focus' | 'ox' | 'palm' | 'stitch';
 export type HandGesture = boolean | AlternateGesture;
@@ -205,6 +239,10 @@ const CASTING_ALTERNATES: Readonly<Partial<Record<string, {
 const CASTING_CENTER: Readonly<Partial<Record<string, number>>> = {
   'temari-1': 32 / 104,
   'kiba-1': 39 / 104,
+  'juzo-1': 36 / 104,
+  'suigetsu-1': 29 / 104,
+  'raikage-quarto-1': 46 / 104,
+  'raikage-terceiro-1': 46 / 104,
 };
 
 const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> = {
@@ -265,6 +303,40 @@ const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> =
   'temari-15': ['Corte do Leque', 'Grande Vendaval', 'Lâminas Cruzadas', 'Dança da Foice'],
   'tenten-15': [], // Dragões Gêmeos Ascendentes usa o preparo dos pergaminhos.
   'yamato-1': ['Mokuton: Pilares de Contenção', 'Raízes', 'Mokuton: Prisão dos Quatro Pilares'],
+  'pain-1': [],
+  'nagato-1': [],
+  'obito-15': ['Kamui: Passagem', 'Vórtice da Máscara Laranja'],
+  'kisame-1': ['Suiton: Tubarão Aquático'],
+  'sasori-1': [],
+  'deidara-1': ['C1: Ave de Argila', 'C2: Dragão de Argila'],
+  'hidan-1': ['Ritual de Jashin'],
+  'kakuzu-1': ['Fūton: Pressão'],
+  'konan-1': ['Shuriken de Papel', 'Dança do Shikigami'],
+  'zetsu-1': ['Técnica dos Esporos', 'Técnica Parasita'],
+  'raikage-terceiro-1': ['Dedo Único do Inferno'],
+  'raikage-quarto-1': [],
+  'killer-b-1': [],
+  'onoki-1': ['Jinton: Desprendimento do Mundo Primitivo'],
+  'ao-1': ['Byakugan: Rastreamento de Chakra', 'Byakugan: Campo Sensorial'],
+  'hanzo-1': ['Ibuse: Névoa Tóxica'],
+  'mei-1': ['Yōton: Torrente de Lava', 'Futton: Névoa Corrosiva'],
+  'gengetsu-1': [],
+  'sakumo-1': ['Corte da Lâmina Branca', 'Investida do Canino Branco'],
+  'chiriku-1': ['Assassinato de Mil Braços'],
+  'obito-1': ['Katon: Grande Bola de Fogo', 'Bola de Fogo', 'Fênix de Fogo'],
+  'suigetsu-1': ['Hidratação: Corte da Espada Decapitadora'],
+  'mangetsu-1': ['Estilo das Sete Espadas da Névoa'],
+  'karin-1': ['Correntes de Karin', 'Prisão Adamantina'],
+  'jugo-1': ['Canhão de Chakra de Jūgo'],
+  'kimimaro-1': [],
+  'jirobo-1': ['Doton: Prisão da Cúpula de Terra'],
+  'kidomaru-1': ['Arco de Guerra da Aranha'],
+  'tayuya-1': ['Correntes da Flauta Demoníaca'],
+  'sakon-ukon-1': [],
+  'juzo-1': ['Kubikiribōchō: Corte de Jūzō', 'Kubikiribōchō: Corte Ascendente'],
+  'naruto-70': ['Rasenshuriken do Sétimo'],
+  'orochimaru-30': ['Mãos de Serpentes Ocultas'],
+  'obito-30': ['Katon: Dança da Onda Explosiva', 'Kamui: Correntes da Guerra'],
 };
 
 /** Escolhe o gesto pela técnica. O controlador conserva a pose de ação para os outros golpes. */
@@ -274,6 +346,8 @@ export function handGestureForTechnique(family: string, level: number, t: Pick<T
   if (alternate?.techniques.includes(t.name)) return alternate.gesture;
   const techniques = CASTING_TECHNIQUES[form];
   if (techniques) return techniques.includes(t.name);
+  // A escola de dano do Kage Bunshin é Taijutsu, mas o preparo é o selo em cruz.
+  if (family === 'naruto' && t.name === 'Kage Bunshin') return true;
   if (family === 'gaara') return t.element === 'Areia' && /Caixão|Sepultamento|Funeral|Garra de Areia/.test(t.name);
   if (family === 'itachi') return t.school === 'Ninjutsu' && t.element === 'Fogo';
   if (family === 'kakashi' && level === 1) return t.school === 'Ninjutsu' && (t.element === 'Água' || t.element === 'Terra');
@@ -298,6 +372,11 @@ export function handSealArt(family: string, level: number) {
   if (row >= 0) return { path: NARUTO_HAND_SEALS, row };
   const extra = EXTRA_SEAL_SHEETS[family];
   return extra ? { path: extra, row: 0 } : undefined;
+}
+
+/** As folhas antigas da Academia usam a pose de selo sem declarar a opção ultimate. */
+export function playerUltimateGesture(family: string, level: number, ultimate: string) {
+  return handSealArt(family, level)?.ultimate ?? ((family === 'sasuke' && level === 0) || ultimate.includes('Bunshin'));
 }
 
 export function actionArt(hero: string, formLevel: number) {

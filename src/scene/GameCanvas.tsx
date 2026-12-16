@@ -80,7 +80,7 @@ import { YOUTH_FIGHTER_HP, YOUTH_GOALS, YOUTH_TEXT, YOUTH_STAT_BY_KEY, youthStat
 import { scaledPassive, toolLevelOf, toolLevelMult, levelUpTool, HAGOROMO, HAGOROMO_DOUBLE, HAGOROMO_WAVES, TOOL_BY_ID, rollHagoromoLoot, strengthenHagoromoBoss, chooseTool, createHagoromo, addHagoromoKills, hagoromoRecharges, nextHagoromoStage, rollHagoromoRarity, rollToolOffers, toolBonuses, waveSpots, type HagoromoEncounterHud, type HagoromoState, type SageTool, type ToolPassive } from '../game/hagoromoTraining';
 import { UNLOCK_MISSIONS, activeMission, missingRequirements } from '../game/unlockMissions';
 import { formAt, portraitRegion } from '../game/evolution';
-import { handGestureForTechnique, handSealArt } from '../game/directionalArt';
+import { handGestureForTechnique, handSealArt, playerUltimateGesture } from '../game/directionalArt';
 import { NO_GROWTH, rollGrowth, growthText, SENJUTSU, hasSenjutsu, techniqueHitDamage, techniquePassiveMultiplier, setupNumbers, attackCooldown, BURN_CHANCE, POISON_CHANCE, techniqueCritical, techniqueDetail, techniqueProc, TECHNIQUE_SCALE, elementMultiplier, thornsDamage, aimedCenter, MELEE_IMPACT, type SkillGrowth } from '../game/combat';
 import type { Bonuses } from '../game/catalog';
 import { sizeReviewedJutsu } from './reviewedJutsuFx';
@@ -358,8 +358,8 @@ export function GameCanvas({ eventDuel, heroId, mission, mapId='folha', resume=n
     const cameraTarget=new THREE.Vector3(0,standHeight(0,0)+player.scale.y*.5,0);
     const environmentMaps=new Map<number,THREE.Texture>(),decor:THREE.Sprite[]=[];
     const environmentSprite=(index:number,width:number,height:number)=>{let map=environmentMaps.get(index);if(!map){map=new THREE.TextureLoader().load('/assets/environment-v2.png');map.colorSpace=THREE.SRGBColorSpace;map.magFilter=THREE.NearestFilter;map.minFilter=THREE.NearestFilter;map.generateMipmaps=false;map.repeat.set(.25,.5);map.offset.set((index%4)*.25,(1-Math.floor(index/4))*.5);environmentMaps.set(index,map);}const obj=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,alphaTest:.1,depthWrite:false}));obj.scale.set(width,height,1);return obj;};
-    const civicScene=village&&waters?createVillageScenery(scene,MAP,village,terrainHeight,waters,solids,environmentSprite):null;
-    if(civicScene){decor.push(...civicScene.sprites);runCleanups.push(()=>civicScene.dispose());}
+    const civicScene=village&&waters?createVillageScenery(scene,MAP,village,terrainHeight,waters,solids):null;
+    if(civicScene)runCleanups.push(()=>civicScene.dispose());
     let legacyMemorial:THREE.Group|null=null;
     const traversal=createVillageTraversal(solids.all);
     let walkingFloor=standHeight(0,0);
@@ -2223,7 +2223,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
     function launchTechniqueClones(t:Technique,origin:THREE.Vector3,target:Enemy,g:SkillGrowth,count:number,range:number,
       casterId:string,ally:boolean,illusion:boolean,effectLevel?:number){
       const disguise=t.name===SEXY_JUTSU.name;
-      const cloneId=t.name==='Kage Bunshin'||t.name==='Rendan Uzumaki'?'naruto':casterId;
+      const cloneId=t.name==='Rendan Uzumaki'?'naruto':casterId;
       const targets=new Set<Enemy>();
       const flight=target.sprite.position.clone().sub(origin).setY(0).normalize();
       const side=new THREE.Vector3(flight.z,0,-flight.x);
@@ -2392,7 +2392,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       chakra=0;
       const family=familyOf(heroId);
       const pose=family==='lee'?'kick':family==='guy'||heroId==='sakura-academia'?'punch':undefined;
-      const gesture=handSealArt(family,formAt(heroId).level)?.ultimate??(heroId==='sasuke-academia'||/Bunshin/.test(hero.ultimate));
+      const gesture=playerUltimateGesture(family,formAt(heroId).level,hero.ultimate);
       playerMotion.attack(false,undefined,true,pose,gesture);
       if(ex('ultReset')>0){for(const k of Object.keys(cooldowns))cooldowns[k]=0;ultBuffTimer=6;eventToast='Pergaminho do Hokage: técnicas recarregadas e +30% de velocidade de ataque';}playSfx('ultimate');if(hero.ultimate===PEIN_RIKUDO.name){rikudo={t:-1e-6};updateRikudo(0);eventToast='Kuchiyose: Pein Rikudō · os Seis Caminhos de Pain entram na luta por '+PEIN_RIKUDO.duration+' s';snapshotTimer=0;return;}const projectile=isProjectileUltimate(heroId),base=ultimateBase(hero),repulsion=hero.ultimate==='Shinra Tensei',t:Technique={...base,...(repulsion?{element:'Neutro' as const,burn:false,status:undefined,statusChance:0,gravity:'push' as const,color:'#e1eaff'}:heroId==='kakuzu'?{secondaryElement:'Fogo' as const,burn:true}:{}),name:hero.ultimate,power:6,range:Math.max(8,ultimateBase(hero).range),ultimate:true,shape:projectile?'Projétil':'Área',setup:undefined};playTechniqueSound(t,true,heroId);/* 27/11: Naruto Academia — Kage Bunshin com 10 clones em volta */if(heroId==='naruto'){castShadowClones(t);return;}const susanooStyle=susanooStyleFor(heroId,t.name);if(heroId==='sasuke-academia'){
         pendingHits.push({time:.32,run:()=>castTechnique(t,player.position,NO_GROWTH,false,true)});return;

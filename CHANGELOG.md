@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 16/12/2026 · Técnicas do elenco e cenário natural das vilas
+
+- Pain, Nagato e outras oito versões da Akatsuki receberam folhas de execução própria. Os quadros cobrem a abertura do Shinra Tensei, a concentração do Kamui, a manipulação de argila, papel e marionetes, entre outros gestos.
+- O restante do elenco recebeu folhas dedicadas para técnicas como Jinton de Ōnoki, a invocação de Ibuse e o Rasenshuriken do Sétimo. A nova arte do Quarteto do Som inclui a flauta de Tayuya, o arco de Kidōmaru e os gestos de Jirōbō e dos gêmeos.
+- As 34 folhas novas somam 272 quadros. Mangetsu recebeu fundo transparente corrigido. Jūzō, Suigetsu e os dois Raikages têm pivôs alinhados aos pés para preservar a escala do corpo. Os testes cobrem as bordas, o apoio, a troca de lado e a retomada da corrida.
+- Kage Bunshin do Naruto Genin usa o selo em cruz apesar da escola de dano Taijutsu. Os clones de Kage Bunshin conservam a versão de quem lançou a técnica. O Rendan e o Tajū da Academia conservam a apresentação anterior.
+- A auditoria `node scripts/audit-cast-poses.mjs` separa as técnicas dos kits por tipo de pose e lista as que ainda usam a ação da versão. A contagem detalhada está na [matriz de cobertura](docs/development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
+- Bambus e rochas das vilas novas entraram no mesmo agrupamento espacial de malhas das árvores. Os mapas básicos continuam usando suas artes originais. A revisão offline checou o apoio no terreno, a estabilidade da geometria ao girar a câmera e a visibilidade das quatro silhuetas em três ângulos.
+- Validação offline em 16/12. Os 476 testes em 67 arquivos passaram, sem casos pulados ou cancelados. TypeScript, verificação de regras e build de produção passaram. O Vite avisou sobre pacotes acima de 500 kB.
+- **PENDENTE DE VALIDAÇÃO E2E.** Conferir as técnicas sincronizadas com efeitos durante a partida, a leitura das vilas em movimento e o FPS de GPU com a horda cheia.
+
 ## Evoluções dos times da Folha e árvores das vilas
 
 - Dezoito versões ganharam gestos de técnica e Ultimate. Neji Jōnin distingue o Kaiten dos golpes de palma. Shikamaru Estrategista alterna o gesto de possessão com o selo da Costura das Sombras.

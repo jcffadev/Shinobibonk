@@ -11,7 +11,7 @@ import { HOKAGE_MOUNTAIN_ROUTE, makeLandmarkRelief } from './landmarkRelief';
 import { createHokageMountain } from './hokageMountain';
 import { createVillageArchitecture } from './villageArchitecture';
 import { bridgeHeight, villageSurface, type VillageLayout } from './villageLayout';
-import { createVillageTrees, type VillageTree } from './villageTrees';
+import { createVillageNaturalProps, type VillageNaturalProp } from './villageNature';
 import { waterDistance, type WaterBody } from './water';
 
 type Solids = ReturnType<typeof import('./collision').createSolids>;
@@ -27,20 +27,11 @@ function pixelTexture(path:string) {
 
 export function createVillageScenery(
   scene:THREE.Scene, map:GameMap, layout:VillageLayout, ground:Ground, waters:readonly WaterBody[], solids:Solids,
-  environmentSprite:(index:number,width:number,height:number)=>THREE.Sprite,
 ) {
   const architecture=new THREE.Group();
   scene.add(architecture);
-  const sprites:THREE.Sprite[]=[];
   const textures=new Map<string,THREE.Texture>();
   const animatedWater:THREE.Texture[]=[];
-  const addSprite=(sprite:THREE.Sprite,x:number,z:number)=>{
-    sprite.center.set(.5,.03);
-    sprite.position.set(x,ground(x,z)-.06,z);
-    architecture.add(sprite);
-    sprites.push(sprite);
-    return sprite;
-  };
   const built=createVillageArchitecture(architecture,layout,ground,solids);
   built.textures.forEach((texture,index)=>textures.set('architecture-'+index,texture));
   const environmentAtlas = pixelTexture('/assets/environment-v2.png');
@@ -57,19 +48,12 @@ export function createVillageScenery(
   const terrainSeed=map.id.split('').reduce((sum,char)=>sum+char.charCodeAt(0),1729);
   const random=villageRandom(terrainSeed^(layout.seed??0));
   const weights=map.scenery.weights,total=weights.reduce((sum,n)=>sum+n,0);
-  const foliage=new Map<Solid,THREE.Sprite>();
-  const trees = new Map<Solid, VillageTree>();
+  const naturalProps = new Map<Solid, VillageNaturalProp>();
   function plant(kind:number,x:number,z:number,scale:number) {
-    const w=(kind===3?2.4:3.2)*scale,h=(kind===3?1.8:4.2)*scale;
+    const h=(kind===3?1.8:4.2)*scale;
     const elevation = ground(x, z);
     const solid = solids.add(x,z,COLLISION_RULES.scenery[kind]*scale,false,elevation+h*(kind===3?.65:.87));
-    if (kind === 0 || kind === 1) {
-      trees.set(solid, { kind, x, y: elevation, z, scale });
-      return;
-    }
-    const sprite=addSprite(environmentSprite(kind,w,h),x,z);
-    sprite.material.color.set(map.scenery.tint);
-    foliage.set(solid,sprite);
+    naturalProps.set(solid, { kind: kind as VillageNaturalProp['kind'], x, y: elevation, z, scale });
   }
   if(map.id==='folha') {
     const gardens=[[-9,10,1.27],[9,12,1.28],[-4.37,-3,1.34],[4.35,-3,1.18],
@@ -297,19 +281,11 @@ export function createVillageScenery(
     architecture.add(crag);
   }
 
-  solids.prune(COLLISION_RULES.sceneryClearance,solid=>{
-    trees.delete(solid);
-    const sprite=foliage.get(solid);
-    if (!sprite) return;
-    sprite.removeFromParent();
-    sprite.material.dispose();
-    sprites.splice(sprites.indexOf(sprite),1);
-    foliage.delete(solid);
-  });
-  if (trees.size) createVillageTrees(architecture, [...trees.values()], environmentAtlas, map.scenery.tint);
+  solids.prune(COLLISION_RULES.sceneryClearance, solid => { naturalProps.delete(solid); });
+  if (naturalProps.size) createVillageNaturalProps(architecture, [...naturalProps.values()], environmentAtlas, map.scenery.tint);
 
   return {
-    sprites, landmarks, root:architecture,
+    landmarks, root:architecture,
     update(elapsed:number) {
       for (const stream of animatedWater) stream.offset.y=(elapsed*.36)%1;
       swing?.update(elapsed);
@@ -323,7 +299,6 @@ export function createVillageScenery(
           geometries.add(object.geometry);
           materials.add(object.material);
         }
-        if (object instanceof THREE.Sprite) {materials.add(object.material); if(object.material.map) object.material.map.dispose();}
       });
       geometries.forEach(geometry=>geometry.dispose());
       materials.forEach(material=>material.dispose());

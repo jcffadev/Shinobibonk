@@ -11,7 +11,7 @@ const { VILLAGES, createVillageLayout, shuffledVillageSites, insideVillage, miss
 const { createVillageGround, villageWater }=await load('/src/scene/villageTerrain.ts');
 const { VILLAGE_LOTS }=await load('/src/scene/villageDistricts.ts');
 const { createVillageScenery }=await load('/src/scene/villageScenery.ts');
-const { createVillageTrees }=await load('/src/scene/villageTrees.ts');
+const { createVillageNaturalProps }=await load('/src/scene/villageNature.ts');
 const { createVillageTraversal, moveVillageActor }=await load('/src/scene/villageTraversal.ts');
 const { createSolids, COLLISION_RULES }=await load('/src/scene/collision.ts');
 const { foundationDistance }=await load('/src/scene/villageCollision.ts');
@@ -20,16 +20,18 @@ const { MAP_BY_ID }=await load('/src/game/maps.ts');
 const { WORLD_LIMIT }=await load('/src/game/worldScale.ts');
 const sceneFixture=new Map();
 
-test('árvores instanciadas têm volume, apoio no solo e lotes fixos em relação à câmera', () => {
+test('árvores, bambus e rochas instanciadas têm volume, apoio no solo e lotes fixos', () => {
   const group = new THREE.Group();
   const atlas = new THREE.Texture();
-  createVillageTrees(group, [
+  createVillageNaturalProps(group, [
     { kind: 0, x: 2, y: 1, z: 4, scale: 1.12 },
     { kind: 0, x: 5, y: 0, z: 7, scale: .9 },
     { kind: 0, x: 35, y: 0, z: 7, scale: 1.1 },
     { kind: 1, x: 2, y: 0, z: 7, scale: 1 },
+    { kind: 2, x: 2, y: 0, z: 8, scale: 1 },
+    { kind: 3, x: 2, y: 0, z: 9, scale: 1 },
   ], atlas, '#ffffff');
-  assert.deepEqual(group.children.map(node => node.count), [2, 1, 1]);
+  assert.deepEqual(group.children.map(node => node.count), [2, 1, 1, 1, 1]);
   assert.equal(group.children[0].geometry, group.children[1].geometry);
   const bounds = new THREE.Box3();
   for (const node of group.children) {
@@ -38,8 +40,9 @@ test('árvores instanciadas têm volume, apoio no solo e lotes fixos em relaçã
     node.geometry.computeBoundingBox();
     bounds.copy(node.geometry.boundingBox);
     assert.ok(bounds.min.y < 0 && bounds.min.y > -.3, node.name);
-    assert.ok(bounds.max.y > 4 && bounds.max.y < 4.5, node.name);
-    assert.ok(bounds.max.z - bounds.min.z > 2, node.name);
+    const tree = ['arvores-de-copa-larga', 'pinheiros'].includes(node.name);
+    assert.ok(bounds.max.y > (tree ? 4 : 1.35) && bounds.max.y < 4.5, node.name);
+    assert.ok(bounds.max.z - bounds.min.z > (tree ? 2 : 1), node.name);
     assert.ok(node.geometry.getAttribute('position').count < 3000, node.name);
   }
   const tree = group.children[0];
@@ -60,6 +63,8 @@ test('árvores instanciadas têm volume, apoio no solo e lotes fixos em relaçã
   const konoha = sceneFor('folha');
   assert.ok(konoha.scenery.root.getObjectByName('arvores-de-copa-larga'));
   assert.ok(konoha.scenery.root.getObjectByName('pinheiros'));
+  assert.ok(konoha.scenery.root.getObjectByName('bambuzais'));
+  assert.ok(konoha.scenery.root.getObjectByName('rochas-com-musgo'));
 });
 
 function sceneFor(map,seed=0) {
@@ -69,8 +74,7 @@ function sceneFor(map,seed=0) {
   const layout=createVillageLayout(map,seed),waters=villageWater(map),ground=createVillageGround(layout,waters);
   const solids=createSolids();
   const scene=new THREE.Scene();
-  const scenery=createVillageScenery(scene,MAP_BY_ID[map],layout,ground,waters,solids,
-    ()=>new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.Texture()})));
+  const scenery=createVillageScenery(scene,MAP_BY_ID[map],layout,ground,waters,solids);
   const result={layout,waters,ground,solids,scenery,scene};
   sceneFixture.set(key,result);
   return result;
