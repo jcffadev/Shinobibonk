@@ -1,5 +1,19 @@
 # Contexto do chat do ShinobiBonk
 
+## 16/12/2026 · Gestos individuais
+
+> Pode seguir, revise essas 101 técnicas e faça as folhas individuais das que precisam, sempre fiel ao anime e mantendo nosso padrão de qualidade.
+
+> Continue o trabalho
+
+> KillerB de costas está com o cabelo preto, está errado, o cabelo dele  é branco, corrija
+
+A nova folha de Killer B recebeu cabelo branco nos quatro quadros traseiros.
+
+Validação local de 16/12 em Windows com Node 26.13.1 sobre a99467e e alterações locais. Passaram 480 testes em 68 arquivos com cobertura, TypeScript, verificação de regras e build. O Vite avisou sobre pacotes acima de 500 kB. **PENDENTE DE VALIDAÇÃO E2E**.
+
+Revistos os 275 usos. Foram selecionados 36 para arte nova e 24 para gestos já desenhados na versão correta. Os demais conservam a ação da forma e o ritmo por técnica. Conferência em partida pendente.
+
 ## 16/12/2026 · Execução das Ultimates e dos golpes compartilhados
 
 > Pode seguir com toda a fila, começando pelas 9 ultimates e depois revisando as 275 habilidades que ainda estão com animações genéricas.

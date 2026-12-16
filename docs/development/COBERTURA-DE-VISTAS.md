@@ -186,12 +186,12 @@ As folhas das últimas 34 versões somam 272 quadros. O cadastro `CASTING_FORMS`
 
 Em 16/12/2026, `node scripts/audit-cast-poses.mjs` consultou os quatro espaços do kit e a Ultimate de cada uma das 117 versões. A opção `--json` emite uma entrada por versão e golpe. Técnicas compartilhadas contam uma vez por versão. A tabela descreve a escolha da pose do jogador parado. Efeitos de impacto, técnicas aprendidas fora do kit e transições em partida exigem conferência separada.
 
-| Grupo | Gesto principal | Gesto alternativo | Taijutsu | Ação da versão | Folha de Ultimate | Total |
-|---|---:|---:|---:|---:|---:|---:|
-| Técnicas do kit | 152 | 15 | 26 | 275 | 0 | 468 |
-| Ultimates | 101 | 0 | 7 | 0 | 9 | 117 |
+| Grupo | Gesto principal | Gesto alternativo | Taijutsu | Ação da versão | Nova por técnica | Reaproveitada | Folha de Ultimate | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Técnicas do kit | 152 | 15 | 26 | 215 | 36 | 24 | 0 | 468 |
+| Ultimates | 101 | 0 | 7 | 0 | 0 | 0 | 9 | 117 |
 
-Os arquivos `{família}-{nível}-ultimate-v1.png` em `public/assets/shinobi-motion` têm quatro colunas e duas linhas. O controlador usa o arquivo da versão na Ultimate e mantém as folhas anteriores nos golpes comuns. A primeira linha mostra o ator em três quartos de frente e a segunda de costas.
+Os arquivos `{família}-{nível}-ultimate-v1.png` em `public/assets/shinobi-motion` têm quatro colunas e duas linhas. A primeira linha mostra o ator em três quartos de frente e a segunda de costas. A tabela de técnicas permite reutilizar a pose de uma Ultimate sem disparar a Ultimate.
 
 | Versão | Ação |
 |---|---|
@@ -205,7 +205,17 @@ Os arquivos `{família}-{nível}-ultimate-v1.png` em `public/assets/shinobi-moti
 | Naruto Shippuden | Eleva e lança o Rasenshuriken |
 | Naruto Kyūbi | Forma a esfera escura com pás douradas e a lança |
 
-Os 275 espaços compartilham 101 nomes. `castMotion.ts` controla a duração relativa de cada desenho por grupo. Os acentos de lançamento em `particleFx.ts` respeitam a qualidade e a tecla H. A arte de ataque da forma permanece compartilhada. A auditoria em JSON expõe o campo `style` para cada um desses espaços.
+Os 275 espaços compartilham 101 nomes. `castMotion.ts` controla a duração relativa de cada desenho por grupo. Os acentos de lançamento em `particleFx.ts` respeitam a qualidade e a tecla H. A auditoria em JSON expõe o campo `style` para cada um desses espaços.
+
+Em `techniqueSheets.ts`, 30 folhas novas cobrem 36 usos. Outros 24 retomam 19 folhas já disponíveis na mesma forma. Dos 215 que preservam a ação da versão, 102 são Kunai Tática ou Shuriken. Para os demais, o ritmo e o efeito distinguem a execução. Reavaliar em partida onde ainda falta uma silhueta própria, principalmente giros de Kiba, Lariat e Liger Bomb. Nomes e associações de técnicas do jogo podem ser adaptações.
+
+Critérios visuais aplicados nesta rodada
+
+- Pain e Nagato recolhem a mão na [atração](https://naruto.fandom.com/wiki/Bansh%C5%8D_Ten%27in) e erguem o núcleo do [Chibaku Tensei](https://naruto.fandom.com/wiki/Chibaku_Tensei). Seis formas preparam e avançam com o [Rasengan](https://naruto.fandom.com/wiki/Rasengan).
+- Neji alterna os quadrantes no [Kaiten](https://naruto.fandom.com/wiki/Eight_Trigrams_Palms_Revolving_Heaven). As palmas de Hinata, o [calcanhar de Tsunade](https://naruto-wiki.com/wiki/heavenly-foot-of-pain/) e o [gesto de Gengetsu](https://naruto-wiki.com/wiki/water-gun-technique/) precisam ser legíveis mesmo sem partículas.
+- Conferir figurino, perfil do objeto e centro de apoio nos golpes de alcance lateral. Em Killer B, o cabelo visível entre faixa e gola permanece branco nos quatro quadros traseiros. O pivô de Hidan leva em conta os pés, excluindo a ponta da foice.
+
+**PENDENTE DE VALIDAÇÃO E2E** para a composição final com câmera, escala, efeitos e horda.
 
 A ação da versão inclui os arremessos de Kunai Tática e Shuriken. A categoria Taijutsu inclui os dois golpes de contato e a Ultimate de Sakura Academia, além das seis versões de Lee e Guy. O Kage Bunshin do Genin usa o selo de sua fileira e a versão de quem lançou para os clones.
 

@@ -7,6 +7,7 @@ import { ACTOR_SCALE } from '../game/worldScale';
 import { familyOf } from '../game/heroes';
 import { HURT_BLINK, hurtColor } from '../game/damageFeedback';
 import { castFrameAt, ultimateArt, ultimateCenter, type CastStyle } from '../game/castMotion';
+import { techniqueSheets } from '../game/techniqueSheets';
 
 export function movementFacing(vertical:number,horizontal:number){
   return { back: vertical > .001, left: horizontal < -.001, diagonal: Math.abs(vertical) > .32 && Math.abs(horizontal) > .32 };
@@ -30,7 +31,7 @@ export function stableFacing(holder: { facing?: FacingMemory }, vertical: number
 }
 
 export type StrikePose = 'punch' | 'kick';
-type Strike = { castSeconds?:number; weapon: boolean; left?: boolean; special: boolean; pose?: StrikePose; seal: HandGesture; back?: boolean; style?: CastStyle };
+type Strike = { castSeconds?:number; weapon: boolean; left?: boolean; special: boolean; pose?: StrikePose; seal: HandGesture; back?: boolean; style?: CastStyle; technique?: string };
 /** Fração do golpe a partir da qual um novo ataque pode encadear. Antes disso o pedido fica na fila (o mais recente vence)
  *  e começa assim que a soltura (3º quadro) terminou de aparecer; assim, com velocidade de ataque alta, o golpe nunca
  *  reinicia no quadro de preparação nem fica piscando. A Ultimate entra na hora. */
@@ -189,6 +190,8 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
   let specialPath: string | undefined;
   let specialMap: THREE.Texture | undefined;
   let specialCenter = .5;
+  let kit: ReturnType<typeof techniqueSheets>;
+  let techniqueName: string | undefined;
   let style: CastStyle | undefined;
   let cardinalSheet: ReturnType<typeof cardinalWalkArt>,sideSheet: ReturnType<typeof lateralWalkArt>;
   let cardinalMap: THREE.Texture|undefined,sideMap: THREE.Texture|undefined;
@@ -225,6 +228,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
     strike = next.pose;
     handSign = next.seal;
     style = next.style;
+    techniqueName = next.technique;
     strikeBack = next.back ?? rear;
     strikeLeft = next.left ?? mirror;
   };
@@ -235,9 +239,9 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
   }) : null;
   const trailHistory: THREE.Vector3[] = [];
   return {
-    attack: (weapon = false, left?: boolean, special = false, pose?: StrikePose, seal: HandGesture = false, back?: boolean, castSeconds?:number, style?: CastStyle) => {
+    attack: (weapon = false, left?: boolean, special = false, pose?: StrikePose, seal: HandGesture = false, back?: boolean, castSeconds?:number, style?: CastStyle, technique?: string) => {
       if (ultimate && attack > 0 && !special) return;
-      const next: Strike = { weapon, left, special, pose, seal, back, castSeconds, style };
+      const next: Strike = { weapon, left, special, pose, seal, back, castSeconds, style, technique };
       // Golpe em andamento e ainda antes do ponto de encadeamento: não reinicia, guarda o pedido.
       if (!special && attack > 0 && 1 - attack / attackDuration < CHAIN_AT) { queued = next; return; }
       begin(next);
@@ -267,6 +271,8 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         specialPath = ultimateArt(family, form);
         specialCenter = ultimateCenter(family, form);
         specialMap = specialPath ? sheetTexture(specialPath) : undefined;
+        kit = techniqueSheets(family, form);
+        if (kit) for (const sheet of kit.values()) sheetTexture(sheet.path);
         cardinalSheet=cardinalWalkArt(family,form);
         sideSheet=lateralWalkArt(family,form);
         cardinalMap=cardinalSheet&&sheetTexture(cardinalSheet.path);
@@ -348,18 +354,24 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       // esse quadro durante o cast todo (receita do Gaara) e somamos um arco de elevação (0 → pico → 0).
       const painUltimate = family === 'pain' && ultimate && state === 'ultimate';
       const customUltimate = state === 'ultimate' && !handSign && !!specialMap?.image;
+      const requested = state === 'attack' && techniqueName && !handSign ? kit?.get(techniqueName) : undefined;
+      const individual = requested && directionTextures.get(requested.path)?.image ? requested : undefined;
+      const custom = customUltimate || !!individual;
       const useAlternateGesture = sealSheet?.alternate?.gesture === handSign;
-      const activeSealMap = customUltimate ? specialMap : useAlternateGesture ? alternateSealMap : sealMap;
-      const useSeal = attacking && (customUltimate || handSign) && !throwingWeapon && !strike && !!activeSealMap?.image;
-      if (useSeal && activeSealMap && sealSheet) {
-        const directional = customUltimate || sealSheet.directional === true;
-        const rows = customUltimate ? 2 : sealSheet.rows ?? 4;
-        const leftRow = !customUltimate && mirror ? sealSheet.leftRow : undefined;
-        const flip = mirror && leftRow === undefined;
-        const row = (customUltimate ? 0 : leftRow ?? sealSheet.row) + (directional ? Number(rear) : 0);
-        const frame = directional ? Math.min(3, Math.floor(attackProgress * 4)) : (rear ? 2 : 0) + Number(attackProgress >= .22);
+      const activeSealMap = individual ? directionTextures.get(individual.path) : customUltimate ? specialMap : useAlternateGesture ? alternateSealMap : sealMap;
+      const useSeal = custom || (attacking && handSign && !throwingWeapon && !strike && !!activeSealMap?.image);
+      if (useSeal && activeSealMap) {
+        const directional = custom || sealSheet?.directional === true;
+        const rows = custom ? 2 : sealSheet?.rows ?? 4;
+        const leftRow = !custom && mirror ? sealSheet?.leftRow : undefined;
+        const frame = directional ? castFrameAt(attackProgress, individual ? style : undefined) : (rear ? 2 : 0) + Number(attackProgress >= .22);
+        // Quatro quadrantes do giro, relativos à direção em que o golpe começou.
+        const rotating = !!individual && techniqueName === 'Kaiten';
+        const flip = (mirror && leftRow === undefined) !== (rotating && frame >= 2);
+        const showBack = rear !== (rotating && (frame === 1 || frame === 2));
+        const row = (custom ? 0 : leftRow ?? sealSheet?.row ?? 0) + (directional ? Number(showBack) : 0);
         frameShown = frame;
-        rowShown = Number(rear);
+        rowShown = Number(showBack);
         activeSealMap.repeat.set(flip ? -.25 : .25, 1 / rows);
         activeSealMap.offset.set((frame + Number(flip)) / 4, (rows - 1 - row) / rows);
       }
@@ -413,12 +425,12 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         directionMap.offset.set((frame + Number(flip)) / 4, (directionSheet.rows - 1 - row) / directionSheet.rows);
       }
       const usesSheet = useExact || useSeal || useAsuma || useAction || useDirection || !!casting || !!walking;
-      const sealPath = customUltimate ? specialPath : useAlternateGesture ? sealSheet?.alternate?.path : sealSheet?.path;
+      const sealPath = individual?.path ?? (customUltimate ? specialPath : useAlternateGesture ? sealSheet?.alternate?.path : sealSheet?.path);
       posePath = useExact ? exactSheet!.path : useSeal ? sealPath! : useAsuma ? ASUMA_ATLAS : useAction ? (useStrike ? strikePath! : poseSheet!.path) : useDirection ? directionSheet!.path
         : casting ? '/assets/naruto-academia-throw-v1.png' : walking ? (walkAtlas === diagonal ? '/assets/naruto-academia-diagonal-v1.png' : '/assets/naruto-academia-walk-v1.png') : '';
       sprite.material.map = useExact ? exactMap! : useSeal ? activeSealMap! : useAsuma ? asuma : useAction ? poseMap! : useDirection ? directionMap! : casting ? throwing : walking ? walkAtlas : idleMap;
       // O leque aberto ocupa espaço ao lado de Temari. O pivô acompanha o corpo no recorte espelhado.
-      const castCenterX = customUltimate && useSeal ? specialCenter : useSeal ? sealSheet?.centerX : undefined;
+      const castCenterX = individual?.pivot ?? (customUltimate ? specialCenter : useSeal ? sealSheet?.centerX : undefined);
       sprite.center.x = castCenterX === undefined ? idleCenterX : mirror ? 1 - castCenterX : castCenterX;
       sprite.material.alphaTest = usesSheet ? .55 : .18;
       // A passada do golpe em movimento usa a mesma frequência dos quadros de caminhada (10 quadros/s, ciclo de 4).

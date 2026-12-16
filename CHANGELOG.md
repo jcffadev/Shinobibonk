@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 16/12/2026 · Gestos por técnica e figurino
+
+- 30 folhas com quatro fases de frente e de costas atendem 36 usos de técnicas. Outros 24 usam gestos existentes da própria versão.
+- A fila de ataques preserva o nome do golpe. O Kaiten percorre quatro orientações e a corrida mantém a prioridade. Dano e recarga permanecem iguais.
+
 ## 16/12/2026 · Nove Ultimates e revisão das 275 ações compartilhadas
 
 - Passaram os 478 testes em 68 arquivos, TypeScript, regras e build. O ensaio isolado de 1.600 chamadas simultâneas de lançamento liberou todas as partículas após 60 passos de 1/60 s. Com H ativo, outras 1.600 chamadas não emitiram partículas. O ensaio não mede FPS.

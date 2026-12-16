@@ -1,6 +1,6 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
-Em 16/12, nove Ultimates ganharam folhas próprias e 275 ações de kit foram revisadas por grupo. [Cobertura por técnica](development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
+Em 16/12, após as nove Ultimates, a revisão dos 101 nomes acrescentou 30 folhas. Dos 275 usos, 215 mantêm a ação compartilhada. [Cobertura por técnica](development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
 
 A água das quatro vilas e o Monte Hokage foram revisados. Na missão, o HUD mostra zona, enquadramento da câmera e inimigos vivos. O desafio duplo do Hagoromo usa três chaves com X. Banimento vale para técnicas e pílulas. [Detalhes](01-CAMERA-MAPAS-EVENTOS.md#água-monte-hokage-e-hagoromo--02122026).
 

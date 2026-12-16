@@ -2208,7 +2208,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       const gesture=handGestureForTechnique(familyOf(heroId),formAt(heroId).level,t);
       const style=gesture?undefined:castStyle(t.name);
       if(style&&!hiddenEffects)particles.gesture(style,t,player.position,v1,0);
-      playerMotion.attack(false,undefined,false,undefined,gesture,undefined,undefined,style);
+      playerMotion.attack(false,undefined,false,undefined,gesture,undefined,undefined,style,t.name);
       addRing(player.position,t.color,1);addRing(player.position,t.color,.6);if(!hiddenEffects)particles.aura(t,player.position,true);playTechniqueSound(t,false,heroId);return true;
     }
     function disposeShadowClone(clone:(typeof shadowClones)[number]){
@@ -2368,7 +2368,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
           particles.gesture(style,t,origin,direction,release);
         }
         motion?.attack(!academyContact&&(physicalPose||academyThrow),direction.dot(v2)<0,false,pose,gesture,direction.dot(v1)>.001,
-          t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)),style);
+          t.school==='Taijutsu'?.22:Math.max(.25,IMPACT_DELAY.other/Math.max(.3,stats.projectileSpeed)),style,t.name);
       }
       if(!ally)playTechniqueSound(t,false,casterId);return true;
     }
@@ -2609,7 +2609,7 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
           const ultimateGesture=cast.ultimate?handSealArt(family,form)?.ultimate:undefined;
           const seal=cast.ultimate && ultimateArt(family,form) ? false : ultimateGesture??defaultSeal;
           motion.attack(false,left,cast.ultimate,pose,seal,back,cast.total/(enemy.bossAttackRate??1),
-            !cast.ultimate && !seal && !pose ? castStyle(cast.technique.name) : undefined);
+            !cast.ultimate && !seal && !pose ? castStyle(cast.technique.name) : undefined,cast.technique.name);
         }else if(motion&&striking&&!sprite.userData.striking){
           const pose=['lee','guy'].includes(familyOf(enemy.heroId??''))?'kick':undefined;
           motion.attack(false,left,false,pose,false,back);

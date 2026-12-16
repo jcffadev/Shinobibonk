@@ -5,6 +5,8 @@ description: Implementa e valida caminhada, corrida, diagonais, pulo, deslize e 
 
 # Movimentação dos shinobis
 
+Antes de reutilizar uma ação, compare silhueta, postura, mão de lançamento e figurino da versão. Para movimentos distintos, registre em `src/game/techniqueSheets.ts` a família, o nível exato, o nome e o pivô. Prepare quatro fases em duas linhas de 104 px por célula, frente e costas, sola em y=92. Inspecione as oito células, o espelho e a fila de ataques. Confira a fase de contato com os efeitos ligados e desligados. Execute `node scripts/audit-cast-poses.mjs --json` e `node --test tests/cast-motion.test.mjs`. A contagem por si só não comprova fidelidade visual.
+
 Leia `AGENTS.md`, `src/scene/GameCanvas.tsx`, `src/scene/playerMotion.ts` e `src/game/settings.ts`. Preserve a câmera isométrica, a rotação ao mover o mouse, o zoom e os atalhos remapeáveis. Use a skill `criar-arte-shinobibonk` para criar poses e atlas.
 
 ## Simulação

@@ -8,11 +8,64 @@ import { HEROES } from '../src/game/heroes.ts';
 import { formAt } from '../src/game/evolution.ts';
 import { playerUltimateGesture } from '../src/game/directionalArt.ts';
 import { castFrameAt, ultimateCenter } from '../src/game/castMotion.ts';
+import { techniqueSheets } from '../src/game/techniqueSheets.ts';
 
 installCanvasStub();
 const { createPlayerMotion } = await load('/src/scene/playerMotion.ts');
 const { createParticleFx } = await load('/src/scene/particleFx.ts');
 const entries = JSON.parse(execFileSync(process.execPath, ['scripts/audit-cast-poses.mjs','--json']));
+
+test('o gesto respeita a versão, quatro fases, as duas vistas e o espelho de cada técnica', t=>{
+  t.mock.method(THREE.TextureLoader.prototype,'load',path=>new THREE.Texture({width:416,height:208,path}));
+  const poses=entries.filter(e=>['individual','reaproveitada'].includes(e.pose));
+  assert.equal(new Set(poses.filter(e=>e.pose==='individual').map(e=>e.path)).size,30);
+  assert.equal(poses.length,60);
+  for(const {id,name,path,style} of poses){
+    const hero=HEROES.find(h=>h.id===id);
+    const sheet=techniqueSheets(hero.family,formAt(id).level).get(name);
+    assert.equal(sheet.path,path);
+    const image=decodePng('public'+path);
+    assert.deepEqual([image.width,image.height],[416,208],path);
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial());
+    const motion=createPlayerMotion(new THREE.Scene(),sprite,id,false,1,true);
+    for(const rear of [false,true]) for(const left of [false,true]){
+      motion.attack(false,left,false,'punch',false,rear,.4,style,name);
+      const seen=new Set();
+      for(let n=0;n<19;n++){
+        motion.update(.02,0,1,1,false,rear,left,1,0,false,false,0,0);
+        const view=motion.debug();
+        const spin=name==='Kaiten';
+        const back=spin ? [rear,!rear,!rear,rear][view.frame] : rear;
+        const mirror=spin ? [left,left,!left,!left][view.frame] : left;
+        assert.deepEqual([view.atlas,view.row,view.flip],[path,Number(back),mirror],id+' '+name);
+        assert.equal(sprite.center.x,left?1-sheet.pivot:sheet.pivot);
+        seen.add(view.frame);
+      }
+      assert.deepEqual([...seen],[0,1,2,3],path);
+      for(const frame of seen) assert.ok(!cellShape(image,104*frame,104*Number(rear),104,104).empty,path);
+      motion.update(.04,0,1,1,true,rear,left,1,0,false,false,0,0);
+      assert.equal(motion.state(),'walk');
+    }
+    motion.dispose();
+  }
+});
+
+test('encadear a atração e a esfera preserva o nome de cada golpe',t=>{
+  t.mock.method(THREE.TextureLoader.prototype,'load',path=>new THREE.Texture({width:416,height:208,path}));
+  const first=entries.find(e=>e.path?.endsWith('/pain-1-tenin-v1.png'));
+  const next=entries.find(e=>e.id===first.id && e.name==='Chibaku Tensei' && e.pose==='individual');
+  const motion=createPlayerMotion(new THREE.Scene(),new THREE.Sprite(new THREE.SpriteMaterial()),first.id,false,1,true);
+  const hit=e=>motion.attack(false,false,false,undefined,false,false,.4,e.style,e.name);
+  const tick=()=>motion.update(.02,0,1,1,false,false,false,1,0,false,false,0,0);
+  hit(first);
+  tick();
+  hit(next);
+  tick();
+  assert.equal(motion.debug().atlas,first.path);
+  for(let i=0;i<19;i++) tick();
+  assert.equal(motion.debug().atlas,next.path);
+  motion.dispose();
+});
 
 test('nove Ultimates mostram quatro fases de cada lado, voltam à corrida e preservam o pivô', t => {
   t.mock.method(THREE.TextureLoader.prototype,'load',path=>new THREE.Texture({width:416,height:208,path}));
@@ -45,7 +98,8 @@ test('nove Ultimates mostram quatro fases de cada lado, voltam à corrida e pres
 });
 
 test('as 275 ações de kit têm ritmo, partículas limitadas e respeitam o modo sem efeitos',()=>{
-  const shared=entries.filter(e=>e.pose==='acao');
+  const shared=entries.filter(e=>['acao','individual','reaproveitada'].includes(e.pose));
+  assert.equal(new Set(shared.map(e=>e.name)).size,101);
   assert.equal(shared.length,275);
   const fx=createParticleFx(new THREE.Scene(),()=>0);
   const origin=new THREE.Vector3(0,1,0),dir=new THREE.Vector3(1,0,0);

@@ -777,9 +777,13 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 **R:** As nove usam folhas próprias e as 275 combinam os quadros da versão com quinze grupos de movimento e partículas. [Cobertura](development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
 
+### 16/12/2026 · Quais técnicas ganharam folhas próprias?
+
+O pedido de revisão dos 101 nomes levou a 30 folhas e 240 quadros. Para consultar os usos por versão, executar `node scripts/audit-cast-poses.mjs --json`. A validação em partida ainda está pendente.
+
 ## 5. Estado atual do projeto
 
-- **16/12/2026.** A revisão das 117 Ultimates inclui nove novos atlas. As 275 ações revisadas reutilizam a arte de ataque da versão.
+- **16/12/2026.** A revisão das 117 Ultimates inclui nove novos atlas. Das 275 ações de kit revisadas, 36 usam arte nova, 24 retomam outro gesto da versão e 215 mantêm a ação compartilhada.
 
 - As 117 versões do elenco têm folha própria para pelo menos uma técnica ou para Taijutsu. A cabaça de Gaara aparece na revisão offline de frente e costas. O teste de GPU e a conferência visual em missão continuam pendentes.
 

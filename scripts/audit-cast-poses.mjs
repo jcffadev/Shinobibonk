@@ -2,6 +2,7 @@
 import { HEROES } from '../src/game/heroes.ts';
 import { formAt } from '../src/game/evolution.ts';
 import { castStyle, ultimateArt } from '../src/game/castMotion.ts';
+import { techniqueSheets } from '../src/game/techniqueSheets.ts';
 import { actionArt, handGestureForTechnique, handSealArt, playerUltimateGesture } from '../src/game/directionalArt.ts';
 
 const entries = [];
@@ -18,7 +19,8 @@ for (const { id, family, techniques, ultimate } of HEROES) {
     const path = specialSheet || (academyStrike ? action.strikePath : pose === 'alternativa' ? art.alternate.path
       : pose === 'principal' ? art.path : pose === 'taijutsu' ? action.path : undefined);
     const style = pose === 'acao' ? castStyle(name) : undefined;
-    entries.push({ id, name, special, pose, path, style });
+    const sheet = pose === 'acao' ? techniqueSheets(family, level)?.get(name) : undefined;
+    entries.push({ id, name, special, pose: sheet ? sheet.reused ? 'reaproveitada' : 'individual' : pose, path: sheet?.path ?? path, style });
   };
   for (const technique of techniques) {
     record(technique.name, false, handGestureForTechnique(family, level, technique));
@@ -42,7 +44,7 @@ if (process.argv.includes('--json')) {
     if (!review.has(key)) review.set(key, []);
     review.get(key).push(id);
   }
-  console.log('Técnicas que usam a ação da versão, em ordem de frequência');
+  console.log('Técnicas que ainda usam a ação da versão, em ordem de frequência');
   for (const [name, ids] of [...review].sort((a, b) => b[1].length - a[1].length)) {
     console.log(ids.length, name, '·', ids.join(', '));
   }
