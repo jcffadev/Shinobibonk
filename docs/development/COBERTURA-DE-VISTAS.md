@@ -188,7 +188,7 @@ Em 16/12/2026, `node scripts/audit-cast-poses.mjs` consultou os quatro espaços 
 
 | Grupo | Gesto principal | Gesto alternativo | Taijutsu | Ação da versão | Nova por técnica | Reaproveitada | Folha de Ultimate | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Técnicas do kit | 152 | 15 | 26 | 215 | 36 | 24 | 0 | 468 |
+| Técnicas do kit | 152 | 15 | 26 | 115 | 93 | 67 | 0 | 468 |
 | Ultimates | 101 | 0 | 7 | 0 | 0 | 0 | 9 | 117 |
 
 Os arquivos `{família}-{nível}-ultimate-v1.png` em `public/assets/shinobi-motion` têm quatro colunas e duas linhas. A primeira linha mostra o ator em três quartos de frente e a segunda de costas. A tabela de técnicas permite reutilizar a pose de uma Ultimate sem disparar a Ultimate.
@@ -219,7 +219,15 @@ Critérios visuais aplicados nesta rodada
 
 A ação da versão inclui os arremessos de Kunai Tática e Shuriken. A categoria Taijutsu inclui os dois golpes de contato e a Ultimate de Sakura Academia, além das seis versões de Lee e Guy. O Kage Bunshin do Genin usa o selo de sua fileira e a versão de quem lançou para os clones.
 
-Na célula de 104 px, os pivôs horizontais de Jūzō, Suigetsu e dos Raikages ficam em 36, 29 e 46 px, respectivamente. O espelho inverte também o pivô. Os pés ficam na linha de 92 px, mesmo quando o acessório passa abaixo da sola.
+Na célula de 104 px, os pivôs horizontais das folhas principais de Jūzō, Suigetsu, Terceiro e Quarto Raikage ficam em 36, 29, 45 e 46 px, respectivamente. O espelho inverte também o pivô. Os pés ficam na linha de 92 px, mesmo quando o acessório passa abaixo da sola.
+
+#### Revisão dos 215 usos · 17/12/2026
+
+Foram produzidos 424 quadros em 53 folhas para 57 usos. Outros 43 receberam um gesto existente da própria forma. Entre os 115 usos que mantêm a ação-base há 102 arremessos de Kunai Tática ou Shuriken, oito variações de arremesso e cinco ativações de aura. A auditoria JSON identifica personagem e técnica. O gesto do ator e os efeitos externos de projéteis, clones e invocações têm implementação separada.
+
+O Furacão da Folha alterna chute alto e rasteira. O Liger Bomb mostra elevação e impacto com as duas mãos. A Dança da Camélia destaca a lâmina de osso. As associações de personagens aos kits seguem o catálogo do jogo. [Furacão da Folha](https://naruto.fandom.com/wiki/Leaf_Whirlwind) · [Liger Bomb](https://naruto-wiki.com/wiki/liger-bomb/) · [Dança da Camélia](https://naruto.fandom.com/wiki/Dance_of_the_Camellia).
+
+O Terceiro Raikage estende um indicador no quadro de contato. A pedido do jogador, a mesma silhueta aparece no avanço do Quarto, inclusive no Lariat. A conferência da composição visual em missão permanece pendente.
 
 ## Derrota antes do selamento · 27/11/2026
 

@@ -242,7 +242,7 @@ const CASTING_CENTER: Readonly<Partial<Record<string, number>>> = {
   'juzo-1': 36 / 104,
   'suigetsu-1': 29 / 104,
   'raikage-quarto-1': 46 / 104,
-  'raikage-terceiro-1': 46 / 104,
+  'raikage-terceiro-1': 45 / 104,
 };
 
 const CASTING_TECHNIQUES: Readonly<Partial<Record<string, readonly string[]>>> = {

@@ -1,5 +1,7 @@
 # ShinobiBonk
 
+A revisão dos 215 usos acrescentou 53 folhas de ataque. O indicador dos Raikages aparece nas estocadas de frente e de costas. [Cobertura por técnica](docs/development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
+
 As nove Ultimates receberam folhas próprias. A [revisão por técnica](docs/development/COBERTURA-DE-VISTAS.md#revisão-por-técnica) cobre ainda 101 nomes em 275 espaços dos kits, com 30 folhas novas de golpes comuns.
 
 O Monte Hokage tem cinco rostos em relevo e acesso jogável ao mirante. A água das quatro vilas usa cor local e marcas de contato. O C sorteia um desafio do Hagoromo e o X gasta três chaves para invocar dois chefes reforçados com saque de seis itens. [Cenário e eventos](docs/01-CAMERA-MAPAS-EVENTOS.md#água-monte-hokage-e-hagoromo--02122026).

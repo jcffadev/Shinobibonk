@@ -783,6 +783,8 @@ O pedido de revisão dos 101 nomes levou a 30 folhas e 240 quadros. Para consult
 
 ## 5. Estado atual do projeto
 
+Em 17/12/2026, a segunda revisão reduziu os usos da ação compartilhada de 215 para 115. Os ataques de estocada dos Raikages mostram o indicador estendido nas duas vistas.
+
 - **16/12/2026.** A revisão das 117 Ultimates inclui nove novos atlas. Das 275 ações de kit revisadas, 36 usam arte nova, 24 retomam outro gesto da versão e 215 mantêm a ação compartilhada.
 
 - As 117 versões do elenco têm folha própria para pelo menos uma técnica ou para Taijutsu. A cabaça de Gaara aparece na revisão offline de frente e costas. O teste de GPU e a conferência visual em missão continuam pendentes.

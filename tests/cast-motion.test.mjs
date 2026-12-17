@@ -18,8 +18,8 @@ const entries = JSON.parse(execFileSync(process.execPath, ['scripts/audit-cast-p
 test('o gesto respeita a versão, quatro fases, as duas vistas e o espelho de cada técnica', t=>{
   t.mock.method(THREE.TextureLoader.prototype,'load',path=>new THREE.Texture({width:416,height:208,path}));
   const poses=entries.filter(e=>['individual','reaproveitada'].includes(e.pose));
-  assert.equal(new Set(poses.filter(e=>e.pose==='individual').map(e=>e.path)).size,30);
-  assert.equal(poses.length,60);
+  assert.equal(new Set(poses.filter(e=>e.pose==='individual').map(e=>e.path)).size,83);
+  assert.equal(poses.length,160);
   for(const {id,name,path,style} of poses){
     const hero=HEROES.find(h=>h.id===id);
     const sheet=techniqueSheets(hero.family,formAt(id).level).get(name);
@@ -35,7 +35,9 @@ test('o gesto respeita a versão, quatro fases, as duas vistas e o espelho de ca
         motion.update(.02,0,1,1,false,rear,left,1,0,false,false,0,0);
         const view=motion.debug();
         const spin=name==='Kaiten';
-        const back=spin ? [rear,!rear,!rear,rear][view.frame] : rear;
+        const dive=id==='kiba-shippuden' && view.frame===2;
+        const back=spin ? [rear,!rear,!rear,rear][view.frame] : dive ? !rear : rear;
+        assert.equal(sprite.material.map.repeat.y,dive ? -.5 : .5,path);
         const mirror=spin ? [left,left,!left,!left][view.frame] : left;
         assert.deepEqual([view.atlas,view.row,view.flip],[path,Number(back),mirror],id+' '+name);
         assert.equal(sprite.center.x,left?1-sheet.pivot:sheet.pivot);
@@ -43,8 +45,10 @@ test('o gesto respeita a versão, quatro fases, as duas vistas e o espelho de ca
       }
       assert.deepEqual([...seen],[0,1,2,3],path);
       for(const frame of seen) assert.ok(!cellShape(image,104*frame,104*Number(rear),104,104).empty,path);
-      motion.update(.04,0,1,1,true,rear,left,1,0,false,false,0,0);
+      motion.update(.005,0,1,1,true,rear,left,1,0,false,false,0,0);
       assert.equal(motion.state(),'walk');
+      assert.ok(sprite.material.map.repeat.y>0,path);
+      motion.update(.04,0,1,1,true,rear,left,1,0,false,false,0,0);
     }
     motion.dispose();
   }
@@ -101,6 +105,9 @@ test('as 275 ações de kit têm ritmo, partículas limitadas e respeitam o modo
   const shared=entries.filter(e=>['acao','individual','reaproveitada'].includes(e.pose));
   assert.equal(new Set(shared.map(e=>e.name)).size,101);
   assert.equal(shared.length,275);
+  const remaining=shared.filter(e=>e.pose==='acao');
+  assert.equal(remaining.length,115);
+  assert.ok(remaining.every(e=>['throw','fan','aura'].includes(e.style)));
   const fx=createParticleFx(new THREE.Scene(),()=>0);
   const origin=new THREE.Vector3(0,1,0),dir=new THREE.Vector3(1,0,0);
   for(const {id,name,style} of shared){

@@ -1,5 +1,17 @@
 # Contexto do chat do ShinobiBonk
 
+## 17/12/2026 · Revisão dos usos compartilhados
+
+> Pode seguir com as 215 que ainda estão com animações compartilhadas, faça as folhas individuais das que precisam, sempre fiel ao anime e mantendo nosso padrão de qualidade.
+
+> Raikage tem que a mão de ataque estar com 1 dedo apontado
+
+> Continue
+
+53 folhas novas atendem a 57 usos, 43 aproveitam gestos existentes e 115 preservam a ação da versão. Conferidos os quadros dianteiros e traseiros. Os avanços dos Raikages mostram um indicador na fase de contato.
+
+Validação em 17/12 sobre 55eaf92 com alterações locais. Passaram 480 testes em 68 arquivos, verificação de regras, TypeScript e build. Os 54 PNGs do pacote coincidem com os arquivos de origem. **PENDENTE DE VALIDAÇÃO E2E** para leitura visual em partida.
+
 ## 16/12/2026 · Gestos individuais
 
 > Pode seguir, revise essas 101 técnicas e faça as folhas individuais das que precisam, sempre fiel ao anime e mantendo nosso padrão de qualidade.

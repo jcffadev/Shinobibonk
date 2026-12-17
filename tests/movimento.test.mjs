@@ -498,7 +498,7 @@ test('conjuração mostra os quatro quadros em cada vista e preserva corrida e g
   const { formAt } = await load('/src/game/evolution.ts');
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({width: 416, height: 208, path}));
   const centers = { temari: 32 / 104, kiba: 39 / 104, juzo: 36 / 104, suigetsu: 29 / 104,
-    'raikage-quarto': 46 / 104, 'raikage-terceiro': 46 / 104 };
+    'raikage-quarto': 46 / 104, 'raikage-terceiro': 45 / 104 };
   for (const {id, family} of HEROES) {
     const art = handSealArt(family, formAt(id).level);
     if (!art?.path.endsWith('-casting-v1.png') || art.rows !== 2) continue;

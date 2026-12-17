@@ -1,5 +1,7 @@
 # Fila atual do ShinobiBonk · 16/12/2026
 
+**PENDENTE DE VALIDAÇÃO E2E** em 17/12. Conferir na missão a leitura do indicador do Raikage com partículas, a altura de Kiba e Naruto e as trocas de figurino. A triagem dos 215 usos está concluída.
+
 ## Primeira temporada · Até o Exame Chūnin
 
 - **Implementado.** O elenco elegível termina no episódio 67. Só Naruto, Sasuke e Sakura da Academia começam jogáveis. Hiruzen é o único Kage que exige todos os 32 outros selamentos. [Missões e elenco](21-ELASTAO-DE-HEROIS.md#kages-da-primeira-temporada--08122026).

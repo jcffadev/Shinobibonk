@@ -356,6 +356,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       const customUltimate = state === 'ultimate' && !handSign && !!specialMap?.image;
       const requested = state === 'attack' && techniqueName && !handSign ? kit?.get(techniqueName) : undefined;
       const individual = requested && directionTextures.get(requested.path)?.image ? requested : undefined;
+      const fang = !!individual && family === 'kiba' && (techniqueName === 'Presa Rotativa' || techniqueName === 'Presa sobre Presa Dupla de Duas Cabeças');
       const custom = customUltimate || !!individual;
       const useAlternateGesture = sealSheet?.alternate?.gesture === handSign;
       const activeSealMap = individual ? directionTextures.get(individual.path) : customUltimate ? specialMap : useAlternateGesture ? alternateSealMap : sealMap;
@@ -368,12 +369,13 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
         // Quatro quadrantes do giro, relativos à direção em que o golpe começou.
         const rotating = !!individual && techniqueName === 'Kaiten';
         const flip = (mirror && leftRow === undefined) !== (rotating && frame >= 2);
-        const showBack = rear !== (rotating && (frame === 1 || frame === 2));
+        const inverted = fang && frame === 2;
+        const showBack = rear !== (inverted || (rotating && (frame === 1 || frame === 2)));
         const row = (custom ? 0 : leftRow ?? sealSheet?.row ?? 0) + (directional ? Number(showBack) : 0);
         frameShown = frame;
         rowShown = Number(showBack);
-        activeSealMap.repeat.set(flip ? -.25 : .25, 1 / rows);
-        activeSealMap.offset.set((frame + Number(flip)) / 4, (rows - 1 - row) / rows);
+        activeSealMap.repeat.set(flip ? -.25 : .25, (inverted ? -1 : 1) / rows);
+        activeSealMap.offset.set((frame + Number(flip)) / 4, (rows - 1 - row + Number(inverted)) / rows);
       }
       const useAcrobatics = acrobatic && !!acrobaticsMap?.image && (acrobaticsSheet?.kind !== 'rear-acrobatics' || backwardView);
       const poseSheet = useAcrobatics ? acrobaticsSheet : actionSheet;
@@ -496,7 +498,10 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       bodyScale+=(targetBodyScale-bodyScale)*(1-Math.exp(-dt*10));
       sprite.scale.set(width * squashX * propCur * bodyScale * visualSize, height * squashY * propCur * bodyScale * visualSize, 1);
       const painFloat = painUltimate ? Math.sin(Math.PI * attackProgress) * .38 : 0;
-      sprite.position.y = floor + jumpHeight + sprite.scale.y*.5 + painFloat;
+      // A inversão axial do mergulho já eleva o corpo na célula. Suavizar a saída do solo.
+      const dive = fang && frameShown === 1 ? sprite.scale.y * .17 : 0;
+      const rendan = individual && techniqueName === 'Rendan Uzumaki' ? Math.sin(Math.PI * attackProgress) * sprite.scale.y * .22 : 0;
+      sprite.position.y = floor + jumpHeight + sprite.scale.y*.5 + painFloat + dive + rendan;
       if (trail) {
         trailHistory.unshift(sprite.position.clone());
         trailHistory.length = Math.min(trailHistory.length, 6);

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 17/12/2026 · Animações dos kits
+
+53 folhas novas cobrem 57 usos de técnicas. Outros 43 usam gestos existentes da própria versão. O Raikage aponta com um indicador na estocada. Kiba gira durante o mergulho e o Rendan de Naruto ganha elevação.
+
 ## 16/12/2026 · Gestos por técnica e figurino
 
 - 30 folhas com quatro fases de frente e de costas atendem 36 usos de técnicas. Outros 24 usam gestos existentes da própria versão.
