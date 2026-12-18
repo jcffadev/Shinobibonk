@@ -65,6 +65,16 @@ test('árvores, bambus e rochas instanciadas têm volume, apoio no solo e lotes 
   assert.ok(konoha.scenery.root.getObjectByName('pinheiros'));
   assert.ok(konoha.scenery.root.getObjectByName('bambuzais'));
   assert.ok(konoha.scenery.root.getObjectByName('rochas-com-musgo'));
+  const meshes=[konoha,...['areia','pedra','nevoa'].map(map=>sceneFor(map,6308))]
+    .map(({scenery})=>scenery.root.getObjectByName('rochas-com-musgo'));
+  for(const mesh of meshes){
+    assert.ok(mesh?.isInstancedMesh);
+    for(const name of ['position','normal','uv','color']){
+      assert.ok(mesh.geometry.getAttribute(name).array.every(Number.isFinite),name);
+    }
+  }
+  const rockColumns=meshes.slice(1).map(mesh=>Math.floor(mesh.geometry.attributes.uv.getX(0)*4));
+  assert.equal(new Set(rockColumns).size,3,'cada material regional ocupa uma coluna própria do atlas');
 });
 
 test('a trilha do Monumento dos Hokages conserva vértices e normais finitos', () => {
@@ -268,6 +278,8 @@ test('segurar a direção sobe paredes retas e troncos; soltar a parede e retoma
 test('Kiri cava um canal próprio: a ponte se apoia nas duas margens e passa acima da água',()=>{
   const village=sceneFor('nevoa');
   assert.equal(village.waters.length,WATER_BODIES.nevoa.length+1);
+  const bridgeMeshes=village.scenery.root.children.filter(mesh=>mesh.name==='ponte-detalhes');
+  assert.ok(bridgeMeshes.length>0&&bridgeMeshes.length<=village.layout.bridges.length*5);
   for(const bridge of village.layout.bridges) {
     const x=villageCanalX(bridge.z),z=bridge.z;
     assert.ok(village.ground(x,z)<WATER.level);
@@ -281,6 +293,13 @@ test('Kiri cava um canal próprio: a ponte se apoia nas duas margens e passa aci
 });
 
 test('mapas novos mantêm o relevo interno baixo e horizonte proporcionado',()=>{
+  const arches=sceneFor('areia').scenery.root.children.filter(mesh=>mesh.name==='arco-arenito');
+  assert.equal(arches.length,2);
+  for(const {geometry} of arches){
+    geometry.computeBoundingBox();
+    assert.ok(geometry.boundingBox.max.x-geometry.boundingBox.min.x>14);
+    assert.ok(geometry.index.array.every(index=>index<geometry.attributes.position.count));
+  }
   for(const map of Object.keys(VILLAGES)) {
     const {ground}=sceneFor(map);
     let highest=0,ledge=0;

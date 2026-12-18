@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Vegetação, rochas e objetos das quatro vilas
+
+Copas, galhos, bambus, pinheiros e rochas receberam novas silhuetas e materiais. Suna tem folhagem seca e arcos contínuos de arenito. Iwa usa rocha estratificada e pinheiros inclinados. Kiri ganhou rochas úmidas, bambu mais comprido e amarras nas docas. Konoha ganhou copas irregulares e galhos visíveis. As pontes receberam novos acabamentos e têm malhas agrupadas por material.
+
 ## Suna, Iwa e Kiri · Moradias e comércio
 
 Suna ganhou cúpulas de adobe em anéis, portas em arco e nichos sombreados. Iwa ganhou portais e contrafortes de pedra, janelas estreitas e coberturas de ardósia. Kiri ganhou reboco rosado, venezianas azul-esverdeadas e uma faixa de musgo perto das passarelas. Cada vila tem seus próprios toldos e vitrines. Telhados e fachadas usam o atlas e os lotes de renderização existentes.

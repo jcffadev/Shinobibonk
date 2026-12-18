@@ -547,6 +547,8 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
         box('dark',px,y+.49,dockZ,.11,.82,.13);
         box('wood',px,y+.99,dockZ,.20,.12,.21);
         box('blue',px,y+.71,dockZ+front*.47,.11,.09,.83);
+        cylinder('wood',px,y+.29,dockZ+front*.43,.21,.49,.21,.85);
+        cylinder('cloth',px,y+.40,dockZ+front*.43,.235,.082,.235,1,0xb9a680);
       }
       awning(x,y+pier+2.23,sideZ,w*.68,front,'moss');
     }

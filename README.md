@@ -1,5 +1,7 @@
 # ShinobiBonk
 
+As quatro vilas têm vegetação, rochas e estruturas de passagem com acabamentos próprios. [Cenários e materiais](docs/01-CAMERA-MAPAS-EVENTOS.md#vegetação-rochas-e-objetos-das-vilas).
+
 Suna, Iwa e Kiri também têm fachadas residenciais e comerciais próprias. [Arquitetura das vilas](docs/01-CAMERA-MAPAS-EVENTOS.md#moradias-e-lojas-de-suna-iwa-e-kiri).
 
 Em Konoha, moradias e lojas têm silhuetas e fachadas distintas. [Construções da Vila da Folha](docs/01-CAMERA-MAPAS-EVENTOS.md#moradias-e-lojas-de-konoha--17122026).

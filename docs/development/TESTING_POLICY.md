@@ -74,6 +74,19 @@ Chrome for Testing, ANGLE/D3D11 e RTX 5090, a 1440 × 900 e sem V-Sync. Semente 
 
 As variações entre execuções também incluem diferenças no tempo de quadro e na quantidade de partículas vivas. O ensaio mede essas missões na máquina de teste.
 
+### Vegetação, pedras e objetos de cenário · quatro vilas
+
+Chrome for Testing, RTX 5090 com ANGLE/D3D11, 1440 × 900 e V-Sync desligado. A mesma semente 6308 e o mesmo posicionamento inicial da horda foram usados por vila. Cada versão foi medida em quatro janelas de 7 s, duas com efeitos próprios ligados e duas com esses efeitos ocultos pelo atalho H. Todas as amostras mantiveram 1.600 inimigos.
+
+| Vila | Ligados antes → depois | Ocultos antes → depois |
+|---|---:|---:|
+| Konoha | 127,39 → 130,78 FPS | 158,14 → 161,14 FPS |
+| Suna | 133,39 → 133,15 FPS | 162,78 → 168,14 FPS |
+| Iwa | 129,21 → 134,94 FPS | 154,30 → 166,58 FPS |
+| Kiri | 124,80 → 137,43 FPS | 150,17 → 167,85 FPS |
+
+Em Kiri, as chamadas de desenho ao fim das duas janelas com efeitos próprios ocultos passaram de 345 para 117. As capturas usam câmeras pareadas para árvores, rochas, pontes ou arcos e panorama.
+
 | Camada | Situação em 14/11/2026 | Onde |
 |---|---|---|
 | 1. Unitários | **IMPLEMENTADO** — HP, ameaça por zona, bênção do altar, golpes extras, ímã, orientação WASD, configurações | `tests/progressao`, `recompensas`, `movimento`, `configuracoes` |

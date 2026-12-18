@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { GameMap } from '../game/maps';
 import { MAP_SIZE } from '../game/worldScale';
 import { COLLISION_RULES, type Solid } from './collision';
@@ -183,7 +184,8 @@ export function createVillageScenery(
       solids.addBox(x,z-depth*.45,width*.31,depth*.48,y+height*.22);
     }
   }
-  const wallBody=surface(map.id==='folha'?'#e7c291':'#d99e62',3);
+  const wallPaint={folha:'#e7c291',areia:'#d99e62',pedra:'#a39992',nevoa:'#a3aba0'}[map.id];
+  const wallBody=surface(wallPaint,3);
   const wood=surface('#90603f'),roof=surface(map.id==='folha'?'#a94c32':'#aa774a',2);
   for(const wall of layout.walls) {
     const {from,to,z,height,width}=wall;
@@ -198,8 +200,23 @@ export function createVillageScenery(
   }
 
   const stone=surface(map.id==='areia'?'#d09a61':'#a3a7a6',2);
-  const bridgeRail=map.id==='folha'?surface('#a44b3b'):wood;
+  const bridgePaint={
+    folha:['#a44b3b','#b97b52','#ecd1a5'],
+    areia:['#985c33','#ca9a60','#c8ab78'],
+    pedra:['#655d59','#858789','#cebfaa'],
+    nevoa:['#3e6460','#736956','#9db6a7'],
+  }[map.id];
+  const bridgeRail=surface(bridgePaint[0]),bridgeWear=surface(bridgePaint[1],map.id==='pedra'?2:undefined);
+  const bridgeCap=surface(bridgePaint[2]);
+  const bridgeBox=new THREE.BoxGeometry(1,1,1);
   for(const bridge of layout.bridges) {
+    const batches=new Map<THREE.MeshStandardMaterial,THREE.BufferGeometry[]>();
+    function piece(x:number,y:number,z:number,w:number,h:number,d:number,material:THREE.MeshStandardMaterial,slope=0){
+      const geometry=bridgeBox.clone().scale(w,h,d).rotateZ(slope).translate(x,y,z);
+      const parts=batches.get(material);
+      if(parts)parts.push(geometry);
+      else batches.set(material,[geometry]);
+    }
     const segments=20,w=bridge.halfSpan*2/segments;
     if(!bridge.wood||map.id==='nevoa')for(const offset of [-.70,.70]){
       const px=bridge.x+offset*bridge.halfSpan;
@@ -207,36 +224,67 @@ export function createVillageScenery(
       for(const side of [-1,1]){
         const pz=bridge.z+side*bridge.width*.34,bottom=ground(px,pz)-.08;
         if(top>bottom+.08)
-          box(px,(bottom+top)/2,pz,bridge.wood?.18:.51,top-bottom,bridge.wood?.18:.50,bridge.wood?wood:stone);
+          piece(px,(bottom+top)/2,pz,bridge.wood?.21:.55,top-bottom,bridge.wood?.21:.54,bridge.wood?wood:stone);
+        if(top>bottom+.40)
+          piece(px,top-.085,pz,bridge.wood?.30:.63,.17,bridge.wood?.31:.62,bridgeWear);
       }
     }
     for(let i=0;i<segments;i++) {
       const x=bridge.x-bridge.halfSpan+(i+.5)*w;
       const y=bridgeHeight(bridge,x,ground);
       const slope=(bridgeHeight(bridge,x+w/2,ground)-bridgeHeight(bridge,x-w/2,ground))/w;
-      const board=box(x,y-.10,bridge.z,w,.20,bridge.width,bridge.wood?wood:stone);
-      board.rotation.z=Math.atan(slope);
+      const angle=Math.atan(slope);
+      piece(x,y-.10,bridge.z,w,.20,bridge.width,i%5===0?bridgeWear:bridge.wood?wood:stone,angle);
       for(const sign of [-1,1]) {
         const z=bridge.z+sign*(bridge.width/2-.10);
-        const rail=box(x,y+.49,z,w+.10,.12,.14,bridge.wood?bridgeRail:stone);
-        rail.rotation.z=Math.atan(slope);
-        if(i%3===0)box(x,y+.23,z,.15,.53,.16,bridge.wood?bridgeRail:stone);
+        const length=w*Math.sqrt(1+slope*slope);
+        piece(x,y+.51,z,length+.018,.124,.14,bridge.wood?bridgeRail:stone,angle);
+        if(bridge.wood)piece(x,y+.26,z,length+.018,.068,.091,bridgeWear,angle);
+        if(i%3===0||i===segments-1){
+          piece(x,y+.255,z,.16,.56,.19,bridge.wood?bridgeRail:stone);
+          piece(x,y+.565,z,.22,.085,.24,bridgeCap);
+        }
       }
     }
+    for(const [material,parts] of batches){
+      const geometry=mergeGeometries(parts)!;
+      parts.forEach(part=>part.dispose());
+      const mesh=new THREE.Mesh(geometry,material);
+      mesh.name='ponte-detalhes';
+      mesh.receiveShadow=true;
+      architecture.add(mesh);
+    }
   }
+  bridgeBox.dispose();
 
   if(map.id==='areia') {
     for(const [x,z,rise] of [[-30,-52,6.4],[32,-55,7.3]]) {
-      for(let i=0;i<13;i++) {
-        const a=i*Math.PI/12;
-        const mx=x+Math.cos(a)*6.7;
-        const y=ground(mx,z)+Math.sin(a)*rise;
-        const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),stone);
-        rock.scale.set(1.55,1.33,2.34);
-        rock.position.set(mx,y,z);
-        rock.rotation.set(i*.2,0,a*.8);
-        architecture.add(rock);
+      const steps=18,sides=10,positions:number[]=[],uvs:number[]=[],indices:number[]=[];
+      for(let i=0;i<=steps;i++){
+        const a=i*Math.PI/steps,archX=x+Math.cos(a)*6.7;
+        const archY=ground(archX,z)+Math.sin(a)*rise-.55*Math.cos(a)**4;
+        for(let s=0;s<=sides;s++){
+          const b=s*2*Math.PI/sides;
+          const ridge=1+.13*Math.cos(a*11+b*2)+.11*Math.sin(a*23+b*3+.3);
+          const radius=Math.cos(b)*(1.42+.23*Math.cos(a*4))*ridge;
+          positions.push(archX+Math.cos(a)*radius,archY+Math.sin(a)*radius,
+            z+2.10*Math.sin(b)*ridge+.31*Math.sin(a*6));
+          uvs.push(i/steps,s/sides);
+          if(i>0&&s>0){
+            const end=i*(sides+1)+s,previous=end-sides-1;
+            indices.push(previous-1,end-1,end,previous-1,end,previous);
+          }
+        }
       }
+      const geometry=new THREE.BufferGeometry();
+      geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+      geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+      geometry.setIndex(indices);
+      geometry.computeVertexNormals();
+      const arch=new THREE.Mesh(geometry,stone);
+      arch.name='arco-arenito';
+      arch.receiveShadow=true;
+      architecture.add(arch);
       for(const sign of [-1,1]) {
         const edge=x+sign*6.6;
         solids.add(edge,z,1.18,true,ground(edge,z)+1.5);
@@ -285,9 +333,9 @@ export function createVillageScenery(
 
   solids.prune(COLLISION_RULES.sceneryClearance, solid => { naturalProps.delete(solid); });
   if (naturalProps.size) {
-    const natureAtlas = pixelTexture('/assets/vilas-natureza-v2.webp');
+    const natureAtlas = pixelTexture('/assets/vilas-natureza-v3.webp');
     textures.set('village-nature', natureAtlas);
-    createVillageNaturalProps(architecture, [...naturalProps.values()], natureAtlas, map.scenery.tint);
+    createVillageNaturalProps(architecture, [...naturalProps.values()], natureAtlas, map.scenery.tint,map.id);
   }
 
   return {

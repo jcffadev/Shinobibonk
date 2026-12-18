@@ -1,5 +1,11 @@
 # Contexto do chat do ShinobiBonk
 
+## Vegetação e objetos das quatro vilas
+
+“Agora pode seguir com o refinamento das árvores, pedras e objetos de cenário das quatro vilas, respeitando a identidade de cada uma. Me mostre o antes e depois e teste o FPS com horda máxima, com e sem efeitos, sem usar o Edge.”
+
+Novos materiais regionais, silhuetas, acabamento das pontes, arcos contínuos de Suna e amarras das docas de Kiri. Capturas pareadas e teste com 1.600 inimigos no Chrome.
+
 ## Suna, Iwa e Kiri · Refinamento das construções
 
 “Pode seguir com Suna, Iwa e Kiri no mesmo nível de refinamento, respeitando a identidade de cada vila. Me mostre o antes e depois e teste o FPS com horda máxima, com efeitos ligados e desligados, sem usar o Edge.”

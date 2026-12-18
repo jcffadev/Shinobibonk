@@ -1,5 +1,9 @@
 # Câmera, mapa, eventos e performance
 
+## Vegetação, rochas e objetos das vilas
+
+Konoha tem copas volumosas e galhos mais aparentes. Suna usa folhagem baixa e seca, arenito em camadas e arcos contínuos. Iwa usa pinheiros inclinados e rocha cinza estratificada. Kiri usa bambuzais recurvados, rochas úmidas e amarras nas docas. As pontes ganham guarda-corpos e apoios com acabamentos por vila.
+
 ## Moradias e lojas de Suna, Iwa e Kiri
 
 Suna usa adobe em camadas, vãos em arco e toldos de tons quentes. Iwa usa contrafortes, pedra aparente, janelas estreitas e coberturas de ardósia. Kiri usa reboco rosado, madeira e vidros frios, com venezianas e musgo junto aos canais. As lojas têm vitrines, toldos e emblemas por vila. As passarelas, fundações e limites dos lotes usam o traçado anterior.

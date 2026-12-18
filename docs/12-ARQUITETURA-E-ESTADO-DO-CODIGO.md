@@ -1,5 +1,7 @@
 # Arquitetura e estado do código
 
+`villageNature` escolhe o estilo usando a vila e compartilha a malha instanciada por espécie e lote. O atlas `vilas-natureza-v3.webp` acrescenta quatro materiais em uma linha com bordas protegidas. As pontes em `villageScenery` são montadas em grupos por material.
+
 Fachadas regionais usam `regionalFacade` com variações de Suna, Iwa e Kiri. As cúpulas usam perfil de revolução e os arcos usam geometria compartilhada durante a montagem. Os detalhes entram nos lotes espaciais do atlas, sem uma malha renderizada por janela.
 
 Em `villageArchitecture.ts`, Konoha usa fachadas próprias para moradias e lojas. Portas, venezianas, vitrines e emblemas usam o atlas compartilhado e os lotes espaciais existentes. A superfície de escalada dos telhados e toldos vem dos triângulos da cobertura.
