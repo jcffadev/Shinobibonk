@@ -1,6 +1,6 @@
 # Fila atual do ShinobiBonk · 16/12/2026
 
-**Revisão de 17/12.** Validar em partida os 13 gestos novos, a leitura das folhagens ao afastar a câmera e o custo das fachadas com hordas. As quatro vilas foram renderizadas fora do navegador. Os 102 usos de Kunai Tática e Shuriken mantêm a pose de arremesso do lançador por decisão da revisão.
+**Revisão de 17/12.** Os 13 gestos foram conferidos no Chrome e o ensaio com 1.600 inimigos foi feito em Konoha. Falta comparar o custo das fachadas entre as vilas e avaliar folhagens nos limites de zoom. Os 102 usos de Kunai Tática e Shuriken mantêm a pose de arremesso do lançador por decisão da revisão.
 
 **PENDENTE DE VALIDAÇÃO E2E** em 17/12. Conferir na missão a leitura do indicador do Raikage com partículas, a altura de Kiba e Naruto e as trocas de figurino. A triagem dos 215 usos está concluída.
 

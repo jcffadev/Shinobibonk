@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 17/12/2026 · Orientação dos preparos em combate
+
+Técnicas de preparação como Habanero Sangrento escolhem a vista do gesto pela orientação atual do personagem em relação à câmera. A revisão no Chrome conferiu os 13 gestos novos e mediu a horda de 1.600 inimigos.
+
 ## 17/12/2026 · Cenários das vilas e gestos individuais
 
 Novo atlas para copas, agulhas de pinheiro, cascas e rochas. Fachadas laterais receberam caixilhos, lojas ganharam toldos segmentados e lanternas arredondadas. Corrigida a deformação que podia gerar vértices inválidos nos apoios da trilha do Monumento dos Hokages. Os 115 usos de animação compartilhada foram revisados. Treze receberam folhas próprias de frente e costas.

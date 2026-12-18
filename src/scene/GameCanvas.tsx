@@ -2208,7 +2208,8 @@ function interact(){if(activeInstance==='exam-hall'&&duelWon){victory=true;snaps
       const gesture=handGestureForTechnique(familyOf(heroId),formAt(heroId).level,t);
       const style=gesture?undefined:castStyle(t.name);
       if(style&&!hiddenEffects)particles.gesture(style,t,player.position,v1,0);
-      playerMotion.attack(false,undefined,false,undefined,gesture,undefined,undefined,style,t.name);
+      const facing=movementFacing(heading.dot(v1),heading.dot(v2));
+      playerMotion.attack(false,facing.left,false,undefined,gesture,facing.back,undefined,style,t.name);
       addRing(player.position,t.color,1);addRing(player.position,t.color,.6);if(!hiddenEffects)particles.aura(t,player.position,true);playTechniqueSound(t,false,heroId);return true;
     }
     function disposeShadowClone(clone:(typeof shadowClones)[number]){

@@ -40,6 +40,17 @@ A restrição é temporária: os testes de navegador continuam no repositório e
 
 ## B. Arquitetura de testes (camadas)
 
+### Ensaio autorizado em 17/12 · Horda máxima e efeitos
+
+Chrome for Testing com ANGLE/D3D11 na RTX 5090 a 1440 × 900, V-Sync desligado. Em Konoha, o gancho de teste montou 1.600 inimigos resistentes e manteve o jogador invulnerável. Houve quatro janelas de 10 s na mesma missão, com efeitos ligados, ocultos, ocultos e ligados. Os ataques vieram em cadência fixa pela rotina de combate. Foram executados 51–52 lançamentos por janela.
+
+| Efeitos próprios | Janela 1 | Janela 2 | Média |
+|---|---:|---:|---:|
+| Ligados | 122,1 FPS | 130,4 FPS | 126,3 FPS |
+| Ocultos com H | 155,9 FPS | 159,1 FPS | 157,5 FPS |
+
+O atalho H oculta os efeitos próprios e os números de dano. A horda continuou ativa. O resultado mede este cenário e esta GPU. Na revisão visual, cada uma das 13 folhas apareceu nos dois ângulos, com quatro fases em cada vista e retorno à corrida.
+
 | Camada | Situação em 14/11/2026 | Onde |
 |---|---|---|
 | 1. Unitários | **IMPLEMENTADO** — HP, ameaça por zona, bênção do altar, golpes extras, ímã, orientação WASD, configurações | `tests/progressao`, `recompensas`, `movimento`, `configuracoes` |

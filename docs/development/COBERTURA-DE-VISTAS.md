@@ -184,6 +184,8 @@ As folhas das últimas 34 versões somam 272 quadros. O cadastro `CASTING_FORMS`
 
 ### Revisão por técnica
 
+A conferência no renderizador de combate identificou o Habanero Sangrento preso à última vista usada pela animação. O preparo escolhe a vista ao começar o gesto, usando a posição relativa da câmera. A mudança de vista foi confirmada nos dois lados. Os 13 usos foram exercitados em combate e retomaram a corrida após o gesto.
+
 Em 17/12 a revisão dos últimos 115 usos acrescentou 13 folhas e 104 quadros. Os 102 usos da ação da versão são 55 de Kunai Tática e 47 de Shuriken. O teste percorre cada uso pelos dois lados da câmera até a retomada da corrida.
 
 Em 16/12/2026, `node scripts/audit-cast-poses.mjs` consultou os quatro espaços do kit e a Ultimate de cada uma das 117 versões. A opção `--json` emite uma entrada por versão e golpe. Técnicas compartilhadas contam uma vez por versão. A tabela descreve a escolha da pose do jogador parado. Efeitos de impacto, técnicas aprendidas fora do kit e transições em partida exigem conferência separada.

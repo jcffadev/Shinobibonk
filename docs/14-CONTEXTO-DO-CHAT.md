@@ -1,5 +1,11 @@
 # Contexto do chat do ShinobiBonk
 
+## 17/12/2026 · Horda máxima, combate e casas
+
+“Pode seguir, teste o FPS com horda máxima e efeitos ligados e desligados, sem usar o Edge, e confira se as 13 animações novas ficam boas em combate.” “Voce acha que c onseguiria refinar mais as casas?”
+
+Teste em Chrome com GPU e revisão dos 13 gestos em combate. Corrigida a vista de Habanero Sangrento ao girar a câmera. As casas podem ganhar beirais, soleiras e variação entre moradias e comércios com a arquitetura agrupada por lote.
+
 ## 17/12/2026 · Últimos 115 usos e refinamento das vilas
 
 Pedidos: “Pode seguir com os 115 usos que ainda estão com animação compartilhada. Revise quais precisam de folha própria e faça, sempre fiel ao anime e no nosso padrão.” “Precisamos  melhorar se possível a qualidade dos objetos, árvores, casas, tudo, um refinamento completo.” “Continue o trabalho”. “Continue”.

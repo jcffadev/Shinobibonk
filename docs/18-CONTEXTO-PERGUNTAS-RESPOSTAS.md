@@ -783,6 +783,8 @@ O pedido de revisão dos 101 nomes levou a 30 folhas e 240 quadros. Para consult
 
 **17/12/2026.** Os 115 usos foram revisados. Treze ganharam gestos individuais e 102 são arremessos básicos da forma. As quatro vilas receberam novos materiais de natureza e detalhes nas fachadas. Renderização offline e 482 testes concluídos. Falta conferir o FPS durante a partida.
 
+**17/12/2026.** O usuário autorizou Chrome para a conferência de FPS e dos 13 gestos, mantendo a restrição ao Edge. O ensaio usou a RTX 5090 e o teto de 1.600 inimigos em Konoha. Habanero Sangrento passou a respeitar a vista ao iniciar a preparação.
+
 ## 5. Estado atual do projeto
 
 Em 17/12/2026, a segunda revisão reduziu os usos da ação compartilhada de 215 para 115. Os ataques de estocada dos Raikages mostram o indicador estendido nas duas vistas.
