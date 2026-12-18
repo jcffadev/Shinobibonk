@@ -184,11 +184,13 @@ As folhas das últimas 34 versões somam 272 quadros. O cadastro `CASTING_FORMS`
 
 ### Revisão por técnica
 
+Em 17/12 a revisão dos últimos 115 usos acrescentou 13 folhas e 104 quadros. Os 102 usos da ação da versão são 55 de Kunai Tática e 47 de Shuriken. O teste percorre cada uso pelos dois lados da câmera até a retomada da corrida.
+
 Em 16/12/2026, `node scripts/audit-cast-poses.mjs` consultou os quatro espaços do kit e a Ultimate de cada uma das 117 versões. A opção `--json` emite uma entrada por versão e golpe. Técnicas compartilhadas contam uma vez por versão. A tabela descreve a escolha da pose do jogador parado. Efeitos de impacto, técnicas aprendidas fora do kit e transições em partida exigem conferência separada.
 
 | Grupo | Gesto principal | Gesto alternativo | Taijutsu | Ação da versão | Nova por técnica | Reaproveitada | Folha de Ultimate | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Técnicas do kit | 152 | 15 | 26 | 115 | 93 | 67 | 0 | 468 |
+| Técnicas do kit | 152 | 15 | 26 | 102 | 106 | 67 | 0 | 468 |
 | Ultimates | 101 | 0 | 7 | 0 | 0 | 0 | 9 | 117 |
 
 Os arquivos `{família}-{nível}-ultimate-v1.png` em `public/assets/shinobi-motion` têm quatro colunas e duas linhas. A primeira linha mostra o ator em três quartos de frente e a segunda de costas. A tabela de técnicas permite reutilizar a pose de uma Ultimate sem disparar a Ultimate.

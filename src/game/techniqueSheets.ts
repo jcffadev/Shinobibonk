@@ -1,6 +1,19 @@
 // Uma chave por figurino. Nunca permitir que outra forma herde a roupa junto com o golpe.
 type Recipe = readonly [forms: string, techniques: string, suffix: string];
 const recipes: Recipe[] = [
+  ['tenten-1', 'Kunai Explosiva', 'explosiva'],
+  ['obito-1', 'Técnica de Manipulação de Shuriken', 'fios'],
+  ['minato-15', 'Kunai Hiraishin', 'hiraishin'],
+  ['kushina-1', 'Habanero Sangrento', 'habanero'],
+  ['sasuke-0', 'Shuriken Uchiha', 'arremesso'],
+  ['iruka-1', 'Kunai do Instrutor', 'instrutor'],
+  ['gengetsu-1', 'Agulhas de Água', 'senbon-agua'],
+  ['kisame-1', 'Agulhas de Água', 'senbon-agua'],
+  ['suigetsu-1', 'Agulhas de Água', 'senbon-agua'],
+  ['madara-1', 'Susanoo', 'susanoo'],
+  ['madara-15', 'Susanoo', 'susanoo'],
+  ['madara-30', 'Susanoo', 'susanoo'],
+  ['itachi-15', 'Susanoo', 'susanoo'],
   ['minato-1 raikage-quarto-1 sasuke-30', 'Corte Relâmpago', 'relampago'],
   ['minato-1 naruto-70', 'Grande Vendaval', 'vendaval'],
   ['tsunade-1', 'Palma Mística', 'cura'],
@@ -102,6 +115,8 @@ const recipes: Recipe[] = [
 
 export type TechniqueSheet = { path: string; pivot: number; reused: boolean };
 const pivots: Record<string, number> = {
+  'gengetsu-1-senbon-agua': 49, 'kisame-1-senbon-agua': 50, 'suigetsu-1-senbon-agua': 49,
+  'minato-15-hiraishin': 42, 'obito-1-fios': 40, 'sasuke-0-arremesso': 37, 'tenten-1-explosiva': 41,
   'kabuto-1-ultimate': 40, 'zabuza-1-ultimate': 42,
   'minato-15-rasengan': 43, 'jiraiya-1-rasengan': 42,
   'hidan-1-foice': 47, 'hiruzen-1-bastao': 37, 'hanzo-1-corrente': 44,

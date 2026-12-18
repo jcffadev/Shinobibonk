@@ -33,7 +33,7 @@ export function loadArchitectureAtlas() {
   atlas.colorSpace=THREE.SRGBColorSpace;
   atlas.magFilter=THREE.NearestFilter;
   atlas.minFilter=THREE.LinearMipmapLinearFilter;
-  atlas.anisotropy=2;
+  atlas.anisotropy=4;
   return atlas;
 }
 
@@ -74,8 +74,17 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     const uv=g.attributes.uv;
     const color=new THREE.Color(tint);
     const vertices=new Float32Array(uv.count*3);
+    // Profundidade sob beirais e nas bases, inclusive no modo sem sombras.
+    g.computeBoundingBox();
+    const bounds=g.boundingBox!;
+    const span=Math.max(.001,bounds.max.y-bounds.min.y);
     for(let i=0;i<uv.count;i++){
-      vertices.set([color.r,color.g,color.b],i*3);
+      const height=(g.attributes.position.getY(i)-bounds.min.y)/span;
+      const underside=Math.max(0,-g.attributes.normal.getY(i));
+      const shade=lit?1:.88+.12*height-.13*underside;
+      vertices[i*3]=color.r*shade;
+      vertices[i*3+1]=color.g*shade;
+      vertices[i*3+2]=color.b*(shade+.025*(1-height)*(lit?0:1));
     }
     g.setAttribute('color',new THREE.BufferAttribute(vertices,3));
     const id=`${Math.floor(x/24)},${Math.floor(z/24)},${Number(lit)}`+'/'+name;
@@ -132,12 +141,17 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
 
   function lantern(x:number,y:number,z:number,style:Surface) {
     box('dark',x,y+.18,z,.27,.07,.24);
-    box(style,x,y,z,.21,.29,.19,0xffd494,0,true);
+    add(sphere,style,x,y,z,.29,.36,.27,0xffdfaa,0,true);
     box('dark',x,y-.17,z,.25,.054,.22);
   }
   function awning(x:number,y:number,z:number,width:number,front:number,paint:Surface) {
     box(paint,x,y,z+front*.36,width,.15,.95);
-    box(paint,x,y-.14,z+front*.81,width,.26,.09,0xd8c8a8);
+    const panels=Math.max(2,Math.round(width/.72));
+    const panelWidth=width/panels;
+    for(let i=0;i<panels;i++){
+      box(paint,x-width/2+panelWidth*(i+.5),y-.14,z+front*.81,
+        panelWidth-.025,.24+.035*Math.cos(i*1.8),.07,0xd8c8a8);
+    }
     for(const s of [-1,1])box('wood',x+s*(width*.46),y-.80,z+front*.72,.08,1.39,.10);
   }
 
@@ -237,6 +251,14 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
       sash(x+side*w*.27,y+pier+body*.67,z+front*d*(round?.425:.5),.69,.69,front,layout.map==='nevoa',trim);
       if(body>=3.55)sash(x+side*w*.31,y+pier+1.25,z+front*d*(round?.40:.5),.53,.52,front,false,trim);
       sash(x+side*w*.23,y+pier+body*.62,z-front*d*(round?.45:.5),.61,.63,-front,false,trim);
+      if(!round){
+        const sideX=x+side*w*.5;
+        const windowY=y+pier+body*.59;
+        box(trim,sideX,windowY,z,.10,.93,1.29);
+        box('glass',sideX+side*.061,windowY,z,.04,.74,1.10,0xaccbd1);
+        box(trim,sideX+side*.09,windowY,z,.035,.75,.067);
+        box(colors.base,sideX+side*.07,windowY-.47,z,.25,.09,1.38);
+      }
     }
     if(layout.map==='folha'&&lot.turns){
       const porchTop=y+pier+1.91;

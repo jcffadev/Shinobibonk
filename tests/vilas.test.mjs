@@ -67,6 +67,20 @@ test('árvores, bambus e rochas instanciadas têm volume, apoio no solo e lotes 
   assert.ok(konoha.scenery.root.getObjectByName('rochas-com-musgo'));
 });
 
+test('a trilha do Monumento dos Hokages conserva vértices e normais finitos', () => {
+  for (const seed of [0, 6308, 142]) {
+    let shelves = 0;
+    sceneFor('folha',seed).scenery.root.traverse(mesh => {
+      if (mesh.name !== 'monte-hokage-trilha') return;
+      shelves++;
+      for (const name of ['position', 'normal']) {
+        assert.ok(mesh.geometry.getAttribute(name).array.every(Number.isFinite), name+' / '+seed);
+      }
+    });
+    assert.ok(shelves > 1);
+  }
+});
+
 function sceneFor(map,seed=0) {
   const key=map+':'+seed;
   const cached=sceneFixture.get(key);

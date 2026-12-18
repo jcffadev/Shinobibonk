@@ -781,6 +781,8 @@ Sim. Shift aciona o dash no ar, mantendo a direção inicial, o arco do pulo e a
 
 O pedido de revisão dos 101 nomes levou a 30 folhas e 240 quadros. Para consultar os usos por versão, executar `node scripts/audit-cast-poses.mjs --json`. A validação em partida ainda está pendente.
 
+**17/12/2026.** Os 115 usos foram revisados. Treze ganharam gestos individuais e 102 são arremessos básicos da forma. As quatro vilas receberam novos materiais de natureza e detalhes nas fachadas. Renderização offline e 482 testes concluídos. Falta conferir o FPS durante a partida.
+
 ## 5. Estado atual do projeto
 
 Em 17/12/2026, a segunda revisão reduziu os usos da ação compartilhada de 215 para 115. Os ataques de estocada dos Raikages mostram o indicador estendido nas duas vistas.

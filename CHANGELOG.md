@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 17/12/2026 · Cenários das vilas e gestos individuais
+
+Novo atlas para copas, agulhas de pinheiro, cascas e rochas. Fachadas laterais receberam caixilhos, lojas ganharam toldos segmentados e lanternas arredondadas. Corrigida a deformação que podia gerar vértices inválidos nos apoios da trilha do Monumento dos Hokages. Os 115 usos de animação compartilhada foram revisados. Treze receberam folhas próprias de frente e costas.
+
 ## 17/12/2026 · Animações dos kits
 
 53 folhas novas cobrem 57 usos de técnicas. Outros 43 usam gestos existentes da própria versão. O Raikage aponta com um indicador na estocada. Kiba gira durante o mergulho e o Rendan de Naruto ganha elevação.

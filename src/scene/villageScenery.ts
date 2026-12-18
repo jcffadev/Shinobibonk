@@ -20,8 +20,9 @@ type Ground = (x:number,z:number)=>number;
 function pixelTexture(path:string) {
   const map=new THREE.TextureLoader().load(path);
   map.colorSpace=THREE.SRGBColorSpace;
-  map.magFilter=map.minFilter=THREE.NearestFilter;
-  map.generateMipmaps=false;
+  map.magFilter=THREE.NearestFilter;
+  map.minFilter=THREE.LinearMipmapLinearFilter;
+  map.anisotropy=4;
   return map;
 }
 
@@ -152,7 +153,8 @@ export function createVillageScenery(
         const geometry=new THREE.BoxGeometry(shelf.width,top-footing,shelf.depth,Math.ceil(shelf.width / 1.2),8,5);
         const points=geometry.attributes.position,span=top-footing;
         for(let i=0;i<points.count;i++){
-          const x=points.getX(i),y=points.getY(i),z=points.getZ(i),t=y/span+.5;
+          const x=points.getX(i),y=points.getY(i),z=points.getZ(i);
+          const t=THREE.MathUtils.clamp(y/span+.5,0,1);
           const below=1-t, anchored=below**1.45;
           const weathering=below*(.16+.08*Math.sin(x*1.4+z*1.7+y*1.1));
           const skirt=terrace?2.8:Math.min(3.0,span*.32);
@@ -282,7 +284,11 @@ export function createVillageScenery(
   }
 
   solids.prune(COLLISION_RULES.sceneryClearance, solid => { naturalProps.delete(solid); });
-  if (naturalProps.size) createVillageNaturalProps(architecture, [...naturalProps.values()], environmentAtlas, map.scenery.tint);
+  if (naturalProps.size) {
+    const natureAtlas = pixelTexture('/assets/vilas-natureza-v2.webp');
+    textures.set('village-nature', natureAtlas);
+    createVillageNaturalProps(architecture, [...naturalProps.values()], natureAtlas, map.scenery.tint);
+  }
 
   return {
     landmarks, root:architecture,

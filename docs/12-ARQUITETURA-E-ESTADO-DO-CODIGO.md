@@ -1,5 +1,7 @@
 # Arquitetura e estado do código
 
+O cenário carrega vilas-natureza-v2.webp para os grupos instanciados de vegetação e rochas. As cores dos vértices dão profundidade às bases. Janelas laterais, toldos e lanternas integram os lotes de arquitetura existentes.
+
 As presas de Kiba usam a vista oposta e inversão vertical no terceiro quadro. O Rendan de Naruto acrescenta um arco visual à altura durante a execução. A posição de combate continua sob controle da simulação.
 
 `src/game/techniqueSheets.ts` associa família, nível da forma e nome ao arquivo e pivô. O controlador carrega as texturas da versão ativa, preserva o nome na fila e mantém a ação da versão enquanto a textura carrega. A seleção ocorre no ataque parado e respeita a prioridade dos selos, da corrida, do salto e do dash.

@@ -1,5 +1,11 @@
 # Contexto do chat do ShinobiBonk
 
+## 17/12/2026 · Últimos 115 usos e refinamento das vilas
+
+Pedidos: “Pode seguir com os 115 usos que ainda estão com animação compartilhada. Revise quais precisam de folha própria e faça, sempre fiel ao anime e no nosso padrão.” “Precisamos  melhorar se possível a qualidade dos objetos, árvores, casas, tudo, um refinamento completo.” “Continue o trabalho”. “Continue”.
+
+Resultado: 13 folhas de oito quadros, 102 arremessos básicos mantidos. Atlas de natureza, fachadas laterais, toldos e iluminação de objetos revisados. Corrigida a trilha do Monumento dos Hokages. Os 482 testes passaram fora do navegador.
+
 ## 17/12/2026 · Revisão dos usos compartilhados
 
 > Pode seguir com as 215 que ainda estão com animações compartilhadas, faça as folhas individuais das que precisam, sempre fiel ao anime e mantendo nosso padrão de qualidade.

@@ -1,5 +1,7 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
+Em 17/12 foram concluídas a revisão dos 115 usos e a atualização visual das quatro vilas. Restam 102 usos deliberados da animação de arremesso do próprio lançador.
+
 Em 17/12, a revisão das 215 ações compartilhadas chegou a 115 usos que conservam a animação da forma. [Distribuição dos gestos](development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
 
 Em 16/12, após as nove Ultimates, a revisão dos 101 nomes acrescentou 30 folhas. Dos 275 usos, 215 mantêm a ação compartilhada. [Cobertura por técnica](development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).

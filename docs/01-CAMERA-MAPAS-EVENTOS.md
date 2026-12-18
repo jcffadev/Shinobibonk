@@ -1,5 +1,9 @@
 # Câmera, mapa, eventos e performance
 
+## Materiais e fachadas das quatro vilas · 17/12/2026
+
+Árvores e rochas usam um atlas com margem entre materiais. A filtragem de distância suaviza detalhes nas vistas oblíquas. As casas retangulares têm janelas laterais em relevo. O teste da trilha do monumento verifica posições e normais finitas em três sementes.
+
 ## Água, Monte Hokage e Hagoromo · 02/12/2026
 
 O Monte Hokage usa uma malha fechada com textura frontal de cinco rostos, laterais e costas. O anel inferior se enterra no chão em todo o perímetro. O mirante tem apoio nas mesmas etapas da subida oeste. A arte antiga fica no atlas dos mapas básicos. A água usa profundidade do leito, margem graduada, brilho direcional e ondas de contato. O leito, as pontes e o apoio sobre a água seguem as alturas da vila. Renders em OpenGL conferiram as quatro vilas e os três ângulos do monumento.

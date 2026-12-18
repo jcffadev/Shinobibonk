@@ -15,11 +15,33 @@ const { createPlayerMotion } = await load('/src/scene/playerMotion.ts');
 const { createParticleFx } = await load('/src/scene/particleFx.ts');
 const entries = JSON.parse(execFileSync(process.execPath, ['scripts/audit-cast-poses.mjs','--json']));
 
+test('arremessos básicos percorrem os quadros do lançador e liberam a corrida', t=>{
+  t.mock.method(THREE.TextureLoader.prototype,'load',path=>new THREE.Texture({width:416,height:208,path}));
+  for(const {id,name,style} of entries.filter(e=>e.pose==='acao')){
+    const motion=createPlayerMotion(new THREE.Scene(),new THREE.Sprite(new THREE.SpriteMaterial()),id,false,1,true);
+    for(const rear of [false,true]){
+      motion.attack(true,false,false,'punch',false,rear,.4,style,name);
+      const frames=new Set();
+      for(let n=0;n<19;n++){
+        motion.update(.02,0,1,1,false,rear,false,1,0,false,false,0,0);
+        const view=motion.debug();
+        assert.ok(view.atlas,id+' '+name);
+        frames.add(view.frame);
+      }
+      // A quarta coluna da folha do Asuma pertence à ultimate.
+      assert.deepEqual([...frames],id==='asuma'?[0,1,2]:[0,1,2,3],id+' '+name);
+      motion.update(.05,0,1,1,true,rear,false,1,0,false,false,0,0);
+      assert.equal(motion.state(),'walk');
+    }
+    motion.dispose();
+  }
+});
+
 test('o gesto respeita a versão, quatro fases, as duas vistas e o espelho de cada técnica', t=>{
   t.mock.method(THREE.TextureLoader.prototype,'load',path=>new THREE.Texture({width:416,height:208,path}));
   const poses=entries.filter(e=>['individual','reaproveitada'].includes(e.pose));
-  assert.equal(new Set(poses.filter(e=>e.pose==='individual').map(e=>e.path)).size,83);
-  assert.equal(poses.length,160);
+  assert.equal(new Set(poses.filter(e=>e.pose==='individual').map(e=>e.path)).size,96);
+  assert.equal(poses.length,173);
   for(const {id,name,path,style} of poses){
     const hero=HEROES.find(h=>h.id===id);
     const sheet=techniqueSheets(hero.family,formAt(id).level).get(name);
@@ -106,8 +128,10 @@ test('as 275 ações de kit têm ritmo, partículas limitadas e respeitam o modo
   assert.equal(new Set(shared.map(e=>e.name)).size,101);
   assert.equal(shared.length,275);
   const remaining=shared.filter(e=>e.pose==='acao');
-  assert.equal(remaining.length,115);
-  assert.ok(remaining.every(e=>['throw','fan','aura'].includes(e.style)));
+  assert.deepEqual(remaining.reduce((counts,{name})=>{
+    counts[name]=(counts[name]??0)+1;
+    return counts;
+  },{}),{'Kunai Tática':55,'Shuriken':47});
   const fx=createParticleFx(new THREE.Scene(),()=>0);
   const origin=new THREE.Vector3(0,1,0),dir=new THREE.Vector3(1,0,0);
   for(const {id,name,style} of shared){

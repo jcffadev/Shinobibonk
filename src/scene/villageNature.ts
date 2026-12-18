@@ -5,19 +5,15 @@ type NaturalKind = 0 | 1 | 2 | 3;
 export type VillageNaturalProp = { kind: NaturalKind; x: number; y: number; z: number; scale: number };
 type Patch = readonly [left: number, top: number, right: number, bottom: number];
 
-const bark: Patch = [204, 316, 242, 366];
-const pineBark: Patch = [646, 362, 669, 399];
-const canopy: Patch = [82, 105, 138, 145];
-const canopyLight: Patch = [206, 42, 252, 76];
-const needles: Patch = [605, 214, 650, 256];
-const needlesLight: Patch = [658, 203, 695, 236];
-const bambooStalk: Patch = [1062, 143, 1071, 170];
-const bambooNode: Patch = [1083, 246, 1093, 277];
-const boulder: Patch = [1529, 210, 1559, 248];
-const boulderShade: Patch = [1604, 244, 1646, 280];
-const moss: Patch = [1540, 126, 1580, 151];
+// Quatro pixels de margem repetem as bordas de cada material nos mipmaps.
+function tile(index: number): Patch {
+  const x = (index % 4) * 256, y = Math.floor(index / 4) * 256;
+  return [x + 4, y + 4, x + 252, y + 252];
+}
+const [bark, pineBark, canopy, canopyLight, needles, needlesLight,
+  bambooStalk, bambooNode, boulder, boulderShade, moss] = Array.from({length: 11}, (_, i) => tile(i));
 const propNames = ['arvores-de-copa-larga', 'pinheiros', 'bambuzais', 'rochas-com-musgo'] as const;
-const textureSize = { width: 1774, height: 887 };
+const textureSize = { width: 1024, height: 768 };
 const chunkSize = 28;
 
 function fitPatch(geometry: THREE.BufferGeometry, [left, top, right, bottom]: Patch) {
@@ -132,14 +128,17 @@ function naturalGeometry(kind: NaturalKind) {
       const uv = geometry.getAttribute('uv');
       for (let corner = 0; corner < points.count; corner += 3) {
         const faceHeight = (points.getY(corner) + points.getY(corner + 1) + points.getY(corner + 2)) / 3;
-        const patch = faceHeight > .42 ? moss : index % 2 === 0 ? boulder : boulderShade;
+        const side = Math.atan2(points.getZ(corner), points.getX(corner));
+        const patch = faceHeight > .46 + .21 * Math.sin(side * 2 + index) ? moss : index % 2 === 0 ? boulder : boulderShade;
         const [left, top, right, bottom] = patch;
         for (let i = corner; i < corner + 3; i++) {
           const vx = points.getX(i), vy = points.getY(i), vz = points.getZ(i);
           const roughness = 1 + .13 * Math.sin(vx * 8 + vy * 5 + vz * 10 + index);
           points.setXYZ(i, vx * roughness, vy * roughness, vz * roughness);
-          uv.setXY(i, (left + (i === corner ? 0 : i === corner + 1 ? right - left : (right - left) / 2)) / textureSize.width,
-            1 - (i === corner + 2 ? top : bottom) / textureSize.height);
+          const u = THREE.MathUtils.clamp(uv.getX(i), 0, 1);
+          const v = THREE.MathUtils.clamp(uv.getY(i), 0, 1);
+          uv.setXY(i, (left + u * (right - left)) / textureSize.width,
+            1 - (bottom - v * (bottom - top)) / textureSize.height);
         }
       }
       geometry.scale(sx, sy, sz).rotateY(index * 2.2).translate(x, y, z).computeVertexNormals();
@@ -147,6 +146,18 @@ function naturalGeometry(kind: NaturalKind) {
     });
   }
   const merged = mergeGeometries(parts)!;
+  // Luz ambiente pintada na malha: raízes e faces inferiores ficam mais frias.
+  const positions = merged.getAttribute('position');
+  const normals = merged.getAttribute('normal');
+  const colors = new Float32Array(positions.count * 3);
+  for (let i = 0; i < positions.count; i++) {
+    const height = THREE.MathUtils.clamp(positions.getY(i) / (kind === 3 ? 1.55 : 4), 0, 1);
+    const exposure = .68 * height + .32 * (.5 + .5 * normals.getY(i));
+    colors[i * 3] = .72 + .28 * exposure;
+    colors[i * 3 + 1] = .79 + .21 * exposure;
+    colors[i * 3 + 2] = .84 + .14 * exposure;
+  }
+  merged.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   parts.forEach(part => part.dispose());
   return merged;
 }
@@ -161,7 +172,8 @@ export function createVillageNaturalProps(root: THREE.Group, props: readonly Vil
     else batches.set(key, [prop]);
   }
   const shapes = new Map<NaturalKind, THREE.BufferGeometry>();
-  const material = new THREE.MeshStandardMaterial({ map, color: tint, roughness: .95 });
+  const material = new THREE.MeshStandardMaterial({ map, color: tint, vertexColors: true, roughness: .95 });
+  const variation = new THREE.Color();
   const model = new THREE.Object3D();
   for (const batch of batches.values()) {
     const kind = batch[0].kind;
@@ -179,6 +191,8 @@ export function createVillageNaturalProps(root: THREE.Group, props: readonly Vil
       model.scale.setScalar(scale);
       model.updateMatrix();
       mesh.setMatrixAt(index, model.matrix);
+      const warmth = .5 + .5 * Math.sin(x * 2.13 + z * 4.81);
+      mesh.setColorAt(index, variation.setRGB(.91 + .09 * warmth, .96 + .04 * warmth, 1 - .09 * warmth));
     });
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
