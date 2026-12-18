@@ -13,7 +13,8 @@ import { createHokageMountain } from './hokageMountain';
 import { createVillageArchitecture } from './villageArchitecture';
 import { bridgeHeight, villageSurface, type VillageLayout } from './villageLayout';
 import { createVillageNaturalProps, type VillageNaturalProp } from './villageNature';
-import { waterDistance, type WaterBody } from './water';
+import { leafRiver, waterDistance, waterSurfaceAt, type WaterBody } from './water';
+import { createVillageFalls, type VillageFall } from './villageFalls';
 
 type Solids = ReturnType<typeof import('./collision').createSolids>;
 type Ground = (x:number,z:number)=>number;
@@ -33,7 +34,7 @@ export function createVillageScenery(
   const architecture=new THREE.Group();
   scene.add(architecture);
   const textures=new Map<string,THREE.Texture>();
-  const animatedWater:THREE.Texture[]=[];
+  const cascades:VillageFall[]=[];
   const built=createVillageArchitecture(architecture,layout,ground,solids);
   built.textures.forEach((texture,index)=>textures.set('architecture-'+index,texture));
   const environmentAtlas = pixelTexture('/assets/environment-v2.png');
@@ -293,21 +294,57 @@ export function createVillageScenery(
   }
 
   if(map.id==='nevoa'||map.id==='pedra') {
-    for(const [x,z] of map.id==='nevoa'?[[-15,-47],[27,-43]]:[[-19,-52],[25,-41]]) {
+    // O segundo ressalto acompanha a borda do lago longe dos lotes do bairro.
+    for(const [x,z] of map.id==='nevoa'?[[-15,-47],[35.2,-41.7]]:[[-19,-52],[31.6,-46]]) {
       const y=ground(x,z);
-      box(x,y+1.10,z,4.75,2.20,3.48,stone);
+      const geometry=new THREE.BoxGeometry(4.75,2.20,3.48,7,4,6);
+      const points=geometry.attributes.position;
+      for(let i=0;i<points.count;i++){
+        const px=points.getX(i),py=points.getY(i),pz=points.getZ(i);
+        const height=(py+1.1)/2.2;
+        const grain=Math.sin(px*5.3+pz*6.4+py*3.1);
+        points.setXYZ(i,px*(1-.08*height),py+grain*.086*height,
+          pz*(1-.057*height)+grain*.068*height);
+      }
+      geometry.computeVertexNormals();
+      const ledge=new THREE.Mesh(geometry,stone);
+      ledge.position.set(x,y+1.10,z);
+      ledge.receiveShadow=true;
+      architecture.add(ledge);
       solids.addBox(x,z,2.375,1.74,y+2.2);
-      const stream=pixelTexture('/assets/ground-nevoa-v2.png');
-      stream.repeat.set(.13,.21);
-      stream.wrapT=THREE.RepeatWrapping;
-      textures.set(`waterfall-${x}`,stream);
-      animatedWater.push(stream);
-      const paint=new THREE.MeshBasicMaterial({color:'#8de2ed',map:stream,transparent:true,opacity:.85,side:THREE.DoubleSide});
-      const falls=new THREE.Mesh(new THREE.PlaneGeometry(1.06,2.23),paint);
-      falls.position.set(x+.42,y+1.12,z+1.75);
-      architecture.add(falls);
+      const poolZ=z+2.10,streamX=x+.42;
+      const poolY=Math.max(ground(streamX,poolZ),waterSurfaceAt(map.id,streamX,poolZ,waters));
+      cascades.push({
+        lip:new THREE.Vector3(streamX,Math.max(y+2.28,poolY+.62),z+1.76),
+        pool:new THREE.Vector3(streamX,poolY+.027,poolZ),
+        width:map.id==='pedra'?1.0:1.28,
+      });
     }
   }
+  if(map.id==='folha'||map.id==='areia'){
+    const forest=map.id==='folha';
+    const x=forest?leafRiver(56)-1.86:-36,z=forest?56:29.15;
+    const base=ground(x,z),height=forest?1.37:.86,dx=forest?1:0,dz=forest?0:1;
+    const sideX=dz,sideZ=-dx;
+    for(const side of [-1,0,1]){
+      const rock=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),stone);
+      const size=side===0?1:.70;
+      rock.scale.set((forest?.68:.51)*size,height*.58*size,(forest?.68:.55)*size);
+      rock.position.set(x+side*sideX*.46,base+height*.37*size,z+side*sideZ*.46);
+      rock.rotation.y=.61*side;
+      rock.receiveShadow=true;
+      architecture.add(rock);
+    }
+    solids.add(x,z,forest?.56:.44,false,base+height*.76);
+    const poolX=x+dx*(forest?1.16:.97),poolZ=z+dz*.97;
+    const poolY=Math.max(ground(poolX,poolZ),waterSurfaceAt(map.id,poolX,poolZ,waters));
+    cascades.push({
+      lip:new THREE.Vector3(x+dx*.32,base+height*.90,z+dz*.36),
+      pool:new THREE.Vector3(poolX,poolY+.026,poolZ),width:forest?.61:.34,
+    });
+  }
+  const falls=createVillageFalls(map.id,cascades);
+  architecture.add(falls.mesh);
 
   const skyline=surface(map.id==='areia'?'#d99755':map.id==='pedra'?'#888993':'#607b70',2);
   if(map.id!=='folha')for(let i=0;i<14;i++){
@@ -341,7 +378,7 @@ export function createVillageScenery(
   return {
     landmarks, root:architecture,
     update(elapsed:number) {
-      for (const stream of animatedWater) stream.offset.y=(elapsed*.36)%1;
+      falls.update(elapsed);
       swing?.update(elapsed);
     },
     dispose() {

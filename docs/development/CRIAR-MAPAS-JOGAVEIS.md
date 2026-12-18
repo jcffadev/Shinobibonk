@@ -29,7 +29,7 @@ Use referências verificadas da obra para as proporções, os materiais, a compo
 
 Em Konoha, o balanço tem dois pontos de travamento no galho e um pivô para as cordas e o assento. Reserve a frente da Academia para o pátio. A Pedra Memorial tem faces fechadas, pavimento apoiado no terreno e vegetação lateral que deixa o acesso sul livre. Os dois recebem marcadores de rota na seleção de destino em partida.
 
-Use mais detalhes perto da rota principal e nos marcos da vila. Agrupe construções por trecho. Desenhe uma área limitada de sombras em qualidade alta e média e confira o impacto no FPS. Trate a água como superfície com graus de profundidade, ondas direcionais e uma margem legível.
+Use mais detalhes perto da rota principal e nos marcos da vila. Agrupe construções por trecho. Desenhe uma área limitada de sombras em qualidade alta e média e confira o impacto no FPS. Trate a água como superfície com graus de profundidade, ondas direcionais e uma margem legível. Faça a corrente acompanhar curvas e desenhe as cachoeiras do lábio da rocha ao ponto de contato. Confira a queda de frente e em ângulo e compare a horda máxima com água visível nos dois modos de efeitos.
 
 ## Chão e acostamentos
 

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Água, margens e cachoeiras das quatro vilas
+
+Corrente acompanha a curva dos rios. Os leitos, margens, reflexos e intensidades da espuma variam por vila. As quedas usam lâminas curvas e espuma animada no impacto. Konoha ganhou uma cascata baixa na margem do rio e Suna ganhou um escoamento no oásis. A malha d'água descarta triângulos secos antes de renderizar.
+
 ## Vegetação, rochas e objetos das quatro vilas
 
 Copas, galhos, bambus, pinheiros e rochas receberam novas silhuetas e materiais. Suna tem folhagem seca e arcos contínuos de arenito. Iwa usa rocha estratificada e pinheiros inclinados. Kiri ganhou rochas úmidas, bambu mais comprido e amarras nas docas. Konoha ganhou copas irregulares e galhos visíveis. As pontes receberam novos acabamentos e têm malhas agrupadas por material.

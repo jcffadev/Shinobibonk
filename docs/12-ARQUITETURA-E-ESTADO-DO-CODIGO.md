@@ -1,5 +1,7 @@
 # Arquitetura e estado do código
 
+`water.ts` calcula o vetor de corrente pela tangente do rio e conserva apenas triângulos com água ou na transição da margem. `terrainArt.ts` mistura o leito e o material da margem por vila. `villageFalls.ts` agrupa as lâminas curvas e sua espuma em uma malha por vila, com névoa e relógio da cena.
+
 `villageNature` escolhe o estilo usando a vila e compartilha a malha instanciada por espécie e lote. O atlas `vilas-natureza-v3.webp` acrescenta quatro materiais em uma linha com bordas protegidas. As pontes em `villageScenery` são montadas em grupos por material.
 
 Fachadas regionais usam `regionalFacade` com variações de Suna, Iwa e Kiri. As cúpulas usam perfil de revolução e os arcos usam geometria compartilhada durante a montagem. Os detalhes entram nos lotes espaciais do atlas, sem uma malha renderizada por janela.

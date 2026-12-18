@@ -791,6 +791,8 @@ O refinamento de arquitetura avançou de Konoha para Suna, Iwa e Kiri. As três 
 
 As quatro vilas receberam variantes visuais de vegetação, rochas e estruturas de passagem. A verificação usa cenas pareadas com semente fixa e a horda máxima com e sem efeitos próprios.
 
+O pedido de continuar a fila inclui concluir as quatro vilas, as capturas e a medição de horda máxima desta rodada. A água tem corrente por trecho de rio, margens por material e quedas animadas.
+
 ## 5. Estado atual do projeto
 
 Em 17/12/2026, a segunda revisão reduziu os usos da ação compartilhada de 215 para 115. Os ataques de estocada dos Raikages mostram o indicador estendido nas duas vistas.

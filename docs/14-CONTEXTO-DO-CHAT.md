@@ -1,5 +1,15 @@
 # Contexto do chat do ShinobiBonk
 
+## Água e cachoeiras das quatro vilas
+
+“Pode seguir com o refinamento da água, dos rios, margens e cachoeiras das quatro vilas, respeitando a identidade de cada uma. Me mostre o antes e depois e teste o FPS com horda máxima, com e sem efeitos, sem usar o Edge.”
+
+“Pode seguir sem eu ter que ficar pedindo pra continuar, vou sair e quando chegar quero tudo finalizado”
+
+“Tudo que esta na fila, ok”
+
+As quatro vilas receberam água, margens e quedas d'água refinadas. Os comparativos usam a mesma semente e câmera. O teste no Chrome manteve a horda máxima com os efeitos próprios ligados e ocultos.
+
 ## Vegetação e objetos das quatro vilas
 
 “Agora pode seguir com o refinamento das árvores, pedras e objetos de cenário das quatro vilas, respeitando a identidade de cada uma. Me mostre o antes e depois e teste o FPS com horda máxima, com e sem efeitos, sem usar o Edge.”

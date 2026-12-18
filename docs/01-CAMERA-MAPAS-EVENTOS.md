@@ -1,5 +1,9 @@
 # Câmera, mapa, eventos e performance
 
+## Água, margens e quedas d'água das vilas
+
+O rio de Konoha acompanha as curvas da margem e tem uma cascata baixa. Suna usa areia clara, água mais calma e uma queda curta no oásis. Iwa usa leitos de pedra, quedas rápidas e espuma mais marcada. Kiri tem reflexos difusos, margens de silte e quedas mais largas. Em Iwa e Kiri a queda do lago foi afastada dos lotes para ficar visível da margem. As formas dos leitos, pontes e regras de movimentação sobre a água continuam sendo as da missão.
+
 ## Vegetação, rochas e objetos das vilas
 
 Konoha tem copas volumosas e galhos mais aparentes. Suna usa folhagem baixa e seca, arenito em camadas e arcos contínuos. Iwa usa pinheiros inclinados e rocha cinza estratificada. Kiri usa bambuzais recurvados, rochas úmidas e amarras nas docas. As pontes ganham guarda-corpos e apoios com acabamentos por vila.

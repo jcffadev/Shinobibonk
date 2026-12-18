@@ -36,6 +36,14 @@ export const WATER_LOOK: Record<MapId, { shallow: string; deep: string; sky: str
   nevoa: { shallow: '#72a9a7', deep: '#284959', sky: '#bacfcd' },
 };
 
+// Velocidade da corrente, resposta do leito à luz, espuma e brilho da superfície.
+const WATER_DETAIL: Record<MapId, readonly [number,number,number,number]> = {
+  folha:[.62,.79,.64,.88],
+  areia:[.16,1.16,.24,1.00],
+  pedra:[.95,.43,.96,.66],
+  nevoa:[.38,.32,.47,.48],
+};
+
 export const leafRiver = (z: number) => 41.5 + Math.sin(z * .13) * 2;
 
 /** Corpos d'água por mapa. Longe do centro (onde o ninja nasce), da trilha e das construções. */
@@ -111,15 +119,19 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
     shader.uniforms.waterShallow = { value: shallow };
     shader.uniforms.waterDeep = { value: deep };
     shader.uniforms.waterSky = { value: sky };
+    shader.uniforms.waterDetail = { value: new THREE.Vector4(...WATER_DETAIL[map]) };
 
     shader.vertexShader = `
       attribute float waterDepth;
+      attribute vec2 waterFlow;
       uniform float waterTime;
       varying float vWaterDepth;
       varying vec3 vWaterWorld;
+      varying vec2 vWaterFlow;
     ` + shader.vertexShader.replace('#include <begin_vertex>', `
       #include <begin_vertex>
       vWaterDepth = waterDepth;
+      vWaterFlow = waterFlow;
       float move = sin(position.x * 1.15 + position.z * .47 - waterTime * 1.24)
         + sin(position.x * -.37 + position.z * 1.70 + waterTime * .79);
       transformed.y += move * .017 * smoothstep(.04, .48, waterDepth);
@@ -130,16 +142,19 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
       uniform vec3 waterShallow;
       uniform vec3 waterDeep;
       uniform vec3 waterSky;
+      uniform vec4 waterDetail;
       uniform vec4 waterRipples[${RIPPLES.max}];
       varying float vWaterDepth;
       varying vec3 vWaterWorld;
+      varying vec2 vWaterFlow;
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
       #include <map_fragment>
       if (vWaterDepth <= 0.0) discard;
       vec2 channel = vWaterWorld.xz;
-      float slowWave = dot(channel, vec2(.51, .72)) - waterTime * .61;
+      vec2 drift = vWaterFlow * waterTime * waterDetail.x;
+      float slowWave = dot(channel - drift, vec2(.51, .72)) - waterTime * .61;
       float crossing = dot(channel, vec2(-.80, .43)) + waterTime * .39;
-      vec2 current = channel + .24 * vec2(sin(crossing), cos(slowWave));
+      vec2 current = channel - drift + .24 * vec2(sin(crossing), cos(slowWave));
       float a = dot(current, vec2(1.20, .49)) - waterTime * 1.02;
       float b = dot(current, vec2(-.48, 1.74)) + waterTime * .71;
       float c = dot(current, vec2(2.8, 3.16)) - waterTime * 1.63;
@@ -163,13 +178,15 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
       float refraction = pow(1.0 - abs(vein), 4.5);
       float caustics = refraction * (.26 + .74 * smoothstep(-.3, .94, cos(1.18*b + .52*sin(a))));
       vec3 waterColor = mix(waterShallow, waterDeep, depthMix);
-      waterColor += waterShallow * 1.2 * caustics * (1.0 - depthMix) * smoothstep(0.0, .07, vWaterDepth);
-      waterColor = mix(waterColor, skyColor, fresnel) + specular * vec3(.86, .91, .85);
+      float bedLight = caustics * (1.0 - depthMix) * smoothstep(0.0, .07, vWaterDepth);
+      waterColor += waterShallow * 1.4 * bedLight * waterDetail.y;
+      waterColor = mix(waterColor, skyColor, fresnel) + specular * waterDetail.w * vec3(.86, .91, .85);
 
       float foamDepth = vWaterDepth + .027*sin(a*1.64 + .82*sin(b)) + .019*sin(c + .5*a);
       float edgeAA = max(.012, fwidth(vWaterDepth) * .72);
-      float foam = (1.0 - smoothstep(edgeAA, .085 + edgeAA, abs(foamDepth - .061)))
-        * smoothstep(.013, .047, vWaterDepth) * (.25 + .42 * smoothstep(-.38,.91,sin(c*.57 + b)));
+      float foam = (1.0 - smoothstep(edgeAA, .089 + edgeAA, abs(foamDepth - .067)))
+        * smoothstep(.013, .047, vWaterDepth) * (.16 + .68 * smoothstep(-.26,.81,sin(c*.57 + b)))
+        * waterDetail.z;
       float rings = 0.0;
       for (int i = 0; i < ${RIPPLES.max}; i++) {
         vec4 r = waterRipples[i];
@@ -200,8 +217,27 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
     geometry.rotateX(-Math.PI / 2);
     geometry.translate(box.x0 + w / 2, WATER.level, box.z0 + d / 2);
     const position = geometry.attributes.position, depth = new Float32Array(position.count);
-    for (let i = 0; i < position.count; i++) depth[i] = WATER.level - ground(position.getX(i), position.getZ(i));
+    const flow = new Float32Array(position.count*2);
+    for (let i = 0; i < position.count; i++) {
+      const z=position.getZ(i);
+      depth[i] = WATER.level - ground(position.getX(i),z);
+      if(body.kind==='river'){
+        const center=THREE.MathUtils.clamp(z,body.from,body.to);
+        const tangent=body.at(center+.5)-body.at(center-.5),length=Math.hypot(tangent,1);
+        flow[i*2]=tangent/length;flow[i*2+1]=1/length;
+      }
+    }
     geometry.setAttribute('waterDepth', new THREE.BufferAttribute(depth, 1));
+    geometry.setAttribute('waterFlow',new THREE.BufferAttribute(flow,2));
+    // Fora da margem não há superfície visível. Preserve apenas os triângulos
+    // molhados e seus vizinhos imediatos para manter a transição suave.
+    const index=geometry.index!;
+    const visible:number[]=[];
+    for(let i=0;i<index.count;i+=3){
+      const a=index.getX(i),b=index.getX(i+1),c=index.getX(i+2);
+      if(Math.max(depth[a],depth[b],depth[c])>-.035)visible.push(a,b,c);
+    }
+    geometry.setIndex(visible);
     const mesh = new THREE.Mesh(geometry, material);
     mesh.renderOrder = 1;
     scene.add(mesh); meshes.push(mesh);

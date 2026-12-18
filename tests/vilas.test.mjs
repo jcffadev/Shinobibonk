@@ -900,6 +900,14 @@ test('Konoha varia arquitetura e a água usa profundidade, luz e margem local',(
   for(const mesh of scene.children){
     const depth=mesh.geometry.attributes.waterDepth.array;
     assert.ok(depth.some(value=>value>0)&&depth.some(value=>value<0));
+    const {index,attributes}=mesh.geometry;
+    const flow=attributes.waterFlow;
+    assert.equal(flow.count,depth.length);
+    assert.ok(flow.array.every(Number.isFinite));
+    assert.ok(index.count < mesh.geometry.parameters.widthSegments*mesh.geometry.parameters.heightSegments*6);
+    for(let i=0;i<index.count;i+=3){
+      assert.ok(Math.max(depth[index.getX(i)],depth[index.getX(i+1)],depth[index.getX(i+2)])>-.0351);
+    }
   }
   const program=THREE.ShaderLib.standard;
   const shader={uniforms:{},vertexShader:program.vertexShader,fragmentShader:program.fragmentShader};
@@ -910,12 +918,26 @@ test('Konoha varia arquitetura e a água usa profundidade, luz e margem local',(
   assert.match(shader.fragmentShader,/shoreFade \* clamp/);
   assert.match(shader.fragmentShader,/refraction.*pow/);
   assert.ok(shader.uniforms.waterRipples);
+  assert.ok(shader.uniforms.waterDetail);
   water.update(12);
   water.ripple(41.5,24,.8);
   assert.equal(shader.uniforms.waterTime.value,12);
   assert.deepEqual(shader.uniforms.waterRipples.value[0].toArray(),[41.5,24,12,.8]);
   water.dispose();
   assert.equal(scene.children.length,0);
+  for(const map of ['folha','areia','pedra','nevoa']){
+    const {scenery}=sceneFor(map,6308);
+    const fall=scenery.root.getObjectByName('quedas-e-espuma');
+    assert.ok(fall?.isMesh&&fall.material.fog,map);
+    const {position,uv,fallKind}=fall.geometry.attributes;
+    assert.equal(position.count,uv.count);
+    assert.equal(position.count,fallKind.count);
+    assert.ok(position.array.every(Number.isFinite));
+    assert.deepEqual([...new Set(fallKind.array)],[0,1]);
+    assert.equal(fall.renderOrder,2);
+    scenery.update(3.5);
+    assert.equal(fall.material.uniforms.fallTime.value,3.5);
+  }
 });
 
 test('NPC aparece com o retrato animado enquanto a vista lateral é carregada', async t => {

@@ -193,7 +193,14 @@ export function paintGround(map: GameMap, ground: (x: number, z: number) => numb
   const surfaces = new Uint8Array(size * size * 4);
   const grass = rgb(map.terrain.low), dirt = rgb(map.terrain.trail), rock = rgb(map.terrain.high);
   const plaza = rgb(map.id === 'folha' ? '#a3967d' : map.terrain.accent);
-  const water = rgb('#556855'), sand = rgb('#d4bf8b');
+  const banks={
+    folha:['#506354','#bfa46f',1.46,.44],
+    areia:['#686c53','#e2c18b',1.95,.28],
+    pedra:['#414e55','#8b8680',1.18,.46],
+    nevoa:['#415d55','#8b9980',1.72,.50],
+  } as const;
+  const [bedPigment,bankPigment,bankWidth,bankGravel]=banks[map.id];
+  const water=rgb(bedPigment),sand=rgb(bankPigment);
   const seed = (x: number, z: number) => ((Math.imul(x + 215, 73428767) ^ Math.imul(z + 311, 912931)) >>> 0) % 1021 / 1021;
   for (let j = 0; j < size; j++) {
     const z = (j / size - .5) * RENDERED_GROUND_SIZE;
@@ -205,9 +212,10 @@ export function paintGround(map: GameMap, ground: (x: number, z: number) => numb
       const inPlaza = style ? location==='plaza' : Math.abs(x) < 9 && z > -22 && z < -11;
       // Rodada 89: a água tem malha própria (water.ts); o chão embaixo dela é leito escuro e a margem é areia.
       const h0 = ground(x, z), shoreDistance = waterDistance(map.id, x, z, style?.waters).outside;
-      const river = h0 < WATER.level + .02, shore = !river && shoreDistance < 1.4;
+      const width=bankWidth*(1+.18*patch);
+      const river = h0 < WATER.level + .02, shore = !river && shoreDistance < width;
       const bedBlend = river ? THREE.MathUtils.smoothstep(WATER.level - h0, 0, .72) : 0;
-      const bankBlend = river ? 1 - bedBlend : 1 - THREE.MathUtils.smoothstep(shoreDistance,.35,1.4);
+      const bankBlend = river ? 1 - bedBlend : 1 - THREE.MathUtils.smoothstep(shoreDistance,.19,width);
       // Rodada 85: pedra nas encostas dos terraços (inclinação alta), com estrias horizontais como paredão de rocha.
       const slope = Math.hypot(ground(x + .5, z) - h0, ground(x, z + .5) - h0) / .5;
       const stone = !shore && (location==='rock'||slope > .55 || h0 > 4.2);
@@ -221,7 +229,8 @@ export function paintGround(map: GameMap, ground: (x: number, z: number) => numb
         // Varia por metro no leito raso, sem o granulado por texel que aparecia através da água.
         shade = .86 + .068 * Math.sin(x*.69 + Math.cos(z*.37)) + .040 * patch;
       } else if (shore) {
-        shade = (.89 + .075*patch) * THREE.MathUtils.lerp(.82,1,THREE.MathUtils.smoothstep(shoreDistance,.25,1.35));
+        const damp = THREE.MathUtils.smoothstep(h0-WATER.level,.01,.47);
+        shade = (.89 + .075*patch) * THREE.MathUtils.lerp(.73,1,damp);
       } else if (stone) {
         shade *= (h0 * 4.2) % 1 < .5 ? .84 : 1.02;
       } else if (!onPath && fleck > .94) shade += .14;
@@ -233,7 +242,8 @@ export function paintGround(map: GameMap, ground: (x: number, z: number) => numb
         const path=Math.round(bands.road*(255-paving));
         const dry=1-bankBlend;
         surfaces[maskOffset+(stone?2:0)] = Math.round((255-paving-path)*dry);
-        surfaces[maskOffset+1] = Math.round(path*dry+106*bankBlend);
+        surfaces[maskOffset+1] = Math.round(path*dry+106*bankBlend*(1-bankGravel));
+        surfaces[maskOffset+2] += Math.round(106*bankBlend*bankGravel);
         surfaces[maskOffset+3] = Math.round(paving*dry);
         for (let channel=0; channel<3; channel++) {
           const earth=stone?rock[channel]:grass[channel];
@@ -244,7 +254,8 @@ export function paintGround(map: GameMap, ground: (x: number, z: number) => numb
         continue;
       }
       if(!river)surfaces[maskOffset + (inPlaza ? 3 : onPath ? 1 : stone ? 2 : 0)]=Math.round(255*(1-bankBlend));
-      surfaces[maskOffset + 1]+=Math.round(106*bankBlend);
+      surfaces[maskOffset + 1]+=Math.round(106*bankBlend*(1-bankGravel));
+      surfaces[maskOffset + 2]+=Math.round(106*bankBlend*bankGravel);
       for (let channel = 0; channel < 3; channel++) {
         const pigment = THREE.MathUtils.lerp(color[channel], sand[channel], bankBlend);
         pixels.data[offset + channel] = pigment * shade;

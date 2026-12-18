@@ -1,5 +1,7 @@
 # Fila atual do ShinobiBonk · 16/12/2026
 
+Refinamento da água, dos rios, margens e cachoeiras concluído nas quatro vilas com capturas pareadas e ensaio no Chrome.
+
 Vegetação, rochas e estruturas de passagem das quatro vilas refinadas. As cenas pareadas e o teste de horda máxima foram capturados no Chrome.
 
 Refinamento de fachadas e telhados aplicado em Konoha, Suna, Iwa e Kiri. As três vilas regionais foram capturadas e medidas com horda máxima no Chrome.

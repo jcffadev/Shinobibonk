@@ -1,5 +1,7 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
+Os quatro mapas têm margens e água refinadas, com lâminas curvas e espuma onde a água cai.
+
 Vegetação e rochas das quatro vilas têm malhas e materiais próprios. As estruturas de passagem usam os mesmos traçados do cenário.
 
 As construções de Suna, Iwa e Kiri seguem o refinamento de Konoha com formas e materiais próprios por vila.

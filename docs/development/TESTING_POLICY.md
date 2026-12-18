@@ -87,6 +87,19 @@ Chrome for Testing, RTX 5090 com ANGLE/D3D11, 1440 × 900 e V-Sync desligado. A 
 
 Em Kiri, as chamadas de desenho ao fim das duas janelas com efeitos próprios ocultos passaram de 345 para 117. As capturas usam câmeras pareadas para árvores, rochas, pontes ou arcos e panorama.
 
+### Refinamento da água das quatro vilas
+
+Chrome for Testing com ANGLE/D3D11 na RTX 5090, 1440 × 900 e V-Sync desligado. Semente 6308 e posicionamento inicial da horda fixados. No comparativo final junto à água foram duas janelas de 5,5 s, uma por estado dos efeitos próprios, com 1.600 inimigos e 29 lançamentos por janela.
+
+| Vila | Efeitos ligados antes → depois | Efeitos ocultos antes → depois |
+|---|---:|---:|
+| Konoha | 135,0 → 133,2 FPS | 161,8 → 162,6 FPS |
+| Suna | 133,2 → 127,6 FPS | 163,4 → 155,6 FPS |
+| Iwa | 131,8 → 137,7 FPS | 166,2 → 167,5 FPS |
+| Kiri | 140,9 → 142,5 FPS | 172,8 → 170,3 FPS |
+
+Uma rodada preliminar no ponto inicial da missão apresentou variação entre janelas. A tabela fixa a cena junto à água e registra o resultado observado nesse equipamento. Em Suna, a amostra junto ao oásis ficou aproximadamente 4% abaixo com efeitos ligados após o refinamento.
+
 | Camada | Situação em 14/11/2026 | Onde |
 |---|---|---|
 | 1. Unitários | **IMPLEMENTADO** — HP, ameaça por zona, bênção do altar, golpes extras, ímã, orientação WASD, configurações | `tests/progressao`, `recompensas`, `movimento`, `configuracoes` |
