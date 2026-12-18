@@ -1,5 +1,7 @@
 # Arquitetura e estado do código
 
+Em `villageArchitecture.ts`, Konoha usa fachadas próprias para moradias e lojas. Portas, venezianas, vitrines e emblemas usam o atlas compartilhado e os lotes espaciais existentes. A superfície de escalada dos telhados e toldos vem dos triângulos da cobertura.
+
 O cenário carrega vilas-natureza-v2.webp para os grupos instanciados de vegetação e rochas. As cores dos vértices dão profundidade às bases. Janelas laterais, toldos e lanternas integram os lotes de arquitetura existentes.
 
 As presas de Kiba usam a vista oposta e inversão vertical no terceiro quadro. O Rendan de Naruto acrescenta um arco visual à altura durante a execução. A posição de combate continua sob controle da simulação.

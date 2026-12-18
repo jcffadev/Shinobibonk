@@ -51,6 +51,17 @@ Chrome for Testing com ANGLE/D3D11 na RTX 5090 a 1440 × 900, V-Sync desligado. 
 
 O atalho H oculta os efeitos próprios e os números de dano. A horda continuou ativa. O resultado mede este cenário e esta GPU. Na revisão visual, cada uma das 13 folhas apareceu nos dois ângulos, com quatro fases em cada vista e retorno à corrida.
 
+### Comparação após o refinamento das casas de Konoha
+
+Mesmo Chrome, GPU, resolução e sequência de janelas. Semente da vila e posições iniciais da horda fixadas em 6308. Houve 1.600 inimigos e 51–53 lançamentos por janela.
+
+| Efeitos próprios | Antes | Depois |
+|---|---:|---:|
+| Ligados | 130,4 FPS | 128,3 FPS |
+| Ocultos com H | 160,7 FPS | 160,0 FPS |
+
+As capturas usam a mesma cena e câmera por ângulo, tanto da rua quanto acima dos telhados.
+
 | Camada | Situação em 14/11/2026 | Onde |
 |---|---|---|
 | 1. Unitários | **IMPLEMENTADO** — HP, ameaça por zona, bênção do altar, golpes extras, ímã, orientação WASD, configurações | `tests/progressao`, `recompensas`, `movimento`, `configuracoes` |

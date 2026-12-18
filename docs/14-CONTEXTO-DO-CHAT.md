@@ -1,5 +1,11 @@
 # Contexto do chat do ShinobiBonk
 
+## 17/12/2026 · Refinamento das casas de Konoha
+
+“Pode seguir com o refinamento das casas, começando por Konoha. Diferencie as moradias e lojas, capriche nos telhados, portas e janelas, me mostre como ficou e teste o FPS de novo com a horda máxima, sem usar o Edge.”
+
+Fachadas, coberturas e toldos de Konoha atualizados. Capturas de antes e depois na mesma semente. A comparação de FPS roda no Chrome com 1.600 inimigos, nas mesmas condições dos dois lados da mudança.
+
 ## 17/12/2026 · Horda máxima, combate e casas
 
 “Pode seguir, teste o FPS com horda máxima e efeitos ligados e desligados, sem usar o Edge, e confira se as 13 animações novas ficam boas em combate.” “Voce acha que c onseguiria refinar mais as casas?”

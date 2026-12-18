@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 17/12/2026 · Moradias e lojas de Konoha
+
+Telhados retangulares ganharam duas inclinações, e as coberturas redondas ganharam beiral e coroamento. Moradias têm portas de madeira com painéis e venezianas. Lojas usam vitrines, cortinas noren, emblemas e lanternas no alpendre. Os toldos das lojas recebem apoio para travessia vindo da malha renderizada.
+
 ## 17/12/2026 · Orientação dos preparos em combate
 
 Técnicas de preparação como Habanero Sangrento escolhem a vista do gesto pela orientação atual do personagem em relação à câmera. A revisão no Chrome conferiu os 13 gestos novos e mediu a horda de 1.600 inimigos.

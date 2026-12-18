@@ -1,5 +1,7 @@
 # ShinobiBonk
 
+Em Konoha, moradias e lojas têm silhuetas e fachadas distintas. [Construções da Vila da Folha](docs/01-CAMERA-MAPAS-EVENTOS.md#moradias-e-lojas-de-konoha--17122026).
+
 Konoha, Suna, Iwa e Kiri usam os materiais de vegetação e as fachadas refinadas. A revisão das animações de ataque identificou 13 usos que precisavam de folha individual. [Detalhes da cobertura](docs/development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
 
 A revisão dos 215 usos acrescentou 53 folhas de ataque. O indicador dos Raikages aparece nas estocadas de frente e de costas. [Cobertura por técnica](docs/development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).

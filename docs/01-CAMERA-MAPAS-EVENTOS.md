@@ -1,5 +1,9 @@
 # Câmera, mapa, eventos e performance
 
+## Moradias e lojas de Konoha · 17/12/2026
+
+Os lotes da Folha definem a frente, o porte e a cobertura. A malha do telhado retangular combina uma aba mais suave e uma parte superior mais inclinada. A cobertura redonda tem dois trechos e um coroamento. Moradias usam portas apaineladas, soleiras e venezianas. As lojas têm vitrines divididas e cortinas noren com cinco painéis. O apoio dos toldos fica na altura da cobertura, liberando a passagem inferior.
+
 ## Materiais e fachadas das quatro vilas · 17/12/2026
 
 Árvores e rochas usam um atlas com margem entre materiais. A filtragem de distância suaviza detalhes nas vistas oblíquas. As casas retangulares têm janelas laterais em relevo. O teste da trilha do monumento verifica posições e normais finitas em três sementes.

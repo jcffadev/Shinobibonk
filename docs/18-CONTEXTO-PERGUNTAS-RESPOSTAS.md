@@ -785,6 +785,8 @@ O pedido de revisão dos 101 nomes levou a 30 folhas e 240 quadros. Para consult
 
 **17/12/2026.** O usuário autorizou Chrome para a conferência de FPS e dos 13 gestos, mantendo a restrição ao Edge. O ensaio usou a RTX 5090 e o teto de 1.600 inimigos em Konoha. Habanero Sangrento passou a respeitar a vista ao iniciar a preparação.
 
+**17/12/2026.** O usuário pediu para começar a próxima revisão por Konoha. As moradias ganharam portas apaineladas e venezianas. As lojas ganharam vitrines, cortinas e emblemas. As coberturas foram refinadas e o desempenho foi comparado com a horda no teto no Chrome.
+
 ## 5. Estado atual do projeto
 
 Em 17/12/2026, a segunda revisão reduziu os usos da ação compartilhada de 215 para 115. Os ataques de estocada dos Raikages mostram o indicador estendido nas duas vistas.

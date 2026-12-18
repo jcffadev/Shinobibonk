@@ -339,8 +339,17 @@ test('telhados das casas de Konoha apoiam os pés na malha até o beiral',()=>{
       layout.lots.find(lot=>lot.shape==='rect'&&!lot.turns&&!lot.style&&lot.use==='house'),
       layout.lots.find(lot=>lot.shape==='round'&&!lot.turns&&!lot.style&&lot.use==='house'),
       layout.lots.find(lot=>lot.shape==='rect'&&lot.turns&&!lot.style&&lot.use==='house'),
+      layout.lots.find(lot=>lot.shape==='rect'&&!lot.turns&&!lot.style&&lot.use==='shop'),
     ].filter(Boolean);
     assert.ok(examples.length>=2);
+    for(const lot of layout.lots.filter(lot=>lot.use==='shop'&&lot.style!=='bathhouse'&&lot.style!=='academy')){
+      const offset=lot.front*(lot.depth/2+.49);
+      const x=lot.x+(lot.turns??0)*offset,z=lot.z+(lot.turns?0:offset);
+      const canopy=solids.all.find(s=>Math.abs(s.x-x)<.001&&Math.abs(s.z-z)<.001&&s.roof);
+      const hits=new THREE.Raycaster(new THREE.Vector3(x,40,z),new THREE.Vector3(0,-1,0)).intersectObjects(buildings,false);
+      assert.ok(canopy&&hits.some(hit=>Math.abs(canopy.roof(x,z)-hit.point.y)<.002),`toldo em ${x}, ${z}: ${canopy?.roof(x,z)} vs. ${hits.map(hit=>hit.point.y)}`);
+      assert.ok(canopy.bottom>ground(lot.x,lot.z)+2,'passeio livre sob o toldo');
+    }
     for(const lot of examples){
       const {x,z}=lot;
       const shell=solids.big.find(s=>s.x===x&&s.z===z&&s.roof);

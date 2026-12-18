@@ -45,7 +45,7 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
   const boxIndexed=new THREE.BoxGeometry(1,1,1);
   const boxSource=boxIndexed.toNonIndexed();boxIndexed.dispose();
   const cylinders=new Map<number,THREE.BufferGeometry>();
-  const roofs=new Map<number,THREE.BufferGeometry>();
+  const roofs=new Map<string,THREE.BufferGeometry>();
   const sphereIndexed=new THREE.SphereGeometry(.5,12,6);
   const sphere=sphereIndexed.toNonIndexed();sphereIndexed.dispose();
   const state=new THREE.Object3D();
@@ -107,23 +107,44 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
   const circular=(key:Surface,x:number,y:number,z:number,w:number,h:number,d:number,tint?:number) =>
     add(sphere,key,x,y,z,w,h,d,tint);
 
-  function slabRoof(key:Surface,x:number,z:number,y:number,w:number,d:number,rise:number,tint=0xffffff) {
+  function slabRoof(key:Surface,x:number,z:number,y:number,w:number,d:number,rise:number,tint=0xffffff,curved=false) {
     const width=w+.66,depth=d+.60;
     const eaves=box('dark',x,y,z,width+.10,.15,depth+.08);
     const ratio=Math.max(.23,Math.min(.72,Math.round((w-d*.46)/width*20)/20));
-    let roof=roofs.get(ratio);
+    const roofKey=ratio+'/'+curved;
+    let roof=roofs.get(roofKey);
     if(!roof){
       const a=[-.5,0,-.5],b=[.5,0,-.5],c=[.5,0,.5],e=[-.5,0,.5];
       const p=[-ratio/2,1,0],q=[ratio/2,1,0];
       roof=new THREE.BufferGeometry();
-      roof.setAttribute('position',new THREE.Float32BufferAttribute([e,c,q,e,q,p,b,a,p,b,p,q,a,e,p,c,b,q].flat(),3));
-      roof.setAttribute('uv',new THREE.Float32BufferAttribute([
-        0,0,1,0,(1+ratio)/2,1, 0,0,(1+ratio)/2,1,(1-ratio)/2,1,
-        0,0,1,0,(1+ratio)/2,1, 0,0,(1+ratio)/2,1,(1-ratio)/2,1,
-        0,0,1,0,.5,1, 0,0,1,0,.5,1,
-      ],2));
+      const positions:number[]=[],uvs:number[]=[];
+      for(const [left,right,crestLeft,crestRight,halfRidge] of [
+        [e,c,p,q,ratio/2],[b,a,q,p,ratio/2],[a,e,p,p,0],[c,b,q,q,0],
+      ] as const){
+        const lowerLeft=new THREE.Vector3().fromArray(left),lowerRight=new THREE.Vector3().fromArray(right);
+        const upperLeft=new THREE.Vector3().fromArray(crestLeft),upperRight=new THREE.Vector3().fromArray(crestRight);
+        const lower={left:lowerLeft,right:lowerRight,half:.5,v:0};
+        const ridge={left:upperLeft,right:upperRight,half:halfRidge,v:1};
+        const middle={
+          left:lowerLeft.clone().lerp(upperLeft,.49).setY(.32),
+          right:lowerRight.clone().lerp(upperRight,.49).setY(.32),
+          half:.5+(.49*(halfRidge-.5)),v:.49,
+        };
+        const bands=curved?[lower,middle,ridge]:[lower,ridge];
+        for(let n=1;n<bands.length;n++){
+          const from=bands[n-1],to=bands[n];
+          positions.push(...from.left.toArray(),...from.right.toArray(),...to.right.toArray());
+          uvs.push(.5-from.half,from.v,.5+from.half,from.v,.5+to.half,to.v);
+          if(to.half>0){
+            positions.push(...from.left.toArray(),...to.right.toArray(),...to.left.toArray());
+            uvs.push(.5-from.half,from.v,.5+to.half,to.v,.5-to.half,to.v);
+          }
+        }
+      }
+      roof.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+      roof.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
       roof.computeVertexNormals();
-      roofs.set(ratio,roof);
+      roofs.set(roofKey,roof);
     }
     const slope=add(roof,key,x,y+.07,z,width,rise,depth,tint);
     const ridge=box(key,x,y+rise+.09,z,width*ratio+.14,.14,.18,tint);
@@ -203,6 +224,75 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
   }
 
   const colors=palettes[layout.map];
+  function leafFacade(lot:UrbanLot,y:number,pier:number) {
+    const {x,z,width:w,depth:d,body,shape,front,use,palette,style}=lot;
+    const shop=use==='shop'&&style!=='bathhouse',round=shape==='round';
+    const foot=y+pier,face=z+front*d/2;
+    const hue=([0xe2b881,0xb9d4ce,0xca9e7c] as const)[palette];
+    const fabric=(['vermillion','moss','blue'] as const)[palette];
+    const panel=(key:Surface,dx:number,dy:number,projection:number,width:number,height:number,depth:number,tint?:number)=>
+      box(key,x+dx,foot+dy,face+front*projection,width,height,depth,tint);
+
+    if(style!=='bathhouse'){
+      const door=shop?1.22:.85;
+      panel('wood',0,.89,.031,door+.23,1.80,.19,hue);
+      panel('dark',0,.87,.139,door+.01,1.64,.043);
+      panel(shop?'glass':'wood',0,.86,.173,door-.12,1.55,.039,shop?0xb9d8d7:0xe3bd93);
+      panel('wood',0,.45,.207,door-.19,.075,.035);
+      if(shop){
+        for(const s of [-1,1])panel('wood',s*door*.43,.86,.226,.085,1.57,.048,hue);
+      }else{
+        for(const center of [.67,1.24]){
+          panel('wood',0,center,.206,door*.65,.39,.031,0xc0976d);
+          panel('dark',0,center-.165,.225,door*.62,.034,.029);
+        }
+      }
+      panel('bronze',door*.31,.86,.214,.064,.14,.059);
+    }
+    panel('stone',0,-.065,.17,shop?1.65:1.24,.22,.49);
+
+    if(shop){
+      const pane=Math.min(1.32,w*.248),hoodWidth=w*.86,hoodHeight=2.19;
+      for(const s of [-1,1]){
+        const dx=s*w*.255,offset=round?-.10:0;
+        panel('wood',dx,1.17,offset+.09,pane+.18,1.09,round?.37:.20,hue);
+        panel('glass',dx,1.26,offset+.29,pane,.71,.064,0xb9d4db);
+        panel('wood',dx,1.26,offset+.34,.058,.73,.032);
+        panel('wood',dx,.82,offset+.34,pane+.24,.14,.37,hue);
+        panel('dark',s*hoodWidth*.46,1.06,.69,.12,2.12,.13);
+      }
+      panel('wood',0,hoodHeight+.045,.46,hoodWidth,.15,1.05);
+      const canopy=panel(fabric,0,hoodHeight+.13,.49,hoodWidth+.05,.085,1.09);
+      const turns=lot.turns??0,offset=front*(d/2+.49),halfWidth=(hoodWidth+.05)/2;
+      const top=foot+hoodHeight+.1725;
+      supportRoof(solids.add(x+turns*offset,z+(turns?0:offset),
+        turns?.545:halfWidth,false,top,foot+hoodHeight-.03,turns?halfWidth:.545),[canopy]);
+      for(let i=-2;i<=2;i++){
+        panel(fabric,i*hoodWidth*.195,hoodHeight-.10,1.00,hoodWidth*.183,.31+(i%2===0?.047:0),.058,i%2===0?0xffe3bc:0xb9ac9d);
+      }
+      panel('wood',0,hoodHeight+.43,.19,1.65,.40,.15,hue);
+      panel('cloth',0,hoodHeight+.43,.278,1.44,.27,.027,0xf0d9af);
+      // Emblema da loja e bordas pintadas, no mesmo lote de malha da fachada.
+      panel(fabric,0,hoodHeight+.43,.304,.21,.22,.021);
+      for(const s of [-1,1])panel(fabric,s*.34,hoodHeight+.43,.304,.28,.041,.020);
+      lantern(x+w*.40,foot+1.84,face+front*.90,'gold');
+    }
+    for(const s of [-1,1]){
+      const dx=s*w*.268,upper=shop?Math.max(2.71,body*.72):body*.65;
+      if(!shop||body>=3.28){
+        sash(x+dx,foot+upper,z+front*d*(round?.425:.5),shop?.57:.78,shop?.51:.72,front,false,'wood');
+      }
+      if(!shop&&style!=='bathhouse'){
+        const awningY=Math.min(1.99,body*.49);
+        panel(fabric,s*(.78*.5+.17)+dx,upper,round?-.25:.075,.25,.75,.09,hue);
+        if(s===front&&palette!==1){
+          panel('wood',dx,awningY-.74,round?-.13:.13,.82,.15,.28);
+          panel('moss',dx,awningY-.64,round?-.12:.19,.65,.085,.205);
+        }
+      }
+    }
+  }
+
   function building(lot:UrbanLot) {
     const {x,z,width:w,depth:d,body,shape,front,use,palette,style}=lot;
     const round=shape==='round';
@@ -211,7 +301,7 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     if(style==='academy'){academy(lot,y);return;}
     const wall=colors.wall[palette],trim=colors.trim;
     const roof=style==='uzumaki'?'red':style==='bathhouse'?'blue':colors.roof[palette];
-    const rise=layout.map==='areia'?.75:use==='terrace'?1.07:.78;
+    const rise=layout.map==='areia'?.75:use==='terrace'?1.07:inKonoha&&use!=='shop'?.91:.78;
     const wallTop=y+pier+body;
     const roofParts:THREE.BufferGeometry[]=[];
     const sideZ=z+front*(d*.5);
@@ -227,6 +317,13 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
         cylinder(roof,x,y+pier+body+.18,z,w+.30,.40,d+.30,.85);
         circular(roof,x,y+pier+body+.24,z,w*.86,rise*1.48,d*.83);
         box(roof,x,y+pier+body+rise+.12,z,w*.38,.13,d*.36);
+      } else if(inKonoha){
+        const width=w+.62,depth=d+.64;
+        const lip=cylinder(trim,x,wallTop+.022,z,width+.08,.12,depth+.08,.98);
+        const lower=cylinder(roof,x,wallTop+.07+rise*.18,z,width,rise*.36,depth,.86,0xe2c2a1);
+        const upper=cylinder(roof,x,wallTop+.07+rise*.68,z,width*.86,rise*.64,depth*.86,.66);
+        const crown=cylinder(roof,x,wallTop+.12+rise,z,width*.57,.104,depth*.57,.90);
+        roofParts.push(lip,lower,upper,crown);
       } else {
         roofParts.push(cylinder(roof,x,wallTop+rise*.56,z,w+.55,rise,d+.58,.56));
         roofParts.push(cylinder(roof,x,wallTop+rise+.09,z,w*.57,.14,d*.56));
@@ -234,7 +331,7 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     } else {
       box(wall,x,y+pier+body/2,z,w,body,d);
       box(trim,x,y+pier+body-.10,z,w+.05,.20,d+.09);
-      roofParts.push(...slabRoof(roof,x,z,wallTop,w,d,rise,style==='bathhouse'?0xaed092:0xffffff));
+      roofParts.push(...slabRoof(roof,x,z,wallTop,w,d,rise,style==='bathhouse'?0xaed092:0xffffff,inKonoha));
       for(const s of [-1,1])for(const a of [-1,1])
         box(trim,x+s*(w/2-.055),y+pier+body/2,z+a*(d/2-.058),.14,body,.14);
     }
@@ -243,13 +340,18 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
     const shell=round ? solids.add(x,z,Math.min(w,d)*.49,true,climbTop)
       : solids.addBox(x,z,(lot.turns?d:w)*.5,(lot.turns?w:d)*.5,climbTop);
     supportRoof(shell,roofParts);
-    box(trim,x,y+pier+.82,sideZ,1.08,1.67,.13);
-    box('dark',x,y+pier+.80,sideZ+front*.075,.79,1.51,.13);
-    box('bronze',x+.24,y+pier+.84,sideZ+front*.15,.075,.09,.07);
-    box(colors.base,x,y+.096,sideZ+front*.23,1.56,.18,.52);
+    if(inKonoha)leafFacade(lot,y,pier);
+    else{
+      box(trim,x,y+pier+.82,sideZ,1.08,1.67,.13);
+      box('dark',x,y+pier+.80,sideZ+front*.075,.79,1.51,.13);
+      box('bronze',x+.24,y+pier+.84,sideZ+front*.15,.075,.09,.07);
+      box(colors.base,x,y+.096,sideZ+front*.23,1.56,.18,.52);
+    }
     for(const side of [-1,1]) {
-      sash(x+side*w*.27,y+pier+body*.67,z+front*d*(round?.425:.5),.69,.69,front,layout.map==='nevoa',trim);
-      if(body>=3.55)sash(x+side*w*.31,y+pier+1.25,z+front*d*(round?.40:.5),.53,.52,front,false,trim);
+      if(!inKonoha){
+        sash(x+side*w*.27,y+pier+body*.67,z+front*d*(round?.425:.5),.69,.69,front,layout.map==='nevoa',trim);
+        if(body>=3.55)sash(x+side*w*.31,y+pier+1.25,z+front*d*(round?.40:.5),.53,.52,front,false,trim);
+      }
       sash(x+side*w*.23,y+pier+body*.62,z-front*d*(round?.45:.5),.61,.63,-front,false,trim);
       if(!round){
         const sideX=x+side*w*.5;
@@ -260,7 +362,7 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
         box(colors.base,sideX+side*.07,windowY-.47,z,.25,.09,1.38);
       }
     }
-    if(layout.map==='folha'&&lot.turns){
+    if(inKonoha&&lot.turns&&use!=='shop'){
       const porchTop=y+pier+1.91;
       const porch=slabRoof(roof,x,sideZ+front*.38,porchTop,w*.86,1.04,.41);
       supportRoof(solids.add(x+lot.turns*front*(d*.5+.38),z,.82,false,porchTop,porchTop-.075,w*.43),porch);
@@ -271,9 +373,11 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
       }
     }
     if(use==='shop'){
-      if(!lot.turns)awning(x,y+pier+1.97,sideZ,w*.66,front,layout.map==='nevoa'?'blue':layout.map==='areia'?'cloth':'vermillion');
-      lantern(x+w*.36,y+pier+1.78,sideZ+front*.21,'gold');
-      for(const s of [-1,1])box('wood',x+s*w*.42,y+.27,sideZ+front*.32,.49,.53,.51);
+      if(!inKonoha){
+        if(!lot.turns)awning(x,y+pier+1.97,sideZ,w*.66,front,layout.map==='nevoa'?'blue':layout.map==='areia'?'cloth':'vermillion');
+        lantern(x+w*.36,y+pier+1.78,sideZ+front*.21,'gold');
+        for(const s of [-1,1])box('wood',x+s*w*.42,y+.27,sideZ+front*.32,.49,.53,.51);
+      }
     } else if (use==='terrace') {
       box(colors.base,x,y+pier+1.93,sideZ+front*.30,w*.71,.18,.72);
       box(trim,x,y+pier+2.30,sideZ+front*.61,w*.70,.10,.10);
@@ -348,7 +452,7 @@ export function createVillageArchitecture(root:THREE.Group,layout:VillageLayout,
       box('wood',x,y+.12,sideZ+front*.55,w,.23,1.10);
     }
     // As fachadas laterais continuam legíveis quando o jogador orbita a câmera.
-    for(const side of [-1,1]) {
+    for(const side of inKonoha&&!round?[]:[-1,1]) {
       box(trim,x+side*(w*.50),y+pier+body*.61,z,.14,.82,.92);
       box('dark',x+side*(w*.515),y+pier+body*.61,z,.11,.63,.68);
       box('glass',x+side*(w*.535),y+pier+body*.61,z,.06,.45,.50);

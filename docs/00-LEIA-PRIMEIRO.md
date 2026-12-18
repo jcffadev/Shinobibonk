@@ -1,5 +1,7 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
+Konoha recebeu telhados com beirais mais marcados, fachadas residenciais com venezianas e lojas com vitrines e cortinas de tecido.
+
 Em 17/12 foram concluídas a revisão dos 115 usos e a atualização visual das quatro vilas. Restam 102 usos deliberados da animação de arremesso do próprio lançador.
 
 Em 17/12, a revisão das 215 ações compartilhadas chegou a 115 usos que conservam a animação da forma. [Distribuição dos gestos](development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
