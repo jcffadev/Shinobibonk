@@ -1,5 +1,11 @@
 # Contexto do chat do ShinobiBonk
 
+## Suna, Iwa e Kiri · Refinamento das construções
+
+“Pode seguir com Suna, Iwa e Kiri no mesmo nível de refinamento, respeitando a identidade de cada vila. Me mostre o antes e depois e teste o FPS com horda máxima, com efeitos ligados e desligados, sem usar o Edge.”
+
+Moradias, comércios e coberturas ganharam materiais próprios por vila. As capturas usam os mesmos ângulos e a mesma semente. O Chrome foi usado para o ensaio com 1.600 inimigos em cada vila.
+
 ## 17/12/2026 · Refinamento das casas de Konoha
 
 “Pode seguir com o refinamento das casas, começando por Konoha. Diferencie as moradias e lojas, capriche nos telhados, portas e janelas, me mostre como ficou e teste o FPS de novo com a horda máxima, sem usar o Edge.”

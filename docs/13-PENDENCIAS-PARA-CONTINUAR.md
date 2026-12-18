@@ -1,6 +1,6 @@
 # Fila atual do ShinobiBonk · 16/12/2026
 
-O refinamento de fachadas e telhados foi aplicado em Konoha. Avaliar o mesmo nível de detalhe em Suna, Iwa e Kiri conforme a identidade de cada vila.
+Refinamento de fachadas e telhados aplicado em Konoha, Suna, Iwa e Kiri. As três vilas regionais foram capturadas e medidas com horda máxima no Chrome.
 
 **Revisão de 17/12.** Os 13 gestos foram conferidos no Chrome e o ensaio com 1.600 inimigos foi feito em Konoha. Falta comparar o custo das fachadas entre as vilas e avaliar folhagens nos limites de zoom. Os 102 usos de Kunai Tática e Shuriken mantêm a pose de arremesso do lançador por decisão da revisão.
 

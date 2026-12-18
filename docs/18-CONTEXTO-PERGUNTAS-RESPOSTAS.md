@@ -787,6 +787,8 @@ O pedido de revisão dos 101 nomes levou a 30 folhas e 240 quadros. Para consult
 
 **17/12/2026.** O usuário pediu para começar a próxima revisão por Konoha. As moradias ganharam portas apaineladas e venezianas. As lojas ganharam vitrines, cortinas e emblemas. As coberturas foram refinadas e o desempenho foi comparado com a horda no teto no Chrome.
 
+O refinamento de arquitetura avançou de Konoha para Suna, Iwa e Kiri. As três vilas têm fachadas residenciais e comerciais próprias e uma comparação de desempenho com 1.600 inimigos no Chrome.
+
 ## 5. Estado atual do projeto
 
 Em 17/12/2026, a segunda revisão reduziu os usos da ação compartilhada de 215 para 115. Os ataques de estocada dos Raikages mostram o indicador estendido nas duas vistas.

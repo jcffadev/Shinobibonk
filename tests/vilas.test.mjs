@@ -706,9 +706,16 @@ test('as bordas das vias de Konoha misturam os materiais sem criar um degrau',as
 test('as três outras vilas têm bairros novos, fachadas próprias e pintura com acostamento',async()=>{
   const {villageGroundBands}=await load('/src/scene/villageLayout.ts');
   for(const [map,style,road] of [['areia','sand-rotunda',20],['pedra','stone-watchtower',20],['nevoa','mist-dockhouse',19]]){
-    const {layout,solids}=sceneFor(map,6308);
+    const {layout,solids,scenery}=sceneFor(map,6308);
     assert.ok(layout.lots.length>=VILLAGE_LOTS[map].length+18,map);
     assert.ok(layout.lots.some(lot=>lot.style===style),map);
+    const batches=scenery.root.children.filter(mesh=>mesh.name==='village-architecture');
+    assert.ok(batches.length>1&&batches.length<layout.lots.length,map+' agrupa fachadas e coberturas');
+    for(const batch of batches){
+      for(const name of ['position','normal','uv']){
+        assert.ok(batch.geometry.getAttribute(name).array.every(Number.isFinite),map+' '+name);
+      }
+    }
     const seen=explore(solids,{x:0,z:0},{x:46,north:-68,south:28});
     assert.ok(seen.has('0,21')&&[...seen].some(key=>Math.abs(+key.split(',')[0])>32),map);
     assert.equal(villageGroundBands(layout,22,road).road,1,map);

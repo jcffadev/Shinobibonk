@@ -1,5 +1,9 @@
 # Câmera, mapa, eventos e performance
 
+## Moradias e lojas de Suna, Iwa e Kiri
+
+Suna usa adobe em camadas, vãos em arco e toldos de tons quentes. Iwa usa contrafortes, pedra aparente, janelas estreitas e coberturas de ardósia. Kiri usa reboco rosado, madeira e vidros frios, com venezianas e musgo junto aos canais. As lojas têm vitrines, toldos e emblemas por vila. As passarelas, fundações e limites dos lotes usam o traçado anterior.
+
 ## Moradias e lojas de Konoha · 17/12/2026
 
 Os lotes da Folha definem a frente, o porte e a cobertura. A malha do telhado retangular combina uma aba mais suave e uma parte superior mais inclinada. A cobertura redonda tem dois trechos e um coroamento. Moradias usam portas apaineladas, soleiras e venezianas. As lojas têm vitrines divididas e cortinas noren com cinco painéis. O apoio dos toldos fica na altura da cobertura, liberando a passagem inferior.

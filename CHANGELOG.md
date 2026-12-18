@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Suna, Iwa e Kiri · Moradias e comércio
+
+Suna ganhou cúpulas de adobe em anéis, portas em arco e nichos sombreados. Iwa ganhou portais e contrafortes de pedra, janelas estreitas e coberturas de ardósia. Kiri ganhou reboco rosado, venezianas azul-esverdeadas e uma faixa de musgo perto das passarelas. Cada vila tem seus próprios toldos e vitrines. Telhados e fachadas usam o atlas e os lotes de renderização existentes.
+
 ## 17/12/2026 · Moradias e lojas de Konoha
 
 Telhados retangulares ganharam duas inclinações, e as coberturas redondas ganharam beiral e coroamento. Moradias têm portas de madeira com painéis e venezianas. Lojas usam vitrines, cortinas noren, emblemas e lanternas no alpendre. Os toldos das lojas recebem apoio para travessia vindo da malha renderizada.

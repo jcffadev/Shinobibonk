@@ -62,6 +62,18 @@ Mesmo Chrome, GPU, resolução e sequência de janelas. Semente da vila e posiç
 
 As capturas usam a mesma cena e câmera por ângulo, tanto da rua quanto acima dos telhados.
 
+### Comparação após o refinamento de Suna, Iwa e Kiri
+
+Chrome for Testing, ANGLE/D3D11 e RTX 5090, a 1440 × 900 e sem V-Sync. Semente 6308 e posições iniciais dos 1.600 inimigos iguais em cada par. Quatro janelas de 7 s por versão, na ordem efeitos ligados, ocultos, ocultos e ligados. A horda permaneceu em 1.600 durante a amostragem.
+
+| Vila | Efeitos ligados antes → depois | Efeitos ocultos antes → depois |
+|---|---:|---:|
+| Suna | 133,36 → 133,37 FPS | 164,68 → 162,88 FPS |
+| Iwa | 126,85 → 128,61 FPS | 155,91 → 160,22 FPS |
+| Kiri | 121,32 → 125,21 FPS | 149,91 → 149,11 FPS |
+
+As variações entre execuções também incluem diferenças no tempo de quadro e na quantidade de partículas vivas. O ensaio mede essas missões na máquina de teste.
+
 | Camada | Situação em 14/11/2026 | Onde |
 |---|---|---|
 | 1. Unitários | **IMPLEMENTADO** — HP, ameaça por zona, bênção do altar, golpes extras, ímã, orientação WASD, configurações | `tests/progressao`, `recompensas`, `movimento`, `configuracoes` |

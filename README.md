@@ -1,5 +1,7 @@
 # ShinobiBonk
 
+Suna, Iwa e Kiri também têm fachadas residenciais e comerciais próprias. [Arquitetura das vilas](docs/01-CAMERA-MAPAS-EVENTOS.md#moradias-e-lojas-de-suna-iwa-e-kiri).
+
 Em Konoha, moradias e lojas têm silhuetas e fachadas distintas. [Construções da Vila da Folha](docs/01-CAMERA-MAPAS-EVENTOS.md#moradias-e-lojas-de-konoha--17122026).
 
 Konoha, Suna, Iwa e Kiri usam os materiais de vegetação e as fachadas refinadas. A revisão das animações de ataque identificou 13 usos que precisavam de folha individual. [Detalhes da cobertura](docs/development/COBERTURA-DE-VISTAS.md#revisão-por-técnica).
