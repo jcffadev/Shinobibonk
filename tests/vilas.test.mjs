@@ -923,6 +923,18 @@ test('Konoha varia arquitetura e a água usa profundidade, luz e margem local',(
   water.ripple(41.5,24,.8);
   assert.equal(shader.uniforms.waterTime.value,12);
   assert.deepEqual(shader.uniforms.waterRipples.value[0].toArray(),[41.5,24,12,.8]);
+  assert.equal(shader.uniforms.waterRippleCount.value,1);
+  water.update(13);
+  water.ripple(41.2,24,.6);
+  water.update(13.65);
+  assert.equal(shader.uniforms.waterRippleCount.value,1);
+  assert.deepEqual(shader.uniforms.waterRipples.value[0].toArray(),[41.2,24,13,.6]);
+  water.update(15);
+  assert.equal(shader.uniforms.waterRippleCount.value,0);
+  for(let i=0;i<17;i++)water.ripple(i,24,.5);
+  assert.equal(shader.uniforms.waterRippleCount.value,16);
+  assert.equal(shader.uniforms.waterRipples.value[0].x,1);
+  assert.equal(shader.uniforms.waterRipples.value[15].x,16);
   water.dispose();
   assert.equal(scene.children.length,0);
   for(const map of ['folha','areia','pedra','nevoa']){
@@ -938,6 +950,11 @@ test('Konoha varia arquitetura e a água usa profundidade, luz e margem local',(
     scenery.update(3.5);
     assert.equal(fall.material.uniforms.fallTime.value,3.5);
   }
+  const suna=sceneFor('areia',6308);
+  const walls=suna.scenery.root.children.filter(mesh=>mesh.name==='muro-suna');
+  assert.equal(walls.length,suna.layout.walls.length);
+  assert.ok(walls.every(mesh=>mesh.geometry.index.count>36));
+  assert.ok(suna.scenery.root.getObjectByName('rochas-da-cascata'));
 });
 
 test('NPC aparece com o retrato animado enquanto a vista lateral é carregada', async t => {

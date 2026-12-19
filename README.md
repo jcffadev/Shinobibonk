@@ -1,5 +1,7 @@
 # ShinobiBonk
 
+O oásis de Suna tem renderização otimizada. [Teste com horda máxima](docs/development/TESTING_POLICY.md#otimização-do-oásis-de-suna).
+
 Rios, oásis, canais e cachoeiras têm materiais e movimento próprios por vila. [Água e margens](docs/01-CAMERA-MAPAS-EVENTOS.md#água-margens-e-quedas-dágua-das-vilas).
 
 As quatro vilas têm vegetação, rochas e estruturas de passagem com acabamentos próprios. [Cenários e materiais](docs/01-CAMERA-MAPAS-EVENTOS.md#vegetação-rochas-e-objetos-das-vilas).

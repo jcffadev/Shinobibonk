@@ -188,15 +188,34 @@ export function createVillageScenery(
   const wallPaint={folha:'#e7c291',areia:'#d99e62',pedra:'#a39992',nevoa:'#a3aba0'}[map.id];
   const wallBody=surface(wallPaint,3);
   const wood=surface('#90603f'),roof=surface(map.id==='folha'?'#a94c32':'#aa774a',2);
+  const detailBox=new THREE.BoxGeometry(1,1,1);
+  function placeBatch(name:string,material:THREE.Material,parts:THREE.BufferGeometry[],receiveShadow=false){
+    const geometry=mergeGeometries(parts)!;
+    parts.forEach(part=>part.dispose());
+    const mesh=new THREE.Mesh(geometry,material);
+    mesh.name=name;
+    mesh.receiveShadow=receiveShadow;
+    architecture.add(mesh);
+  }
   for(const wall of layout.walls) {
     const {from,to,z,height,width}=wall;
     const count=Math.ceil((to-from)/3.6),step=(to-from)/count;
+    const bodies:THREE.BufferGeometry[]=[],caps:THREE.BufferGeometry[]=[];
     for(let i=0;i<count;i++) {
       const x=from+(i+.5)*step,y=ground(x,z);
-      box(x,y+height*.5,z,step+.035,height,width,wallBody);
-      box(x,y+height,z,step+.05,.21,width*1.22,roof);
+      if(map.id==='areia'){
+        bodies.push(detailBox.clone().scale(step+.035,height,width).translate(x,y+height*.5,z));
+        caps.push(detailBox.clone().scale(step+.05,.21,width*1.22).translate(x,y+height,z));
+      }else{
+        box(x,y+height*.5,z,step+.035,height,width,wallBody);
+        box(x,y+height,z,step+.05,.21,width*1.22,roof);
+      }
       if(map.id==='folha')box(x-step*.47,y+height*.48,z,.13,height,width*1.03,wood);
       solids.addBox(x,z,step/2,width/2,y+height+.10);
+    }
+    if(bodies.length){
+      placeBatch('muro-suna',wallBody,bodies);
+      placeBatch('cobertura-muro-suna',roof,caps);
     }
   }
 
@@ -209,11 +228,10 @@ export function createVillageScenery(
   }[map.id];
   const bridgeRail=surface(bridgePaint[0]),bridgeWear=surface(bridgePaint[1],map.id==='pedra'?2:undefined);
   const bridgeCap=surface(bridgePaint[2]);
-  const bridgeBox=new THREE.BoxGeometry(1,1,1);
   for(const bridge of layout.bridges) {
     const batches=new Map<THREE.MeshStandardMaterial,THREE.BufferGeometry[]>();
     function piece(x:number,y:number,z:number,w:number,h:number,d:number,material:THREE.MeshStandardMaterial,slope=0){
-      const geometry=bridgeBox.clone().scale(w,h,d).rotateZ(slope).translate(x,y,z);
+      const geometry=detailBox.clone().scale(w,h,d).rotateZ(slope).translate(x,y,z);
       const parts=batches.get(material);
       if(parts)parts.push(geometry);
       else batches.set(material,[geometry]);
@@ -247,16 +265,9 @@ export function createVillageScenery(
         }
       }
     }
-    for(const [material,parts] of batches){
-      const geometry=mergeGeometries(parts)!;
-      parts.forEach(part=>part.dispose());
-      const mesh=new THREE.Mesh(geometry,material);
-      mesh.name='ponte-detalhes';
-      mesh.receiveShadow=true;
-      architecture.add(mesh);
-    }
+    for(const [material,parts] of batches)placeBatch('ponte-detalhes',material,parts,true);
   }
-  bridgeBox.dispose();
+  detailBox.dispose();
 
   if(map.id==='areia') {
     for(const [x,z,rise] of [[-30,-52,6.4],[32,-55,7.3]]) {
@@ -326,15 +337,15 @@ export function createVillageScenery(
     const x=forest?leafRiver(56)-1.86:-36,z=forest?56:29.15;
     const base=ground(x,z),height=forest?1.37:.86,dx=forest?1:0,dz=forest?0:1;
     const sideX=dz,sideZ=-dx;
+    const source=new THREE.IcosahedronGeometry(1,1);
+    const rocks:THREE.BufferGeometry[]=[];
     for(const side of [-1,0,1]){
-      const rock=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),stone);
       const size=side===0?1:.70;
-      rock.scale.set((forest?.68:.51)*size,height*.58*size,(forest?.68:.55)*size);
-      rock.position.set(x+side*sideX*.46,base+height*.37*size,z+side*sideZ*.46);
-      rock.rotation.y=.61*side;
-      rock.receiveShadow=true;
-      architecture.add(rock);
+      rocks.push(source.clone().scale((forest?.68:.51)*size,height*.58*size,(forest?.68:.55)*size)
+        .rotateY(.61*side).translate(x+side*sideX*.46,base+height*.37*size,z+side*sideZ*.46));
     }
+    source.dispose();
+    placeBatch('rochas-da-cascata',stone,rocks,true);
     solids.add(x,z,forest?.56:.44,false,base+height*.76);
     const poolX=x+dx*(forest?1.16:.97),poolZ=z+dz*.97;
     const poolY=Math.max(ground(poolX,poolZ),waterSurfaceAt(map.id,poolX,poolZ,waters));

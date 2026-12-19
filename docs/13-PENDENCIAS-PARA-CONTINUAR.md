@@ -1,5 +1,7 @@
 # Fila atual do ShinobiBonk · 16/12/2026
 
+Otimização do oásis de Suna concluída. O comparativo usa o mesmo quadro de água e registra a horda de 1.600 inimigos no Chrome.
+
 Refinamento da água, dos rios, margens e cachoeiras concluído nas quatro vilas com capturas pareadas e ensaio no Chrome.
 
 Vegetação, rochas e estruturas de passagem das quatro vilas refinadas. As cenas pareadas e o teste de horda máxima foram capturados no Chrome.

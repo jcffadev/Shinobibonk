@@ -100,6 +100,17 @@ Chrome for Testing com ANGLE/D3D11 na RTX 5090, 1440 × 900 e V-Sync desligado. 
 
 Uma rodada preliminar no ponto inicial da missão apresentou variação entre janelas. A tabela fixa a cena junto à água e registra o resultado observado nesse equipamento. Em Suna, a amostra junto ao oásis ficou aproximadamente 4% abaixo com efeitos ligados após o refinamento.
 
+### Otimização do oásis de Suna
+
+Comparação com a versão que já incluía o refinamento da água. Chrome for Testing com ANGLE/D3D11 na RTX 5090 a 1440 × 900. Semente 6308, mesma câmera junto ao oásis e 1.600 inimigos em todas as janelas. Quatro janelas de 8 s por versão, na ordem ligado, oculto, oculto e ligado.
+
+| Efeitos próprios | Antes | Depois |
+|---|---:|---:|
+| Ligados | 134,6 FPS | 139,8 FPS |
+| Ocultos com H | 165,2 FPS | 169,3 FPS |
+
+Nas janelas com efeitos ocultos, as chamadas de desenho nas amostras passaram de 132 para 113. As comparações visuais usaram o mesmo instante do relógio da água, com a margem, a superfície e a espuma da cascata no enquadramento.
+
 | Camada | Situação em 14/11/2026 | Onde |
 |---|---|---|
 | 1. Unitários | **IMPLEMENTADO** — HP, ameaça por zona, bênção do altar, golpes extras, ímã, orientação WASD, configurações | `tests/progressao`, `recompensas`, `movimento`, `configuracoes` |

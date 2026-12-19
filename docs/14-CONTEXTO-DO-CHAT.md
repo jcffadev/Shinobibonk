@@ -1,5 +1,11 @@
 # Contexto do chat do ShinobiBonk
 
+## Oásis de Suna · Otimização
+
+“Pode otimizar essa queda de FPS em Suna sem perder a qualidade da água e do oásis. Teste de novo com 1.600 inimigos, com e sem efeitos, sem usar o Edge, e me mostre o antes e depois.”
+
+Foram agrupadas pedras da cascata e partes da muralha. O shader passou a percorrer somente as ondas ativas e omitir cálculos de iluminação do leito em profundidades nas quais essa iluminação tem peso zero. Capturas com tempo fixo e ensaio antes e depois no Chrome.
+
 ## Água e cachoeiras das quatro vilas
 
 “Pode seguir com o refinamento da água, dos rios, margens e cachoeiras das quatro vilas, respeitando a identidade de cada uma. Me mostre o antes e depois e teste o FPS com horda máxima, com e sem efeitos, sem usar o Edge.”

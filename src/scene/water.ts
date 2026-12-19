@@ -108,14 +108,19 @@ export function waterSurfaceAt(map: MapId, x: number, z: number, bodies?: readon
  */
 export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, z: number) => number, bodies: readonly WaterBody[] = WATER_BODIES[map]) {
   const meshes: THREE.Mesh[] = [];
-  const uniforms = { waterTime: { value: 0 }, waterRipples: { value: Array.from({ length: RIPPLES.max }, () => new THREE.Vector4(0, 0, -99, 0)) } };
-  let nextRipple = 0;
+  const uniforms = {
+    waterTime: { value: 0 },
+    waterRippleCount: { value: 0 },
+    waterRipples: { value: Array.from({ length: RIPPLES.max }, () => new THREE.Vector4()) },
+  };
+  const ripples=uniforms.waterRipples.value;
   const look = WATER_LOOK[map];
   const shallow = new THREE.Color(look.shallow), deep = new THREE.Color(look.deep), sky = new THREE.Color(look.sky);
   const material = new THREE.MeshStandardMaterial({color:'#ffffff', roughness: .23, metalness: .025, transparent: true, depthWrite: false});
   material.onBeforeCompile = shader => {
     shader.uniforms.waterTime = uniforms.waterTime;
     shader.uniforms.waterRipples = uniforms.waterRipples;
+    shader.uniforms.waterRippleCount = uniforms.waterRippleCount;
     shader.uniforms.waterShallow = { value: shallow };
     shader.uniforms.waterDeep = { value: deep };
     shader.uniforms.waterSky = { value: sky };
@@ -144,6 +149,7 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
       uniform vec3 waterSky;
       uniform vec4 waterDetail;
       uniform vec4 waterRipples[${RIPPLES.max}];
+      uniform int waterRippleCount;
       varying float vWaterDepth;
       varying vec3 vWaterWorld;
       varying vec2 vWaterFlow;
@@ -159,8 +165,9 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
       float b = dot(current, vec2(-.48, 1.74)) + waterTime * .71;
       float c = dot(current, vec2(2.8, 3.16)) - waterTime * 1.63;
 
-      vec3 waterNormal = normalize(vec3(.098*cos(a) - .053*cos(b) + .027*cos(c), 1.0,
-        .04*cos(a) + .092*cos(b) + .030*cos(c)));
+      vec3 wave = cos(vec3(a, b, c));
+      vec3 waterNormal = normalize(vec3(dot(wave, vec3(.098, -.053, .027)), 1.0,
+        dot(wave, vec3(.04, .092, .030))));
       vec3 eye = normalize(cameraPosition - vWaterWorld);
       vec3 reflected = reflect(-eye, waterNormal);
       float angle = clamp(dot(eye, waterNormal), 0.0, 1.0);
@@ -174,12 +181,14 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
       float specular = .21 * pow(facingSun, 27.0) + .46 * pow(facingSun, 94.0);
 
       // Curved interference bands give a sunlit riverbed without repeating a tiled grid.
-      float vein = sin(2.37*a + .91*sin(b*.77) + .44*sin(c*.51 + slowWave));
-      float refraction = pow(1.0 - abs(vein), 4.5);
-      float caustics = refraction * (.26 + .74 * smoothstep(-.3, .94, cos(1.18*b + .52*sin(a))));
       vec3 waterColor = mix(waterShallow, waterDeep, depthMix);
-      float bedLight = caustics * (1.0 - depthMix) * smoothstep(0.0, .07, vWaterDepth);
-      waterColor += waterShallow * 1.4 * bedLight * waterDetail.y;
+      if (depthMix < 1.0) {
+        float vein = sin(2.37*a + .91*sin(b*.77) + .44*sin(c*.51 + slowWave));
+        float refraction = pow(1.0 - abs(vein), 4.5);
+        float caustics = refraction * (.26 + .74 * smoothstep(-.3, .94, cos(1.18*b + .52*sin(a))));
+        float bedLight = caustics * (1.0 - depthMix) * smoothstep(0.0, .07, vWaterDepth);
+        waterColor += waterShallow * 1.4 * bedLight * waterDetail.y;
+      }
       waterColor = mix(waterColor, skyColor, fresnel) + specular * waterDetail.w * vec3(.86, .91, .85);
 
       float foamDepth = vWaterDepth + .027*sin(a*1.64 + .82*sin(b)) + .019*sin(c + .5*a);
@@ -188,7 +197,7 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
         * smoothstep(.013, .047, vWaterDepth) * (.16 + .68 * smoothstep(-.26,.81,sin(c*.57 + b)))
         * waterDetail.z;
       float rings = 0.0;
-      for (int i = 0; i < ${RIPPLES.max}; i++) {
+      for (int i = 0; i < waterRippleCount; i++) {
         vec4 r = waterRipples[i];
         float age = waterTime - r.z;
         if (age < 0.0 || age > ${RIPPLES.life.toFixed(2)}) continue;
@@ -243,9 +252,26 @@ export function createWater(scene: THREE.Scene, map: MapId, ground: (x: number, 
     scene.add(mesh); meshes.push(mesh);
   }
   return {
-    update(time: number) { uniforms.waterTime.value = time; },
+    update(time: number) {
+      uniforms.waterTime.value = time;
+      const count=uniforms.waterRippleCount.value;
+      let active=0;
+      for(let i=0;i<count;i++){
+        const age=time-ripples[i].z;
+        if(age>RIPPLES.life)continue;
+        if(active!==i)ripples[active].copy(ripples[i]);
+        active++;
+      }
+      uniforms.waterRippleCount.value=active;
+    },
     /** Onda circular a partir de (x, z) agora; `strength` 0–1 (passo .6, pouso de pulo 1). */
-    ripple(x: number, z: number, strength = .6) { uniforms.waterRipples.value[nextRipple].set(x, z, uniforms.waterTime.value, strength); nextRipple = (nextRipple + 1) % RIPPLES.max; },
+    ripple(x: number, z: number, strength = .6) {
+      const next=uniforms.waterRippleCount.value;
+      if(next===RIPPLES.max){
+        for(let i=1;i<next;i++)ripples[i-1].copy(ripples[i]);
+      }else uniforms.waterRippleCount.value++;
+      ripples[Math.min(next,RIPPLES.max-1)].set(x,z,uniforms.waterTime.value,strength);
+    },
     dispose() { for (const mesh of meshes) { scene.remove(mesh); mesh.geometry.dispose(); } material.dispose(); },
   };
 }

@@ -793,6 +793,8 @@ As quatro vilas receberam variantes visuais de vegetação, rochas e estruturas 
 
 O pedido de continuar a fila inclui concluir as quatro vilas, as capturas e a medição de horda máxima desta rodada. A água tem corrente por trecho de rio, margens por material e quedas animadas.
 
+O usuário pediu para recuperar desempenho no oásis de Suna mantendo a aparência. Foram agrupadas pedras e trechos de muralha, e o shader passou a descartar cálculos de ondas expiradas e iluminação do leito sem contribuição visível.
+
 ## 5. Estado atual do projeto
 
 Em 17/12/2026, a segunda revisão reduziu os usos da ação compartilhada de 215 para 115. Os ataques de estocada dos Raikages mostram o indicador estendido nas duas vistas.

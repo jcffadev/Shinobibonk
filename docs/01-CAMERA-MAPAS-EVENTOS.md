@@ -2,6 +2,8 @@
 
 ## Água, margens e quedas d'água das vilas
 
+O trecho do oásis de Suna agrupa as pedras da cascata e a muralha no mesmo material de cada peça. As ondas de contato são retiradas do conjunto enviado ao shader quando vencem.
+
 O rio de Konoha acompanha as curvas da margem e tem uma cascata baixa. Suna usa areia clara, água mais calma e uma queda curta no oásis. Iwa usa leitos de pedra, quedas rápidas e espuma mais marcada. Kiri tem reflexos difusos, margens de silte e quedas mais largas. Em Iwa e Kiri a queda do lago foi afastada dos lotes para ficar visível da margem. As formas dos leitos, pontes e regras de movimentação sobre a água continuam sendo as da missão.
 
 ## Vegetação, rochas e objetos das vilas

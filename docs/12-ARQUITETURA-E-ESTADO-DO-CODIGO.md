@@ -1,5 +1,7 @@
 # Arquitetura e estado do código
 
+`water.ts` mantém um vetor reutilizável de ondas ativas, limitado às 16 mais recentes. A contribuição óptica do leito é calculada onde a mistura de profundidade deixa essa contribuição visível. `villageScenery.ts` agrupa a muralha de Suna por trecho e material e reúne as pedras da cascata.
+
 `water.ts` calcula o vetor de corrente pela tangente do rio e conserva apenas triângulos com água ou na transição da margem. `terrainArt.ts` mistura o leito e o material da margem por vila. `villageFalls.ts` agrupa as lâminas curvas e sua espuma em uma malha por vila, com névoa e relógio da cena.
 
 `villageNature` escolhe o estilo usando a vila e compartilha a malha instanciada por espécie e lote. O atlas `vilas-natureza-v3.webp` acrescenta quatro materiais em uma linha com bordas protegidas. As pontes em `villageScenery` são montadas em grupos por material.

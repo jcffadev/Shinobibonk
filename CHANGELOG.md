@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Desempenho no oásis de Suna
+
+Pedras da cascata e trechos da muralha passaram a usar malhas agrupadas. O shader percorre apenas ondas de contato ativas e calcula a iluminação do leito onde ela contribui para a imagem. A comparação no mesmo instante preserva a transparência, os reflexos, a margem e a espuma.
+
 ## Água, margens e cachoeiras das quatro vilas
 
 Corrente acompanha a curva dos rios. Os leitos, margens, reflexos e intensidades da espuma variam por vila. As quedas usam lâminas curvas e espuma animada no impacto. Konoha ganhou uma cascata baixa na margem do rio e Suna ganhou um escoamento no oásis. A malha d'água descarta triângulos secos antes de renderizar.
