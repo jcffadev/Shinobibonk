@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Deploy de teste do cooperativo
+
+- Prepara a branch de homologação com Node 24, o servidor de salas e a rota WebSocket no Netlify. O site atual ainda serve o HTML do jogo nas rotas cooperativas. A verificação do deploy hospedado depende do acesso ao painel.
+
 ## Salas cooperativas e arte do elenco
 
 - Adiciona salas por código para duplas, trios e quartetos na Defesa da Vila da Folha. O servidor calcula os resultados e encaminha partidas elegíveis ao placar de equipes.
