@@ -146,6 +146,10 @@ O usuário exige vistas distintas para todas as versões. W e S usam costas e fr
 
 ## 4. Registro cronológico de P/R (todas as rodadas)
 
+### Campanha e testes sem Edge · 19/12/2026
+
+O usuário pediu seguir toda a fila pela campanha, Hagoromo e Exame Chūnin. O Chrome for Testing verificou o fluxo até a vitória, as retomadas e os controles. O save registra a luta ativa e a recompensa pendente. A simulação do Final Swarm continuou sem ajuste de regras. Ranking implantado, verificação competitiva e distribuição seguem na [fila](13-PENDENCIAS-PARA-CONTINUAR.md#19122026--campanha-hagoromo-e-exame-chūnin).
+
 ### Cliques e animações em missão · 06/12/2026
 
 **P.** Corrigir a dificuldade de clicar nas opções e as animações travadas de monstros e NPCs. Confirmar o uso das skills para a análise da documentação.

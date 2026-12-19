@@ -28,6 +28,8 @@ O instalador Windows depende da distribuição final. Código, assets e parâmet
 
 ## Validação local e resultados competitivos · 24/11/2026
 
+Em 19/12/2026, o build com o ranking online habilitado compilou e o teste de integração da função passou novamente com provedor simulado. A validação da migração em um PostgreSQL hospedado, da confirmação por e-mail e da classificação competitiva continua pendente.
+
 O teste em Node chama a função Netlify com requisições HTTP e um provedor simulado. Cobre cadastro, confirmação, cookie de sessão, recusa de início sem conta, envio de fim de partida e retorno da posição pessoal fora do Top 100. A migração PostgreSQL e a configuração implantada ainda exigem um teste de integração.
 
 Antes de abrir o ranking competitivo de equipes, o servidor deve conferir a partida executada. A proposta é seguir estes passos.

@@ -3910,3 +3910,9 @@ O nono lote acrescenta cinco folhas para quatro formas. Sakura Shippuden recebe 
 > continue
 
 O décimo lote acrescenta sete folhas para as formas avançadas de Sasuke e Kakashi. A espada, o foco ocular e o Raikiri do Kamui têm poses distintas. A revisão chegou a 51 versões com folhas próprias. A conferência visual durante a partida permanece na fila. [Matriz de cobertura](development/COBERTURA-DE-VISTAS.md#selos-de-mão--04122026).
+
+## 19/12/2026 · Campanha e testes sem Edge
+
+> Pode seguir com toda a fila, começando pela missão completa do Guardião até a saída. Teste também Hagoromo com C e X e a Prova Chūnin, corrija o que encontrar e continue sem eu precisar pedir. Sem usar o Edge.
+
+A rodada passou pela campanha completa, pelo Hagoromo nos dois modos e pelo Exame Chūnin no Chrome for Testing. Foram corrigidas perdas de progresso ao retomar Guardião e Hagoromo, cartas de recompensa abertas e passagem bloqueada por pergaminho pago. Controles, coleta e rotas foram verificados. A simulação do Final Swarm usa as quatro dificuldades. O estado e os próximos passos estão em [Pendências](13-PENDENCIAS-PARA-CONTINUAR.md#19122026--campanha-hagoromo-e-exame-chūnin).

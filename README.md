@@ -1,5 +1,7 @@
 # ShinobiBonk
 
+Missões salvas mantêm a luta ativa do Guardião, a escolha de saque e o treino do Hagoromo. [Retomada da campanha](docs/01-CAMERA-MAPAS-EVENTOS.md#retomada-da-campanha).
+
 O oásis de Suna tem renderização otimizada. [Teste com horda máxima](docs/development/TESTING_POLICY.md#otimização-do-oásis-de-suna).
 
 Rios, oásis, canais e cachoeiras têm materiais e movimento próprios por vila. [Água e margens](docs/01-CAMERA-MAPAS-EVENTOS.md#água-margens-e-quedas-dágua-das-vilas).

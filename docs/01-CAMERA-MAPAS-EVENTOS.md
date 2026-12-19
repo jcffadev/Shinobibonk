@@ -1,5 +1,13 @@
 # Câmera, mapa, eventos e performance
 
+## Retomada da campanha
+
+O Guardião ativo reaparece na posição gravada, com o mesmo shinobi, vida, fúria e planos do Shikamaru. Se ele já caiu, o save mantém o portal, os pergaminhos no chão e a escolha de item aberta. A recarga de chaves do Hagoromo volta na zona seguinte. No portal, E avisa sobre pergaminhos próximos. Outro E confirma a passagem. Se houver Ryu para abrir um pergaminho sobre o portal, E abre a recompensa.
+
+C e X retomam dentro da arena do Hagoromo na onda ou luta salva. Uma vitória parcial no desafio duplo deixa apenas o chefe que ainda estava vivo. Relíquias oferecidas e itens ainda no chão também são retomados. A saída volta à origem da missão e conserva os itens do treino.
+
+Os inimigos comuns, projéteis e recursos comuns no chão fora das instâncias não fazem parte do save. Durante a mesma sessão, sair do Hagoromo restaura o campo externo. A expiração normal de XP continua valendo.
+
 ## Água, margens e quedas d'água das vilas
 
 O trecho do oásis de Suna agrupa as pedras da cascata e a muralha no mesmo material de cada peça. As ondas de contato são retiradas do conjunto enviado ao shader quando vencem.

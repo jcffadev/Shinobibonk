@@ -1,5 +1,13 @@
 # Fila atual do ShinobiBonk · 16/12/2026
 
+## 19/12/2026 · Campanha, Hagoromo e Exame Chūnin
+
+**Testado em Chrome for Testing.** Três Guardiões, portais, entrada da Bijū, três fases e saída. Hagoromo com C e X, ondas, chefes, relíquia, saque e volta ao campo. Prova Chūnin, entrada bloqueada, retomada na sala de lutas e selamento. Entrada das nove Bijū, quatro pergaminhos com três planos do Shikamaru e migração de recompensa de save anterior. Retomar Guardião em fúria, escolha de saque e treino duplo com um chefe derrotado. WASD durante Tab, rota pelo marcador, consumo do NPC e crédito de recursos no campo. O ensaio acelerou etapas de combate para verificar o fluxo.
+
+**Simulado em Node.** Com Naruto Academia na zona 1, semente 17 e conta no máximo com desvio bom, Genin chegou a 14,4 minutos totais. Chūnin, Jōnin e Kage chegaram a 10,8, 10,7 e 10,1. Com conta nova e desvio médio, os mesmos cenários terminaram em 9,9, 5,3, 6,1 e 3,6. Cada simulação fez escolhas de técnicas e pílulas e comprou recompensas conforme a economia. Nenhuma fórmula foi alterada.
+
+**A seguir.** Verificar a sessão de ranking implantada com Supabase e conta de teste. O teste local de autenticação e submissão usa um provedor simulado. O placar competitivo em equipe depende da validação de resultados pelo servidor. A distribuição do instalador Windows depende da configuração de publicação. Continuar a vistoria visual do elenco, do áudio e dos eventos em partidas completas.
+
 Otimização do oásis de Suna concluída. O comparativo usa o mesmo quadro de água e registra a horda de 1.600 inimigos no Chrome.
 
 Refinamento da água, dos rios, margens e cachoeiras concluído nas quatro vilas com capturas pareadas e ensaio no Chrome.

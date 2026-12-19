@@ -92,6 +92,17 @@ test('banimento vale só para técnicas e pílulas, inclusive em missões retoma
   assert.match(main, /cards.some\(card=>card.kind==='skill'\|\|card.kind==='pill'\)&&<button/);
 });
 
+test('Guardião ativo e escolha de saque sobrevivem ao save, e o portal recebe E mesmo sobre um pergaminho', () => {
+  const canvas = fs.readFileSync('src/scene/GameCanvas.tsx', 'utf8');
+  assert.match(canvas,/guardian:saveGuardian\(\)/);
+  assert.match(canvas,/else if\(!arena&&camp\?\.guardian\)restoreGuardian\(camp.guardian\)/);
+  assert.match(canvas,/rewardChoice:choiceLevel===0\?choiceData\?\?undefined:undefined/);
+  assert.match(canvas,/choiceLevel=0;\s*choiceData=s.rewardChoice/);
+  const interact = canvas.slice(canvas.indexOf('function interact()'),canvas.indexOf('function interact()')+5000);
+  assert.match(interact,/if\(!paidScroll&&portal&&Math.hypot\(portal.x-player.position.x,portal.z-player.position.z\)<2.2\)/);
+  assert.ok(interact.indexOf('enterPortal();')<interact.indexOf('if(bestPickup)'));
+});
+
 test('Sorte aumenta mais as qualidades altas de técnicas e pílulas do que o sorteio de itens', async () => {
   const { trainingRarityWeights, rollRarityTier } = await import('../src/game/combat.ts');
   const { luckRarityWeights } = await import('../src/game/catalog.ts');

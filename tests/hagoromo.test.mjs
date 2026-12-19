@@ -154,22 +154,23 @@ test('C sorteia a raridade e entrega 1/1/2/3/4 itens; três chaves no X entregam
   assert.match(canvas,/if\(key==='c'\)activateHagoromo\(\);if\(key==='x'/);
   assert.match(canvas,/const rarity=rollHagoromoRarity/);
   assert.match(canvas,/hagoromo.keys-=cost/);
-  assert.match(canvas,/enemyList.some\(e=>e.hagoromo\),megas.length>0/);
+  assert.match(canvas,/enemyList.some\(e=>e.hagoromo\),hagoromoEvent.bossStarted/);
   assert.match(canvas,/spawnPickup\('sageLoot'/);
-  assert.match(canvas,/hagoromoLoot:hagoromoEvent\?\.completed/);
-  assert.match(canvas,/for\(const name of s.hagoromoLoot\?\?\[\]\)grantItem\(name\)/);
+  assert.match(canvas,/hagoromoEncounter:saveHagoromoEncounter\(\)/);
+  assert.match(canvas,/restoreHagoromoEncounter\(s.hagoromoEncounter\)/);
+  assert.match(canvas,/for\(const name of s.hagoromoLoot\)grantItem\(name\)/);
 });
 
 test('Hagoromo: relíquia escolhida na sala, E recolhe os itens, X com hordas e chefes que se soltam do controle (02/12/2026)', async () => {
   // Usuário: "ao selecionar a relíquia ninja, eestá tirando a gente do mapa, sem pegar os pergaminhos no chão. Também quando apertarmos X,
   // não esta nascendo monstros para matar, só os 2 bosses. E os 2 bosses estão tomando dano parado sem atacar até uns 20% de hp."
   const canvas = fs.readFileSync(new URL('../src/scene/GameCanvas.tsx', import.meta.url), 'utf8');
-  assert.ok(canvas.includes("saveRun();offerHagoromoTools(rarity);"), 'a relíquia abre na sala, ao terminar');
+  assert.ok(canvas.includes("offerHagoromoTools(rarity);saveRun();"), 'a escolha de relíquia entra no save');
   const finish = canvas.slice(canvas.indexOf('function finishHagoromo(){'), canvas.indexOf('function offerHagoromoTools('));
   assert.ok(!finish.includes('choiceLevel=-11'), 'sair não abre mais a escolha');
   assert.ok(canvas.includes("' · recolha os itens e aperte E para voltar'"), 'escolher a relíquia não tira da sala');
   assert.match(canvas, /\/\/ 02\/12: o desafio duplo \(X\) também tem as hordas antes dos dois chefes\.\r?\n\s*spawnHagoromoWave\(\);/, 'X começa com horda');
-  assert.ok(canvas.includes('enemyList.some(e=>e.hagoromo),megas.length>0,false);'), 'X passa pelas hordas antes dos chefes');
+  assert.ok(canvas.includes('enemyList.some(e=>e.hagoromo),hagoromoEvent.bossStarted,false);'), 'X passa pelas hordas antes dos chefes');
   assert.ok(canvas.includes('total:HAGOROMO_WAVES[event.rarity].waves,'));
   const { BOSS_CC, bossControlBreak } = await import('../src/game/bossRage.ts');
   const st = { chain: 0, immune: 0 };

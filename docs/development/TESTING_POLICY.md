@@ -40,6 +40,10 @@ A restrição é temporária: os testes de navegador continuam no repositório e
 
 ## B. Arquitetura de testes (camadas)
 
+### Campanha e retomada · 19/12/2026
+
+O pedido de testar a campanha, Hagoromo e a Prova Chūnin foi executado localmente no Chrome for Testing, sem Edge. O ensaio criou uma missão pela interface, usou teclas e escolhas reais e acelerou requisitos e dano no fixture de desenvolvimento. Conferiu portais, fases da Bijū, saída, treinos C/X, retomada de batalha e de recompensa, Exame Chūnin com retomada na sala, saves anteriores, quatro pergaminhos com três planos do Shikamaru, entrada das nove Bijū, WASD com Tab, ímã, coleta e clique no marcador. A suíte por código passou com 483 testes. A simulação de Final Swarm rodou em Node, com escolhas de build e sem navegador. Os resultados e limites estão na [fila de validação](../13-PENDENCIAS-PARA-CONTINUAR.md#19122026--campanha-hagoromo-e-exame-chūnin).
+
 ### Ensaio autorizado em 17/12 · Horda máxima e efeitos
 
 Chrome for Testing com ANGLE/D3D11 na RTX 5090 a 1440 × 900, V-Sync desligado. Em Konoha, o gancho de teste montou 1.600 inimigos resistentes e manteve o jogador invulnerável. Houve quatro janelas de 10 s na mesma missão, com efeitos ligados, ocultos, ocultos e ligados. Os ataques vieram em cadência fixa pela rotina de combate. Foram executados 51–52 lançamentos por janela.

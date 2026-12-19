@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 19/12/2026 · Campanha e retomada
+
+O save preserva o Guardião invocado, incluindo vida e fúria, e as cartas de item abertas. No Hagoromo, preserva a onda atual, os adversários vivos, a vida dos chefes, o saque e a escolha de relíquia. Saves anteriores continuam aceitos. Um pergaminho sem Ryu suficiente no ponto do portal deixa o aviso e o segundo E livres para a passagem.
+
+O Chrome for Testing percorreu os três Guardiões, as fases da Bijū e a saída. Foram verificados C, X, a retomada da Prova Chūnin, a entrada das nove Bijū, quatro pergaminhos com três planos, a migração de save antigo e a rota pelo Tab. O teste acelerou requisitos e golpes para verificar as transições. A suíte Node passou com 483 testes.
+
 ## Desempenho no oásis de Suna
 
 Pedras da cascata e trechos da muralha passaram a usar malhas agrupadas. O shader percorre apenas ondas de contato ativas e calcula a iluminação do leito onde ela contribui para a imagem. A comparação no mesmo instante preserva a transparência, os reflexos, a margem e a espuma.
