@@ -179,9 +179,15 @@ export function OnlineLeagueScreen({start,player,onBack}:{start:LeagueStart;play
           <option value="">Todas as dificuldades</option>{DIFFICULTIES.map(d=><option key={d}>{d}</option>)}</select></label>
         {scope.mode!=='coop'&&<label className="league-toggle-hero"><input type="checkbox" checked={byHero} onChange={e=>{setByHero(e.target.checked);if(!e.target.checked)setScope({...scope,heroId:undefined});}}/> Por shinobi</label>}
       </aside><section className="league-card league-results">
-        <div className="league-section-line"><h3>{scope.map?MAP_BY_ID[scope.map].name:'Todas as regiões'}</h3><span>{board? `Top 100 · ${fmt(board.total)} registros`:'Visão da temporada'}</span></div>
+        <div className="league-section-line"><h3>{scope.map?MAP_BY_ID[scope.map].name:'Todas as regiões'}</h3><span>{board? `Top 100 · ${fmt(board.total)} ${scope.mode==='coop'?(board.total===1?'equipe':'equipes'):(board.total===1?'registro':'registros')}`:'Visão da temporada'}</span></div>
         {byHero&&scope.mode!=='coop'&&<HeroRankPicker hero={scope.heroId??''} choose={id=>setScope({...scope,heroId:id||undefined})} places={places}/>}
-        {board?.top.length ? <>
+        {board?.teams?.length ? <div className="league-rows">{board.teams.map(team=><div className={`league-row league-team rank-${team.place}`} key={team.place}>
+          <span className="league-place">{fmt(team.place)}</span>
+          <div className="league-team-members">{team.members.map(member=><button key={member.id} type="button" onClick={()=>setSelected(member.id)}>
+            <Portrait id={member.avatar} frame={member.frame}/><span>{member.name}</span>
+          </button>)}</div>
+          <strong className="league-score">{fmt(team.points)}</strong>
+        </div>)}</div> : board?.top.length ? <>
           <div className="league-podium">{board.top.slice(0,3).map(entry=><OnlineRow key={entry.subject} entry={entry} open={()=>setSelected(entry.member.id)}/>)}</div>
           <div className="league-rows">{board.top.slice(3).map(entry=><OnlineRow key={entry.subject} entry={entry} open={()=>setSelected(entry.member.id)}/>)}</div>
         </>:<p className="league-empty">{board ? 'Ainda não há resultados para esta seleção.' : 'Carregando classificação…'}</p>}

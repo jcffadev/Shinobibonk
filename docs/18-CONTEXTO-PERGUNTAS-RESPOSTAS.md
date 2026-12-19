@@ -146,6 +146,10 @@ O usuário exige vistas distintas para todas as versões. W e S usam costas e fr
 
 ## 4. Registro cronológico de P/R (todas as rodadas)
 
+### Homologação do ranking e instalador
+
+O usuário solicitou o ambiente de teste Supabase/Netlify, conta QA, placar cooperativo e instalador sem Edge. Informou que já tem o ambiente e vai identificar os projetos. A trilha local de migração, equipe e empacotamento foi verificada. [Resultado e pendências](13-PENDENCIAS-PARA-CONTINUAR.md#homologação-do-ranking-e-instalador).
+
 ### Campanha e testes sem Edge · 19/12/2026
 
 O usuário pediu seguir toda a fila pela campanha, Hagoromo e Exame Chūnin. O Chrome for Testing verificou o fluxo até a vitória, as retomadas e os controles. O save registra a luta ativa e a recompensa pendente. A simulação do Final Swarm continuou sem ajuste de regras. Ranking implantado, verificação competitiva e distribuição seguem na [fila](13-PENDENCIAS-PARA-CONTINUAR.md#19122026--campanha-hagoromo-e-exame-chūnin).

@@ -38,3 +38,25 @@ Antes de abrir o ranking competitivo de equipes, o servidor deve conferir a part
 2. Fixar um passo de simulação, separar o estado competitivo da renderização e gravar entradas e escolhas em ordem. Para coop, registrar o participante de cada escolha e aplicar a mesma ordem em caso de empate no tick.
 3. Validar em processo isolado com limite de tamanho e duração. Recalcular abates, tempo, nível, ondas, vitória e build final com as regras da versão. Promover apenas resultados recalculados para o placar oficial. Repetir um envio deve recuperar o resultado do mesmo ticket.
 4. Manter placares provisórios e confirmados identificados. Exibir a projeção durante a partida e a classificação calculada pelo servidor depois da verificação. Salvar o motivo e métricas mínimas de rejeição sem guardar credenciais ou dados de sessão.
+
+## Homologação do ranking
+
+Use os projetos de teste de Netlify e Supabase, com origem HTTPS própria. Aplique as duas migrações de `supabase/migrations` no Supabase de teste. Revise o alvo do CLI antes de aplicar. Em Supabase Auth, use a origem de teste como Site URL e configure o template de confirmação com `{{ .SiteURL }}/.netlify/functions/ranking?confirm={{ .TokenHash }}`. A conta QA deve ter apelido com prefixo `QA_` e uma caixa de e-mail acessível para confirmar a criação.
+
+No projeto de teste do Netlify, ative `VITE_RANKING_ONLINE=1` no escopo Builds. Ative também `VITE_RANKING_TEAMS=1` para visualizar os placares cooperativos após a migração de equipes. Use a origem do próprio site como `RANK_PUBLIC_ORIGIN` e configure `RANK_SUPABASE_URL`, `RANK_SUPABASE_KEY` e `RANK_SESSION_SECRET` em Functions. Use a chave publicável para a função Netlify. A credencial do verificador de equipes pertence a um serviço distinto. [Escopos no Netlify](https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/#manage-environment-variables) [Configuração do Supabase Auth](https://supabase.com/docs/guides/auth/redirect-urls)
+
+Rode `node scripts/smoke-ranking-hosted.mjs` com `RANK_QA_ORIGIN`. Essa etapa verifica placar público, origem e recusa de início sem conta. Para usar a conta de teste, configure `RANK_QA_ALIAS`, `RANK_QA_EMAIL` e `RANK_QA_PASSWORD` no ambiente local da execução. Para testar a confirmação do e-mail no mesmo fluxo, use `RANK_QA_CONFIRM_URL` no lugar do e-mail e da senha. O roteiro verifica avatar, projeção, submissão, reenvio, colocação e ficha. Ele grava uma partida de teste no ambiente indicado.
+
+**Verificação local.** `node --test tests/ranking-postgres.test.mjs tests/ranking-endpoint.test.mjs` roda as migrações em PostgreSQL WASM e testa a camada HTTP com provedor simulado. Isso cobre a consulta real das tabelas, mas o e-mail e a infraestrutura remota exigem o ambiente hospedado.
+
+## Placar cooperativo
+
+O resultado verificado é persistido pelo serviço que possui o papel de serviço do banco. Uma equipe é identificada pelo conjunto dos integrantes e cada partida por um UUID. Um reenvio do mesmo resultado é idempotente e uma divergência é recusada. O placar soma o melhor resultado da equipe em cada região e ranqueia por tamanho da equipe. Cada filtro mostra até 100 equipes. A classificação pessoal considera a melhor equipe do jogador e pode ficar abaixo do Top 100.
+
+A UI usa `sb_rank_team_board`. Somente o serviço confiável pode executar `sb_rank_record_verified_team`. A partida cooperativa e o produtor de resultados de um simulador autoritativo ou replay verificável ainda precisam ser integrados. Ativar a leitura do placar não ativa a apuração competitiva.
+
+## Instalador Windows
+
+Em `desktop/`, rode `npm ci` e defina `SHINOBI_DESKTOP_ORIGIN` para a origem HTTPS do jogo. O comando `npm run build -- --teste` gera o setup interno por usuário em `desktop/dist/teste`. O comando `npm run build` prepara o setup de distribuição com Authenticode obrigatório. Configure a assinatura pelo ambiente de build. O instalador interno e o público mantêm diretórios de dados separados. [Assinatura do instalador](https://www.electron.build/docs/features/code-signing/code-signing-win/)
+
+O cliente Electron abre a origem configurada com sandbox, sem integração Node no conteúdo remoto. O pacote de aplicação contém o carregador e seus metadados. O jogo é entregue pelo site e seus assets e parâmetros executados no cliente continuam inspecionáveis. A confidencialidade de regras depende de executá-las no servidor. [Segurança do Electron](https://www.electronjs.org/docs/latest/tutorial/security/)

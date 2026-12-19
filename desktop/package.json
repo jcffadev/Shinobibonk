@@ -1,0 +1,15 @@
+{
+  "name": "shinobibonk-desktop",
+  "productName": "ShinobiBonk",
+  "version": "0.6.0",
+  "description": "Cliente Windows do ShinobiBonk",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1"
+  }
+}

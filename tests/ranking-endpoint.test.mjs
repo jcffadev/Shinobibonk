@@ -45,6 +45,7 @@ test('a função do ranking autentica uma conta e encaminha suas partidas e o pl
   const confirm = await handler(new Request(url + '?confirm=ExemploToken001'));
   assert.equal(confirm.status, 303);
   assert.equal(confirm.headers.get('location'), site);
+  assert.equal(confirm.headers.get('referrer-policy'), 'no-referrer');
   const setCookie = confirm.headers.get('set-cookie');
   assert.match(setCookie, /^__Host-sb_rank=.+; Path=\/; Max-Age=\d+; HttpOnly; Secure; SameSite=Lax$/);
   assert.ok(!setCookie.includes(tokens.access_token));
@@ -67,4 +68,6 @@ test('a função do ranking autentica uma conta e encaminha suas partidas e o pl
     ['/rest/v1/rpc/sb_rank_board', 'Bearer ' + tokens.access_token],
   ]);
   assert.deepEqual(received.at(-2).data, finish);
+  await rpc('sb_rank_record_verified_team', {}, cookie).then(value=>assert.equal(value.status,400));
+  assert.equal(received.at(-1).path,'/rest/v1/rpc/sb_rank_board');
 });

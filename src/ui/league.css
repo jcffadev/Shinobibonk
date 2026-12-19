@@ -117,3 +117,9 @@
 .profile-avatar-grid button,.profile-frame-choices button{display:grid;justify-items:center;align-content:start;gap:6px;border:1px solid #7e6648;color:#fff1d4;background:#35281d;border-radius:9px;padding:7px;font-size:12px;cursor:pointer}
 .profile-avatar-grid button[aria-pressed=true],.profile-frame-choices button[aria-pressed=true]{border-color:#ffd372;background:#654628}
 .profile-frame-choices{flex-wrap:wrap}
+.league-row.league-team{display:grid;grid-template-columns:auto minmax(0,1fr) auto;cursor:default}
+.league-team-members{display:flex;flex-wrap:wrap;gap:6px}
+.league-team-members button{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;max-width:100%;border:1px solid #a27b4d;border-radius:7px;background:#37291e;color:#fff1d3;font:700 12px system-ui,sans-serif;cursor:pointer}
+.league-team-members button:hover{border-color:#ffda88;background:#52402b}
+.league-team-members .league-portrait{width:28px;height:28px;flex:none}
+.league-team-members button span:last-child{overflow:hidden;text-overflow:ellipsis}

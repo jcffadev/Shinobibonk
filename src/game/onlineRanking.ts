@@ -5,14 +5,16 @@ import type { MapId } from './maps';
 import type { Difficulty } from './progression';
 
 export const onlineRankingEnabled = import.meta.env.VITE_RANKING_ONLINE === '1';
+const onlineTeamsEnabled = import.meta.env.VITE_RANKING_TEAMS === '1';
 export type RankPlayer = { id:string; alias?:string };
 const SESSION_EVENT = 'shinobi-rank-session';
 export type RankMode = 'classic' | 'survival' | 'time-attack' | 'coop';
 export type OnlineFilters = { map?: MapId; difficulty?: Difficulty; heroId?: string; mode: RankMode; size: number };
 export type Place = { place: number; points: number };
 export type OnlineEntry = Place & { subject: string; member: ProfilePortrait & { id: string; name: string; clan?: string }; featured: LeagueMission };
+export type OnlineTeam = Place & { members: (ProfilePortrait & { id:string; name:string })[] };
 export type OnlineBoard = {
-  season: number; endsAt: number; total: number; top: OnlineEntry[]; mine?: Place; projected?: Place;
+  season: number; endsAt: number; total: number; top: OnlineEntry[]; teams?:OnlineTeam[]; mine?: Place; projected?: Place;
 };
 type OnlineClan = Place & { tag: string; name: string; owner: string | null; members: number };
 export type OnlineClans = {
@@ -63,6 +65,11 @@ export function openRankTicket(map: MapId, difficulty: Difficulty, hero: string)
   return rpc<string>('sb_rank_start', { p_map: map, p_difficulty: difficulty, p_hero: hero });
 }
 export function onlineBoard(filters: OnlineFilters, ticket?: string, kills?: number) {
+  if(filters.mode==='coop'&&onlineTeamsEnabled) {
+    return rpc<Omit<OnlineBoard,'top'> & {top:OnlineTeam[]}>('sb_rank_team_board', {
+      p_map:filters.map,p_difficulty:filters.difficulty,p_size:filters.size,
+    }).then(({top,...board})=>({...board,top:[],teams:top}));
+  }
   return rpc<OnlineBoard>('sb_rank_board', { p_map: filters.map, p_difficulty: filters.difficulty,
     p_hero: filters.heroId, p_mode: filters.mode, p_size: filters.size, p_ticket: ticket, p_live: kills });
 }

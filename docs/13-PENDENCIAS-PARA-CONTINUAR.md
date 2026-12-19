@@ -1,5 +1,11 @@
 # Fila atual do ShinobiBonk · 16/12/2026
 
+## Homologação do ranking e instalador
+
+**Testado localmente.** Migrações em PostgreSQL, permissões do placar, idempotência, perfil e filtros de dupla, trio e quarteto. A interface cooperativa e a abertura da ficha foram conferidas no Chrome for Testing com dados fictícios. O setup Windows x64 interno foi empacotado e o conteúdo de seu arquivo de aplicação foi conferido.
+
+**Pendente.** Acessar os projetos de teste de Supabase e Netlify para migrar, implantar e executar a verificação com conta QA real. Ligar um verificador autoritativo às partidas cooperativas antes de receber resultados públicos. Gerar o setup assinado para o domínio definitivo e testar instalação e partida no Windows com essa origem. [Procedimento](development/RANKING-E-CLAS.md#homologação-do-ranking).
+
 ## 19/12/2026 · Campanha, Hagoromo e Exame Chūnin
 
 **Testado em Chrome for Testing.** Três Guardiões, portais, entrada da Bijū, três fases e saída. Hagoromo com C e X, ondas, chefes, relíquia, saque e volta ao campo. Prova Chūnin, entrada bloqueada, retomada na sala de lutas e selamento. Entrada das nove Bijū, quatro pergaminhos com três planos do Shikamaru e migração de recompensa de save anterior. Retomar Guardião em fúria, escolha de saque e treino duplo com um chefe derrotado. WASD durante Tab, rota pelo marcador, consumo do NPC e crédito de recursos no campo. O ensaio acelerou etapas de combate para verificar o fluxo.

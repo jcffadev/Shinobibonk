@@ -1,5 +1,7 @@
 # Estado real do ShinobiBonk · 05/11/2026
 
+As migrações solo e de equipes passaram em PostgreSQL local. A interface cooperativa está atrás do parâmetro de build `VITE_RANKING_TEAMS`. O instalador interno foi empacotado. [Acesso e validação da homologação](development/RANKING-E-CLAS.md#homologação-do-ranking).
+
 A campanha foi percorrida no Chrome até a saída após a Bijū. O save agora conserva Guardião, recompensas abertas e treino do Hagoromo durante uma interrupção. [Regras de retomada](01-CAMERA-MAPAS-EVENTOS.md#retomada-da-campanha).
 
 O oásis de Suna foi testado com a horda no teto após agrupar o cenário e reduzir o custo do shader da água.

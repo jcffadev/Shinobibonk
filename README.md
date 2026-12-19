@@ -1,5 +1,7 @@
 # ShinobiBonk
 
+A homologação do ranking e o instalador Windows têm procedimentos em [Ranking e clãs](docs/development/RANKING-E-CLAS.md#homologação-do-ranking).
+
 Missões salvas mantêm a luta ativa do Guardião, a escolha de saque e o treino do Hagoromo. [Retomada da campanha](docs/01-CAMERA-MAPAS-EVENTOS.md#retomada-da-campanha).
 
 O oásis de Suna tem renderização otimizada. [Teste com horda máxima](docs/development/TESTING_POLICY.md#otimização-do-oásis-de-suna).

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Homologação do ranking e instalador Windows
+
+As migrações do ranking foram executadas em PostgreSQL local. A verificação hospedada cobre conta QA, projeção, partida, reenvio e ficha, com proteção contra navegação para outra origem na confirmação. O placar aceita resultados cooperativos de um serviço verificador autorizado e separa dupla, trio e quarteto. A interface mostra avatares, nomes e fichas dos integrantes.
+
+O instalador interno Windows x64 foi empacotado com Electron e NSIS. A distribuição pública exige uma origem HTTPS e assinatura. O pacote contém apenas o carregador e seus metadados, além do runtime Electron. A implantação remota depende da identificação e do acesso aos projetos de homologação.
+
 ## 19/12/2026 · Campanha e retomada
 
 O save preserva o Guardião invocado, incluindo vida e fúria, e as cartas de item abertas. No Hagoromo, preserva a onda atual, os adversários vivos, a vida dos chefes, o saque e a escolha de relíquia. Saves anteriores continuam aceitos. Um pergaminho sem Ryu suficiente no ponto do portal deixa o aviso e o segundo E livres para a passagem.

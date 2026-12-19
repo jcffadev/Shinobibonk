@@ -1,7 +1,7 @@
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 
 const COOKIE = '__Host-sb_rank';
-const PUBLIC_READS = new Set(['sb_rank_board', 'sb_rank_profile', 'sb_rank_clans']);
+const PUBLIC_READS = new Set(['sb_rank_board', 'sb_rank_team_board', 'sb_rank_profile', 'sb_rank_clans']);
 const AUTH_ACTIONS = new Set(['sb_rank_register', 'sb_rank_set_avatar', 'sb_rank_start', 'sb_rank_finish', 'sb_rank_change_clan', 'sb_rank_hero_places']);
 const json = (data, status = 200, cookie) => Response.json(data, {
   status, headers: { 'Cache-Control': 'no-store', ...(cookie ? { 'Set-Cookie': cookie } : {}) },
@@ -56,7 +56,7 @@ export default async function handler(request) {
       const token = new URL(request.url).searchParams.get('confirm');
       if (!token || !/^[a-zA-Z0-9_-]{10,180}$/.test(token)) return json({ error:'Confirmação inválida.' },400);
       const verified = await upstream('/auth/v1/verify', { token_hash:token, type:'email' });
-      const headers = { Location:site, 'Cache-Control':'no-store' };
+      const headers = { Location:site, 'Cache-Control':'no-store', 'Referrer-Policy':'no-referrer' };
       if (verified.ok && verified.data?.access_token) headers['Set-Cookie'] = sessionCookie(sessionData(verified.data),key);
       return new Response(null,{status:303,headers});
     }

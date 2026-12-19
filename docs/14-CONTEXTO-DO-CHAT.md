@@ -3916,3 +3916,9 @@ O décimo lote acrescenta sete folhas para as formas avançadas de Sasuke e Kaka
 > Pode seguir com toda a fila, começando pela missão completa do Guardião até a saída. Teste também Hagoromo com C e X e a Prova Chūnin, corrija o que encontrar e continue sem eu precisar pedir. Sem usar o Edge.
 
 A rodada passou pela campanha completa, pelo Hagoromo nos dois modos e pelo Exame Chūnin no Chrome for Testing. Foram corrigidas perdas de progresso ao retomar Guardião e Hagoromo, cartas de recompensa abertas e passagem bloqueada por pergaminho pago. Controles, coleta e rotas foram verificados. A simulação do Final Swarm usa as quatro dificuldades. O estado e os próximos passos estão em [Pendências](13-PENDENCIAS-PARA-CONTINUAR.md#19122026--campanha-hagoromo-e-exame-chūnin).
+
+## Homologação do ranking e instalador
+
+> Pode seguir com a fila, agora prepare o ambiente de teste no Supabase/Netlify e valide o ranking hospedado com uma conta de teste. Depois siga com o ranking em equipe e o instalador, sem usar o Edge.
+
+O usuário informou que já tem um ambiente de teste e vai identificar os projetos. O ensaio local executou as migrações em PostgreSQL, testou a função de ranking e abriu os filtros cooperativos e a ficha pelo Chrome. O verificador de homologação ficou pronto. O instalador interno foi gerado para x64. [Homologação do ranking](development/RANKING-E-CLAS.md#homologação-do-ranking).

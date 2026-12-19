@@ -85,3 +85,7 @@ O tempo de clima aparece junto ao nome do clima na barra da missão. As partícu
 ## HUD da horda · 02/12/2026
 
 A barra ao pé da tela distingue a zona, a quantidade no enquadramento da câmera e o total vivo da área atual. O primeiro número considera enquadramento e alcance da névoa, inclusive sprites parcialmente dentro da câmera. A oclusão por paredes e terreno é resolvida na imagem. A preferência Mostrar FPS controla apenas o FPS. As cartas de saque de itens ficam sem a ação Banir.
+
+## Equipes verificadas
+
+O filtro cooperativo usa dupla, trio ou quarteto. A linha mostra a posição, os avatares e nomes dos integrantes, e a pontuação. Cada nome abre a sua ficha. A posição pessoal usa a equipe mais bem colocada do jogador no filtro atual, inclusive fora do Top 100. [Regras de pontuação e publicação](development/RANKING-E-CLAS.md#placar-cooperativo).

@@ -1,5 +1,7 @@
 # Arquitetura e estado do código
 
+`sb_rank.team_matches` armazena resultados cooperativos validados por um produtor confiável. A rotina de gravação é exclusiva do papel de serviço e fica fora da API Netlify pública. A consulta por tamanho e região tem uma classificação pessoal pelo melhor time do jogador. O aplicativo Windows em `desktop/` usa somente a origem HTTPS configurada na criação do pacote. [Homologação](development/RANKING-E-CLAS.md#homologação-do-ranking).
+
 O save v1 da cena aceita campos opcionais para Guardião ativo, cartas de item abertas e instância de Hagoromo. No treino, o estado da arena guarda posição, fase, inimigos vivos e recompensas restantes. A origem e os pickups do mapa externo ficam no registro da campanha. A recriação de inimigos usa a criação normal da cena e restaura os atributos gravados. Saves legados que guardavam apenas nomes dos itens terminam a migração creditando esses itens uma única vez.
 
 `water.ts` mantém um vetor reutilizável de ondas ativas, limitado às 16 mais recentes. A contribuição óptica do leito é calculada onde a mistura de profundidade deixa essa contribuição visível. `villageScenery.ts` agrupa a muralha de Suna por trecho e material e reúne as pedras da cascata.
