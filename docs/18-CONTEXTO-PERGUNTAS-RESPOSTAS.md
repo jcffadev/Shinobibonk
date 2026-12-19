@@ -983,3 +983,8 @@ O usuário pediu para suspender o protótipo. O botão e a rota interna do mapa 
 ### O que acontece se a roleta do Hagoromo trouxer uma relíquia que eu já tenho? · 02/12/2026
 
 Escolher ela sobe o nível da sua (até o Nv. 5). Cada nível soma +50% do bônus e da passiva: Nv 2 ×1,5, Nv 3 ×2, Nv 4 ×2,5, Nv 5 ×3. O número aparece no ícone da relíquia no HUD (Claude Code).
+
+
+## Cooperativo e direção de arte da Academia
+
+A primeira arena cooperativa comporta duplas, trios e quartetos. Classificação de equipes depende de contas verificadas e do resultado computado no servidor. Homologação hospedada pendente. O traço alternativo de Sasuke e Sakura Academia foi guardado na skill para uso em futuros jogos. O elenco ativo usa Naruto Academia e os Genin como referência visual.

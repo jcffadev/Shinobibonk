@@ -604,3 +604,8 @@ A malha veio da referência do usuário e foi revisada no Blender. A geometria d
 ## Árvores, bambus e rochas com volume nas vilas novas
 
 Árvores de copa larga, pinheiros, bambus e rochas das vilas novas são desenhados em malhas fixas. As cores vêm do atlas de cenário. As simulações usam os mesmos pontos de distribuição, raios e alturas de contato. A prévia offline mostra as quatro malhas de três ângulos. A fluidez em missão com a horda cheia segue pendente.
+
+
+## Vegetação das vilas
+
+A vegetação refinada usa troncos afunilados e copas com folhagem recortada em ângulos fixos no mundo. Konoha, Iwa e Kiri mantêm paletas próprias. Suna mantém a vegetação seca do deserto. As superfícies ficam ancoradas ao terreno quando a câmera gira.

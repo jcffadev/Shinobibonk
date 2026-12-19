@@ -1,0 +1,25 @@
+.coop-page{position:fixed;inset:0;overflow:auto;padding:clamp(12px,3vw,32px) max(clamp(12px,3vw,32px),calc((100vw - 1220px)/2));box-sizing:border-box;background:linear-gradient(155deg,#342719,#1c1610 57%,#1a241a);color:#ffeccd}
+.coop-header,.coop-lobby>header,.coop-lobby footer,.coop-match-head,.coop-match footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.coop-header{justify-content:flex-start;margin-bottom:14px}
+.coop-page h1,.coop-page h2,.coop-page h3,.coop-page p{margin:0}
+.coop-page h1,.coop-page h2{color:#ffe1a0}
+.coop-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.coop-choose{grid-column:1/-1}
+.coop-shinobis,.coop-roster,.coop-stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.coop-shinobis{margin-top:10px}
+.coop-shinobis button,.coop-roster li{display:flex;align-items:center;gap:8px;padding:8px 10px;color:#ffeccd;background:#433020;border:1px solid #987452;border-radius:8px}
+.coop-shinobis button[aria-pressed=true]{background:#69502d;border-color:#ffcb6a}
+.coop-form,.coop-form label{display:grid;gap:8px}
+.coop-form select,.coop-form input,.coop-choose input{padding:9px 10px;border:1px solid #b68d64;border-radius:6px;background:#241811;color:#fff2d7}
+.coop-choose label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.coop-roster{list-style:none;padding:0;margin:12px 0}
+.coop-roster div,.coop-code{display:grid;gap:4px}
+.coop-code output{font:800 23px/1.1 system-ui,sans-serif;letter-spacing:.18em;color:#ffe0a0;text-align:center}
+.coop-lobby footer{margin-top:12px}
+.coop-arena{width:100%;height:clamp(280px,53dvh,610px);overflow:hidden;background:#172e22;border:1px solid #95764a;border-radius:8px;margin-top:10px}
+.coop-arena canvas{display:block;max-width:100%}
+.coop-keys,.coop-stats{color:#e2c898;font-size:13px}
+.coop-keys kbd{color:#fff2d7;margin-right:4px}
+.coop-match meter{width:90px;accent-color:#77c485}
+.coop-connection{margin-bottom:12px}
+@media(max-width:630px){.coop-options{grid-template-columns:1fr}.coop-header h1{font-size:27px}}

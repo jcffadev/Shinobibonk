@@ -307,3 +307,8 @@ Em 15/11 o plano de missão passou a mostrar fusão e combinação lado a lado. 
 Em 15/11 entrou o **Guia do jogo** na inicial. A seção de eventos reúne clima por mapa, Totem, emboscadas, altares, selamento e guardiões. A seção de NPCs mostra as opções e custos conhecidos, e o glossário explica os termos da missão.
 
 O glossário detalha cada atributo da missão com exemplos. O topo concentra o saldo de Lamens entre Arquivo Shinobi e o perfil. A prévia estática do Naruto foi retirada da navegação.
+
+
+## Cooperativo e refinamentos da Academia
+
+O menu Cooperativo abre salas por código e uma missão dedicada em Konoha. O [guia do cooperativo](development/COOPERATIVO.md) descreve o fluxo local e a hospedagem. Sasuke e Sakura Academia usam retrato em três quartos, pose e corrida no padrão visual do elenco principal.

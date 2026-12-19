@@ -95,3 +95,8 @@ A [auditoria dos efeitos](24-AUDITORIA-DE-EFEITOS.md) inventaria o caminho visua
 O guia visível ao jogador fica em src/ui/GameGuide.tsx. Revise suas descrições quando mudar controles, clima, NPCs ou recompensas de evento.
 
 Definições para o jogador em src/game/glossary.ts. Revise o verbete e o exemplo ao mudar o significado de um campo de Stats.
+
+
+## Cooperativo
+
+[Salas, missão e hospedagem](development/COOPERATIVO.md) e [ranking de equipes](development/RANKING-E-CLAS.md#placar-cooperativo).

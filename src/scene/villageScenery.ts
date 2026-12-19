@@ -383,7 +383,9 @@ export function createVillageScenery(
   if (naturalProps.size) {
     const natureAtlas = pixelTexture('/assets/vilas-natureza-v3.webp');
     textures.set('village-nature', natureAtlas);
-    createVillageNaturalProps(architecture, [...naturalProps.values()], natureAtlas, map.scenery.tint,map.id);
+    const foliage=map.id==='areia'?undefined:pixelTexture('/assets/copas-vilas-v4.png');
+    if(foliage)textures.set('village-foliage',foliage);
+    createVillageNaturalProps(architecture, [...naturalProps.values()], natureAtlas, map.scenery.tint,map.id,foliage);
   }
 
   return {

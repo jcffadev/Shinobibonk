@@ -208,8 +208,9 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       texture = new THREE.TextureLoader().load(path);
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.magFilter = THREE.NearestFilter;
-      texture.minFilter = THREE.NearestFilter;
-      texture.generateMipmaps = false;
+      const classicSasuke=heroId==='sasuke';
+      texture.minFilter = classicSasuke ? THREE.NearestMipmapLinearFilter : THREE.NearestFilter;
+      texture.generateMipmaps = classicSasuke;
       directionTextures.set(path, texture);
       animatedMaps.add(texture);
     }
@@ -434,7 +435,7 @@ export function createPlayerMotion(scene: THREE.Scene, sprite: THREE.Sprite, her
       // O leque aberto ocupa espaço ao lado de Temari. O pivô acompanha o corpo no recorte espelhado.
       const castCenterX = individual?.pivot ?? (customUltimate ? specialCenter : useSeal ? sealSheet?.centerX : undefined);
       sprite.center.x = castCenterX === undefined ? idleCenterX : mirror ? 1 - castCenterX : castCenterX;
-      sprite.material.alphaTest = usesSheet ? .55 : .18;
+      sprite.material.alphaTest = usesSheet ? (heroId==='sasuke'?.28:.55) : .18;
       // A passada do golpe em movimento usa a mesma frequência dos quadros de caminhada (10 quadros/s, ciclo de 4).
       const stride = state === 'walk' ? Math.sin(stepTime * 16) * .075 : walkAttack ? Math.sin(stepTime * Math.PI * 5) * (usesSheet ? .06 : .075)
         : state === 'dash' ? Math.sin(Math.PI*slideProgress)*.13 : 0;

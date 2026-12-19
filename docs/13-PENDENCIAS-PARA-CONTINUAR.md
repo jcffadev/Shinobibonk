@@ -784,3 +784,8 @@ Cada fase: implementar → `tsc -b` + `vite build` + `verify-rules` (+`verify-ru
 4. Validar a jogabilidade no PC do usuário, inclusive a política de áudio do navegador, a legibilidade do HP, as cores dos altares e a escala dos drops. Deploy externo segue a fila existente.
 
 **15/11 · Glossário e topo do hub.** Pendente de validação visual do filtro, dos exemplos e da posição do saldo em telas estreitas.
+
+
+## Próximos passos do cooperativo
+
+Vincular os projetos de teste Netlify e Supabase, validar a criação de conta por e-mail, executar partidas com contas de teste e confirmar a classificação das equipes no ambiente hospedado. Usar a origem homologada para validar o instalador Windows. A primeira missão está restrita à Defesa da Vila da Folha em Genin. Expansão para a campanha, reconexão, persistência de salas e projeção de posição em tempo real permanecem futuras.

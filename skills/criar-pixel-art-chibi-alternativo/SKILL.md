@@ -5,7 +5,7 @@ description: Reproduz o acabamento em pixel art das primeiras folhas de Sasuke e
 
 # Pixel art chibi alternativo
 
-As duas primeiras versões da Academia são a referência deste acabamento. O desenho usa contorno escuro fino, sombras agrupadas em poucos tons, cabeça grande, membros estreitos e silhueta leve. [Folha de Sasuke](assets/sasuke-academia-poses.png) · [Folha de Sakura](assets/sakura-academia-poses.png). Use a [skill padrão](../criar-arte-shinobibonk/SKILL.md) quando o personagem for entrar no elenco principal.
+As primeiras folhas de Sasuke e Sakura da Academia são as referências deste acabamento. O desenho usa contorno escuro fino, sombras agrupadas em poucos tons, cabeça grande, membros estreitos e silhueta leve. [Folha de Sasuke](assets/sasuke-academia-poses.png) · [Folha de Sakura](assets/sakura-academia-poses.png). Preserve esta receita para estudos e outros jogos. Para o elenco ativo do ShinobiBonk, inclusive Sasuke e Sakura da Academia, siga a [skill padrão](../criar-arte-shinobibonk/SKILL.md).
 
 ## Desenho e montagem
 

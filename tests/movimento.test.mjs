@@ -431,15 +431,15 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
     assert.equal(formAt(id, 99).level, 0, id);
     assert.equal(formAt(family).level, 1);
     const menu = menuPortraitRegion(id);
-    assert.deepEqual(menu, { path: '/assets/shinobis/'+id+'-retrato-v2.png', cols: 1, rows: 1, index: 0 });
+    assert.deepEqual(menu, { path: '/assets/shinobis/'+id+'-retrato-v3.png', cols: 1, rows: 1, index: 0 });
     assert.ok(roster.includes(`background-image:url(${menu.path})`), id + ' usa o novo retrato na grade');
     const selected = renderToStaticMarkup(createElement(CardPortrait, { id, fullBody: true }));
     assert.ok(selected.includes(`background-image:url(${menu.path})`), id + ' usa o mesmo retrato no detalhe');
     const photo = decodePng('public' + menu.path);
     const pose = decodePng('public' + art.action);
-    assert.deepEqual([photo.width, photo.height], [104, 104]);
+    assert.deepEqual([photo.width, photo.height], [192, 192]);
     for (let y = 0; y < photo.height; y++) for (let x = 0; x < photo.width; x++) {
-      assert.equal(photo.alpha(x,y), pose.alpha(x,y), id + ' retrato recortado do repouso v2');
+      assert.equal(photo.alpha(x,y), pose.alpha(x,y), id + ' retrato recortado do repouso v3');
     }
     assert.equal(portraitRegion(id).path, art.action);
     assert.notEqual(portraitRegion(id).path, portraitRegion(family).path);
@@ -448,9 +448,9 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
       [DEFEAT_SHEETS[id], 2], ...(art.strike ? [[art.strike, 4]] : []),
     ]);
     for (const [path, rows] of paths) {
-      assert.match(path, /-v2\.png$/, 'a versão da Academia usa as folhas chibi novas em todos os estados');
+      assert.match(path, /-v[23]\.png$/, 'a versão da Academia usa folhas próprias de cada estado');
       const img = decodePng('public' + path);
-      const size = path.includes('/shinobi-defeat/') ? 116 : 104;
+      const size = path.endsWith('-v3.png') ? 192 : path.includes('/shinobi-defeat/') ? 116 : 104;
       assert.equal(img.width, size * 4, path);
       assert.equal(img.height, rows * size, path);
       for (let row = 0; row < rows; row++) for (let col = 0; col < 4; col++) {

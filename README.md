@@ -222,3 +222,8 @@ Na aba **Glossário**, filtre por assunto ou busque o nome de um atributo, como 
 
 
 As quatro cidades têm verificações de rotas, escadas, escalada, água e NPCs em Node. Sasuke e Itachi usam folhas próprias no Susanoo. Os espelhos de Haku se fecham em torno da área do golpe. Kakashi dos Dois Mangekyō entra com missão de desbloqueio, Susanoo azul alado e Shuriken do Kamui. Veja a [auditoria de efeitos](docs/24-AUDITORIA-DE-EFEITOS.md), o [guia dos mapas](docs/development/CRIAR-MAPAS-JOGAVEIS.md) e as [validações pendentes](docs/13-PENDENCIAS-PARA-CONTINUAR.md).
+
+
+## Cooperativo
+
+Na página inicial, abra **Cooperativo**, crie uma sala para 2, 3 ou 4 jogadores e compartilhe o código. A primeira missão compartilhada é a Defesa da Vila da Folha em Genin. Consulte os [controles e a configuração de homologação](docs/development/COOPERATIVO.md).

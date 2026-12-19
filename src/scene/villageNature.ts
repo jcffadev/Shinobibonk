@@ -15,6 +15,7 @@ const [bark, pineBark, canopy, canopyLight, needles, needlesLight,
   bambooStalk, bambooNode, boulder, boulderShade] = Array.from({length: 10}, (_, i) => tile(i));
 const [desertLeaf, sandstone, slate, wetRock] = [12,13,14,15].map(tile);
 const propNames = ['arvores-de-copa-larga', 'pinheiros', 'bambuzais', 'rochas-com-musgo'] as const;
+const branchPatches:readonly Patch[]=[[48,261,462,499],[573,264,961,499],[13,837,498,1011],[531,780,1003,1011]];
 const textureSize = 1024;
 const chunkSize = 28;
 
@@ -32,6 +33,7 @@ function naturalGeometry(kind: NaturalKind, village:MapId) {
   const dry=village==='areia',crag=village==='pedra',wet=village==='nevoa';
   const broadleaf=kind===0||(dry&&kind===1);
   const trunkPatch = broadleaf ? bark : pineBark;
+  const fork:THREE.Vector3Tuple=[wet?.42:dry?.15:-.10,2.80,wet?-.13:0];
   const vertical = new THREE.Vector3(0, 1, 0);
   function branch(start: THREE.Vector3Tuple, end: THREE.Vector3Tuple, base: number, tip: number, patch = trunkPatch) {
     const a = new THREE.Vector3(...start);
@@ -45,11 +47,51 @@ function naturalGeometry(kind: NaturalKind, village:MapId) {
     wood.translate(...a.lerp(b, .5).toArray());
     parts.push(wood);
   }
+  function crownLobe(
+    at:THREE.Vector3Tuple, radii:THREE.Vector3Tuple, patch:Patch, yaw:number, phase:number, needles=false,
+  ){
+    const source=new THREE.SphereGeometry(1,needles?6:8,4);
+    const points=source.getAttribute('position');
+    const uv=source.getAttribute('uv');
+    for(let i=0;i<points.count;i++){
+      const x=points.getX(i),y=points.getY(i),z=points.getZ(i);
+      const variation=.08*Math.sin(x*10+y*7+phase)*Math.cos(z*8-y*4);
+      const taper=needles?.74+.26*(1-x)*.5:1;
+      const depth=needles?.15*x*x-.22*x:0;
+      points.setXYZ(i,x*(1+variation),y*taper*(1+variation)+depth,z*taper*(1+variation));
+      // Cada lóbulo recebe a própria amostra e mantém as normais arredondadas.
+      uv.setXY(i,.5+(uv.getX(i)-.5)*.83,.5+(uv.getY(i)-.5)*.83);
+    }
+    const foliage=source.toNonIndexed();
+    source.dispose();
+    fitPatch(foliage,patch);
+    foliage.scale(...radii).rotateY(yaw).translate(...at);
+    parts.push(foliage);
+  }
   if (kind <= 1) {
-    const elbow:THREE.Vector3Tuple=[wet?.19:dry?-.21:.10,1.36,wet?-.21:.09];
-    const fork:THREE.Vector3Tuple=[wet?.42:dry?.15:-.10,2.80,wet?-.13:0];
-    branch([0,-.12,0],elbow,dry?.22:.30,.19);
-    branch(elbow,fork,.195,.104);
+    const knots=[
+      [0,-.12,0,dry?.22:.30],[.035,.52,.04,.25],[wet?.19:dry?-.21:.10,1.36,wet?-.21:.09,.19],
+      [fork[0]*.75,2.22,fork[2]*.8,.147],[...fork,.104],
+    ];
+    const vertices:number[]=[],uvs:number[]=[],indices:number[]=[];
+    const sides=9;
+    for(const [row,[x,y,z,radius]] of knots.entries()){
+      for(let i=0;i<=sides;i++){
+        const turn=(i%sides)*Math.PI*2/sides;
+        const ridged=radius*(1+.11*Math.sin(turn*3+row*.82));
+        vertices.push(x+Math.cos(turn)*ridged,y,z+Math.sin(turn)*ridged);
+        uvs.push(i/sides,row/(knots.length-1));
+        if(row>0&&i>0){
+          const b=row*(sides+1)+i,a=b-sides-1;
+          indices.push(a-1,b-1,a,b-1,b,a);
+        }
+      }
+    }
+    const wood=new THREE.BufferGeometry();
+    wood.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    wood.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+    wood.setIndex(indices);wood.computeVertexNormals();
+    const trunk=wood.toNonIndexed();wood.dispose();fitPatch(trunk,trunkPatch);parts.push(trunk);
     for (let i = 0; i < 5; i++) {
       const a = i * Math.PI * 2 / 5;
       branch([0, .49, 0], [Math.cos(a) * .57, -.16, Math.sin(a) * .52], .13, .04);
@@ -61,48 +103,34 @@ function naturalGeometry(kind: NaturalKind, village:MapId) {
       [.84, 3.10, .13, .79, .55, .70], [.22, 3.22, -.79, .76, .51, .65],
       [-.17, 3.16, .77, .82, .54, .66], [-.56, 2.83, .55, .65, .47, .59],
       [.54, 2.82, -.51, .61, .45, .62], [.61, 3.54, -.48, .59, .53, .60],
+      [-.62, 3.70, -.32, .58, .42, .61], [.74, 3.56, .46, .61, .43, .55],
+      [-.93, 3.25, .41, .58, .39, .58], [.18, 3.55, .68, .60, .42, .56],
     ];
     clusters.forEach(([x, y, z, sx, sy, sz], index) => {
       const cx=wet?x*.93+.19:dry?x*1.09:x;
       const cy=wet?y*.92:dry?y*.92+index%3*.13:y;
       const cz=wet?z*1.08:z;
-      const tuft = new THREE.IcosahedronGeometry(1, 1);
-      const points = tuft.getAttribute('position');
-      const uv = tuft.getAttribute('uv');
-      for (let i = 0; i < points.count; i++) {
-        const vx = points.getX(i), vy = points.getY(i), vz = points.getZ(i);
-        const relief = 1 + .18 * Math.sin(vx * 16 + vy * 7 + vz * 10 + index);
-        points.setXYZ(i, vx * relief, vy * relief, vz * relief);
-        uv.setXY(i,.5+.32*vx+.14*vz,.5+.38*vy-.09*vz);
-      }
-      fitPatch(tuft, dry?desertLeaf:index % 3 === 1 ? canopy : canopyLight);
-      tuft.scale(sx*(dry?.69:1),sy*(dry?.62:wet?.81:1.06),sz*(dry?.72:1)).rotateY(index*.72).translate(cx,cy,cz).computeVertexNormals();
-      parts.push(tuft);
+      crownLobe([cx,cy,cz],[sx*(dry?.69:.82),sy*(dry?.62:wet?.81:1),sz*(dry?.72:.83)],
+        dry?desertLeaf:index%3===1?canopy:canopyLight,index*.72,index);
       if (index >= 1 && index <= 5)
         branch([wet?.17:0,1.47+index*.09,0],[cx,cy-.10,cz],dry?.083:.115,.035);
     });
   } else if (kind === 1) {
-    for (let i = 0; i < 5; i++) {
-      const width = (crag?1.19:1.27) - i*.206;
-      const source = new THREE.LatheGeometry([
-        new THREE.Vector2(0, -.10), new THREE.Vector2(width * .68, -.01),
-        new THREE.Vector2(width, .10), new THREE.Vector2(width * .64, .39),
-        new THREE.Vector2(width * .28, .72), new THREE.Vector2(0, 1.02),
-      ], 9);
-      const shape=source.toNonIndexed();
-      source.dispose();
-      const points = shape.getAttribute('position');
-      for (let p = 0; p < points.count; p++) {
-        const x = points.getX(p), y = points.getY(p), z = points.getZ(p);
-        const angle = Math.atan2(z, x);
-        const ripple = Math.cos(angle*3+i*1.1)*.12+Math.sin(angle*5+i)*.06;
-        points.setXYZ(p,x*(1+ripple)+i*(crag?.044:wet?.061:.020),
-          y+Math.hypot(x,z)*(ripple+(wet?-.08:0)),z*(1+ripple));
+    branch(fork,[crag?.28:wet?.37:.10,4.12,0],.105,.014);
+    for(let i=0;i<6;i++){
+      const width=(crag?1.29:1.42)-i*.19;
+      const height=1.38+i*.45;
+      const lean=i*(crag?.042:wet?.065:.014);
+      for(let j=0;j<3;j++){
+        const angle=i*1.38+j*Math.PI*2/3+Math.sin(i+j)*.19;
+        const reach=width*(.87+.13*Math.cos(i*3+j*2));
+        const rx=Math.cos(angle),rz=Math.sin(angle);
+        const x=rx*reach*.52+lean,z=rz*reach*.52;
+        crownLobe([x*.69,height+Math.sin(angle*2+i)*.13,z*.69],[reach*.47,.30-.022*i,reach*.32],
+          (i+j)%3===0?needlesLight:needles,-angle,i*3+j,true);
       }
-      fitPatch(shape, i % 3 === 0 ? needlesLight : needles);
-      shape.rotateY(i * .74).translate(.04 * Math.sin(i), 1.18 + i * .50, 0).computeVertexNormals();
-      parts.push(shape);
     }
+    crownLobe([crag?.24:wet?.30:.09,4.03,0],[.29,.42,.29],needlesLight,.4,10);
   } else if (kind === 2) {
     for (let index = 0; index < 6; index++) {
       const angle = index * 2.4;
@@ -185,8 +213,45 @@ function naturalGeometry(kind: NaturalKind, village:MapId) {
   return merged;
 }
 
+function foliageGeometry(kind:0|1,village:MapId){
+  const parts:THREE.BufferGeometry[]=[];
+  const pine=kind===1;
+  const lean=village==='nevoa'?.29:village==='pedra'?.20:.08;
+  const tiers=pine?6:3;
+  for(let tier=0;tier<tiers;tier++){
+    const branches=pine?6:5;
+    for(let i=0;i<branches;i++){
+      const angle=i*Math.PI*2/branches+tier*.56;
+      const size=pine?1.62-tier*.22:1.92-tier*.26;
+      const patch=branchPatches[(pine?2:0)+(i+tier)%2];
+      for(let surface=0;surface<2;surface++){
+        const source=new THREE.PlaneGeometry(1,1,3,2);
+        const positions=source.getAttribute('position');
+        const uv=source.getAttribute('uv');
+        for(let index=0;index<positions.count;index++){
+          const u=uv.getX(index),v=uv.getY(index)-.5;
+          const x=(pine?u*.94:u*.86+.15)*size;
+          const slope=surface===0?.70:-.24;
+          const y=(pine?1.55+tier*.43:2.91+tier*.36)+v*size*slope
+            +(pine?(.17-.34*u)*size:.12*Math.sin(Math.PI*u))+.1*Math.sin(i+tier*2)+surface*.14;
+          const z=v*size*(surface===0?.60:.70)+.13*Math.sin(i*2);
+          positions.setXYZ(index,x,y,z);
+        }
+        const leaves=source.toNonIndexed();
+        source.dispose();
+        fitPatch(leaves,patch);
+        leaves.rotateY(angle+surface*.12).translate(lean*(tier/tiers),0,0).computeVertexNormals();
+        parts.push(leaves);
+      }
+    }
+  }
+  const geometry=mergeGeometries(parts)!;
+  parts.forEach(part=>part.dispose());
+  return geometry;
+}
+
 /** Os grupos espaciais limitam o envio de instâncias fora da câmera. */
-export function createVillageNaturalProps(root: THREE.Group, props: readonly VillageNaturalProp[], map: THREE.Texture, tint: string, village:MapId='folha') {
+export function createVillageNaturalProps(root: THREE.Group, props: readonly VillageNaturalProp[], map: THREE.Texture, tint: string, village:MapId='folha', foliageAtlas?:THREE.Texture) {
   const batches = new Map<string, VillageNaturalProp[]>();
   for (const prop of props) {
     const key = `${prop.kind}/${Math.floor(prop.x / chunkSize)}/${Math.floor(prop.z / chunkSize)}`;
@@ -195,7 +260,12 @@ export function createVillageNaturalProps(root: THREE.Group, props: readonly Vil
     else batches.set(key, [prop]);
   }
   const shapes = new Map<NaturalKind, THREE.BufferGeometry>();
+  const foliageShapes = new Map<0|1,THREE.BufferGeometry>();
   const material = new THREE.MeshStandardMaterial({ map, color: tint, vertexColors: true, roughness: .95 });
+  const foliageMaterial=foliageAtlas&&village!=='areia'?new THREE.MeshStandardMaterial({
+    map:foliageAtlas,alphaTest:.46,side:THREE.DoubleSide,roughness:.98,color:village==='nevoa'?'#c1dbd1':'#e8efd6',
+  }):undefined;
+  if(foliageAtlas)foliageAtlas.premultiplyAlpha=true;
   const variation = new THREE.Color();
   const model = new THREE.Object3D();
   for (const batch of batches.values()) {
@@ -220,5 +290,15 @@ export function createVillageNaturalProps(root: THREE.Group, props: readonly Vil
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
     root.add(mesh);
+    if(foliageMaterial&&(kind===0||kind===1)){
+      let leaves=foliageShapes.get(kind);
+      if(!leaves){leaves=foliageGeometry(kind,village);foliageShapes.set(kind,leaves);}
+      const foliage=new THREE.InstancedMesh(leaves,foliageMaterial,batch.length);
+      foliage.name=kind===0?'folhagem-copas':'folhagem-pinheiros';
+      foliage.instanceMatrix.copy(mesh.instanceMatrix);
+      foliage.instanceMatrix.needsUpdate=true;
+      foliage.computeBoundingSphere();
+      root.add(foliage);
+    }
   }
 }

@@ -50,6 +50,7 @@ export function portraitRegion(versionId:string,level=1){
  if(isSasukeWarForm(id,level))return {path:SASUKE_WAR_ART.portrait,cols:1,rows:1,index:0};
  const academy=academyFormArt(id,level);
  if(academy)return {path:academy.action,cols:4,rows:2,index:0};
+ if(id==='sasuke'&&level===1)return {path:'/assets/shinobi-motion/sasuke-1-action-v3.png',cols:4,rows:4,index:0};
  const refined=refinedChibiArt(id,level);
  if(refined)return {path:refined.path,cols:4,rows:refined.rows,index:0};
  const expansion=expansionSheet(id,level);
@@ -79,6 +80,7 @@ export function menuPortraitRegion(id:string) {
  const family=familyOf(id), form=formAt(id).level;
  const academy=academyFormArt(family,form);
  if(academy)return {path:academy.portrait,cols:1,rows:1,index:0};
+ if(family==='sasuke'&&form===1)return portraitRegion(id);
  if(isSasukeWarForm(family,form)||chibiMotionArt(id)||refinedChibiArt(family,form))return portraitRegion(id);
  if(family==='naruto'&&form===1)return {path:'/assets/naruto-academia-diagonal-v1.png',cols:4,rows:2,index:0};
  if(id==='killer-b'){

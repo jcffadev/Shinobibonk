@@ -89,3 +89,8 @@ A barra ao pé da tela distingue a zona, a quantidade no enquadramento da câmer
 ## Equipes verificadas
 
 O filtro cooperativo usa dupla, trio ou quarteto. A linha mostra a posição, os avatares e nomes dos integrantes, e a pontuação. Cada nome abre a sua ficha. A posição pessoal usa a equipe mais bem colocada do jogador no filtro atual, inclusive fora do Top 100. [Regras de pontuação e publicação](development/RANKING-E-CLAS.md#placar-cooperativo).
+
+
+## Títulos das recompensas de nível
+
+Os títulos de técnicas e pílulas são centralizados nos cards. Os detalhes de efeito, progressão e fusão conservam a leitura alinhada à esquerda.

@@ -3,7 +3,8 @@ param(
  [Parameter(Mandatory)][string]$OutputPath,
  [int]$Columns=4,
  [int]$Rows=4,
- [int]$Cell=320
+ [int]$Cell=320,
+ [ValidateRange(0,255)][int]$AlphaCutoff=0
 )
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
@@ -13,7 +14,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Drawing.Drawing2D;
 public static class SpriteAtlas {
- public static void Pack(string input,string output,int columns,int rows,int cell) {
+ public static void Pack(string input,string output,int columns,int rows,int cell,int cutoff) {
   if(columns<1||rows<1||cell<16)throw new ArgumentOutOfRangeException();
   using(var source=new Bitmap(input))
   using(var result=new Bitmap(columns*cell,rows*cell,PixelFormat.Format32bppArgb))
@@ -71,9 +72,14 @@ public static class SpriteAtlas {
     int width=(int)Math.Round(rect.Width*scale),height=(int)Math.Round(rect.Height*scale);
     paint.DrawImage(source,new Rectangle(i%columns*cell+(cell-width)/2,i/columns*cell+cell-15-height,width,height),rect,GraphicsUnit.Pixel);
    }
+   if(cutoff>0) {
+    paint.Flush();
+    for(int y=0;y<result.Height;y++)for(int x=0;x<result.Width;x++)
+     if(result.GetPixel(x,y).A<cutoff)result.SetPixel(x,y,Color.FromArgb(0,0,0,0));
+   }
    result.Save(output,ImageFormat.Png);
   }
  }
 }
 '@
-[SpriteAtlas]::Pack($InputPath,$OutputPath,$Columns,$Rows,$Cell)
+[SpriteAtlas]::Pack($InputPath,$OutputPath,$Columns,$Rows,$Cell,$AlphaCutoff)

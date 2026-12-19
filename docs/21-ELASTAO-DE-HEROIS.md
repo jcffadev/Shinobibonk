@@ -227,3 +227,8 @@ Fora do Tier A: **Ebisu** e espadas menores (referência fraca na obra); Kages s
 ## Rodada 52 · 12/11/2026 — áudio, preparação, selamento e arte
 
 Pain (Yahiko como Caminho Deva) usa Shinra Tensei na Ultimate. Chibaku Tensei fica no kit comum. Sasuke Genin e as duas versões do Neji receberam novas folhas 4×4. A marionete de Sasori aparece na técnica Mil Braços do Escorpião, usada por versões de Kankuro. Referências consultadas: [site oficial Naruto](https://naruto-official.com/en/news/01_1321) e [Narutopedia, marionete do Terceiro Kazekage](https://naruto.fandom.com/wiki/Third_Kazekage_(puppet)).
+
+
+## Sasuke e Sakura Academia
+
+Os retratos em três quartos vêm do quadro de pose v3. A corrida usa 4 quadros em 5 vistas, com espelhamento para completar direções. O traço segue Naruto Academia e as versões Genin. O laço vermelho distingue Sakura Academia. As folhas de ações específicas existentes continuam em uso. O conceito alternativo fica na skill `criar-pixel-art-chibi-alternativo` para futuro uso fora do elenco ativo. Sasuke Genin usa pose de repouso própria e filtragem mipmap durante o deslocamento.

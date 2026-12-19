@@ -42,7 +42,7 @@ test('árvores, bambus e rochas instanciadas têm volume, apoio no solo e lotes 
     assert.ok(bounds.min.y < 0 && bounds.min.y > -.3, node.name);
     const tree = ['arvores-de-copa-larga', 'pinheiros'].includes(node.name);
     assert.ok(bounds.max.y > (tree ? 4 : 1.35) && bounds.max.y < 4.5, node.name);
-    assert.ok(bounds.max.z - bounds.min.z > (tree ? 2 : 1), node.name);
+    assert.ok(bounds.max.z - bounds.min.z > (node.name==='pinheiros'?1.4:tree?2:1), node.name);
     assert.ok(node.geometry.getAttribute('position').count < 3000, node.name);
   }
   const tree = group.children[0];
@@ -63,6 +63,15 @@ test('árvores, bambus e rochas instanciadas têm volume, apoio no solo e lotes 
   const konoha = sceneFor('folha');
   assert.ok(konoha.scenery.root.getObjectByName('arvores-de-copa-larga'));
   assert.ok(konoha.scenery.root.getObjectByName('pinheiros'));
+  for(const [body,leaves] of [['arvores-de-copa-larga','folhagem-copas'],['pinheiros','folhagem-pinheiros']]){
+    const trunk=konoha.scenery.root.getObjectByName(body);
+    const foliage=konoha.scenery.root.getObjectByName(leaves);
+    assert.equal(foliage.count,trunk.count);
+    assert.deepEqual(foliage.instanceMatrix.array,trunk.instanceMatrix.array);
+    assert.ok(foliage.material.alphaTest>0);
+    foliage.geometry.computeBoundingBox();
+    assert.ok(foliage.geometry.boundingBox.getSize(new THREE.Vector3()).z>2);
+  }
   assert.ok(konoha.scenery.root.getObjectByName('bambuzais'));
   assert.ok(konoha.scenery.root.getObjectByName('rochas-com-musgo'));
   const meshes=[konoha,...['areia','pedra','nevoa'].map(map=>sceneFor(map,6308))]

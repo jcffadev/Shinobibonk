@@ -501,3 +501,8 @@ A direção de arte para volumes reais de personagens fica em `skills/criar-pers
 ### Arte das técnicas e recompensas · 01/12/2026
 
 `cloneTechniques.ts` centraliza os metadados do Jutsu Sexy e a relação de quantidade de clones com projéteis. `cloneRunSprite.ts` seleciona frente, costas e espelho da mesma folha usada em combate e na prévia. O controlador de combate resolve o hit e o Encanto no contato. `inventoryArt.ts` liga os 21 IDs de pílula aos PNGs aprovados. A carta do Iruka reutiliza o retrato do elenco.
+
+
+## Missão cooperativa
+
+`src/ui/CoopPage.tsx` conecta o salão e a missão via `src/game/coop.ts`. `src/scene/coopArena.ts` exibe a arena e as posições recebidas. `server/coopBattle.mjs` controla combate, movimento e progressão. `server/coopRooms.mjs` gerencia conexões, lotação, códigos e resultados. `server/coopRanking.mjs` encaminha resultados verificados para a função do banco.

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Salas cooperativas e arte do elenco
+
+- Adiciona salas por código para duplas, trios e quartetos na Defesa da Vila da Folha. O servidor calcula os resultados e encaminha partidas elegíveis ao placar de equipes.
+- Integra os retratos, a pose e a corrida novos de Sasuke e Sakura Academia no padrão do elenco. Preserva a receita do conceito alternativo na skill.
+- Corrige a apresentação de Sasuke Genin em repouso e em movimento, refina a copa e o tronco das árvores e centraliza os títulos das recompensas de nível.
+- Verificação no Edge de teste com 2, 3 e 4 sessões. A homologação Netlify, Supabase e instalador permanece pendente.
+
 ## Homologação do ranking e instalador Windows
 
 As migrações do ranking foram executadas em PostgreSQL local. A verificação hospedada cobre conta QA, projeção, partida, reenvio e ficha, com proteção contra navegação para outra origem na confirmação. O placar aceita resultados cooperativos de um serviço verificador autorizado e separa dupla, trio e quarteto. A interface mostra avatares, nomes e fichas dos integrantes.

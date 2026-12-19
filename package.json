@@ -7,6 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
+    "coop:server": "node server/serveCoop.mjs",
     "test": "node scripts/run-tests.mjs",
     "test:leve": "node scripts/run-tests.mjs --sem-cobertura",
     "test:mutacao": "node scripts/mutation-check.mjs"
@@ -14,7 +15,8 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "ws": "8.21.0"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",

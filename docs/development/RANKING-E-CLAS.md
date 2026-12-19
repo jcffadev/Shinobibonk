@@ -53,7 +53,7 @@ Rode `node scripts/smoke-ranking-hosted.mjs` com `RANK_QA_ORIGIN`. Essa etapa ve
 
 O resultado verificado é persistido pelo serviço que possui o papel de serviço do banco. Uma equipe é identificada pelo conjunto dos integrantes e cada partida por um UUID. Um reenvio do mesmo resultado é idempotente e uma divergência é recusada. O placar soma o melhor resultado da equipe em cada região e ranqueia por tamanho da equipe. Cada filtro mostra até 100 equipes. A classificação pessoal considera a melhor equipe do jogador e pode ficar abaixo do Top 100.
 
-A UI usa `sb_rank_team_board`. Somente o serviço confiável pode executar `sb_rank_record_verified_team`. A partida cooperativa e o produtor de resultados de um simulador autoritativo ou replay verificável ainda precisam ser integrados. Ativar a leitura do placar não ativa a apuração competitiva.
+A UI usa `sb_rank_team_board`. Somente o serviço confiável pode executar `sb_rank_record_verified_team`. O serviço cooperativo apura os resultados da Defesa da Vila da Folha e publica as partidas elegíveis por essa função. Consulte a [configuração de homologação](COOPERATIVO.md). O teste em ambiente hospedado permanece pendente.
 
 ## Instalador Windows
 

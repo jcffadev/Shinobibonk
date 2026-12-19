@@ -3922,3 +3922,25 @@ A rodada passou pela campanha completa, pelo Hagoromo nos dois modos e pelo Exam
 > Pode seguir com a fila, agora prepare o ambiente de teste no Supabase/Netlify e valide o ranking hospedado com uma conta de teste. Depois siga com o ranking em equipe e o instalador, sem usar o Edge.
 
 O usuário informou que já tem um ambiente de teste e vai identificar os projetos. O ensaio local executou as migrações em PostgreSQL, testou a função de ranking e abriu os filtros cooperativos e a ficha pelo Chrome. O verificador de homologação ficou pronto. O instalador interno foi gerado para x64. [Homologação do ranking](development/RANKING-E-CLAS.md#homologação-do-ranking).
+
+
+## Cooperativo, padrão da Academia e refinamentos
+
+> Então faça o coop, começando pela dupla. Coloque pra criar sala e convidar por código, sincronize a partida e teste com dois jogadores no Edge de teste. Depois integre ao ranking e faça trio e quarteto.
+>
+> se voce ja criou o sasuke academia, pedi  pra conservar esse conceito pixelart chibi que ficou maneiro... Mas, precisa atualizar o presonagem no jogo... Inclusive, falei  pra criar uma skill de como voce criou esse sasuke academia
+>
+> Sasuke e Sakura academia no caso
+>
+> a arvores ainda estão horriveies
+>
+> cenetrlaizar o  nome das coisas
+>
+> Sasuke Genin esta perdendo qualidade quando fica parado/andando
+>
+> Voce esta utilizando essa pasta pra atualizar, certo?
+>
+> Veja a diferença que estão os personagens sasuke e sakura academia, em relação ao padrão do projeto.
+> O conceito ta maneiro, vou utilizar pra criar personagens de outros jogos depois... mas, para ESTE quero igual ao padrão que usamos.
+
+A arena cooperativa usa simulação autoritativa e salas de 2 a 4 pessoas. A Academia segue o visual de Naruto e das versões Genin nas novas artes. O conceito alternativo fica registrado na skill para projetos futuros. As árvores foram refeitas e os títulos das recompensas centralizados. A configuração hospedada depende dos projetos de teste. A entrega usa a pasta principal confirmada pelo usuário.
