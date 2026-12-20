@@ -3944,3 +3944,10 @@ O usuário informou que já tem um ambiente de teste e vai identificar os projet
 > O conceito ta maneiro, vou utilizar pra criar personagens de outros jogos depois... mas, para ESTE quero igual ao padrão que usamos.
 
 A arena cooperativa usa simulação autoritativa e salas de 2 a 4 pessoas. A Academia segue o visual de Naruto e das versões Genin nas novas artes. O conceito alternativo fica registrado na skill para projetos futuros. As árvores foram refeitas e os títulos das recompensas centralizados. A configuração hospedada depende dos projetos de teste. A entrega usa a pasta principal confirmada pelo usuário.
+
+
+## Retratos da Academia · v4
+
+> ainda esta meio pixelado/pixelart nao esta exatamente igual a mesma base do naruto academia por exemplo
+
+Retratos redesenhados a partir da folha de Naruto Academia, em três quartos, com contorno antialiasado, olhos mais definidos e sombreamento em cel shading. Usados na seleção, na ficha e no HUD de missão.

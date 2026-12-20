@@ -227,3 +227,8 @@ As quatro cidades têm verificações de rotas, escadas, escalada, água e NPCs 
 ## Cooperativo
 
 Na página inicial, abra **Cooperativo**, crie uma sala para 2, 3 ou 4 jogadores e compartilhe o código. A primeira missão compartilhada é a Defesa da Vila da Folha em Genin. Consulte os [controles e a configuração de homologação](docs/development/COOPERATIVO.md).
+
+
+## Retratos da Academia · v4
+
+Na seleção e no HUD de missão, Sasuke e Sakura Academia usam retratos de 448 px com contornos suaves, seguindo a arte de Naruto Academia.

@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Retratos de Sasuke e Sakura Academia
+
+- Refina os retratos em três quartos com a base visual de Naruto Academia e integra a mesma arte à seleção, à ficha e ao HUD de missão.
+
 ## Deploy de teste do cooperativo
 
 - Prepara a branch de homologação com Node 24, o servidor de salas e a rota WebSocket no Netlify. O site atual ainda serve o HTML do jogo nas rotas cooperativas. A verificação do deploy hospedado depende do acesso ao painel.

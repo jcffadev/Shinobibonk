@@ -312,3 +312,8 @@ O glossário detalha cada atributo da missão com exemplos. O topo concentra o s
 ## Cooperativo e refinamentos da Academia
 
 O menu Cooperativo abre salas por código e uma missão dedicada em Konoha. O [guia do cooperativo](development/COOPERATIVO.md) descreve o fluxo local e a hospedagem. Sasuke e Sakura Academia usam retrato em três quartos, pose e corrida no padrão visual do elenco principal.
+
+
+## Retratos da Academia · v4
+
+Os retratos refinados de Sasuke e Sakura Academia aparecem na grade, na ficha e no HUD de missão.

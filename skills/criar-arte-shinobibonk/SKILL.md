@@ -44,3 +44,8 @@ As versões da Academia usam a proporção do Naruto Academia, incluindo cabeça
 Crie o repouso em três quartos e o retrato em perfil a partir da mesma identidade. Use o mesmo recorte de retrato na seleção e na ficha. Na caminhada, separe frente reta, costas retas, perfil, diagonal frontal e diagonal traseira. Use a pose da vista e o enquadramento da mesma versão. A altura visível vem do corpo, com Gaara Genin como referência infantil. Compare o personagem dianteiro e traseiro lado a lado para reconhecer de imediato roupa, silhueta, idade e acessórios. Para a corrida, use a pose com braços para trás nas cinco vistas e preserve o traje da versão, incluindo cabelo, marcas, acessórios e silhueta. Compare a arte de frente, costas e perfil lado a lado com o modelo antes de integrar. Siga o layout e a verificação de cobertura da skill `movimentar-shinobi`.
 
 Na seleção, ficha e ranking, use a pose em três quartos da própria versão. A cabeça fica centralizada no card pequeno e a silhueta inteira no card de detalhes, com margens regulares. Compare com Naruto Shippuden e confira o quadro real de cada versão numa folha de contato.
+
+
+## Retratos da Academia · v4
+
+Ao refinar retratos da Academia, compare com a primeira célula de `naruto-academia-diagonal-v1.png`. Preserve a proporção da cabeça, o volume das sombras e o contorno escuro. Use recorte transparente e reamostragem suave nos retratos de alta resolução. Confira a leitura na grade e no HUD de missão.

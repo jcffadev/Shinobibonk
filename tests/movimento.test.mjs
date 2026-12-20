@@ -420,6 +420,7 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
   const { academyMotionArt } = await load('/src/game/academyVersions.ts');
   const { formAt } = await load('/src/game/evolution.ts');
   const { CharacterSelect, CardPortrait } = await load('/src/ui/CharacterSelect.tsx');
+  const { HeroPortrait } = await load('/src/ui/RunSheet.tsx');
   const { DEFEAT_SHEETS } = await load('/src/scene/fallenShinobi.ts');
   const { handSealArt, acrobaticsArt, cardinalWalkArt, lateralWalkArt } = await load('/src/game/directionalArt.ts');
   t.mock.method(THREE.TextureLoader.prototype, 'load', path => new THREE.Texture({ width: 416, height: path.includes('acrobatics') ? 1040 : 208, path }));
@@ -431,16 +432,22 @@ test('Academia tem folhas próprias completas e acrobacias nas oito direções',
     assert.equal(formAt(id, 99).level, 0, id);
     assert.equal(formAt(family).level, 1);
     const menu = menuPortraitRegion(id);
-    assert.deepEqual(menu, { path: '/assets/shinobis/'+id+'-retrato-v3.png', cols: 1, rows: 1, index: 0 });
+    assert.deepEqual(menu, { path: '/assets/shinobis/'+id+'-retrato-v4.png', cols: 1, rows: 1, index: 0 });
     assert.ok(roster.includes(`background-image:url(${menu.path})`), id + ' usa o novo retrato na grade');
     const selected = renderToStaticMarkup(createElement(CardPortrait, { id, fullBody: true }));
     assert.ok(selected.includes(`background-image:url(${menu.path})`), id + ' usa o mesmo retrato no detalhe');
-    const photo = decodePng('public' + menu.path);
-    const pose = decodePng('public' + art.action);
-    assert.deepEqual([photo.width, photo.height], [192, 192]);
-    for (let y = 0; y < photo.height; y++) for (let x = 0; x < photo.width; x++) {
-      assert.equal(photo.alpha(x,y), pose.alpha(x,y), id + ' retrato recortado do repouso v3');
+    const hud = renderToStaticMarkup(createElement(HeroPortrait, { id, level: 20 }));
+    for (const markup of [selected, hud]) {
+      assert.ok(markup.includes(`background-image:url(${menu.path})`), id + ' usa o mesmo retrato no detalhe e na missão');
+      assert.ok(markup.includes('image-rendering:auto'), id + ' usa suavização de retrato');
     }
+    const photo = decodePng('public' + menu.path);
+    assert.deepEqual([photo.width, photo.height], [448, 448]);
+    const border = photo.width - 1;
+    for (let i = 0; i <= border; i++) {
+      assert.equal(photo.alpha(i,0) + photo.alpha(i,border) + photo.alpha(0,i) + photo.alpha(border,i), 0);
+    }
+    assert.ok(!cellShape(photo, 0, 0, photo.width, photo.height).empty, id);
     assert.equal(portraitRegion(id).path, art.action);
     assert.notEqual(portraitRegion(id).path, portraitRegion(family).path);
     const paths = new Map([
