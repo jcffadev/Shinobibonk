@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Fluxo de publicação no Netlify
+
+- Registra que a publicação é manual e fica sob controle do usuário.
+
 ## Retratos de Sasuke e Sakura Academia
 
 - Refina os retratos em três quartos com a base visual de Naruto Academia e integra a mesma arte à seleção, à ficha e ao HUD de missão.

@@ -993,3 +993,8 @@ A primeira arena cooperativa comporta duplas, trios e quartetos. Classificação
 ## Retratos da Academia · v4
 
 A referência de acabamento dos novos retratos da Academia é a própria folha de Naruto Academia. Sasuke e Sakura mantêm os trajes da fase, com a mesma arte em grade, ficha e HUD.
+
+
+## Publicação manual no Netlify
+
+O usuário controla o momento de publicar. Deploys e atualizações de prévias entram na rodada apenas mediante pedido específico.

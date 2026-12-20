@@ -46,6 +46,10 @@ Não execute testes E2E com navegador sem autorização explícita.
 - Claude Code, Codex e Qwen seguem skills/proteger-publicacao/SKILL.md em mudanças de contas, ranking, credenciais, banco, hospedagem e instalador.
 - Ao fim de **toda** tarefa que alterou arquivos, depois de documentar e verificar, siga `skills/publicar-github/SKILL.md`: commit em português e push para `origin main` (`https://github.com/jcffadev/Shinobibonk.git`). Nunca use force push. Nunca publique credenciais (ex.: `Feedback da versão.txt`, que está no `.gitignore`).
 
+## Publicação no Netlify
+
+- O usuário publica manualmente no Netlify quando quiser. Valide as alterações na pasta principal e siga o fluxo de GitHub do projeto. Só faça deploy ou atualize uma prévia no Netlify quando o usuário solicitar isso explicitamente para a rodada.
+
 ## Material do jogo de referência (zero rastro)
 - **Decisão permanente (11/11/2026):** nada referente ao jogo de referência no projeto nem na publicação — nenhum arquivo, nome ou valor copiado em `src/`, `docs/`, `README.md`, `CHANGELOG.md`, `skills/` ou em commits.
 - Ao receber material sobre o jogo (prints, vídeos, tabelas, textos, ou o nome em conversa): siga `skills/referencia-externa/SKILL.md` — consumir o conteúdo, anotar tudo que for aprendido no contexto arquivado **fora** do projeto e nunca manter o arquivo no projeto.

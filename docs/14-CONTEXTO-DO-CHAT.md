@@ -3951,3 +3951,10 @@ A arena cooperativa usa simulação autoritativa e salas de 2 a 4 pessoas. A Aca
 > ainda esta meio pixelado/pixelart nao esta exatamente igual a mesma base do naruto academia por exemplo
 
 Retratos redesenhados a partir da folha de Naruto Academia, em três quartos, com contorno antialiasado, olhos mais definidos e sombreamento em cel shading. Usados na seleção, na ficha e no HUD de missão.
+
+
+## Fluxo manual do Netlify
+
+> Não  precisa tudo que voce fizer subir  no  netilify, não é este o  nosso fluxo de trabalho, eu subo manualmente quando eu quiser
+
+O usuário decide quando publicar no Netlify. A entrega segue pela pasta principal e pelo fluxo de GitHub do projeto.
