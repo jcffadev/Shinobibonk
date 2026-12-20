@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Retratos de Sasuke e Sakura Academia
+
+- Refina os retratos em três quartos com a base visual de Naruto Academia e integra a mesma arte à seleção, à ficha e ao HUD de missão.
+
 ## Salas cooperativas e arte do elenco
 
 - Adiciona salas por código para duplas, trios e quartetos na Defesa da Vila da Folha. O servidor calcula os resultados e encaminha partidas elegíveis ao placar de equipes.

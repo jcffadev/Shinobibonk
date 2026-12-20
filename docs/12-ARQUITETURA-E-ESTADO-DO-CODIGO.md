@@ -506,3 +506,8 @@ A direção de arte para volumes reais de personagens fica em `skills/criar-pers
 ## Missão cooperativa
 
 `src/ui/CoopPage.tsx` conecta o salão e a missão via `src/game/coop.ts`. `src/scene/coopArena.ts` exibe a arena e as posições recebidas. `server/coopBattle.mjs` controla combate, movimento e progressão. `server/coopRooms.mjs` gerencia conexões, lotação, códigos e resultados. `server/coopRanking.mjs` encaminha resultados verificados para a função do banco.
+
+
+## Retratos da Academia · v4
+
+`menuPortraitRegion` fornece os retratos v4 da Academia para `CardPortrait` e `HeroPortrait`. `portraitRegion` continua fornecendo o atlas de repouso à cena. A opção `-Smooth` do empacotador é usada para preparar a imagem de interface.

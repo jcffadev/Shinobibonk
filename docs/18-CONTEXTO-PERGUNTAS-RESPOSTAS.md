@@ -988,3 +988,8 @@ Escolher ela sobe o nível da sua (até o Nv. 5). Cada nível soma +50% do bônu
 ## Cooperativo e direção de arte da Academia
 
 A primeira arena cooperativa comporta duplas, trios e quartetos. Classificação de equipes depende de contas verificadas e do resultado computado no servidor. Homologação hospedada pendente. O traço alternativo de Sasuke e Sakura Academia foi guardado na skill para uso em futuros jogos. O elenco ativo usa Naruto Academia e os Genin como referência visual.
+
+
+## Retratos da Academia · v4
+
+A referência de acabamento dos novos retratos da Academia é a própria folha de Naruto Academia. Sasuke e Sakura mantêm os trajes da fase, com a mesma arte em grade, ficha e HUD.

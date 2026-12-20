@@ -232,3 +232,8 @@ Pain (Yahiko como Caminho Deva) usa Shinra Tensei na Ultimate. Chibaku Tensei fi
 ## Sasuke e Sakura Academia
 
 Os retratos em três quartos vêm do quadro de pose v3. A corrida usa 4 quadros em 5 vistas, com espelhamento para completar direções. O traço segue Naruto Academia e as versões Genin. O laço vermelho distingue Sakura Academia. As folhas de ações específicas existentes continuam em uso. O conceito alternativo fica na skill `criar-pixel-art-chibi-alternativo` para futuro uso fora do elenco ativo. Sasuke Genin usa pose de repouso própria e filtragem mipmap durante o deslocamento.
+
+
+## Retratos da Academia · v4
+
+Os retratos v4 passam a ser ilustrações em três quartos dedicadas à interface. A pose do personagem no mundo usa a folha de ações. O ImageGen recebeu a folha original de Naruto Academia como referência de proporções, contorno e sombreamento, e os retratos v3 como referência de roupa, cabelo e expressão.

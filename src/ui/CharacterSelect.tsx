@@ -1,4 +1,5 @@
 import { menuPortraitRegion } from '../game/evolution';
+import { academyReady } from '../game/academyVersions';
 import { VillageEmblem, villageName } from './VillageEmblem';
 import { MissionCard } from './MissionCard';
 import { UNLOCK_MISSIONS, LEGENDARY, activeMission } from '../game/unlockMissions';
@@ -114,7 +115,7 @@ export function CardPortrait({ id, decorative = false, fullBody = false }: { id:
   const {path,cols,rows,index}=menuPortraitRegion(id);
   return <span className="cs-cropped-sprite" data-framed={Boolean(framing)}
     style={framing ? { transform: `translate(${framing.x}%,${framing.y}%) scale(${framing.scale})` } : undefined}>
-    <span className="hero-sprite roster-sprite" role={decorative?undefined:"img"} aria-hidden={decorative||undefined} aria-label={decorative?undefined:HERO_BY_ID[id]?.name} style={{backgroundImage:`url(${path})`,backgroundSize:`${cols*100}% ${rows*100}%`,backgroundPosition:`${cols===1?0:index%cols/(cols-1)*100}% ${rows===1?0:Math.floor(index/cols)/(rows-1)*100}%`}}/>
+    <span className="hero-sprite roster-sprite" role={decorative?undefined:"img"} aria-hidden={decorative||undefined} aria-label={decorative?undefined:HERO_BY_ID[id]?.name} style={{imageRendering:academyReady(id)?"auto":undefined,backgroundImage:`url(${path})`,backgroundSize:`${cols*100}% ${rows*100}%`,backgroundPosition:`${cols===1?0:index%cols/(cols-1)*100}% ${rows===1?0:Math.floor(index/cols)/(rows-1)*100}%`}}/>
   </span>;
 }
 

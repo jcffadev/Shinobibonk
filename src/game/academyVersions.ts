@@ -20,7 +20,7 @@ export function academyMotionArt(id: string) {
   if (!ACADEMY_VERSIONS.some(version => version.id === id)) return;
   const path = (sheet: string) => `/assets/shinobi-motion/${id}-${sheet}-v2.png`;
   return {
-    portrait: `/assets/shinobis/${id}-retrato-v3.png`,
+    portrait: `/assets/shinobis/${id}-retrato-v4.png`,
     walk: path('walk'),
     run: `/assets/shinobi-motion/${id}-run-v3.png`,
     action: `/assets/shinobi-motion/${id}-poses-v3.png`,

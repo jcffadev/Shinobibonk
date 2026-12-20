@@ -4,7 +4,8 @@ param(
  [int]$Columns=4,
  [int]$Rows=4,
  [int]$Cell=320,
- [ValidateRange(0,255)][int]$AlphaCutoff=0
+ [ValidateRange(0,255)][int]$AlphaCutoff=0,
+ [switch]$Smooth
 )
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
@@ -14,7 +15,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.Drawing.Drawing2D;
 public static class SpriteAtlas {
- public static void Pack(string input,string output,int columns,int rows,int cell,int cutoff) {
+ public static void Pack(string input,string output,int columns,int rows,int cell,int cutoff,bool smooth) {
   if(columns<1||rows<1||cell<16)throw new ArgumentOutOfRangeException();
   using(var source=new Bitmap(input))
   using(var result=new Bitmap(columns*cell,rows*cell,PixelFormat.Format32bppArgb))
@@ -64,7 +65,7 @@ public static class SpriteAtlas {
     bounds[row*columns+col]=rect;
     scale=Math.Min(scale,Math.Min((cell-30.0)/rect.Height,(cell-32.0)/rect.Width));
    }
-   paint.InterpolationMode=InterpolationMode.NearestNeighbor;
+   paint.InterpolationMode=smooth ? InterpolationMode.HighQualityBicubic : InterpolationMode.NearestNeighbor;
    paint.PixelOffsetMode=PixelOffsetMode.Half;
    paint.CompositingMode=CompositingMode.SourceCopy;
    for(int i=0;i<bounds.Length;i++) {
@@ -82,4 +83,4 @@ public static class SpriteAtlas {
  }
 }
 '@
-[SpriteAtlas]::Pack($InputPath,$OutputPath,$Columns,$Rows,$Cell,$AlphaCutoff)
+[SpriteAtlas]::Pack($InputPath,$OutputPath,$Columns,$Rows,$Cell,$AlphaCutoff,$Smooth.IsPresent)

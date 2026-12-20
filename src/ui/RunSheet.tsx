@@ -8,7 +8,8 @@ import { useState } from 'react';
 import { ITEM_BY_NAME, type Item } from '../game/catalog';
 import { itemArt } from '../game/inventoryArt';
 import { HERO_BY_ID, heroAffinity, type Technique } from '../game/heroes';
-import { portraitRegion,formAt } from '../game/evolution';
+import { menuPortraitRegion,portraitRegion,formAt } from '../game/evolution';
+import { academyReady } from '../game/academyVersions';
 import { techniqueStatusText, affectedTechniquesText,attackCooldown,growthText, levelScaleText,NO_GROWTH,setupLines,hasSenjutsu,senjutsuText,SENJUTSU,techniqueHitDamage,techniquePassiveMultiplier,type SkillGrowth } from '../game/combat';
 import { SkillIcon } from './SkillIcon';
 import { CardPortrait } from './CharacterSelect';
@@ -26,10 +27,11 @@ export function ItemIcon({name,className=''}:{name:string;className?:string}){
   return <span aria-label={name} role="img" className={`catalog-icon ${className}`} style={(item&&itemArt(item.id))||{backgroundPosition:`${(index%4)*33.333}% ${Math.floor(index/4)*33.333}%`}}/>;
 }
 export function HeroPortrait({id,level=1,decorative=false}:{id:string;level?:number;decorative?:boolean}){
-  const {path,cols,rows,index}=portraitRegion(id,level);
+  const academy=academyReady(id);
+  const {path,cols,rows,index}=academy?menuPortraitRegion(id):portraitRegion(id,level);
   const x=cols>1?(index%cols)/(cols-1)*100:0;
   const y=rows>1?Math.floor(index/cols)/(rows-1)*100:0;
-  return <span className="hero-sprite roster-sprite" role={decorative?undefined:"img"} aria-hidden={decorative||undefined} aria-label={decorative?undefined:HERO_BY_ID[id]?.name??NPC_NAMES[id]??id} style={{backgroundImage:`url(${path})`,backgroundSize:`${cols*100}% ${rows*100}%`,backgroundPosition:`${x}% ${y}%`}}/>;
+  return <span className="hero-sprite roster-sprite" role={decorative?undefined:"img"} aria-hidden={decorative||undefined} aria-label={decorative?undefined:HERO_BY_ID[id]?.name??NPC_NAMES[id]??id} style={{imageRendering:academy?"auto":undefined,backgroundImage:`url(${path})`,backgroundSize:`${cols*100}% ${rows*100}%`,backgroundPosition:`${x}% ${y}%`}}/>;
 }
 const fmt=(value:number)=>value.toLocaleString('pt-BR',{maximumFractionDigits:1});
 export const groups:{name:string;rows:[Exclude<keyof Stats,'extra'>,string,boolean?][]}[]=[

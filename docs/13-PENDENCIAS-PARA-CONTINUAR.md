@@ -789,3 +789,8 @@ Cada fase: implementar → `tsc -b` + `vite build` + `verify-rules` (+`verify-ru
 ## Próximos passos do cooperativo
 
 Vincular os projetos de teste Netlify e Supabase, validar a criação de conta por e-mail, executar partidas com contas de teste e confirmar a classificação das equipes no ambiente hospedado. Usar a origem homologada para validar o instalador Windows. A primeira missão está restrita à Defesa da Vila da Folha em Genin. Expansão para a campanha, reconexão, persistência de salas e projeção de posição em tempo real permanecem futuras.
+
+
+## Retratos da Academia · v4
+
+Para a homologação online, a prévia do Netlify precisa estar pública. A confirmação de conta e o placar hospedado ainda dependem do projeto Supabase de teste.
