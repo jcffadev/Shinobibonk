@@ -4,13 +4,25 @@
 
 Execute `pnpm dev` e abra o jogo em sessões separadas. Em **Cooperativo**, o anfitrião escolhe a lotação e cria a sala. Os convidados entram com o código de seis caracteres. A partida pode começar com a sala cheia. A missão Defesa da Vila da Folha tem três ondas e um Guardião, três personagens iniciais, movimento com as teclas configuradas, dash, ataque automático e especial. O servidor sincroniza posições, vida, ondas e abates. Desconectar torna o resultado casual. Salas são voláteis e a partida em curso não aceita novos participantes.
 
-## Hospedar a homologação
+## Publicação manual no Netlify
 
-Configure `VITE_COOP_ONLINE=1` no build. O padrão é o WebSocket `/coop/socket` da mesma origem. A opção `VITE_COOP_WS_URL` permite dirigir partidas casuais a um servidor separado. Para a classificação, mantenha a conexão na origem da função de ranking, com a sessão da conta atual. O Node independente pode ser iniciado com `pnpm coop:server` e publicado atrás de um proxy HTTPS que aceite WebSocket.
+A pasta principal já inclui `netlify.toml` e `netlify/server/index.mjs`. O build usa Node 24 e habilita o menu Cooperativo. A rota `/coop/socket` é atendida pelo servidor de salas, com uma instância para manter as salas em memória. O Netlify precisa ter suporte a Netlify Server. [Netlify Server](https://docs.netlify.com/build/server/get-started/) [WebSockets](https://docs.netlify.com/build/server/real-time/)
 
-Na homologação Netlify, Netlify Server com Node 24 ou superior e WebSockets precisa estar disponível no projeto. Crie `netlify/server/index.mjs` com `export { default, config } from '../../server/netlifyCoop.mjs';`. A rota `/coop/*` precisa chegar ao servidor. Remova o redirecionamento global para `index.html` que engolir essa rota. O servidor roda com uma instância para manter salas em memória. [Netlify Server](https://docs.netlify.com/build/server/get-started/) [WebSocket](https://docs.netlify.com/build/server/real-time/)
+Para publicar quando quiser, abra um terminal na pasta principal. Use a CLI autenticada, com build habilitado. O envio manual de uma pasta por arrastar e soltar publica os arquivos estáticos do jogo. A CLI também empacota o servidor e a função de ranking.
 
-Use a mesma origem HTTPS em `COOP_ORIGIN` e `RANK_PUBLIC_ORIGIN`. Aplique as migrações do ranking e configure o serviço com as variáveis privadas `RANK_SUPABASE_URL`, `RANK_SUPABASE_KEY`, `RANK_SESSION_SECRET` e `COOP_RANK_SERVICE_KEY`. A chave de serviço só entra no ambiente do servidor cooperativo. Ative `VITE_RANKING_ONLINE=1` e `VITE_RANKING_TEAMS=1` no build da homologação.
+```powershell
+pnpm --package=netlify-cli@27.31.0 dlx netlify deploy --site idyllic-cactus-e26a2e --alias coop-teste --context deploy-preview
+```
+
+O comando acima atualiza uma prévia. Para publicar no endereço principal, troque `--alias coop-teste --context deploy-preview` por `--prod`. A visibilidade de prévias é configurada no painel do projeto. [Deploy pela CLI](https://cli.netlify.com/commands/deploy/) [Visibilidade de prévias](https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/)
+
+## Teste manual e automatizado
+
+Após o deploy, abra a mesma URL em dois navegadores, crie uma sala de dupla e compartilhe o código. Para executar a verificação em Node, defina `COOP_QA_ORIGIN` como a origem HTTPS da homologação e rode `node scripts/smoke-coop-hosted.mjs`. O roteiro cria a dupla como convidada e valida movimento, três ondas, Guardião e 37 abates sincronizados.
+
+Para testar a classificação da dupla, configure antes o [Supabase de homologação](RANKING-E-CLAS.md#homologação-do-ranking). Informe no ambiente local as duas contas de teste pela família de variáveis `COOP_QA_EMAIL_A`, `COOP_QA_PASSWORD_A`, `COOP_QA_ALIAS_A` e as equivalentes terminadas em `_B`. Use apelidos começando por `QA_`. O roteiro faz login, joga a missão completa e confere o placar. As credenciais ficam no ambiente da execução.
+
+Use a mesma origem HTTPS em `COOP_ORIGIN` e `RANK_PUBLIC_ORIGIN`. Aplique as migrações do ranking e configure `RANK_SUPABASE_URL`, `RANK_SUPABASE_KEY`, `RANK_SESSION_SECRET` e `COOP_RANK_SERVICE_KEY` no escopo Functions do Netlify. A chave de serviço é usada pelo servidor cooperativo. Ative `VITE_RANKING_ONLINE=1` e `VITE_RANKING_TEAMS=1` no escopo de build da homologação.
 
 ## Pontuação
 

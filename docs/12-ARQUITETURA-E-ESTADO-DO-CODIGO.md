@@ -511,3 +511,8 @@ A direção de arte para volumes reais de personagens fica em `skills/criar-pers
 ## Retratos da Academia · v4
 
 `menuPortraitRegion` fornece os retratos v4 da Academia para `CardPortrait` e `HeroPortrait`. `portraitRegion` continua fornecendo o atlas de repouso à cena. A opção `-Smooth` do empacotador é usada para preparar a imagem de interface.
+
+
+## Homologação do cooperativo e do ranking
+
+`netlify/server/index.mjs` exporta o servidor autoritativo com `/coop/*`. `netlify.toml` prepara o build com Node 24. O roteiro `scripts/smoke-coop-hosted.mjs` cobre dupla casual e, com duas contas de teste, o ranking cooperativo.

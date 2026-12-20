@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Preparação para publicar o cooperativo
+
+- Inclui a configuração Netlify na pasta principal para publicação manual. Adiciona roteiro hospedado para a dupla casual e ranqueada.
+- Valida em local as duas sessões no Edge e a gravação da vitória da dupla no PostgreSQL pelo adaptador do ranking.
+
 ## Fluxo de publicação no Netlify
 
 - Registra que a publicação é manual e fica sob controle do usuário.

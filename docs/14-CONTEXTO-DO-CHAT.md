@@ -3958,3 +3958,10 @@ Retratos redesenhados a partir da folha de Naruto Academia, em três quartos, co
 > Não  precisa tudo que voce fizer subir  no  netilify, não é este o  nosso fluxo de trabalho, eu subo manualmente quando eu quiser
 
 O usuário decide quando publicar no Netlify. A entrega segue pela pasta principal e pelo fluxo de GitHub do projeto.
+
+
+## Homologação do cooperativo e do ranking
+
+> Pode continuar com o teste do coop em dupla e depois com o login e o ranking no Supabase. Deixa tudo pronto na pasta principal que eu subo no Netlify quando quiser.
+
+Dupla validada no Edge local. A integração de login, cookie, WebSocket e gravação no PostgreSQL passou com Auth simulado. Configuração de publicação manual disponível na pasta principal. O teste hospedado depende da visibilidade da prévia e do projeto Supabase de teste.

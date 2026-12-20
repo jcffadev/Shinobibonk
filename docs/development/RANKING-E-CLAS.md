@@ -60,3 +60,8 @@ A UI usa `sb_rank_team_board`. Somente o serviço confiável pode executar `sb_r
 Em `desktop/`, rode `npm ci` e defina `SHINOBI_DESKTOP_ORIGIN` para a origem HTTPS do jogo. O comando `npm run build -- --teste` gera o setup interno por usuário em `desktop/dist/teste`. O comando `npm run build` prepara o setup de distribuição com Authenticode obrigatório. Configure a assinatura pelo ambiente de build. O instalador interno e o público mantêm diretórios de dados separados. [Assinatura do instalador](https://www.electron.build/docs/features/code-signing/code-signing-win/)
 
 O cliente Electron abre a origem configurada com sandbox, sem integração Node no conteúdo remoto. O pacote de aplicação contém o carregador e seus metadados. O jogo é entregue pelo site e seus assets e parâmetros executados no cliente continuam inspecionáveis. A confidencialidade de regras depende de executá-las no servidor. [Segurança do Electron](https://www.electronjs.org/docs/latest/tutorial/security/)
+
+
+## Teste integrado da dupla
+
+O teste local usa o endpoint de login e o adaptador reais com Auth simulado. As duas sessões entram na sala por código e o placar de equipes recebe o resultado calculado pelo servidor. A gravação é executada pelas funções das migrações em PostgreSQL local. A verificação hospedada exige o projeto de teste, as variáveis de ambiente e duas contas QA. Consulte o [roteiro](COOPERATIVO.md#teste-manual-e-automatizado).

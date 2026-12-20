@@ -317,3 +317,8 @@ O menu Cooperativo abre salas por código e uma missão dedicada em Konoha. O [g
 ## Retratos da Academia · v4
 
 Os retratos refinados de Sasuke e Sakura Academia aparecem na grade, na ficha e no HUD de missão.
+
+
+## Homologação do cooperativo e do ranking
+
+O cooperativo sai no build do Netlify da pasta principal. A [publicação manual](development/COOPERATIVO.md#publicação-manual-no-netlify) inclui frontend, função de ranking e servidor de salas.

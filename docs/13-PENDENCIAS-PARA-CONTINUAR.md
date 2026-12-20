@@ -794,3 +794,8 @@ Vincular os projetos de teste Netlify e Supabase, validar a criação de conta p
 ## Retratos da Academia · v4
 
 Para a homologação online, a prévia do Netlify precisa estar pública. A confirmação de conta e o placar hospedado ainda dependem do projeto Supabase de teste.
+
+
+## Homologação do cooperativo e do ranking
+
+Liberar a visibilidade da prévia no painel do Netlify para completar o teste hospedado em dupla. Identificar o projeto Supabase de teste, aplicar as migrações e validar e-mail, login e ranking nas contas de teste. A publicação permanece manual.

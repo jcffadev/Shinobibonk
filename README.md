@@ -232,3 +232,8 @@ Na página inicial, abra **Cooperativo**, crie uma sala para 2, 3 ou 4 jogadores
 ## Retratos da Academia · v4
 
 Na seleção e no HUD de missão, Sasuke e Sakura Academia usam retratos de 448 px com contornos suaves, seguindo a arte de Naruto Academia.
+
+
+## Homologação do cooperativo e do ranking
+
+A pasta principal inclui o build do Netlify com servidor cooperativo. O responsável publica manualmente pelo [guia de publicação](docs/development/COOPERATIVO.md#publicação-manual-no-netlify).

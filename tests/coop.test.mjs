@@ -1,12 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createServer} from 'node:http';
+import {createCoopHttp} from '../server/coopHttp.mjs';
+import ranking from '../netlify/functions/ranking.mjs';
 import {readdir,readFile} from 'node:fs/promises';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {WebSocket} from 'ws';
 import {PGlite} from '@electric-sql/pglite';
 import {applyControls,createBattle,tickBattle} from '../server/coopBattle.mjs';
-import {attachCoop} from '../server/coopRooms.mjs';
+
 
 const heroes=['naruto','sakura-academia','sasuke-academia','naruto'];
 const aim=(p,world)=>{
@@ -30,24 +31,73 @@ test('simulação cooperativa de 2 a 4 jogadores encerra as três hordas e o gua
   }
 });
 
-test('sala pelo WebSocket usa as contas e os abates do servidor para registrar o resultado', {timeout:65000},async()=>{
+test('sala pelo WebSocket usa as contas e os abates do servidor para registrar o resultado', {timeout:65000},async t=>{
   const db=await PGlite.create();
-  const server=createServer();
   const published=[];
   const ids={'qa-a':'c0000000-0000-4000-8000-000000000001','qa-b':'c0000000-0000-4000-8000-000000000002'};
-  const stop=attachCoop(server,{
-    accountFor:async cookie=>Object.hasOwn(ids,cookie)?({id:ids[cookie],alias:cookie}):null,
-    publish:async result=>{
-      const row=await db.query("select public.sb_rank_record_verified_team($1,$2::uuid[],'folha','Genin',$3) as id",
-        [result.id,result.players,result.kills]);
-      assert.equal(row.rows[0].id,result.id);
-      published.push(result);
-    },
+  const origin='https://coop-qa.example';
+  const supabase='https://supabase-qa.example';
+  const serviceKey='sb_secret_fixture';
+  const rankEnv={
+    RANK_PUBLIC_ORIGIN:origin,RANK_SUPABASE_URL:supabase,
+    RANK_SUPABASE_KEY:'sb_publishable_fixture',RANK_SESSION_SECRET:'ab'.repeat(32),COOP_RANK_SERVICE_KEY:serviceKey,
+  };
+  const oldEnv=Object.fromEntries(Object.keys(rankEnv).map(key=>[key,process.env[key]]));
+  Object.assign(process.env,rankEnv);
+  t.after(()=>{
+    for(const [key,value] of Object.entries(oldEnv)){
+      if(value===undefined)delete process.env[key];
+      else process.env[key]=value;
+    }
   });
+  t.mock.method(globalThis,'fetch',async (address,request)=>{
+    const url=new URL(address);
+    assert.equal(url.origin,supabase);
+    switch(url.pathname){
+      case '/auth/v1/token': {
+        assert.equal(url.searchParams.get('grant_type'),'password');
+        assert.equal(request.headers.apikey,rankEnv.RANK_SUPABASE_KEY);
+        const {email}=JSON.parse(request.body);
+        const alias=email.split('@')[0];
+        if(!Object.hasOwn(ids,alias))return Response.json({}, {status:400});
+        return Response.json({
+          access_token:alias,refresh_token:alias+'-refresh',expires_in:3600,
+          user:{id:ids[alias],user_metadata:{alias}},
+        });
+      }
+      case '/auth/v1/user': {
+        assert.equal(request.method,'GET');
+        const alias=request.headers.Authorization.slice('Bearer '.length);
+        if(!Object.hasOwn(ids,alias))return Response.json({}, {status:401});
+        return Response.json({id:ids[alias],user_metadata:{alias}});
+      }
+      case '/rest/v1/rpc/sb_rank_record_verified_team': {
+        assert.equal(request.headers.apikey,serviceKey);
+        const {p_match:id,p_players:players,p_map:map,p_difficulty:difficulty,p_kills:kills}=JSON.parse(request.body);
+        const row=await db.query('select public.sb_rank_record_verified_team($1,$2::uuid[],$3,$4,$5) as id',
+          [id,players,map,difficulty,kills]);
+        published.push({id,players,kills});
+        return Response.json(row.rows[0].id);
+      }
+      default: throw Error('Rota da homologação desconhecida: '+url.pathname);
+    }
+  });
+  async function cookieFor(name){
+    const response=await ranking(new Request(origin+'/.netlify/functions/ranking',{
+      method:'POST',headers:{origin},
+      body:JSON.stringify({action:'login',email:name+'@example.test',password:'fixture-password'}),
+    }));
+    assert.equal(response.status,200);
+    assert.equal((await response.json()).player.id,ids[name]);
+    const cookie=response.headers.get('set-cookie');
+    assert.match(cookie,/^__Host-sb_rank=.*; HttpOnly; Secure; SameSite=Lax$/);
+    return cookie.split(';')[0];
+  }
+  const {server,stop}=createCoopHttp();
   const clients=[];
   let address;
-  function client(name){
-    const socket=new WebSocket('ws://'+address+'/coop/socket',{origin:'http://'+address,headers:{cookie:name}});
+  function client(cookie){
+    const socket=new WebSocket('ws://'+address+'/coop/socket',{origin,headers:{cookie}});
     const peer={socket,packets:[],send:payload=>socket.send(JSON.stringify(payload))};
     socket.on('message',raw=>peer.packets.push(JSON.parse(raw.toString())));
     clients.push(peer);return peer;
@@ -78,7 +128,7 @@ test('sala pelo WebSocket usa as contas e os abates do servidor para registrar o
     await db.exec('set role service_role');
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     address='127.0.0.1:'+server.address().port;
-    const a=client('qa-a'),b=client('qa-b');
+    const a=client(await cookieFor('qa-a')),b=client(await cookieFor('qa-b'));
     await Promise.all(clients.map(p=>wait(p,m=>m.type==='ready')));
     a.send({type:'create',hero:heroes[0],capacity:2});
     const room=await wait(a,m=>m.type==='room');

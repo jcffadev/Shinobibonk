@@ -5,13 +5,8 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
+  VITE_COOP_ONLINE = "1"
 
 [functions]
   directory = "netlify/functions"
-
-# Aplicação de página única: qualquer rota cai no index.html.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200

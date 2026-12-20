@@ -998,3 +998,8 @@ A referência de acabamento dos novos retratos da Academia é a própria folha d
 ## Publicação manual no Netlify
 
 O usuário controla o momento de publicar. Deploys e atualizações de prévias entram na rodada apenas mediante pedido específico.
+
+
+## Homologação do cooperativo e do ranking
+
+O teste em dupla e a gravação de placar em PostgreSQL passaram localmente. A configuração Netlify fica na pasta principal e o usuário decide quando publicar. A prévia pede login no Netlify e a homologação do Supabase aguarda identificação do projeto de teste.
