@@ -1008,3 +1008,8 @@ O teste em dupla e a gravação de placar em PostgreSQL passaram localmente. A c
 ## Supabase de homologação configurado
 
 Supabase hospedado passou na autenticação e no placar solo e cooperativo. O publicador manual injeta configuração de runtime no deploy de prévia, escolhido pelo usuário. E-mail para jogadores externos depende de SMTP próprio.
+
+
+## Empacotamento do cooperativo no Netlify
+
+A prévia do cooperativo usa uma URL própria. O servidor passou a ser empacotado com as dependências físicas para o runtime Linux quando a compilação parte do Windows.

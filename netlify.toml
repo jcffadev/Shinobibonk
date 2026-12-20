@@ -1,7 +1,7 @@
 # Publicação no Netlify. Se o site apontar para uma pasta acima desta,
 # defina "Base directory" como esta pasta no painel do Netlify.
 [build]
-  command = "pnpm install --frozen-lockfile && pnpm exec vite build"
+  command = "pnpm install --frozen-lockfile --config.node-linker=hoisted && node node_modules/vite/bin/vite.js build"
   publish = "dist"
 
 [build.environment]

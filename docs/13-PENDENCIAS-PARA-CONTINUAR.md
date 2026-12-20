@@ -804,3 +804,8 @@ Liberar a visibilidade da prévia no painel do Netlify para completar o teste ho
 ## Supabase de homologação configurado
 
 Supabase de teste com as duas migrações aplicadas e ranking validado. Restam a publicação manual da prévia com o publicador de homologação, a liberação da visibilidade no painel e o teste via URL pública. Para cadastro de jogadores externos com e-mail, configure SMTP próprio.
+
+
+## Homologação online da dupla
+
+A prévia pública passou no teste de dupla no Edge e na partida completa com 37 abates sincronizados. O ranking no Supabase passou em teste direto. A função da prévia devolveu HTTP 503 após o deploy e a entrega das variáveis reservadas ao runtime ainda precisa ser verificada.

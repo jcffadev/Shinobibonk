@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Inicialização do cooperativo publicado
+
+- Corrige o pacote de servidor gerado no Windows para incluir a dependência WebSocket de modo compatível com o runtime Linux. Declara a rota do cooperativo diretamente no entrypoint.
+- Verifica a criação da sala em duas sessões do Edge e a vitória com 37 abates na prévia pública.
+
 ## Supabase de homologação
 
 - Aplica as migrações e valida a autenticação, o placar solo e o cooperativo no Supabase hospedado.

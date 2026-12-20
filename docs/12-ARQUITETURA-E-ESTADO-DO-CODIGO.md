@@ -516,3 +516,8 @@ A direção de arte para volumes reais de personagens fica em `skills/criar-pers
 ## Homologação do cooperativo e do ranking
 
 `netlify/server/index.mjs` exporta o servidor autoritativo com `/coop/*`. `netlify.toml` prepara o build com Node 24. O roteiro `scripts/smoke-coop-hosted.mjs` cobre dupla casual e, com duas contas de teste, o ranking cooperativo.
+
+
+## Empacotamento do cooperativo no Netlify
+
+A configuração de rota de `netlify/server/index.mjs` é exportada no próprio entrypoint. O build do Netlify inclui a pasta real de `ws` para que a instância Linux carregue o servidor publicado a partir do Windows.

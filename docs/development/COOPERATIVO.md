@@ -41,3 +41,8 @@ Use a mesma origem HTTPS em `COOP_ORIGIN` e `RANK_PUBLIC_ORIGIN`. Aplique as mig
 Cada jogador envia comandos. O servidor calcula combate em passos de 30 Hz, replica o estado a 10 Hz e determina resultado, abates e duração. O ranking é atualizado no encerramento se todos os membros estiverem autenticados com contas distintas, permanecerem conectados e houver credencial de serviço configurada. A leitura exibe até 100 equipes por tamanho. O [guia de ranking](RANKING-E-CLAS.md) cobre teste de conta e migrações.
 
 `node --test tests/coop.test.mjs` verifica a missão para as três lotações e a gravação verificável do resultado. O ambiente hospedado precisa de homologação com contas reais de teste.
+
+
+## Empacotamento do cooperativo no Netlify
+
+O build do Netlify usa `node-linker=hoisted` e executa o Vite diretamente. Isso empacota a dependência `ws` como pasta normal quando a compilação roda no Windows. O entrypoint declara `/coop/*` diretamente para o Netlify localizar a rota e iniciar o servidor.

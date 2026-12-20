@@ -3972,3 +3972,12 @@ Dupla validada no Edge local. A integração de login, cookie, WebSocket e grava
 > Então cria um projeto de teste no Supabase e configura o login e o ranking. Me avisa se eu precisar autorizar alguma coisa. O deploy no Netlify eu faço manualmente.
 
 O usuário criou e autorizou o projeto. As migrações foram aplicadas e as contas QA testaram o placar solo e em dupla no banco hospedado. Foi preparado o publicador manual para entregar os segredos ao servidor da prévia. Nenhum deploy foi feito.
+
+
+## Empacotamento do cooperativo no Netlify
+
+> cade a parte cooperativa?
+>
+> https://idyllic-cactus-e26a2e.netlify.app
+
+O site principal estava servindo o build anterior. A prévia incluía o botão, mas o servidor falhava na inicialização porque o pacote do Windows levava um atalho com caminho absoluto. O build da prévia passou a incluir a dependência física.

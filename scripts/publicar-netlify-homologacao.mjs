@@ -54,7 +54,7 @@ assert.equal(health.status,200,'O placar de equipes ainda não está acessível 
 assert.ok(Array.isArray((await health.json()).top));
 console.log('Supabase e Netlify de homologação confirmados.');
 
-const buildEnv = {...process.env,VITE_RANKING_ONLINE:'1',VITE_RANKING_TEAMS:'1'};
+const buildEnv = {...process.env,CI:'true',VITE_RANKING_ONLINE:'1',VITE_RANKING_TEAMS:'1'};
 for (const key of ['RANK_SESSION_SECRET','COOP_RANK_SERVICE_KEY','RANK_SUPABASE_KEY','SUPABASE_ACCESS_TOKEN']) delete buildEnv[key];
 if (mode === '--check') {
   runCli(netlify, ['build','--offline','--context','deploy-preview'],
