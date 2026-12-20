@@ -65,3 +65,8 @@ O cliente Electron abre a origem configurada com sandbox, sem integração Node 
 ## Teste integrado da dupla
 
 O teste local usa o endpoint de login e o adaptador reais com Auth simulado. As duas sessões entram na sala por código e o placar de equipes recebe o resultado calculado pelo servidor. A gravação é executada pelas funções das migrações em PostgreSQL local. A verificação hospedada exige o projeto de teste, as variáveis de ambiente e duas contas QA. Consulte o [roteiro](COOPERATIVO.md#teste-manual-e-automatizado).
+
+
+## Supabase de homologação configurado
+
+A homologação com o Supabase hospedado passou pelo login real de duas contas QA, confirmação por link gerado, envio idempotente da run solo e gravação de 37 abates para a dupla. O envio de e-mail para endereços externos exige um SMTP próprio. O [publicador manual](COOPERATIVO.md#publicar-a-prévia-com-login-e-ranking) fornece as variáveis apenas ao deploy de prévia, sem registrá-las no repositório.

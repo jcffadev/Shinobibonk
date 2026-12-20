@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Supabase de homologação
+
+- Aplica as migrações e valida a autenticação, o placar solo e o cooperativo no Supabase hospedado.
+- Adiciona o publicador manual da prévia com os segredos fornecidos ao servidor no momento do deploy.
+
 ## Preparação para publicar o cooperativo
 
 - Inclui a configuração Netlify na pasta principal para publicação manual. Adiciona roteiro hospedado para a dupla casual e ranqueada.

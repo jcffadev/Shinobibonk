@@ -799,3 +799,8 @@ Para a homologação online, a prévia do Netlify precisa estar pública. A conf
 ## Homologação do cooperativo e do ranking
 
 Liberar a visibilidade da prévia no painel do Netlify para completar o teste hospedado em dupla. Identificar o projeto Supabase de teste, aplicar as migrações e validar e-mail, login e ranking nas contas de teste. A publicação permanece manual.
+
+
+## Supabase de homologação configurado
+
+Supabase de teste com as duas migrações aplicadas e ranking validado. Restam a publicação manual da prévia com o publicador de homologação, a liberação da visibilidade no painel e o teste via URL pública. Para cadastro de jogadores externos com e-mail, configure SMTP próprio.

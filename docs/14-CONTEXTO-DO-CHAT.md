@@ -3965,3 +3965,10 @@ O usuário decide quando publicar no Netlify. A entrega segue pela pasta princip
 > Pode continuar com o teste do coop em dupla e depois com o login e o ranking no Supabase. Deixa tudo pronto na pasta principal que eu subo no Netlify quando quiser.
 
 Dupla validada no Edge local. A integração de login, cookie, WebSocket e gravação no PostgreSQL passou com Auth simulado. Configuração de publicação manual disponível na pasta principal. O teste hospedado depende da visibilidade da prévia e do projeto Supabase de teste.
+
+
+## Supabase de homologação configurado
+
+> Então cria um projeto de teste no Supabase e configura o login e o ranking. Me avisa se eu precisar autorizar alguma coisa. O deploy no Netlify eu faço manualmente.
+
+O usuário criou e autorizou o projeto. As migrações foram aplicadas e as contas QA testaram o placar solo e em dupla no banco hospedado. Foi preparado o publicador manual para entregar os segredos ao servidor da prévia. Nenhum deploy foi feito.

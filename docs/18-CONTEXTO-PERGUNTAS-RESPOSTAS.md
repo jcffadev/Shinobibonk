@@ -1003,3 +1003,8 @@ O usuário controla o momento de publicar. Deploys e atualizações de prévias 
 ## Homologação do cooperativo e do ranking
 
 O teste em dupla e a gravação de placar em PostgreSQL passaram localmente. A configuração Netlify fica na pasta principal e o usuário decide quando publicar. A prévia pede login no Netlify e a homologação do Supabase aguarda identificação do projeto de teste.
+
+
+## Supabase de homologação configurado
+
+Supabase hospedado passou na autenticação e no placar solo e cooperativo. O publicador manual injeta configuração de runtime no deploy de prévia, escolhido pelo usuário. E-mail para jogadores externos depende de SMTP próprio.

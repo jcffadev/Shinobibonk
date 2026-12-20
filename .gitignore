@@ -11,6 +11,10 @@ dist/
 *.pem
 *.key
 
+# Estado local das CLIs de hospedagem
+/.netlify/
+/supabase/.temp/
+
 # Contém credenciais em texto puro; nunca publicar.
 Feedback da versão.txt
 

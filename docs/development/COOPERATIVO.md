@@ -16,6 +16,18 @@ pnpm --package=netlify-cli@27.31.0 dlx netlify deploy --site idyllic-cactus-e26a
 
 O comando acima atualiza uma prévia. Para publicar no endereço principal, troque `--alias coop-teste --context deploy-preview` por `--prod`. A visibilidade de prévias é configurada no painel do projeto. [Deploy pela CLI](https://cli.netlify.com/commands/deploy/) [Visibilidade de prévias](https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/)
 
+## Publicar a prévia com login e ranking
+
+No plano que limita os escopos de variáveis, use o publicador manual. Ele consulta as chaves depois da autorização da CLI, habilita os indicadores públicos durante a compilação e passa os segredos diretamente ao servidor da prévia. O comando sem `--check` publica a prévia `coop-teste`. Com `--check`, valida o Supabase e compila localmente.
+
+```powershell
+npx --yes --package=pnpm@11.25.0 --package=supabase@3.7.0 --package=netlify-cli@27.31.0 -- node scripts/publicar-netlify-homologacao.mjs REF_DO_SUPABASE NOME_DO_SITE_NETLIFY --check
+```
+
+Execute na pasta principal depois de autorizar as duas CLIs. Retire `--check` quando decidir publicar. Se optar por manter o cookie válido entre deploys de teste, forneça `RANK_SESSION_SECRET` no ambiente local. Com uma chave nova, o jogador faz login de novo na prévia. O placar continua no Supabase. [Variáveis por deploy](https://cli.netlify.com/commands/deploy/)
+
+A verificação do Supabase hospedado confirmou as duas migrações, a autenticação com senha, a confirmação por link gerado, o placar solo e o resultado da dupla. A entrega de e-mail para endereços externos depende de configurar um provedor SMTP próprio. [Limites do SMTP padrão](https://supabase.com/docs/guides/auth/auth-smtp)
+
 ## Teste manual e automatizado
 
 Após o deploy, abra a mesma URL em dois navegadores, crie uma sala de dupla e compartilhe o código. Para executar a verificação em Node, defina `COOP_QA_ORIGIN` como a origem HTTPS da homologação e rode `node scripts/smoke-coop-hosted.mjs`. O roteiro cria a dupla como convidada e valida movimento, três ondas, Guardião e 37 abates sincronizados.
