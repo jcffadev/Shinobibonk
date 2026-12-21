@@ -3,13 +3,14 @@ export const TICK = 1 / 30;
 const WAVE_DELAY = 2;
 const WAVES = [8, 12, 16];
 const MAX_SECONDS = 240;
-const STARTERS = Object.freeze({
-  naruto: { hp:57, damage:14, range:6.2, cooldown:.66, speed:7.2, color:'#ffca65' },
-  'sasuke-academia': { hp:53, damage:17, range:7, cooldown:.76, speed:7.4, color:'#a5baff' },
-  'sakura-academia': { hp:66, damage:19, range:4.2, cooldown:.60, speed:7, color:'#ffaac7' },
-});
+// 21/12/2026: ficha de todo o elenco da temporada (server/coopHeroes.mjs, gerado por scripts/gen-coop-heroes.mjs); antes só os 3 da
+// Academia. Naruto, Sasuke e Sakura da Academia mantêm os valores calibrados; as cores de ataque deles também.
+import { COOP_STATS } from './coopHeroes.mjs';
+const ACADEMY_COLORS = { naruto:'#ffca65', 'sasuke-academia':'#a5baff', 'sakura-academia':'#ffaac7' };
+const STARTERS = Object.freeze(Object.fromEntries(Object.entries(COOP_STATS).map(([id,s])=>[id,{...s,color:ACADEMY_COLORS[id]??s.color}])));
 
-export const starter = (hero) => Object.hasOwn(STARTERS,hero);
+/** O shinobi tem ficha no cooperativo (qualquer um da temporada). */
+export const starter = (hero) => typeof hero==='string'&&Object.hasOwn(STARTERS,hero);
 const distance = (a,b) => Math.hypot(b.x-a.x,b.z-a.z);
 const adjust = (value) => Math.max(-SIZE+1,Math.min(SIZE-1,value));
 const idle = Object.freeze({x:0,z:0,dash:false,ultimate:false});

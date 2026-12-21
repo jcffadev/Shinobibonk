@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 21/12/2026 · Cooperativo com todo o elenco jogável da conta (Claude Code)
+
+- **Pedido do usuário:** "Veja tudo que temos no jogo, veja porque não é possível selecionar todos os personagens que temos disponiveis para jogar no modo cooperativo... Deveria ele entender o que tem disponivel na conta, fazer as builds, tudo certinho, no cooperativo também... Só ta dando para escolher os 3 iniciais."
+- **Causa:** o cooperativo é uma batalha simplificada calculada no servidor (ataque automático, investida e ultimate em área, três hordas e o guardião). Cada shinobi é uma ficha fixa, e só os 3 da Academia tinham ficha; o servidor recusava os outros ("Escolha um dos shinobis da Academia") e a tela listava só esses 3.
+- **Correção:** `scripts/gen-coop-heroes.mjs` gera `server/coopHeroes.mjs` com a ficha de todo o elenco da temporada (36) a partir dos dados do jogo: vida, dano e velocidade escalados pela raiz da razão com o Naruto Academia (ganho comprimido, para um Kage não atropelar a sala), alcance pela forma da 1ª técnica de ataque e recarga pela recarga dela. Os 3 da Academia mantêm a calibragem do Codex. A tela lista todo shinobi que a conta pode jogar, na ordem dos times, e já começa com o selecionado no menu. Com mudança no elenco ou nos atributos, rodar `node scripts/gen-coop-heroes.mjs` (um teste avisa quando a tabela fica desatualizada).
+- **Limites:** o servidor não conhece o progresso da conta (fica no navegador); ele aceita qualquer shinobi da temporada e a tela filtra o que a conta pode jogar. O cooperativo continua sem builds (técnicas, itens, pílulas e níveis): essa é uma mudança grande, pendente de decisão do usuário.
+- **Testes:** novo `tests/coop-elenco.test.mjs` (3: tabela em dia e completa, equipe Hinata + Kakashi + Dosu vence as três hordas no servidor, tela usa o elenco da conta); 1 mutação nova, verificada à mão. **PENDENTE DE VALIDAÇÃO E2E:** escolher personagens além da Academia numa sala real.
+
 ## Inicialização do cooperativo publicado
 
 - Corrige o pacote de servidor gerado no Windows para incluir a dependência WebSocket de modo compatível com o runtime Linux. Declara a rota do cooperativo diretamente no entrypoint.

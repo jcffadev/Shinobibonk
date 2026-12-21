@@ -77,7 +77,7 @@ export function attachCoop(server,{origin,accountFor=async()=>null,publish}={}){
     }
     if(input.type!=='create'&&input.type!=='join')return;
     if(room)return fail('Saia da sala atual primeiro.');
-    if(!starter(input.hero))return fail('Escolha um dos shinobis da Academia.');
+    if(!starter(input.hero))return fail('Escolha um shinobi disponível na sua conta.');
     if(input.type==='create'){
       if(!limits.includes(input.capacity)||rooms.size>=MAX_ROOMS)return fail('Não foi possível criar a sala agora.');
       let code;

@@ -46,3 +46,7 @@ Cada jogador envia comandos. O servidor calcula combate em passos de 30 Hz, repl
 ## Empacotamento do cooperativo no Netlify
 
 O build do Netlify usa `node-linker=hoisted` e executa o Vite diretamente. Isso empacota a dependência `ws` como pasta normal quando a compilação roda no Windows. O entrypoint declara `/coop/*` diretamente para o Netlify localizar a rota e iniciar o servidor.
+
+## Elenco no cooperativo · 21/12/2026
+
+A ficha de cada shinobi do cooperativo fica em `server/coopHeroes.mjs`, gerada por `node scripts/gen-coop-heroes.mjs` a partir do elenco da temporada e dos atributos do jogo. Naruto, Sasuke e Sakura da Academia mantêm os valores calibrados à mão. A tela lista os shinobis que a conta pode jogar; o servidor aceita qualquer um da temporada (o progresso da conta fica no navegador). `tests/coop-elenco.test.mjs` falha se a tabela ficar desatualizada.

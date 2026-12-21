@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { HERO_BY_ID } from '../game/heroes';
-import { COOP_HEROES,coopEndpoint,type CoopBattle,type CoopHero,type CoopMessage,type CoopRanking,type CoopRoom,type CoopSize } from '../game/coop';
+import { coopHeroes,coopEndpoint,type CoopBattle,type CoopHero,type CoopMessage,type CoopRanking,type CoopRoom,type CoopSize } from '../game/coop';
 import { readSettings } from '../game/settings';
+import { isHeroPlayable } from '../game/account';
+import { teamOrder } from '../game/season';
 import { mountCoopArena } from '../scene/coopArena';
 import { Portrait } from './League';
 import './coop.css';
@@ -12,7 +14,9 @@ const RANK_LABEL:Record<CoopRanking,string>={
 };
 
 export function CoopPage({name,heroId,onBack}:{name:string;heroId:string;onBack:()=>void}){
-  const [hero,setHero]=useState<CoopHero>(()=>COOP_HEROES.find(id=>id===heroId)??'naruto');
+  // 21/12/2026: todos os shinobis jogáveis na conta, na ordem dos times; começa com o selecionado no menu.
+  const available=coopHeroes(isHeroPlayable).sort((a,b)=>teamOrder(a)-teamOrder(b));
+  const [hero,setHero]=useState<CoopHero>(()=>available.includes(heroId)?heroId:available[0]??'naruto');
   const [size,setSize]=useState<CoopSize>(2);
   const [code,setCode]=useState('');
   const [nickname,setNickname]=useState(name);
@@ -132,7 +136,7 @@ export function CoopPage({name,heroId,onBack}:{name:string;heroId:string;onBack:
     {!room?<div className="coop-options">
       <section className="league-card coop-choose"><h2>Seu shinobi</h2>
         <label>Nome na sala <input value={nickname} maxLength={20} onChange={event=>setNickname(event.target.value)}/></label>
-        <div className="coop-shinobis">{COOP_HEROES.map(id=><button type="button" key={id} aria-pressed={hero===id} onClick={()=>setHero(id)}>
+        <div className="coop-shinobis">{available.map(id=><button type="button" key={id} aria-pressed={hero===id} onClick={()=>setHero(id)}>
           <Portrait id={id}/><span>{HERO_BY_ID[id].name}</span>
         </button>)}</div>
       </section>

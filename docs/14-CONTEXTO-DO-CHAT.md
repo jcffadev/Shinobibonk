@@ -3981,3 +3981,9 @@ O usuário criou e autorizou o projeto. As migrações foram aplicadas e as cont
 > https://idyllic-cactus-e26a2e.netlify.app
 
 O site principal estava servindo o build anterior. A prévia incluía o botão, mas o servidor falhava na inicialização porque o pacote do Windows levava um atalho com caminho absoluto. O build da prévia passou a incluir a dependência física.
+
+## 21/12/2026 · Cooperativo com o elenco da conta (Claude Code)
+
+> Veja tudo que temos no jogo, veja porque não é possível selecionar todos os personagens que temos disponiveis para jogar no modo cooperativo... Deveria ele entender o que tem disponivel na conta, fazer as builds, tudo certinho, no cooperativo também... Só ta dando para escolher os 3 iniciais.
+
+**Resposta.** O servidor do cooperativo só tinha ficha para os 3 da Academia. Agora gera a ficha de todo o elenco da temporada a partir dos dados do jogo, e a tela lista o que a conta pode jogar. O cooperativo ainda não tem builds (é uma batalha simplificada no servidor); levar técnicas, itens e níveis para lá é uma mudança grande, à espera de decisão. **PENDENTE DE VALIDAÇÃO E2E.** **Publicado no GitHub.**

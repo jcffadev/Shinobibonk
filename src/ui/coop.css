@@ -23,3 +23,5 @@
 .coop-match meter{width:90px;accent-color:#77c485}
 .coop-connection{margin-bottom:12px}
 @media(max-width:630px){.coop-options{grid-template-columns:1fr}.coop-header h1{font-size:27px}}
+/* 21/12/2026: com todo o elenco jogável da conta, a lista de shinobis do cooperativo rola em vez de crescer sem limite. */
+.coop-shinobis{max-height:min(42vh,320px);overflow-y:auto;align-content:flex-start;scrollbar-width:thin}
